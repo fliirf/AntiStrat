@@ -71,6 +71,8 @@ export interface Player {
   transferListed?: boolean;
   focus?: TrainingFocus;
   promisedStarter?: boolean;
+  personalSponsor?: string;
+  academyOf?: string;           // youth academy team id (not on the main roster)
 }
 
 export type StaffRole =
@@ -173,8 +175,24 @@ export interface Fixture {
 
 export type InboxKind = "board" | "transfer" | "player" | "staff" | "riot" | "match" | "scout" | "finance" | "news";
 
+export interface SponsorDeal {
+  id: string;
+  brand: string;
+  category: string;
+  yearly: number;                 // USD per year
+  start: string;
+  end: string;
+  target: { key: "none" | "playoff" | "masters" | "champions"; label: string; bonus: number };
+  hours: number;                  // obligation hours per week (streams, shoots, brand events)
+  satisfaction: number;           // 0-100
+  status: "aktif" | "selesai" | "diputus";
+}
+
 export interface InboxAction {
-  type: "transferBid" | "contractRequest" | "none";
+  type: "transferBid" | "contractRequest" | "sponsorOffer" | "press" | "none";
+  sponsor?: SponsorDeal;
+  choices?: string[];             // press: answer options
+  press?: string;                 // press: topic key
   playerId?: string;
   fromTeamId?: string;
   fee?: number;
@@ -258,6 +276,8 @@ export interface GameState {
   shortlist: string[];
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
+  sponsors?: SponsorDeal[];
+  media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
   owner: { trust: number; targets: OwnerTarget[]; personality: string };
   rngSeed: number;
   pendingMatch?: string;

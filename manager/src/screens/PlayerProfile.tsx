@@ -152,6 +152,7 @@ export function PlayerProfile() {
                 <span>Gaji</span><span className="mono">{own || k >= 30 ? `${money(p.contract.wage)}/thn` : "?"}</span>
                 <span>Habis</span><span>{fmtDate(p.contract.end)}</span>
                 <span>Buyout</span><span className="mono">{money(p.contract.buyout)}</span>
+                {p.personalSponsor && <><span>Sponsor personal</span><span>{p.personalSponsor}</span></>}
                 {p.promisedStarter && <><span>Janji</span><span>Posisi starter</span></>}
               </div>
             ) : <div className="muted">Tanpa kontrak · minta sekitar {money(wageDemand(p, g.date))}/thn</div>}

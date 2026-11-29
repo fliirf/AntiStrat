@@ -7,6 +7,8 @@ import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN, monthlyFlows } from "./finance";
+import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
+import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
 import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
@@ -71,6 +73,8 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
     const keys = Object.keys(g.reports);
     if (keys.length > 14) delete g.reports[keys[0]];
     const won = winTeam.id === user;
+    sponsorAfterMatch(g, won);
+    mediaAfterMatch(g, f.id, won);
     g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
     const opp = won ? loseTeam : winTeam;
     const sc = won ? `${Math.max(...res.score)}-${Math.min(...res.score)}` : `${Math.min(...res.score)}-${Math.max(...res.score)}`;
@@ -155,14 +159,16 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   // attention units: individual focus costs 2, general 1; each coach has 5 units
   const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1), 0);
   const coaches = teamStaff(g, t).filter((s) => s.role === "aimCoach" || s.role === "tacticalCoach").length;
-  const attention = clamp((coaches * 5 + 2) / Math.max(1, units), 0.4, 1);
+  // sponsor obligations eat into coaching time and rest
+  const oblig = t.id === g.userTeamId ? sponsorHours(g) : 0;
+  const attention = clamp((coaches * 5 + 2) / Math.max(1, units), 0.4, 1) * (1 - oblig * 0.012);
   for (const p of players) developPlayer(g, rng, p, t, plan, attention);
   // fatigue
   const perf = staffOf(g, t, "performanceCoach")[0];
   const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6;
   for (const p of players) {
     const injured = p.injuryUntil && p.injuryUntil > g.date;
-    p.fatigue = clamp(p.fatigue + (injured ? -15 : plan.load * 0.9 - recover), 0, 100);
+    p.fatigue = clamp(p.fatigue + (injured ? -15 : plan.load * 0.9 - recover + oblig * 0.5), 0, 100);
   }
   // playbook familiarity and chemistry
   for (const m of MAP_POOL) {
@@ -258,6 +264,16 @@ function aiBid(g: GameState, rng: Rng) {
     action: { type: "transferBid", playerId: p.id, fromTeamId: b.id, fee }, link: `/player/${p.id}` });
 }
 
+/** Answer an inbox action: choice 0 = accept / first option. */
+export function answerMsg(g: GameState, rng: Rng, msgId: string, choice: number) {
+  const m = g.inbox.find((x) => x.id === msgId);
+  if (!m?.action || m.resolved) return;
+  m.read = true;
+  if (m.action.type === "transferBid") resolveBid(g, rng, msgId, choice === 0);
+  else if (m.action.type === "sponsorOffer") resolveSponsor(g, msgId, choice === 0);
+  else if (m.action.type === "press") resolvePress(g, rng, msgId, choice);
+}
+
 export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolean) {
   const m = g.inbox.find((x) => x.id === msgId);
   if (!m || !m.action || m.resolved) return;
@@ -291,13 +307,14 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
+  sponsorsMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
-    const m = monthlyFlows(t);
+    const m = monthlyFlows(t, g);
     const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
     t.balance += net;
     if (t.id === user.id) {
       ledger(g, "Partner Riot", m.partner, "Pembayaran bulanan");
-      ledger(g, "Sponsor", m.sponsor, "Kontrak sponsor");
+      ledger(g, "Sponsor", m.sponsor, "Kontrak sponsor dan sponsor lokal");
       ledger(g, "Merch & konten", m.merch, "Penjualan dan konten");
       ledger(g, "Fasilitas", m.facilities, "Gaming house dan peralatan");
       ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
@@ -539,6 +556,7 @@ function newSeason(g: GameState, rng: Rng) {
     addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kamu diberhentikan", body: g.gameOver });
     return;
   }
+  sponsorsSeasonEnd(g, rng);
   for (const t of Object.values(g.teams)) {
     const bonus = t.champPoints * FIN.bonusPerCP;
     if (!bonus) continue;
@@ -603,6 +621,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (weekday(g.date) === 1) weekly(g, rng);
   if (g.date.endsWith("-01")) monthly(g, rng);
   progressComps(g, rng);
+  mediaDaily(g, rng);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   const uf = g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
@@ -621,6 +640,9 @@ export function welcome(g: GameState) {
     body: "• Minimal 4 pemain lokal (residensi region liga) di starting lineup\n• Umur minimal 18 untuk liga internasional\n• Kontrak 1–4 musim, gaji minimum ~$50rb/tahun\n• Pemain impor butuh 2–8 minggu proses visa\n• Roster lock menjelang playoff dan Champions" });
   addMsg(g, { from: "Asisten manajer", kind: "staff", subject: "Langkah pertama yang disarankan",
     body: "1. Cek Roster dan tentukan 5 starter.\n2. Atur Strategi: komposisi agent per map dan prioritas pick-ban.\n3. Lihat Training untuk jadwal mingguan.\n4. Tekan Lanjut untuk memajukan waktu." });
+  const rng = new Rng(g.rngSeed);
+  sponsorsWelcome(g, rng);
+  g.rngSeed = rng.seed;
   void ledger;
 }
 

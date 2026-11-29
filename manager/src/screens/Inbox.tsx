@@ -13,7 +13,7 @@ const KIND: Record<InboxKind, [string, string]> = {
 export function Inbox() {
   const g = useG();
   const act = useGame((s) => s.act);
-  const answerBid = useGame((s) => s.answerBid);
+  const answer = useGame((s) => s.answer);
   const loc = useLocation() as { state?: { id?: string } };
   const [sel, setSel] = useState<string | null>(loc.state?.id ?? g.inbox[0]?.id ?? null);
   const [filter, setFilter] = useState<"all" | "unread" | InboxKind>("all");
@@ -52,11 +52,15 @@ export function Inbox() {
               <div className="row wrap"><span className={`badge ${KIND[msg.kind][1]}`}>{KIND[msg.kind][0]}</span><span className="muted">{msg.from} · {fmtDate(msg.date)}</span></div>
               <h2 style={{ fontSize: 19 }}>{msg.subject}</h2>
               <div style={{ lineHeight: 1.6 }}>{msg.body}</div>
-              {msg.action?.type === "transferBid" && (
-                msg.resolved ? <div className="note">{msg.resolved}</div> : (
+              {msg.action && msg.action.type !== "none" && msg.action.type !== "contractRequest" && (
+                msg.resolved ? <div className="note">{msg.resolved}</div> : msg.action.type === "press" ? (
+                  <div className="col" style={{ gap: 6, alignItems: "flex-start" }}>
+                    {msg.action.choices!.map((c, i) => <button key={i} className={`btn ${i === 0 ? "primary" : ""}`} onClick={() => answer(msg.id, i)}>{c}</button>)}
+                  </div>
+                ) : (
                   <div className="row">
-                    <button className="btn primary" onClick={() => answerBid(msg.id, true)}>Terima tawaran</button>
-                    <button className="btn" onClick={() => answerBid(msg.id, false)}>Tolak</button>
+                    <button className="btn primary" onClick={() => answer(msg.id, 0)}>{msg.action.type === "sponsorOffer" ? "Tanda tangani" : "Terima tawaran"}</button>
+                    <button className="btn" onClick={() => answer(msg.id, 1)}>Tolak</button>
                   </div>
                 )
               )}

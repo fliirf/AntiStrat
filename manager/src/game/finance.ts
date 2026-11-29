@@ -1,6 +1,7 @@
 // Money model (GDD "Keuangan, sponsor, dan owner"). Tuned so an average partner team roughly
 // breaks even only with some prize money and performance bonus; wages are the main brake.
 import type { GameState, Team } from "./types";
+import { userSponsorYearly } from "./sponsors";
 
 export const FIN = {
   partnerBase: 900000,          // Riot partner payment per year (base)
@@ -12,10 +13,12 @@ export const FIN = {
   travelPerFacility: 2000,
 };
 
-export function monthlyFlows(t: Team) {
+/** Pass g to use the user club's signed sponsor deals instead of the reputation-based flow. */
+export function monthlyFlows(t: Team, g?: GameState) {
+  const sponsorYear = g && t.id === g.userTeamId ? userSponsorYearly(g) : t.reputation * FIN.sponsorPerRep;
   return {
     partner: Math.round(FIN.partnerBase / 12),
-    sponsor: Math.round((t.reputation * FIN.sponsorPerRep) / 12),
+    sponsor: Math.round(sponsorYear / 12),
     merch: Math.round((t.fans * FIN.merchPerFan) / 12),
     facilities: -t.facilities * FIN.facilityMonthly,
     travel: -(FIN.travelMonthly + t.facilities * FIN.travelPerFacility),
@@ -30,7 +33,7 @@ export function annualWages(g: GameState, t: Team) {
 
 /** Projected result for a full year at current wages, reputation and fans, before prizes and bonus. */
 export function projectedYear(g: GameState, t: Team) {
-  const m = monthlyFlows(t);
+  const m = monthlyFlows(t, g);
   const w = annualWages(g, t);
   const income = (m.partner + m.sponsor + m.merch) * 12;
   const costs = -(m.facilities + m.travel) * 12 + w.players + w.staff;

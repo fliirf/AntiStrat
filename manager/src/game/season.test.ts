@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { advanceDay, applySeries, welcome } from "./advance";
+import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
+import { deals } from "./sponsors";
 import { standings } from "./competition";
 import { computeCA } from "./player";
 import { Rng } from "./rng";
@@ -15,6 +16,8 @@ describe("a full season", () => {
     let userMatches = 0;
     for (let day = 0; day < 400; day++) {
       const r = advanceDay(g, rng);
+      // a manager who signs every sponsor and answers every press question with the first option
+      for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
       if (r.stop === "match") {
         const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
         const h = g.teams[f.home], a = g.teams[f.away];
@@ -30,6 +33,8 @@ describe("a full season", () => {
     for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
     expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(12);
     expect(userMatches).toBeGreaterThanOrEqual(10);
+    expect(deals(g).length).toBeGreaterThanOrEqual(2);
+    expect(g.inbox.some((m) => m.action?.type === "press" && m.resolved)).toBe(true);
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
     // development is slow: nobody gains more than ~25 CA in a season

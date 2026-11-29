@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { MAX_DEALS, deals, pendingOffers, sponsorHours, userSponsorYearly } from "../game/sponsors";
+import { useGame } from "../game/store";
+import { Meter } from "../components/ui";
 import { seasonNet } from "../game/advance";
 import { fmtShort, monthName, toDate } from "../game/dates";
 import { money } from "../game/format";
@@ -8,7 +11,8 @@ import { PageHead, Panel, Stat, Tabs } from "../components/ui";
 
 export function Finances() {
   const g = useG();
-  const [tab, setTab] = useState<"summary" | "ledger">("summary");
+  const [tab, setTab] = useState<"summary" | "sponsor" | "ledger">("summary");
+  const answer = useGame((s) => s.answer);
   const team = g.teams[g.userTeamId];
   const from = `${g.season - 1}-12-01`;
   const season = g.ledger.filter((l) => l.date >= from);
@@ -39,8 +43,45 @@ export function Finances() {
         <Stat k="Gaji pemain" v={money(wages)} d="per tahun" />
         <Stat k="Gaji staf" v={money(staffW)} d="per tahun" />
       </div>
-      <Tabs tabs={[["summary", "Ringkasan"], ["ledger", "Buku besar"]]} value={tab} onChange={setTab} />
-      {tab === "summary" ? (
+      <Tabs tabs={[["summary", "Ringkasan"], ["sponsor", "Sponsor"], ["ledger", "Buku besar"]]} value={tab} onChange={setTab} />
+      {tab === "sponsor" && (
+        <div className="grid g-side">
+          <Panel title={`Sponsor aktif (${deals(g).filter((d) => d.status === "aktif").length}/${MAX_DEALS})`} right={<span className="faint" style={{ fontSize: 12 }}>Total {money(userSponsorYearly(g))}/thn termasuk sponsor lokal</span>} tight>
+            <table className="t">
+              <thead><tr><th>Brand</th><th className="num">Nilai/thn</th><th>Target</th><th className="num">Jam/mgg</th><th>Kepuasan</th><th>Status</th><th>Sampai</th></tr></thead>
+              <tbody>{[...deals(g)].reverse().map((d) => (
+                <tr key={d.id} className={d.status === "aktif" ? "" : "muted"}>
+                  <td><b>{d.brand}</b><div className="faint" style={{ fontSize: 11.5 }}>{d.category}</div></td>
+                  <td className="num mono">{money(d.yearly)}</td>
+                  <td style={{ fontSize: 12 }}>{d.target.label}{d.target.bonus ? <div className="faint">bonus {money(d.target.bonus)}</div> : null}</td>
+                  <td className="num mono">{d.hours}</td>
+                  <td style={{ width: 110 }}><Meter v={d.satisfaction} /></td>
+                  <td>{d.status}</td><td className="faint">{fmtShort(d.end)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+            {!deals(g).length && <div className="empty">Belum ada sponsor. Tawaran datang lewat Inbox; reputasi dan hasil menaikkan peluangnya.</div>}
+          </Panel>
+          <div className="col" style={{ gap: 14 }}>
+            <Panel title="Tawaran masuk" tight>
+              {pendingOffers(g).map((m) => { const d = m.action!.sponsor!; return (
+                <div key={m.id} className="list-item" style={{ flexDirection: "column", alignItems: "stretch", gap: 6 }}>
+                  <div className="row between"><b>{d.brand}</b><span className="mono good">{money(d.yearly)}/thn</span></div>
+                  <div className="faint" style={{ fontSize: 12 }}>{d.target.label} · {d.hours} jam/mgg · sampai {fmtShort(d.end)}</div>
+                  <div className="row"><button className="btn sm primary" onClick={() => answer(m.id, 0)}>Tanda tangani</button><button className="btn sm" onClick={() => answer(m.id, 1)}>Tolak</button></div>
+                </div>); })}
+              {!pendingOffers(g).length && <div className="empty">Tidak ada tawaran terbuka.</div>}
+            </Panel>
+            <Panel title="Kewajiban sponsor">
+              <div className="kv"><span>Jam per minggu</span><span className="mono">{sponsorHours(g)}</span>
+                <span>Fokus latihan</span><span className="mono bad">−{Math.round(sponsorHours(g) * 1.2)}%</span>
+                <span>Kelelahan tambahan</span><span className="mono bad">+{(sponsorHours(g) * 0.5).toFixed(1)}/mgg</span></div>
+              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Kepuasan naik saat menang dan saat target tercapai di akhir musim. Di bawah 25 sponsor memutus kontrak; di atas 55 mereka menawarkan perpanjangan.</div>
+            </Panel>
+          </div>
+        </div>
+      )}
+      {tab === "sponsor" ? null : tab === "summary" ? (
         <div className="grid g-side">
           <Panel title="Arus kas bulanan">
             {mlist.length === 0 ? <div className="empty">Belum ada transaksi.</div> : (

@@ -1,6 +1,6 @@
 // App state: the current save plus actions. Saves live in localStorage (one key per save).
 import { create } from "zustand";
-import { advanceDay, applySeries, resolveBid, welcome } from "./advance";
+import { advanceDay, answerMsg, applySeries, resolveBid, welcome } from "./advance";
 import { Rng } from "./rng";
 import type { GameState, SeriesResult } from "./types";
 import { newGame, type NewGameOpts } from "./world";
@@ -52,6 +52,7 @@ interface Store {
   advance: (maxDays?: number) => string | null;
   finishMatch: (fixtureId: string, res: SeriesResult) => void;
   answerBid: (msgId: string, accept: boolean) => void;
+  answer: (msgId: string, choice: number) => void;
   setToast: (t: string | null) => void;
 }
 
@@ -117,6 +118,7 @@ export const useGame = create<Store>((set, get) => ({
     }, { save: true });
   },
   answerBid: (msgId, accept) => get().act((g, rng) => resolveBid(g, rng, msgId, accept), { save: true }),
+  answer: (msgId, choice) => get().act((g, rng) => answerMsg(g, rng, msgId, choice), { save: true }),
   setToast: (t) => set({ toast: t }),
 }));
 
