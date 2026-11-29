@@ -1,5 +1,6 @@
 // App state: the current save plus actions. Saves live in localStorage (one key per save).
 import { create } from "zustand";
+import { syncPatch } from "./meta";
 import { advanceDay, answerMsg, applySeries, resolveBid, welcome } from "./advance";
 import { Rng } from "./rng";
 import type { GameState, SeriesResult } from "./types";
@@ -66,6 +67,7 @@ export const useGame = create<Store>((set, get) => ({
   start: (o) => {
     const g = newGame(o);
     welcome(g);
+    syncPatch(g);
     const err = persist(g);
     set({ game: g, toast: err, version: get().version + 1 });
   },
@@ -73,7 +75,9 @@ export const useGame = create<Store>((set, get) => ({
     try {
       const raw = localStorage.getItem(SAVE_KEY(id));
       if (!raw) return false;
-      set({ game: JSON.parse(raw), version: get().version + 1 });
+      const g = JSON.parse(raw) as GameState;
+      syncPatch(g);
+      set({ game: g, version: get().version + 1 });
       return true;
     } catch { return false; }
   },

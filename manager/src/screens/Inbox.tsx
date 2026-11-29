@@ -59,7 +59,7 @@ export function Inbox() {
                   </div>
                 ) : (
                   <div className="row">
-                    <button className="btn primary" onClick={() => answer(msg.id, 0)}>{msg.action.type === "sponsorOffer" ? "Tanda tangani" : "Terima tawaran"}</button>
+                    <button className="btn primary" onClick={() => answer(msg.id, 0)}>{msg.action.type === "sponsorOffer" ? "Tanda tangani" : msg.action.type === "jobOffer" ? "Terima pekerjaan" : "Terima tawaran"}</button>
                     <button className="btn" onClick={() => answer(msg.id, 1)}>Tolak</button>
                   </div>
                 )

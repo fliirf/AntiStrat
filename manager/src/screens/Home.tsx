@@ -36,6 +36,7 @@ export function Home() {
     <>
       <PageHead title={`Selamat datang, ${g.manager.name}`} sub={fmtLong(g.date)} />
       {g.gameOver && <div className="note bad" style={{ marginBottom: 14 }}>{g.gameOver}</div>}
+      {g.unemployed && <div className="note bad" style={{ marginBottom: 14 }}>Kamu sedang tanpa klub sejak {g.unemployed.since}. Tawaran kerja masuk lewat Inbox; waktu tetap berjalan dan tim lamamu dipegang AI.</div>}
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Rata-rata CA starter" v={avgCA} d={`${players.length} pemain di roster`} />
         <Stat k="Chemistry starter" v={Math.round(teamChemistry(g, team.starters))} d="0–100, naik dari scrim & match" />

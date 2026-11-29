@@ -8,6 +8,8 @@ import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN, monthlyFlows } from "./finance";
 import { weeklyScrims } from "./scrims";
+import { patchMonthly } from "./meta";
+import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
@@ -182,7 +184,7 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
     const f = t.tactics.familiarity[m] ?? 50;
     t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 + plan.scrims * 0.4) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
   }
-  if (t.id === g.userTeamId) weeklyScrims(g, rng, plan.scrims);
+  if (t.id === g.userTeamId && !g.unemployed) weeklyScrims(g, rng, plan.scrims);
   for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
     const a = players[i], b = players[j];
     const share = a.languages.some((l) => b.languages.includes(l));
@@ -282,6 +284,7 @@ export function answerMsg(g: GameState, rng: Rng, msgId: string, choice: number)
   if (m.action.type === "transferBid") resolveBid(g, rng, msgId, choice === 0);
   else if (m.action.type === "sponsorOffer") resolveSponsor(g, msgId, choice === 0);
   else if (m.action.type === "press") resolvePress(g, rng, msgId, choice);
+  else if (m.action.type === "jobOffer") acceptJob(g, msgId, choice === 0);
 }
 
 export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolean) {
@@ -317,8 +320,8 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  sponsorsMonthly(g, rng);
-  academyMonthly(g, rng);
+  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); }
+  patchMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     const m = monthlyFlows(t, g);
     const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
@@ -385,6 +388,7 @@ function placeStage(g: GameState, c: Competition) {
   const champ = fin.result.winner, runner = fin.result.winner === fin.home ? fin.away : fin.home;
   const semis = sfs.map((f) => (f.result!.winner === f.home ? f.away : f.home));
   c.champion = champ;
+  if (!g.unemployed && champ === g.userTeamId) managerRep(g, 8);
   c.placings = { [champ]: "Juara", [runner]: "Runner-up", ...Object.fromEntries(semis.map((s) => [s, "Semifinal"])) };
   const order = [champ, runner, ...semis];
   order.forEach((id, i) => {
@@ -495,6 +499,8 @@ function progressEvent(g: GameState, c: Competition) {
   const order = [fin[0].result.winner, loser(fin[0]), ...sf.map(loser), ...qf.map(loser)];
   c.placings = {};
   c.champion = order[0];
+  if (!g.unemployed && order[0] === g.userTeamId) managerRep(g, 12);
+  else if (!g.unemployed && order.slice(0, 4).includes(g.userTeamId)) managerRep(g, 4);
   order.forEach((id, i) => {
     const t = g.teams[id];
     c.placings![id] = EVENT_LABELS[i];
@@ -562,12 +568,9 @@ function newSeason(g: GameState, rng: Rng) {
   for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > -500000 ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
   const ok = g.owner.targets.filter((t) => t.status === "tercapai").length;
   g.owner.trust = clamp(g.owner.trust + ok * 4 - wajibGagal * 12, 0, 100);
-  if (g.owner.trust < 20) {
-    g.gameOver = `Owner kehilangan kepercayaan (${g.owner.trust}/100) dan memberhentikan kamu setelah musim ${g.season}.`;
-    addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kamu diberhentikan", body: g.gameOver });
-    return;
-  }
-  sponsorsSeasonEnd(g, rng);
+  if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
+  else careerSeasonEnd(g, rng);
+  if (!g.unemployed) sponsorsSeasonEnd(g, rng);
   for (const t of Object.values(g.teams)) {
     const bonus = t.champPoints * FIN.bonusPerCP;
     if (!bonus) continue;
@@ -623,7 +626,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   // AI matches today
   for (const f of g.fixtures) {
     if (f.date !== g.date || f.result) continue;
-    if (f.home === g.userTeamId || f.away === g.userTeamId) continue;
+    if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
     const h = g.teams[f.home], a = g.teams[f.away];
     const veto = autoVeto(g, h, a, f.bestOf);
     const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)]);
@@ -633,10 +636,11 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (weekday(g.date) === 1) weekly(g, rng);
   if (g.date.endsWith("-01")) monthly(g, rng);
   progressComps(g, rng);
-  mediaDaily(g, rng);
+  if (!g.unemployed) mediaDaily(g, rng);
+  careerDaily(g, rng);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
-  const uf = g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
+  const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
   if (uf) { g.pendingMatch = uf.id; return { stop: "match" }; }
   const after = g.inbox.filter((m) => m.important && !m.read).length;
   return { stop: after > before ? "inbox" : null };

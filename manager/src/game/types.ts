@@ -193,7 +193,7 @@ export interface ScrimLog { date: string; partner: string; map: string; score: [
 export interface ScrimSettings { partner: string; map: string }   // team id / map id, or "auto"
 
 export interface InboxAction {
-  type: "transferBid" | "contractRequest" | "sponsorOffer" | "press" | "none";
+  type: "transferBid" | "contractRequest" | "sponsorOffer" | "press" | "jobOffer" | "none";
   sponsor?: SponsorDeal;
   choices?: string[];             // press: answer options
   press?: string;                 // press: topic key
@@ -285,7 +285,9 @@ export interface GameState {
   sponsors?: SponsorDeal[];
   academy?: { level: number; season: { w: number; l: number }; lastMonth?: string };
   scrimSettings?: ScrimSettings;
-  talkDone?: string;            // fixture id of the last pre-match talk
+  talkDone?: string;
+  unemployed?: { since: string; from: string };
+  patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
   owner: { trust: number; targets: OwnerTarget[]; personality: string };
