@@ -13,6 +13,12 @@
     "27/11/2026"
    ]
   },
+  "kekuatan_region": {
+   "Americas": 0.03,
+   "China": -0.042,
+   "EMEA": -0.004,
+   "Pacific": 0.014
+  },
   "results_snapshot": "2026-11-29",
   "atribusi": [
    "Liquipedia VALORANT Wiki (https://liquipedia.net/valorant), CC-BY-SA 3.0",

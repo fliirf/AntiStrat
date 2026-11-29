@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 from . import club, liquipedia, vlr
-from .attributes import agent_proficiency, build_attributes, level_offsets, pool_seasons, primary_role, season_row
+from .attributes import agent_proficiency, build_attributes, level_offsets, pool_seasons, primary_role, region_offsets, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
 ISO_TO_COUNTRY = {}
@@ -286,7 +286,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                               for k, row in sorted(seasons.items())},
                 },
                 "sumber": {"liquipedia": page if ib else None, "vlr_id": vid, "vlr_cocok_nama": vid_matched},
-                "_pooled": pooled, "_intl": intl, "_tenure_years": _years_since(e["joined"], SEASON_START),
+                "_pooled": pooled, "_intl": intl, "_seasons": seasons, "_vsum": vsum, "_tenure_years": _years_since(e["joined"], SEASON_START),
             }
             seen_pages[page] = p
             players.append(p)
@@ -318,15 +318,30 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     for p in players:
         if p["sumber"]["vlr_cocok_nama"] and vid_count[p["sumber"]["vlr_id"]] > 1:
             p["sumber"].update(vlr_id=None, vlr_cocok_nama=False)
-            p["statistik"], p["_pooled"], p["_intl"] = None, {"rnd": 0}, None
+            p["statistik"], p["_pooled"], p["_intl"], p["_seasons"], p["_vsum"] = None, {"rnd": 0}, None, {}, None
 
     results_path = raw_dir / "results.json"
     results = json.loads(results_path.read_text(encoding="utf-8")) if results_path.exists() else None
-    prestige = club.player_prestige(results["events"]) if results else {}
+    current: dict[str, list] = {}
+    team_name = {t["id"]: t["nama"] for t in teams}
+    for p in players:
+        current.setdefault(team_name[p["tim"]], []).append((p["sumber"]["liquipedia"] or p["nama"], p["bergabung"]))
+    prestige = club.player_prestige(results["events"], current) if results else {}
     for p in players:
         pr = prestige.get(club._key(p["sumber"]["liquipedia"] or p["nama"])) or prestige.get(club._key(p["nama"]))
         p["_prestige"] = pr["skor"] if pr else 0.0
         p["prestasi"] = sorted(pr["prestasi"], key=lambda x: x["event"], reverse=True) if pr else []
+
+    # Region strength, then re-pool every player's stats with it.
+    region_of = {t["id"]: t["region"] for t in teams}
+    reg_off = region_offsets([(region_of[p["tim"]], p["_seasons"]) for p in players if p["_seasons"]],
+                             results_score=club.region_results(results["events"], teams) if results else None)
+    for p in players:
+        if p["_seasons"] or p["_pooled"].get("rnd"):
+            p["_pooled"] = pool_seasons(p["_vsum"], p["_seasons"], offsets, p["tier"], reg_off.get(region_of[p["tim"]]))
+            if p["statistik"]:
+                p["statistik"].update({k: (round(v, 3) if isinstance(v, float) else v)
+                                       for k, v in p["_pooled"].items() if k != "sets"})
 
     build_attributes(players)
     for p in players:
@@ -335,6 +350,8 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         p.pop("_pooled")
         p.pop("_intl", None)
         p.pop("_prestige", None)
+        p.pop("_seasons", None)
+        p.pop("_vsum", None)
         p.pop("_tenure_years")
 
     if results_path.exists():
@@ -350,6 +367,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             "liquipedia": teams_raw.get("fetched"), "vlr": json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8")).get("fetched"),
             "gcd": sorted({g["updated"] for g in gcd if g["updated"]}),
         },
+        "kekuatan_region": {r: round(v["rating"], 3) for r, v in sorted(reg_off.items())},
         "results_snapshot": json.loads(results_path.read_text(encoding="utf-8")).get("fetched") if results_path.exists() else None,
         "atribusi": [liquipedia.ATTRIBUTION, vlr.ATTRIBUTION,
                      "Riot Games VCT Global Contract Database (public sheet)"],

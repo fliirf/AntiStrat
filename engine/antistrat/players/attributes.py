@@ -15,8 +15,8 @@ Method (meant to be re-fitted by the calibration step in the GDD):
    the lobby, so cross-tier comparisons go through the band, not the raw numbers.
    Tier-1 players with under ``PROVEN_ROUNDS`` VCT rounds are pulled toward a lower-table level:
    a Challengers star who just signed is a prospect until VCT numbers back it up.
-5. Achievements at Masters/Champions (placement with the player on the roster) add up to +12 CA and
-   lift Big Match.
+5. Achievements at Masters/Champions (placement with the player on the roster) (and top-4 regional league finishes)
+   add up to +20 CA and lift Big Match.
 6. CA blends the GDD role-weighted attribute mean with an impact score built from the stats casters use
    (rating, ACS, KAST, ADR, opening duels).
 7. Attributes no public stat measures (Operator, Komunikasi, Leadership, physicals, most hidden ones) are
@@ -52,10 +52,13 @@ VCT_LEVELS = ("champions", "masters", "league")
 INTL_LEVELS = ("champions", "masters")
 # Achievements (club.player_prestige: Champions win this season = 1.0, Masters win = 0.6, older
 # seasons decay) add up to PRESTIGE_MAX_CA to CA.
-PRESTIGE_MAX_CA = 12.0
-PRESTIGE_SCALE = 0.9
+# Rating points per unit of a region's mean Masters/Champions placement factor above the average region.
+REGION_RESULT_SCALE = 0.6
+PRESTIGE_MAX_CA = 20.0
+PRESTIGE_PER_POINT = 14.0  # a Champions title this season = +14 CA, a Masters title = +7.7
 # Tier-1 players with little VCT play are pulled toward a lower-table percentile until proven.
 PROVEN_ROUNDS = 1500
+VCT_PROVEN_FOR_TIER1 = 1000  # VCT rounds (2024-2026) that rate a tier-2 player on the tier-1 scale
 UNPROVEN_PCT = 0.35
 UNPROVEN_PULL = 0.45
 # Fallback gaps (VCT league minus other level, so negative for lower levels) if too few players played
@@ -189,8 +192,43 @@ def level_offsets(sets: dict[str, dict[str, list]], min_overlap: int = 30) -> di
     return out
 
 
-def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, tier: int) -> dict:
+def region_offsets(entries: list[tuple[str, dict[str, list]]], prior_players: int = 30,
+                   results_score: dict[str, float] | None = None) -> dict[str, dict[str, float]]:
+    """Region strength, half from how much a region's players drop from their league to Masters/Champions,
+    half from how its teams place there (``results_score``: mean placement factor per region, optional).
+
+    ``entries``: (league region, {set name: vlr row}) per player. Returns, per region, an offset vector to
+    add to that region's domestic samples (league, Challengers, qualifiers): a region whose players fall
+    off more on the international stage gets its domestic numbers lowered, relative to the average region.
+    """
+    drops: dict[str, list[float]] = {}
+    for region, seasons in entries:
+        for name, row in seasons.items():
+            year, level = split_set(name)
+            if level not in INTL_LEVELS or f"{year}_league" not in seasons:
+                continue
+            a, b = season_row(row), season_row(seasons[f"{year}_league"])
+            if a["rating"] is None or b["rating"] is None or a["rnd"] < 60 or b["rnd"] < 200:
+                continue
+            drops.setdefault(region, []).append(a["rating"] - b["rating"])
+    if not drops:
+        return {}
+    overall = mean(d for v in drops.values() for d in v)
+    base = DEFAULT_OFFSET["vcl"]
+    out = {}
+    res_mean = mean(results_score.values()) if results_score else 0.0
+    for region, v in drops.items():
+        delta = (mean(v) - overall) * len(v) / (len(v) + prior_players)
+        if results_score and region in results_score:
+            delta = 0.5 * delta + 0.5 * REGION_RESULT_SCALE * (results_score[region] - res_mean)
+        out[region] = {k: x * delta / base["rating"] for k, x in base.items()}
+    return out
+
+
+def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, tier: int,
+                 region_off: dict[str, float] | None = None) -> dict:
     """Weighted, level-adjusted pool of career + season samples. ``seasons``: set name -> vlr /stats row."""
+    region_off = region_off or {}
     samples = []
     for name, row in seasons.items():
         year, level = split_set(name)
@@ -199,7 +237,10 @@ def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, t
         r = season_row(row)
         if r["rating"] is None or not r["rnd"]:
             continue
-        off = offsets.get(name, DEFAULT_OFFSET.get(level, {}))
+        off = dict(offsets.get(name, DEFAULT_OFFSET.get(level, {})))
+        if level not in INTL_LEVELS:  # domestic numbers carry the region's strength
+            for k, v in region_off.items():
+                off[k] = off.get(k, 0.0) + v
         samples.append((name, LEVEL_WEIGHT[level] * SEASON_WEIGHT[year], r, off))
     c = pool_agents(career)
     if c.get("rnd"):
@@ -287,6 +328,14 @@ def _clamp(x: float, lo: float = 1, hi: float = 20) -> int:
     return int(max(lo, min(hi, round(x))))
 
 
+def level_tier(p: dict) -> int:
+    """Level a player is rated at: tier 1 if on a partner team or proven in VCT (ex-partner rosters
+    like a Masters winner that lost its slot keep tier-1 ratings), else tier 2."""
+    if p.get("tier", 1) == 1 or p["_pooled"].get("rnd_vct", 0) >= VCT_PROVEN_FOR_TIER1:
+        return 1
+    return 2
+
+
 def build_attributes(players: list[dict], season_year: int = 2027) -> None:
     """Fill ``atribut``, ``tersembunyi``, ``ca``, ``pa``, ``estimasi`` in-place.
 
@@ -294,15 +343,17 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
     _pooled (pool_seasons/pool_agents output or {"rnd": 0}), _tenure_years (float or None),
     optionally _intl (vlr /stats rows from Masters/Champions, for Big Match).
     """
+    for p in players:
+        p["_lvl"] = level_tier(p)
     with_stats = [p for p in players if p["_pooled"].get("rnd", 0) > 0 and p["_pooled"].get("rating") is not None]
     derived = {p["id"]: derive_stats(p["_pooled"]) for p in with_stats}
     keys = list(next(iter(derived.values()))) if derived else []
     groups: dict[tuple, list[dict]] = {}
     for p in with_stats:
-        groups.setdefault((p.get("tier", 1), p["peran_utama"]), []).append(p)
+        groups.setdefault((p["_lvl"], p["peran_utama"]), []).append(p)
     tier_mean = {}
-    for t in {p.get("tier", 1) for p in with_stats}:
-        ps = [q for q in with_stats if q.get("tier", 1) == t]
+    for t in {p["_lvl"] for p in with_stats}:
+        ps = [q for q in with_stats if q["_lvl"] == t]
         tier_mean[t] = {k: mean(derived[q["id"]][k] for q in ps) for k in keys}
     prior = {g: ({k: mean(derived[q["id"]][k] for q in ps) for k in keys} if len(ps) >= 8 else tier_mean[g[0]])
              for g, ps in groups.items()}
@@ -314,7 +365,7 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
     shrunk = {}
     for p in with_stats:
         n = p["_pooled"].get("rnd_efektif", p["_pooled"]["rnd"])
-        pr = prior[(p.get("tier", 1), p["peran_utama"])]
+        pr = prior[(p["_lvl"], p["peran_utama"])]
         s = {k: (n * v + PRIOR_ROUNDS * pr[k]) / (n + PRIOR_ROUNDS) for k, v in derived[p["id"]].items()}
         clp, clw = p["_pooled"].get("cl_played", 0), p["_pooled"].get("cl_won", 0)
         s["clutch"] = (clw + PRIOR_CLUTCHES * cl_rate) / (clp + PRIOR_CLUTCHES)
@@ -323,7 +374,7 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
         shrunk[p["id"]] = s
     pools = {}
     for (t, r), ps in groups.items():
-        src = ps if len(ps) >= 10 else [q for q in with_stats if q.get("tier", 1) == t]
+        src = ps if len(ps) >= 10 else [q for q in with_stats if q["_lvl"] == t]
         pools[(t, r)] = {k: [shrunk[q["id"]][k] for q in src] for k in shrunk[ps[0]["id"]]}
     measured_hs = {p["id"] for p in with_stats if p["_pooled"].get("hs") is not None}
     measured_cl = {p["id"] for p in with_stats if p["_pooled"].get("cl_played", 0) >= 10}
@@ -331,7 +382,7 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
     for p in players:
         rng = _seed("attr", p["id"])
         role = p["peran_utama"]
-        tier = p.get("tier", 1)
+        tier = p.pop("_lvl")
         floor = TIER_FLOOR.get(tier, TIER_FLOOR[2])
         age = p.get("umur")
         exp_maps = p["_pooled"].get("maps_karier") or p["_pooled"].get("maps", 0) or 0
@@ -421,7 +472,7 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
         ca = 0.6 * attr_ca + 0.4 * impact_ca
         # Proven on the biggest stage: Masters/Champions results with the player on the roster.
         prestige = p.get("_prestige") or 0.0
-        ca += PRESTIGE_MAX_CA * (1 - math.exp(-prestige / PRESTIGE_SCALE))
+        ca += min(PRESTIGE_MAX_CA, PRESTIGE_PER_POINT * prestige)
         p["ca"] = int(max(1, min(200, round(ca))))
 
         # PA: hidden ceiling. Young + already good = more headroom; >=27 is ~at peak.

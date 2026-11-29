@@ -13,6 +13,12 @@
     "27/11/2026"
    ]
   },
+  "kekuatan_region": {
+   "Americas": 0.03,
+   "China": -0.042,
+   "EMEA": -0.004,
+   "Pacific": 0.014
+  },
   "results_snapshot": "2026-11-29",
   "atribusi": [
    "Liquipedia VALORANT Wiki (https://liquipedia.net/valorant), CC-BY-SA 3.0",
@@ -61,14 +67,14 @@
     "s_d00mbr0s",
     "s_kaimera"
    ],
-   "reputasi": 6752,
-   "fans": 464000,
-   "fasilitas": 4,
-   "saldo": 1510000,
+   "reputasi": 6217,
+   "fans": 403000,
+   "fasilitas": 3,
+   "saldo": 1430000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1388.7,
+    "skor": 883.2,
     "hadiah_2024_2026": 250000,
     "riwayat": [
      {
@@ -130,9 +136,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 430000,
-    "merch_konten": 209000,
-    "gaji_pemain": 945000,
+    "sponsor": 400000,
+    "merch_konten": 181000,
+    "gaji_pemain": 1214000,
     "estimasi": true
    }
   },
@@ -168,14 +174,14 @@
     "s_gaylen",
     "s_johnny"
    ],
-   "reputasi": 4489,
-   "fans": 232000,
+   "reputasi": 3919,
+   "fans": 184000,
    "fasilitas": 2,
-   "saldo": 240000,
+   "saldo": 220000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 364.3,
+    "skor": 147.4,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -227,9 +233,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 290000,
-    "merch_konten": 104000,
-    "gaji_pemain": 318000,
+    "sponsor": 250000,
+    "merch_konten": 83000,
+    "gaji_pemain": 429000,
     "estimasi": true
    }
   },
@@ -255,14 +261,14 @@
    },
    "pemain": [],
    "staf": [],
-   "reputasi": 4451,
-   "fans": 228000,
+   "reputasi": 3862,
+   "fans": 179000,
    "fasilitas": 2,
-   "saldo": 240000,
+   "saldo": 210000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 406.1,
+    "skor": 170.1,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -314,8 +320,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 280000,
-    "merch_konten": 103000,
+    "sponsor": 250000,
+    "merch_konten": 81000,
     "gaji_pemain": 0,
     "estimasi": true
    }
@@ -344,14 +350,14 @@
    "staf": [
     "s_zaz"
    ],
-   "reputasi": 3193,
-   "fans": 147000,
+   "reputasi": 3127,
+   "fans": 142000,
    "fasilitas": 2,
    "saldo": 180000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 13.1,
+    "skor": 3.9,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -364,7 +370,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 210000,
-    "merch_konten": 66000,
+    "merch_konten": 64000,
     "gaji_pemain": 0,
     "estimasi": true
    }
@@ -401,14 +407,14 @@
     "s_salva",
     "s_atom"
    ],
-   "reputasi": 5228,
-   "fans": 261000,
+   "reputasi": 4762,
+   "fans": 223000,
    "fasilitas": 3,
-   "saldo": 1280000,
+   "saldo": 1210000,
    "pasar": "AR",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 496.7,
+    "skor": 210.2,
     "hadiah_2024_2026": 30000,
     "riwayat": [
      {
@@ -465,9 +471,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 310000,
-    "merch_konten": 117000,
-    "gaji_pemain": 141000,
+    "sponsor": 290000,
+    "merch_konten": 100000,
+    "gaji_pemain": 154000,
     "estimasi": true
    }
   },
@@ -504,14 +510,14 @@
     "s_candy",
     "s_nachuss"
    ],
-   "reputasi": 6429,
-   "fans": 371000,
+   "reputasi": 6047,
+   "fans": 334000,
    "fasilitas": 3,
-   "saldo": 1460000,
+   "saldo": 1410000,
    "pasar": "AR",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 1472.1,
+    "skor": 1090.8,
     "hadiah_2024_2026": 250000,
     "riwayat": [
      {
@@ -578,9 +584,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 390000,
-    "merch_konten": 167000,
-    "gaji_pemain": 592000,
+    "sponsor": 360000,
+    "merch_konten": 150000,
+    "gaji_pemain": 765000,
     "estimasi": true
    }
   },
@@ -611,14 +617,14 @@
     "s_romanilly",
     "s_bati"
    ],
-   "reputasi": 6842,
-   "fans": 536000,
+   "reputasi": 6550,
+   "fans": 498000,
    "fasilitas": 4,
-   "saldo": 1530000,
+   "saldo": 1480000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 1591.8,
+    "skor": 1296.5,
     "hadiah_2024_2026": 1000000,
     "riwayat": [
      {
@@ -680,9 +686,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 460000,
-    "merch_konten": 241000,
-    "gaji_pemain": 137000,
+    "sponsor": 440000,
+    "merch_konten": 224000,
+    "gaji_pemain": 186000,
     "estimasi": true
    }
   },
@@ -715,14 +721,14 @@
     "s_frod",
     "s_happy"
    ],
-   "reputasi": 5947,
-   "fans": 423000,
+   "reputasi": 5308,
+   "fans": 348000,
    "fasilitas": 3,
-   "saldo": 1390000,
+   "saldo": 1300000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 790.2,
+    "skor": 356.4,
     "hadiah_2024_2026": 85000,
     "riwayat": [
      {
@@ -784,9 +790,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 400000,
-    "merch_konten": 190000,
-    "gaji_pemain": 313000,
+    "sponsor": 360000,
+    "merch_konten": 157000,
+    "gaji_pemain": 375000,
     "estimasi": true
    }
   },
@@ -821,14 +827,14 @@
     "s_mitch",
     "s_bikeage"
    ],
-   "reputasi": 7204,
-   "fans": 518000,
+   "reputasi": 6585,
+   "fans": 445000,
    "fasilitas": 4,
-   "saldo": 1580000,
+   "saldo": 1490000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 2076.4,
+    "skor": 1324.8,
     "hadiah_2024_2026": 1085000,
     "riwayat": [
      {
@@ -895,9 +901,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 460000,
-    "merch_konten": 233000,
-    "gaji_pemain": 634000,
+    "sponsor": 420000,
+    "merch_konten": 200000,
+    "gaji_pemain": 929000,
     "estimasi": true
    }
   },
@@ -934,14 +940,14 @@
     "s_gunter",
     "s_charlie_lipsie"
    ],
-   "reputasi": 6592,
-   "fans": 445000,
-   "fasilitas": 4,
-   "saldo": 1490000,
+   "reputasi": 6003,
+   "fans": 380000,
+   "fasilitas": 3,
+   "saldo": 1400000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1219.3,
+    "skor": 722.6,
     "hadiah_2024_2026": 150000,
     "riwayat": [
      {
@@ -1008,9 +1014,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 420000,
-    "merch_konten": 200000,
-    "gaji_pemain": 1132000,
+    "sponsor": 380000,
+    "merch_konten": 171000,
+    "gaji_pemain": 1307000,
     "estimasi": true
    }
   },
@@ -1044,14 +1050,14 @@
     "s_shhhack",
     "s_robert_yip"
    ],
-   "reputasi": 7311,
-   "fans": 462000,
+   "reputasi": 6647,
+   "fans": 393000,
    "fasilitas": 4,
-   "saldo": 1600000,
+   "saldo": 1500000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 2853.1,
+    "skor": 1848.9,
     "hadiah_2024_2026": 230000,
     "riwayat": [
      {
@@ -1118,9 +1124,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 440000,
-    "merch_konten": 208000,
-    "gaji_pemain": 489000,
+    "sponsor": 400000,
+    "merch_konten": 177000,
+    "gaji_pemain": 660000,
     "estimasi": true
    }
   },
@@ -1159,14 +1165,14 @@
    "staf": [
     "s_stunner"
    ],
-   "reputasi": 4210,
-   "fans": 208000,
+   "reputasi": 3976,
+   "fans": 189000,
    "fasilitas": 2,
-   "saldo": 230000,
+   "saldo": 220000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 227.8,
+    "skor": 139.0,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -1193,9 +1199,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 270000,
-    "merch_konten": 94000,
-    "gaji_pemain": 698000,
+    "sponsor": 250000,
+    "merch_konten": 85000,
+    "gaji_pemain": 1111000,
     "estimasi": true
    }
   },
@@ -1234,14 +1240,14 @@
     "s_anxios",
     "s_master"
    ],
-   "reputasi": 5994,
-   "fans": 395000,
+   "reputasi": 5533,
+   "fans": 345000,
    "fasilitas": 3,
-   "saldo": 1400000,
+   "saldo": 1330000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 815.8,
+    "skor": 485.9,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -1298,9 +1304,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 390000,
-    "merch_konten": 178000,
-    "gaji_pemain": 726000,
+    "sponsor": 360000,
+    "merch_konten": 155000,
+    "gaji_pemain": 754000,
     "estimasi": true
    }
   },
@@ -1338,14 +1344,14 @@
    "staf": [
     "s_gandolf"
    ],
-   "reputasi": 6077,
-   "fans": 405000,
+   "reputasi": 5526,
+   "fans": 344000,
    "fasilitas": 3,
-   "saldo": 1410000,
+   "saldo": 1330000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 892.7,
+    "skor": 492.8,
     "hadiah_2024_2026": 40000,
     "riwayat": [
      {
@@ -1412,9 +1418,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 390000,
-    "merch_konten": 182000,
-    "gaji_pemain": 793000,
+    "sponsor": 360000,
+    "merch_konten": 155000,
+    "gaji_pemain": 821000,
     "estimasi": true
    }
   },
@@ -1449,14 +1455,14 @@
     "s_signed",
     "s_robot"
    ],
-   "reputasi": 7179,
-   "fans": 537000,
+   "reputasi": 6612,
+   "fans": 467000,
    "fasilitas": 4,
-   "saldo": 1580000,
+   "saldo": 1490000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 2294.6,
+    "skor": 1580.7,
     "hadiah_2024_2026": 1040000,
     "riwayat": [
      {
@@ -1523,9 +1529,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 470000,
-    "merch_konten": 242000,
-    "gaji_pemain": 150000,
+    "sponsor": 430000,
+    "merch_konten": 210000,
+    "gaji_pemain": 146000,
     "estimasi": true
    }
   },
@@ -1560,14 +1566,14 @@
     "s_9hr",
     "s_ann"
    ],
-   "reputasi": 4745,
-   "fans": 266000,
-   "fasilitas": 3,
-   "saldo": 250000,
+   "reputasi": 4219,
+   "fans": 218000,
+   "fasilitas": 2,
+   "saldo": 230000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 556.0,
+    "skor": 236.3,
     "hadiah_2024_2026": 20000,
     "riwayat": [
      {
@@ -1634,9 +1640,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 310000,
-    "merch_konten": 120000,
-    "gaji_pemain": 272000,
+    "sponsor": 270000,
+    "merch_konten": 98000,
+    "gaji_pemain": 276000,
     "estimasi": true
    }
   },
@@ -1674,14 +1680,14 @@
     "s_desire",
     "s_jexen"
    ],
-   "reputasi": 5615,
-   "fans": 354000,
+   "reputasi": 5070,
+   "fans": 297000,
    "fasilitas": 3,
-   "saldo": 1340000,
+   "saldo": 1260000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 596.6,
+    "skor": 252.7,
     "hadiah_2024_2026": 20000,
     "riwayat": [
      {
@@ -1738,9 +1744,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 360000,
-    "merch_konten": 159000,
-    "gaji_pemain": 417000,
+    "sponsor": 330000,
+    "merch_konten": 134000,
+    "gaji_pemain": 411000,
     "estimasi": true
    }
   },
@@ -1776,14 +1782,14 @@
    "staf": [
     "s_24k"
    ],
-   "reputasi": 5005,
-   "fans": 218000,
+   "reputasi": 4626,
+   "fans": 191000,
    "fasilitas": 3,
-   "saldo": 1250000,
+   "saldo": 1190000,
    "pasar": "HK",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 377.2,
+    "skor": 156.1,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -1835,9 +1841,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 290000,
-    "merch_konten": 98000,
-    "gaji_pemain": 546000,
+    "sponsor": 270000,
+    "merch_konten": 86000,
+    "gaji_pemain": 532000,
     "estimasi": true
    }
   },
@@ -1872,14 +1878,14 @@
     "s_anaks",
     "s_sora"
    ],
-   "reputasi": 4343,
-   "fans": 229000,
+   "reputasi": 3672,
+   "fans": 172000,
    "fasilitas": 2,
-   "saldo": 240000,
+   "saldo": 210000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 319.2,
+    "skor": 113.7,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -1931,9 +1937,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 280000,
-    "merch_konten": 103000,
-    "gaji_pemain": 212000,
+    "sponsor": 240000,
+    "merch_konten": 77000,
+    "gaji_pemain": 218000,
     "estimasi": true
    }
   },
@@ -1975,14 +1981,14 @@
     "s_3water",
     "s_muggle"
    ],
-   "reputasi": 5844,
-   "fans": 379000,
+   "reputasi": 5252,
+   "fans": 316000,
    "fasilitas": 3,
-   "saldo": 1380000,
+   "saldo": 1290000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 704.7,
+    "skor": 317.8,
     "hadiah_2024_2026": 50000,
     "riwayat": [
      {
@@ -2044,9 +2050,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 380000,
-    "merch_konten": 171000,
-    "gaji_pemain": 912000,
+    "sponsor": 340000,
+    "merch_konten": 142000,
+    "gaji_pemain": 877000,
     "estimasi": true
    }
   },
@@ -2084,14 +2090,14 @@
     "s_sword9",
     "s_ominous"
    ],
-   "reputasi": 5804,
-   "fans": 374000,
+   "reputasi": 5382,
+   "fans": 329000,
    "fasilitas": 3,
-   "saldo": 1370000,
+   "saldo": 1310000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 695.6,
+    "skor": 411.9,
     "hadiah_2024_2026": 20000,
     "riwayat": [
      {
@@ -2148,9 +2154,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 380000,
-    "merch_konten": 168000,
-    "gaji_pemain": 557000,
+    "sponsor": 350000,
+    "merch_konten": 148000,
+    "gaji_pemain": 553000,
     "estimasi": true
    }
   },
@@ -2182,14 +2188,14 @@
     "s_simpler",
     "s_claire_teng"
    ],
-   "reputasi": 4644,
-   "fans": 256000,
-   "fasilitas": 3,
-   "saldo": 250000,
+   "reputasi": 4105,
+   "fans": 208000,
+   "fasilitas": 2,
+   "saldo": 220000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 521.4,
+    "skor": 226.6,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -2246,9 +2252,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 300000,
-    "merch_konten": 115000,
-    "gaji_pemain": 100000,
+    "sponsor": 270000,
+    "merch_konten": 94000,
+    "gaji_pemain": 116000,
     "estimasi": true
    }
   },
@@ -2285,14 +2291,14 @@
     "s_lt",
     "s_melon"
    ],
-   "reputasi": 6053,
-   "fans": 402000,
+   "reputasi": 5421,
+   "fans": 333000,
    "fasilitas": 3,
-   "saldo": 1410000,
+   "saldo": 1310000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 910.5,
+    "skor": 461.4,
     "hadiah_2024_2026": 22026,
     "riwayat": [
      {
@@ -2359,9 +2365,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 390000,
-    "merch_konten": 181000,
-    "gaji_pemain": 399000,
+    "sponsor": 350000,
+    "merch_konten": 150000,
+    "gaji_pemain": 393000,
     "estimasi": true
    }
   },
@@ -2396,14 +2402,14 @@
     "s_aqua",
     "s_steady"
    ],
-   "reputasi": 6443,
-   "fans": 447000,
+   "reputasi": 5646,
+   "fans": 357000,
    "fasilitas": 3,
-   "saldo": 1470000,
+   "saldo": 1350000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 1331.6,
+    "skor": 681.0,
     "hadiah_2024_2026": 50000,
     "riwayat": [
      {
@@ -2465,9 +2471,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 420000,
-    "merch_konten": 201000,
-    "gaji_pemain": 527000,
+    "sponsor": 370000,
+    "merch_konten": 161000,
+    "gaji_pemain": 489000,
     "estimasi": true
    }
   },
@@ -2505,14 +2511,14 @@
     "s_key",
     "s_tropik"
    ],
-   "reputasi": 6059,
-   "fans": 386000,
+   "reputasi": 5593,
+   "fans": 337000,
    "fasilitas": 3,
-   "saldo": 1410000,
+   "saldo": 1340000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 851.2,
+    "skor": 505.6,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -2569,9 +2575,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 390000,
-    "merch_konten": 174000,
-    "gaji_pemain": 556000,
+    "sponsor": 360000,
+    "merch_konten": 152000,
+    "gaji_pemain": 633000,
     "estimasi": true
    }
   },
@@ -2606,14 +2612,14 @@
     "s_anne_mathews",
     "s_cojo"
    ],
-   "reputasi": 6800,
-   "fans": 408000,
-   "fasilitas": 4,
-   "saldo": 1520000,
+   "reputasi": 6217,
+   "fans": 351000,
+   "fasilitas": 3,
+   "saldo": 1430000,
    "pasar": "GB",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 1588.1,
+    "skor": 1022.9,
     "hadiah_2024_2026": 485000,
     "riwayat": [
      {
@@ -2680,9 +2686,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 410000,
-    "merch_konten": 184000,
-    "gaji_pemain": 823000,
+    "sponsor": 370000,
+    "merch_konten": 158000,
+    "gaji_pemain": 913000,
     "estimasi": true
    }
   },
@@ -2719,14 +2725,14 @@
     "s_bambino",
     "s_baki_can_kadoglu"
    ],
-   "reputasi": 6366,
-   "fans": 420000,
+   "reputasi": 5566,
+   "fans": 334000,
    "fasilitas": 3,
-   "saldo": 1450000,
+   "saldo": 1330000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1074.8,
+    "skor": 471.5,
     "hadiah_2024_2026": 50000,
     "riwayat": [
      {
@@ -2793,9 +2799,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 400000,
-    "merch_konten": 189000,
-    "gaji_pemain": 624000,
+    "sponsor": 350000,
+    "merch_konten": 150000,
+    "gaji_pemain": 671000,
     "estimasi": true
    }
   },
@@ -2833,14 +2839,14 @@
     "s_youenn",
     "s_p4tz"
    ],
-   "reputasi": 5990,
-   "fans": 346000,
+   "reputasi": 5561,
+   "fans": 305000,
    "fasilitas": 3,
-   "saldo": 1400000,
+   "saldo": 1330000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 838.7,
+    "skor": 517.8,
     "hadiah_2024_2026": 30000,
     "riwayat": [
      {
@@ -2902,9 +2908,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 370000,
-    "merch_konten": 156000,
-    "gaji_pemain": 757000,
+    "sponsor": 340000,
+    "merch_konten": 137000,
+    "gaji_pemain": 878000,
     "estimasi": true
    }
   },
@@ -2936,14 +2942,14 @@
     "s_rin_hallward",
     "s_qmis1k"
    ],
-   "reputasi": 4163,
-   "fans": 160000,
+   "reputasi": 3571,
+   "fans": 123000,
    "fasilitas": 2,
-   "saldo": 230000,
+   "saldo": 200000,
    "pasar": "UA",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 382.2,
+    "skor": 159.6,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -2995,9 +3001,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 240000,
-    "merch_konten": 72000,
-    "gaji_pemain": 59000,
+    "sponsor": 210000,
+    "merch_konten": 55000,
+    "gaji_pemain": 95000,
     "estimasi": true
    }
   },
@@ -3032,14 +3038,14 @@
     "s_niklas",
     "s_esportsryan"
    ],
-   "reputasi": 6675,
-   "fans": 415000,
-   "fasilitas": 4,
-   "saldo": 1500000,
+   "reputasi": 5951,
+   "fans": 342000,
+   "fasilitas": 3,
+   "saldo": 1390000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 1683.3,
+    "skor": 989.6,
     "hadiah_2024_2026": 485000,
     "riwayat": [
      {
@@ -3106,9 +3112,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 410000,
-    "merch_konten": 187000,
-    "gaji_pemain": 357000,
+    "sponsor": 360000,
+    "merch_konten": 154000,
+    "gaji_pemain": 400000,
     "estimasi": true
    }
   },
@@ -3145,14 +3151,14 @@
     "s_tephus",
     "s_junothecat"
    ],
-   "reputasi": 6214,
-   "fans": 315000,
+   "reputasi": 5406,
+   "fans": 249000,
    "fasilitas": 3,
-   "saldo": 1430000,
+   "saldo": 1310000,
    "pasar": "NL",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 1358.1,
+    "skor": 687.0,
     "hadiah_2024_2026": 60000,
     "riwayat": [
      {
@@ -3219,9 +3225,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 360000,
-    "merch_konten": 142000,
-    "gaji_pemain": 431000,
+    "sponsor": 310000,
+    "merch_konten": 112000,
+    "gaji_pemain": 477000,
     "estimasi": true
    }
   },
@@ -3261,14 +3267,14 @@
     "s_bangovic",
     "s_malek"
    ],
-   "reputasi": 7098,
-   "fans": 461000,
-   "fasilitas": 4,
-   "saldo": 1560000,
+   "reputasi": 6373,
+   "fans": 384000,
+   "fasilitas": 3,
+   "saldo": 1460000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 1885.7,
+    "skor": 1111.8,
     "hadiah_2024_2026": 430000,
     "riwayat": [
      {
@@ -3335,9 +3341,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 430000,
-    "merch_konten": 207000,
-    "gaji_pemain": 774000,
+    "sponsor": 390000,
+    "merch_konten": 173000,
+    "gaji_pemain": 910000,
     "estimasi": true
    }
   },
@@ -3374,14 +3380,14 @@
     "s_noelia",
     "s_hehnal"
    ],
-   "reputasi": 4573,
-   "fans": 218000,
-   "fasilitas": 3,
-   "saldo": 250000,
+   "reputasi": 3981,
+   "fans": 173000,
+   "fasilitas": 2,
+   "saldo": 220000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 503.2,
+    "skor": 204.3,
     "hadiah_2024_2026": 50000,
     "riwayat": [
      {
@@ -3438,9 +3444,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 280000,
-    "merch_konten": 98000,
-    "gaji_pemain": 281000,
+    "sponsor": 240000,
+    "merch_konten": 78000,
+    "gaji_pemain": 282000,
     "estimasi": true
    }
   },
@@ -3480,14 +3486,14 @@
     "s_manyfender",
     "s_luinwes"
    ],
-   "reputasi": 5518,
-   "fans": 301000,
+   "reputasi": 5009,
+   "fans": 255000,
    "fasilitas": 3,
-   "saldo": 1330000,
+   "saldo": 1250000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 583.1,
+    "skor": 255.3,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -3544,9 +3550,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 340000,
-    "merch_konten": 135000,
-    "gaji_pemain": 695000,
+    "sponsor": 310000,
+    "merch_konten": 115000,
+    "gaji_pemain": 744000,
     "estimasi": true
    }
   },
@@ -3584,14 +3590,14 @@
     "s_berke_ozmen",
     "s_tunay_baybure"
    ],
-   "reputasi": 3628,
-   "fans": 161000,
+   "reputasi": 3170,
+   "fans": 128000,
    "fasilitas": 2,
-   "saldo": 200000,
+   "saldo": 180000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 110.2,
+    "skor": 29.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -3613,8 +3619,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 230000,
-    "merch_konten": 72000,
+    "sponsor": 200000,
+    "merch_konten": 58000,
     "gaji_pemain": 252000,
     "estimasi": true
    }
@@ -3653,14 +3659,14 @@
     "s_afr0nfire",
     "s_castell0"
    ],
-   "reputasi": 3743,
-   "fans": 126000,
+   "reputasi": 3347,
+   "fans": 104000,
    "fasilitas": 2,
-   "saldo": 210000,
+   "saldo": 190000,
    "pasar": "HU",
    "faktor_pasar": 0.85,
    "hasil": {
-    "skor": 184.2,
+    "skor": 87.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -3677,9 +3683,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 210000,
-    "merch_konten": 57000,
-    "gaji_pemain": 430000,
+    "sponsor": 190000,
+    "merch_konten": 47000,
+    "gaji_pemain": 514000,
     "estimasi": true
    }
   },
@@ -3708,14 +3714,14 @@
     "s_draen",
     "s_kecthie"
    ],
-   "reputasi": 3738,
-   "fans": 170000,
+   "reputasi": 3619,
+   "fans": 161000,
    "fasilitas": 2,
-   "saldo": 210000,
+   "saldo": 200000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 139.4,
+    "skor": 113.0,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -3732,8 +3738,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 240000,
-    "merch_konten": 76000,
+    "sponsor": 230000,
+    "merch_konten": 72000,
     "gaji_pemain": 0,
     "estimasi": true
    }
@@ -3765,14 +3771,14 @@
     "s_h_tsukamoto",
     "s_yamauchi"
    ],
-   "reputasi": 4541,
-   "fans": 277000,
-   "fasilitas": 3,
-   "saldo": 240000,
+   "reputasi": 3889,
+   "fans": 213000,
+   "fasilitas": 2,
+   "saldo": 220000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 342.6,
+    "skor": 128.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -3824,8 +3830,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 310000,
-    "merch_konten": 125000,
+    "sponsor": 270000,
+    "merch_konten": 96000,
     "gaji_pemain": 50000,
     "estimasi": true
    }
@@ -3865,14 +3871,14 @@
     "s_miryu",
     "s_zelgadiss"
    ],
-   "reputasi": 4838,
-   "fans": 263000,
+   "reputasi": 4719,
+   "fans": 252000,
    "fasilitas": 3,
-   "saldo": 260000,
+   "saldo": 250000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1219.6,
+    "skor": 667.5,
     "hadiah_2024_2026": 335000,
     "riwayat": [
      {
@@ -3939,8 +3945,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 310000,
-    "merch_konten": 118000,
+    "sponsor": 300000,
+    "merch_konten": 113000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -3980,14 +3986,14 @@
     "s_hsk",
     "s_fifahun"
    ],
-   "reputasi": 6529,
-   "fans": 438000,
-   "fasilitas": 4,
-   "saldo": 1480000,
+   "reputasi": 6056,
+   "fans": 386000,
+   "fasilitas": 3,
+   "saldo": 1410000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1189.5,
+    "skor": 785.3,
     "hadiah_2024_2026": 30000,
     "riwayat": [
      {
@@ -4054,9 +4060,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 420000,
-    "merch_konten": 197000,
-    "gaji_pemain": 824000,
+    "sponsor": 390000,
+    "merch_konten": 174000,
+    "gaji_pemain": 944000,
     "estimasi": true
    }
   },
@@ -4084,14 +4090,14 @@
    "staf": [
     "s_mioken"
    ],
-   "reputasi": 4633,
-   "fans": 213000,
-   "fasilitas": 3,
-   "saldo": 250000,
+   "reputasi": 4405,
+   "fans": 195000,
+   "fasilitas": 2,
+   "saldo": 240000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 872.8,
+    "skor": 484.6,
     "hadiah_2024_2026": 30000,
     "riwayat": [
      {
@@ -4153,8 +4159,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 280000,
-    "merch_konten": 96000,
+    "sponsor": 260000,
+    "merch_konten": 88000,
     "gaji_pemain": 0,
     "estimasi": true
    }
@@ -4193,14 +4199,14 @@
     "s_sleepy",
     "s_raddish"
    ],
-   "reputasi": 7745,
-   "fans": 484000,
+   "reputasi": 7184,
+   "fans": 426000,
    "fasilitas": 4,
-   "saldo": 1660000,
+   "saldo": 1580000,
    "pasar": "SG",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 3002.3,
+    "skor": 2029.1,
     "hadiah_2024_2026": 210000,
     "riwayat": [
      {
@@ -4267,9 +4273,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 460000,
-    "merch_konten": 218000,
-    "gaji_pemain": 843000,
+    "sponsor": 420000,
+    "merch_konten": 192000,
+    "gaji_pemain": 1043000,
     "estimasi": true
    }
   },
@@ -4302,14 +4308,14 @@
    "staf": [
     "s_seasonz"
    ],
-   "reputasi": 5877,
-   "fans": 366000,
+   "reputasi": 5389,
+   "fans": 316000,
    "fasilitas": 3,
-   "saldo": 1380000,
+   "saldo": 1310000,
    "pasar": "ID",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 794.2,
+    "skor": 436.2,
     "hadiah_2024_2026": 30000,
     "riwayat": [
      {
@@ -4371,9 +4377,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 370000,
-    "merch_konten": 165000,
-    "gaji_pemain": 386000,
+    "sponsor": 340000,
+    "merch_konten": 142000,
+    "gaji_pemain": 484000,
     "estimasi": true
    }
   },
@@ -4409,14 +4415,14 @@
     "s_sungmin",
     "s_norman"
    ],
-   "reputasi": 7021,
-   "fans": 496000,
-   "fasilitas": 4,
-   "saldo": 1550000,
+   "reputasi": 6334,
+   "fans": 416000,
+   "fasilitas": 3,
+   "saldo": 1450000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1705.0,
+    "skor": 1009.4,
     "hadiah_2024_2026": 115000,
     "riwayat": [
      {
@@ -4483,9 +4489,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 450000,
-    "merch_konten": 223000,
-    "gaji_pemain": 574000,
+    "sponsor": 400000,
+    "merch_konten": 187000,
+    "gaji_pemain": 709000,
     "estimasi": true
    }
   },
@@ -4515,14 +4521,14 @@
    "staf": [
     "s_yamyam_yui"
    ],
-   "reputasi": 4137,
-   "fans": 193000,
+   "reputasi": 3457,
+   "fans": 142000,
    "fasilitas": 2,
-   "saldo": 230000,
+   "saldo": 200000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 273.7,
+    "skor": 90.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -4574,9 +4580,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 260000,
-    "merch_konten": 87000,
-    "gaji_pemain": 62000,
+    "sponsor": 220000,
+    "merch_konten": 64000,
+    "gaji_pemain": 103000,
     "estimasi": true
    }
   },
@@ -4616,14 +4622,14 @@
     "s_pangtong",
     "s_daniel_cao"
    ],
-   "reputasi": 5296,
-   "fans": 360000,
+   "reputasi": 5024,
+   "fans": 329000,
    "fasilitas": 3,
-   "saldo": 1290000,
+   "saldo": 1250000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 240.1,
+    "skor": 76.6,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -4670,9 +4676,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 360000,
-    "merch_konten": 162000,
-    "gaji_pemain": 293000,
+    "sponsor": 340000,
+    "merch_konten": 148000,
+    "gaji_pemain": 323000,
     "estimasi": true
    }
   },
@@ -4707,14 +4713,14 @@
     "s_thee",
     "s_pannys"
    ],
-   "reputasi": 4793,
-   "fans": 225000,
-   "fasilitas": 3,
-   "saldo": 1220000,
+   "reputasi": 4432,
+   "fans": 197000,
+   "fasilitas": 2,
+   "saldo": 1160000,
    "pasar": "TH",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 420.5,
+    "skor": 193.2,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -4746,9 +4752,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 290000,
-    "merch_konten": 101000,
-    "gaji_pemain": 267000,
+    "sponsor": 270000,
+    "merch_konten": 89000,
+    "gaji_pemain": 314000,
     "estimasi": true
    }
   },
@@ -4785,14 +4791,14 @@
     "s_persia",
     "s_cha_min_kyu"
    ],
-   "reputasi": 5002,
-   "fans": 279000,
+   "reputasi": 5072,
+   "fans": 285000,
    "fasilitas": 3,
    "saldo": 270000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 1566.7,
+    "skor": 1187.7,
     "hadiah_2024_2026": 52026,
     "riwayat": [
      {
@@ -4845,8 +4851,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 320000,
-    "merch_konten": 126000,
-    "gaji_pemain": 340000,
+    "merch_konten": 128000,
+    "gaji_pemain": 634000,
     "estimasi": true
    }
   },
@@ -4882,14 +4888,14 @@
     "s_jovi",
     "s_yoichi_tomori"
    ],
-   "reputasi": 4175,
-   "fans": 240000,
+   "reputasi": 3739,
+   "fans": 199000,
    "fasilitas": 2,
-   "saldo": 230000,
+   "saldo": 210000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 201.2,
+    "skor": 89.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -4911,9 +4917,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 290000,
-    "merch_konten": 108000,
-    "gaji_pemain": 234000,
+    "sponsor": 260000,
+    "merch_konten": 90000,
+    "gaji_pemain": 305000,
     "estimasi": true
    }
   },
@@ -4949,7 +4955,7 @@
     "s_milan",
     "s_senny"
    ],
-   "reputasi": 4264,
+   "reputasi": 4266,
    "fans": 222000,
    "fasilitas": 2,
    "saldo": 1140000,
@@ -4964,7 +4970,7 @@
     "stipend_riot": 900000,
     "sponsor": 280000,
     "merch_konten": 100000,
-    "gaji_pemain": 392000,
+    "gaji_pemain": 404000,
     "estimasi": true
    }
   },
@@ -5050,7 +5056,7 @@
     "stipend_riot": 900000,
     "sponsor": 240000,
     "merch_konten": 76000,
-    "gaji_pemain": 55000,
+    "gaji_pemain": 68000,
     "estimasi": true
    }
   },
@@ -5132,14 +5138,14 @@
    "staf": [
     "s_gaabxx"
    ],
-   "reputasi": 2281,
-   "fans": 83000,
+   "reputasi": 1834,
+   "fans": 57000,
    "fasilitas": 1,
-   "saldo": 140000,
+   "saldo": 120000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 190.5,
+    "skor": 81.4,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -5176,9 +5182,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 150000,
-    "merch_konten": 37000,
-    "gaji_pemain": 311000,
+    "sponsor": 120000,
+    "merch_konten": 26000,
+    "gaji_pemain": 390000,
     "estimasi": true
    }
   },
@@ -5213,8 +5219,8 @@
     "s_valadao",
     "s_luck"
    ],
-   "reputasi": 1255,
-   "fans": 30000,
+   "reputasi": 1276,
+   "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -5226,9 +5232,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
+    "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 265000,
+    "gaji_pemain": 289000,
     "estimasi": true
    }
   },
@@ -5275,7 +5281,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 251000,
+    "gaji_pemain": 256000,
     "estimasi": true
    }
   },
@@ -5309,8 +5315,8 @@
    "staf": [
     "s_faithz0r"
    ],
-   "reputasi": 1247,
-   "fans": 30000,
+   "reputasi": 1270,
+   "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -5322,9 +5328,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
+    "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 271000,
+    "gaji_pemain": 288000,
     "estimasi": true
    }
   },
@@ -5356,7 +5362,7 @@
     "p_zoestol"
    ],
    "staf": [],
-   "reputasi": 1151,
+   "reputasi": 1164,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5371,7 +5377,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 331000,
+    "gaji_pemain": 356000,
     "estimasi": true
    }
   },
@@ -5406,14 +5412,14 @@
     "s_eternal",
     "s_bzly"
    ],
-   "reputasi": 1524,
-   "fans": 42000,
+   "reputasi": 1395,
+   "fans": 36000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 43.8,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -5425,9 +5431,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 19000,
-    "gaji_pemain": 267000,
+    "sponsor": 90000,
+    "merch_konten": 16000,
+    "gaji_pemain": 281000,
     "estimasi": true
    }
   },
@@ -5461,14 +5467,14 @@
    "staf": [
     "s_stk"
    ],
-   "reputasi": 1429,
-   "fans": 37000,
+   "reputasi": 1300,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 28.6,
+    "skor": 5.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -5480,9 +5486,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 17000,
-    "gaji_pemain": 260000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 284000,
     "estimasi": true
    }
   },
@@ -5517,14 +5523,14 @@
     "s_gorilla",
     "s_zelo"
    ],
-   "reputasi": 1380,
-   "fans": 31000,
+   "reputasi": 1272,
+   "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 34.2,
+    "skor": 16.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -5536,9 +5542,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 312000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 331000,
     "estimasi": true
    }
   },
@@ -5572,8 +5578,8 @@
    "staf": [
     "s_raafa"
    ],
-   "reputasi": 1252,
-   "fans": 30000,
+   "reputasi": 1272,
+   "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -5585,9 +5591,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
+    "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 262000,
+    "gaji_pemain": 272000,
     "estimasi": true
    }
   },
@@ -5622,8 +5628,8 @@
    "staf": [
     "s_negaral"
    ],
-   "reputasi": 1232,
-   "fans": 29000,
+   "reputasi": 1252,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -5636,8 +5642,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 342000,
+    "merch_konten": 14000,
+    "gaji_pemain": 353000,
     "estimasi": true
    }
   },
@@ -5669,8 +5675,8 @@
     "p_tisora"
    ],
    "staf": [],
-   "reputasi": 1232,
-   "fans": 29000,
+   "reputasi": 1248,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -5683,8 +5689,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 256000,
+    "merch_konten": 14000,
+    "gaji_pemain": 262000,
     "estimasi": true
    }
   },
@@ -5718,8 +5724,8 @@
    "staf": [
     "s_mce"
    ],
-   "reputasi": 1102,
-   "fans": 21000,
+   "reputasi": 1118,
+   "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -5732,8 +5738,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 272000,
+    "merch_konten": 10000,
+    "gaji_pemain": 285000,
     "estimasi": true
    }
   },
@@ -5780,7 +5786,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 252000,
     "estimasi": true
    }
   },
@@ -5815,8 +5821,8 @@
     "s_fns",
     "s_tanizhq"
    ],
-   "reputasi": 1178,
-   "fans": 24000,
+   "reputasi": 1219,
+   "fans": 25000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -5828,9 +5834,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
+    "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 401000,
+    "gaji_pemain": 586000,
     "estimasi": true
    }
   },
@@ -5862,8 +5868,8 @@
     "p_stwz1"
    ],
    "staf": [],
-   "reputasi": 1209,
-   "fans": 28000,
+   "reputasi": 1220,
+   "fans": 29000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "BR",
@@ -5877,7 +5883,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 254000,
+    "gaji_pemain": 261000,
     "estimasi": true
    }
   },
@@ -5911,8 +5917,8 @@
    "staf": [
     "s_veer"
    ],
-   "reputasi": 1098,
-   "fans": 21000,
+   "reputasi": 1114,
+   "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -5925,8 +5931,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 289000,
+    "merch_konten": 10000,
+    "gaji_pemain": 302000,
     "estimasi": true
    }
   },
@@ -5959,7 +5965,7 @@
     "p_mattpia"
    ],
    "staf": [],
-   "reputasi": 1208,
+   "reputasi": 1214,
    "fans": 28000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5974,7 +5980,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 302000,
+    "gaji_pemain": 303000,
     "estimasi": true
    }
   },
@@ -6009,14 +6015,14 @@
     "s_mikey",
     "s_scorezy"
    ],
-   "reputasi": 1692,
-   "fans": 44000,
+   "reputasi": 1594,
+   "fans": 40000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 96.0,
+    "skor": 75.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6028,9 +6034,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 20000,
-    "gaji_pemain": 287000,
+    "sponsor": 100000,
+    "merch_konten": 18000,
+    "gaji_pemain": 295000,
     "estimasi": true
    }
   },
@@ -6064,14 +6070,14 @@
    "staf": [
     "s_style"
    ],
-   "reputasi": 1606,
-   "fans": 40000,
+   "reputasi": 1398,
+   "fans": 32000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 77.4,
+    "skor": 39.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6088,9 +6094,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 278000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 290000,
     "estimasi": true
    }
   },
@@ -6125,14 +6131,14 @@
     "s_effys",
     "s_oderus"
    ],
-   "reputasi": 1922,
-   "fans": 55000,
+   "reputasi": 1700,
+   "fans": 44000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 120000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 129.6,
+    "skor": 81.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6154,9 +6160,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 120000,
-    "merch_konten": 25000,
-    "gaji_pemain": 365000,
+    "sponsor": 110000,
+    "merch_konten": 20000,
+    "gaji_pemain": 409000,
     "estimasi": true
    }
   },
@@ -6190,22 +6196,22 @@
    "staf": [
     "s_monsi"
    ],
-   "reputasi": 1131,
-   "fans": 22000,
+   "reputasi": 1099,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
-    "gaji_pemain": 270000,
+    "merch_konten": 9000,
+    "gaji_pemain": 272000,
     "estimasi": true
    }
   },
@@ -6241,8 +6247,8 @@
    "staf": [
     "s_intlekt"
    ],
-   "reputasi": 1291,
-   "fans": 31000,
+   "reputasi": 1304,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -6256,7 +6262,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 425000,
+    "gaji_pemain": 443000,
     "estimasi": true
    }
   },
@@ -6291,14 +6297,14 @@
     "s_peu",
     "s_vkzinn"
    ],
-   "reputasi": 2091,
-   "fans": 71000,
+   "reputasi": 1945,
+   "fans": 63000,
    "fasilitas": 1,
    "saldo": 130000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 150.7,
+    "skor": 108.6,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -6320,9 +6326,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 140000,
-    "merch_konten": 32000,
-    "gaji_pemain": 301000,
+    "sponsor": 130000,
+    "merch_konten": 28000,
+    "gaji_pemain": 418000,
     "estimasi": true
    }
   },
@@ -6354,8 +6360,8 @@
     "p_pancada"
    ],
    "staf": [],
-   "reputasi": 1265,
-   "fans": 30000,
+   "reputasi": 1306,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
@@ -6369,7 +6375,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 295000,
+    "gaji_pemain": 414000,
     "estimasi": true
    }
   },
@@ -6403,8 +6409,8 @@
    "staf": [
     "s_elevated"
    ],
-   "reputasi": 1132,
-   "fans": 22000,
+   "reputasi": 1179,
+   "fans": 24000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -6417,8 +6423,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
-    "gaji_pemain": 291000,
+    "merch_konten": 11000,
+    "gaji_pemain": 370000,
     "estimasi": true
    }
   },
@@ -6452,14 +6458,14 @@
    "staf": [
     "s_slow"
    ],
-   "reputasi": 1405,
-   "fans": 32000,
+   "reputasi": 1277,
+   "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 53.5,
+    "skor": 26.7,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -6471,9 +6477,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 258000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 274000,
     "estimasi": true
    }
   },
@@ -6554,8 +6560,8 @@
    "staf": [
     "s_wendler"
    ],
-   "reputasi": 1055,
-   "fans": 20000,
+   "reputasi": 1086,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -6569,7 +6575,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 274000,
     "estimasi": true
    }
   },
@@ -6603,22 +6609,22 @@
    "staf": [
     "s_ivansk1r"
    ],
-   "reputasi": 1328,
-   "fans": 29000,
+   "reputasi": 1217,
+   "fans": 25000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 30.6,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 285000,
+    "merch_konten": 11000,
+    "gaji_pemain": 297000,
     "estimasi": true
    }
   },
@@ -6652,8 +6658,8 @@
    "staf": [
     "s_hvoya"
    ],
-   "reputasi": 1005,
-   "fans": 15000,
+   "reputasi": 1044,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "RU",
@@ -6667,7 +6673,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 408000,
+    "gaji_pemain": 579000,
     "estimasi": true
    }
   },
@@ -6702,8 +6708,8 @@
     "s_meison",
     "s_xikii"
    ],
-   "reputasi": 1066,
-   "fans": 18000,
+   "reputasi": 1084,
+   "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "ES",
@@ -6716,8 +6722,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 8000,
-    "gaji_pemain": 320000,
+    "merch_konten": 9000,
+    "gaji_pemain": 358000,
     "estimasi": true
    }
   },
@@ -6751,14 +6757,14 @@
    "staf": [
     "s_gais"
    ],
-   "reputasi": 1693,
-   "fans": 44000,
+   "reputasi": 1458,
+   "fans": 34000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 97.2,
+    "skor": 51.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6775,9 +6781,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 20000,
-    "gaji_pemain": 261000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
+    "gaji_pemain": 295000,
     "estimasi": true
    }
   },
@@ -6811,14 +6817,14 @@
    "staf": [
     "s_kapio"
    ],
-   "reputasi": 1818,
-   "fans": 43000,
+   "reputasi": 1742,
+   "fans": 40000,
    "fasilitas": 1,
    "saldo": 120000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 147.0,
+    "skor": 130.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6835,9 +6841,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 19000,
-    "gaji_pemain": 277000,
+    "sponsor": 100000,
+    "merch_konten": 18000,
+    "gaji_pemain": 274000,
     "estimasi": true
    }
   },
@@ -6873,14 +6879,14 @@
     "s_tony",
     "s_fields"
    ],
-   "reputasi": 1828,
-   "fans": 44000,
+   "reputasi": 1465,
+   "fans": 30000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 154.6,
+    "skor": 74.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -6902,9 +6908,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 20000,
-    "gaji_pemain": 270000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 272000,
     "estimasi": true
    }
   },
@@ -6939,14 +6945,14 @@
     "s_thinkii",
     "s_zaes"
    ],
-   "reputasi": 2364,
-   "fans": 58000,
+   "reputasi": 2255,
+   "fans": 53000,
    "fasilitas": 1,
-   "saldo": 150000,
+   "saldo": 140000,
    "pasar": "FI",
    "faktor_pasar": 0.85,
    "hasil": {
-    "skor": 425.1,
+    "skor": 352.2,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -6989,8 +6995,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 130000,
-    "merch_konten": 26000,
-    "gaji_pemain": 261000,
+    "merch_konten": 24000,
+    "gaji_pemain": 287000,
     "estimasi": true
    }
   },
@@ -7024,14 +7030,14 @@
    "staf": [
     "s_finalmoment"
    ],
-   "reputasi": 1320,
-   "fans": 26000,
+   "reputasi": 1172,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 43.2,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7043,9 +7049,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 256000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 255000,
     "estimasi": true
    }
   },
@@ -7079,14 +7085,14 @@
     "s_eghe",
     "s_jonsyp"
    ],
-   "reputasi": 1952,
-   "fans": 56000,
+   "reputasi": 1600,
+   "fans": 40000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 110000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 167.6,
+    "skor": 89.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7103,9 +7109,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 120000,
-    "merch_konten": 25000,
-    "gaji_pemain": 215000,
+    "sponsor": 100000,
+    "merch_konten": 18000,
+    "gaji_pemain": 225000,
     "estimasi": true
    }
   },
@@ -7141,22 +7147,22 @@
     "s_fleecs",
     "s_baros"
    ],
-   "reputasi": 1414,
-   "fans": 33000,
+   "reputasi": 1274,
+   "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
-    "gaji_pemain": 271000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 276000,
     "estimasi": true
    }
   },
@@ -7190,21 +7196,21 @@
    "staf": [
     "s_kny"
    ],
-   "reputasi": 1138,
-   "fans": 21000,
+   "reputasi": 1054,
+   "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -7239,14 +7245,14 @@
    "staf": [
     "s_pakko"
    ],
-   "reputasi": 2170,
-   "fans": 56000,
+   "reputasi": 1913,
+   "fans": 45000,
    "fasilitas": 1,
-   "saldo": 140000,
+   "saldo": 130000,
    "pasar": "PL",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 270.3,
+    "skor": 184.3,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -7283,9 +7289,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 25000,
-    "gaji_pemain": 259000,
+    "sponsor": 110000,
+    "merch_konten": 20000,
+    "gaji_pemain": 280000,
     "estimasi": true
    }
   },
@@ -7319,7 +7325,7 @@
    "staf": [
     "s_nanochon"
    ],
-   "reputasi": 1349,
+   "reputasi": 1343,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -7377,14 +7383,14 @@
     "s_larsson",
     "s_skazz"
    ],
-   "reputasi": 2072,
-   "fans": 57000,
+   "reputasi": 1757,
+   "fans": 43000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 120000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 192.7,
+    "skor": 108.6,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -7411,9 +7417,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 26000,
-    "gaji_pemain": 343000,
+    "sponsor": 110000,
+    "merch_konten": 19000,
+    "gaji_pemain": 399000,
     "estimasi": true
    }
   },
@@ -7447,14 +7453,14 @@
    "staf": [
     "s_pops"
    ],
-   "reputasi": 1495,
-   "fans": 30000,
+   "reputasi": 1177,
+   "fans": 20000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 90000,
    "pasar": "RU",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 108.0,
+    "skor": 49.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7471,8 +7477,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -7508,14 +7514,14 @@
    "staf": [
     "s_draken"
    ],
-   "reputasi": 1907,
-   "fans": 54000,
+   "reputasi": 1720,
+   "fans": 45000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 120000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 141.6,
+    "skor": 102.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7537,8 +7543,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 120000,
-    "merch_konten": 24000,
+    "sponsor": 110000,
+    "merch_konten": 20000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -7576,7 +7582,7 @@
     "s_madrix",
     "s_warclown"
    ],
-   "reputasi": 1006,
+   "reputasi": 1002,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7625,14 +7631,14 @@
    "staf": [
     "s_johnta"
    ],
-   "reputasi": 1421,
-   "fans": 26000,
+   "reputasi": 1178,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "UA",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 97.2,
+    "skor": 54.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7649,8 +7655,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -7685,7 +7691,7 @@
    "staf": [
     "s_bababeast"
    ],
-   "reputasi": 1079,
+   "reputasi": 1078,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7734,14 +7740,14 @@
    "staf": [
     "s_victorson"
    ],
-   "reputasi": 1579,
-   "fans": 32000,
+   "reputasi": 1280,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "PL",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 114.0,
+    "skor": 58.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7758,8 +7764,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
+    "sponsor": 80000,
+    "merch_konten": 10000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -7795,14 +7801,14 @@
    "staf": [
     "s_andreas"
    ],
-   "reputasi": 1435,
-   "fans": 30000,
+   "reputasi": 1401,
+   "fans": 29000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 66.6,
+    "skor": 61.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -7815,8 +7821,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 301000,
+    "merch_konten": 13000,
+    "gaji_pemain": 300000,
     "estimasi": true
    }
   },
@@ -7902,7 +7908,7 @@
     "s_hershill",
     "s_falperenty"
    ],
-   "reputasi": 1125,
+   "reputasi": 1122,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7917,7 +7923,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 251000,
+    "gaji_pemain": 250000,
     "estimasi": true
    }
   },
@@ -7951,8 +7957,8 @@
    "staf": [
     "s_bromas"
    ],
-   "reputasi": 942,
-   "fans": 13000,
+   "reputasi": 966,
+   "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "PL",
@@ -7966,7 +7972,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 287000,
+    "gaji_pemain": 338000,
     "estimasi": true
    }
   },
@@ -8002,14 +8008,14 @@
     "s_rober",
     "s_lobat"
    ],
-   "reputasi": 1590,
-   "fans": 40000,
+   "reputasi": 1371,
+   "fans": 31000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 83.4,
+    "skor": 46.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8026,8 +8032,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -8109,7 +8115,7 @@
     "p_vape"
    ],
    "staf": [],
-   "reputasi": 1053,
+   "reputasi": 1055,
    "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8158,14 +8164,14 @@
    "staf": [
     "s_peri"
    ],
-   "reputasi": 1478,
-   "fans": 35000,
+   "reputasi": 1330,
+   "fans": 29000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 61.2,
+    "skor": 33.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8182,9 +8188,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 16000,
-    "gaji_pemain": 250000,
+    "sponsor": 80000,
+    "merch_konten": 13000,
+    "gaji_pemain": 259000,
     "estimasi": true
    }
   },
@@ -8219,14 +8225,14 @@
     "s_euler",
     "s_sieg"
    ],
-   "reputasi": 1971,
-   "fans": 67000,
+   "reputasi": 1743,
+   "fans": 54000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 120000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 104.4,
+    "skor": 60.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8248,9 +8254,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 30000,
-    "gaji_pemain": 261000,
+    "sponsor": 120000,
+    "merch_konten": 24000,
+    "gaji_pemain": 269000,
     "estimasi": true
    }
   },
@@ -8282,7 +8288,7 @@
     "p_haemul"
    ],
    "staf": [],
-   "reputasi": 1082,
+   "reputasi": 1084,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8332,7 +8338,7 @@
    "staf": [
     "s_melofovia"
    ],
-   "reputasi": 1252,
+   "reputasi": 1262,
    "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -8383,22 +8389,22 @@
     "s_mltdwn",
     "s_lefiedot"
    ],
-   "reputasi": 1424,
-   "fans": 39000,
+   "reputasi": 1394,
+   "fans": 37000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 264000,
+    "merch_konten": 17000,
+    "gaji_pemain": 282000,
     "estimasi": true
    }
   },
@@ -8433,8 +8439,8 @@
     "s_od",
     "s_roler"
    ],
-   "reputasi": 1074,
-   "fans": 20000,
+   "reputasi": 1079,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "KR",
@@ -8483,14 +8489,14 @@
     "s_onbush",
     "s_kleine"
    ],
-   "reputasi": 2074,
-   "fans": 62000,
+   "reputasi": 1920,
+   "fans": 55000,
    "fasilitas": 1,
    "saldo": 130000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 187.6,
+    "skor": 146.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8512,9 +8518,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 28000,
-    "gaji_pemain": 254000,
+    "sponsor": 120000,
+    "merch_konten": 25000,
+    "gaji_pemain": 255000,
     "estimasi": true
    }
   },
@@ -8548,14 +8554,14 @@
    "staf": [
     "s_relife"
    ],
-   "reputasi": 2181,
-   "fans": 80000,
+   "reputasi": 1961,
+   "fans": 67000,
    "fasilitas": 1,
-   "saldo": 140000,
+   "saldo": 130000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 165.4,
+    "skor": 110.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8582,9 +8588,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 150000,
-    "merch_konten": 36000,
-    "gaji_pemain": 292000,
+    "sponsor": 130000,
+    "merch_konten": 30000,
+    "gaji_pemain": 347000,
     "estimasi": true
    }
   },
@@ -8621,14 +8627,14 @@
     "s_shu",
     "s_metasla"
    ],
-   "reputasi": 2049,
-   "fans": 72000,
+   "reputasi": 1934,
+   "fans": 65000,
    "fasilitas": 1,
    "saldo": 130000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 123.6,
+    "skor": 96.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8645,9 +8651,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 140000,
-    "merch_konten": 32000,
-    "gaji_pemain": 268000,
+    "sponsor": 130000,
+    "merch_konten": 29000,
+    "gaji_pemain": 320000,
     "estimasi": true
    }
   },
@@ -8683,7 +8689,7 @@
     "s_hatty",
     "s_norisen"
    ],
-   "reputasi": 1296,
+   "reputasi": 1298,
    "fans": 33000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -8698,7 +8704,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 262000,
+    "gaji_pemain": 264000,
     "estimasi": true
    }
   },
@@ -8733,14 +8739,14 @@
     "s_leaf",
     "s_mym"
    ],
-   "reputasi": 1794,
-   "fans": 42000,
+   "reputasi": 1585,
+   "fans": 34000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "TH",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 147.4,
+    "skor": 100.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8762,9 +8768,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 19000,
-    "gaji_pemain": 250000,
+    "sponsor": 100000,
+    "merch_konten": 15000,
+    "gaji_pemain": 252000,
     "estimasi": true
    }
   },
@@ -8847,14 +8853,14 @@
     "s_malix",
     "s_742"
    ],
-   "reputasi": 1301,
-   "fans": 29000,
+   "reputasi": 1137,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 28.6,
+    "skor": 5.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8866,8 +8872,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -8903,8 +8909,8 @@
     "s_sunshine",
     "s_carry"
    ],
-   "reputasi": 1162,
-   "fans": 24000,
+   "reputasi": 1178,
+   "fans": 25000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "CN",
@@ -8918,7 +8924,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 257000,
+    "gaji_pemain": 299000,
     "estimasi": true
    }
   },
@@ -8952,14 +8958,14 @@
    "staf": [
     "s_coldfish"
    ],
-   "reputasi": 1358,
-   "fans": 32000,
+   "reputasi": 1204,
+   "fans": 26000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 28.6,
+    "skor": 5.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -8971,9 +8977,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 264000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 257000,
     "estimasi": true
    }
   },
@@ -9008,14 +9014,14 @@
    "staf": [
     "s_xive"
    ],
-   "reputasi": 1413,
-   "fans": 34000,
+   "reputasi": 1277,
+   "fans": 29000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 46.9,
+    "skor": 25.5,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -9027,8 +9033,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
+    "sponsor": 80000,
+    "merch_konten": 13000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -9066,14 +9072,14 @@
     "s_yorkmonster",
     "s_mikiya"
    ],
-   "reputasi": 1567,
-   "fans": 40000,
+   "reputasi": 1408,
+   "fans": 34000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
-    "skor": 73.4,
+    "skor": 45.9,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -9085,8 +9091,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -9122,7 +9128,7 @@
    "staf": [
     "s_biank"
    ],
-   "reputasi": 1138,
+   "reputasi": 1127,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -9137,7 +9143,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 307000,
+    "gaji_pemain": 300000,
     "estimasi": true
    }
   },
@@ -9269,14 +9275,14 @@
    "staf": [
     "s_swish"
    ],
-   "reputasi": 1527,
-   "fans": 32000,
+   "reputasi": 1464,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 110000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 103.2,
+    "skor": 87.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9295,7 +9301,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 272000,
+    "gaji_pemain": 278000,
     "estimasi": true
    }
   },
@@ -9328,14 +9334,14 @@
     "p_lynx"
    ],
    "staf": [],
-   "reputasi": 1479,
-   "fans": 35000,
+   "reputasi": 1315,
+   "fans": 29000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 63.6,
+    "skor": 36.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9347,8 +9353,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 16000,
+    "sponsor": 80000,
+    "merch_konten": 13000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -9377,21 +9383,21 @@
     "p_krexx"
    ],
    "staf": [],
-   "reputasi": 1325,
-   "fans": 29000,
+   "reputasi": 1177,
+   "fans": 24000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
+    "sponsor": 70000,
+    "merch_konten": 11000,
     "gaji_pemain": 50000,
     "estimasi": true
    }
@@ -9425,14 +9431,14 @@
    "staf": [
     "s_xpp"
    ],
-   "reputasi": 1434,
-   "fans": 33000,
+   "reputasi": 1276,
+   "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 58.8,
+    "skor": 33.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9444,8 +9450,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -9479,21 +9485,21 @@
    "staf": [
     "s_unhappy"
    ],
-   "reputasi": 1160,
-   "fans": 23000,
+   "reputasi": 1093,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -9522,14 +9528,14 @@
     "p_dh"
    ],
    "staf": [],
-   "reputasi": 1406,
-   "fans": 32000,
+   "reputasi": 1237,
+   "fans": 26000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 54.0,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9541,9 +9547,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 59000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 60000,
     "estimasi": true
    }
   },
@@ -9577,14 +9583,14 @@
    "staf": [
     "s_inpa"
    ],
-   "reputasi": 1241,
-   "fans": 26000,
+   "reputasi": 1156,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9596,8 +9602,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -9632,14 +9638,14 @@
    "staf": [
     "s_puleule"
    ],
-   "reputasi": 1461,
-   "fans": 30000,
+   "reputasi": 1216,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 88.7,
+    "skor": 42.3,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -9656,9 +9662,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 251000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 254000,
     "estimasi": true
    }
   },
@@ -9692,22 +9698,22 @@
    "staf": [
     "s_d1"
    ],
-   "reputasi": 1297,
-   "fans": 28000,
+   "reputasi": 1165,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 30.6,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 261000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 267000,
     "estimasi": true
    }
   },
@@ -9738,22 +9744,22 @@
    "staf": [
     "s_kimmy"
    ],
-   "reputasi": 1295,
-   "fans": 28000,
+   "reputasi": 1135,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 36.0,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 108000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 113000,
     "estimasi": true
    }
   },
@@ -9786,14 +9792,14 @@
    "staf": [
     "s_phonics"
    ],
-   "reputasi": 1532,
-   "fans": 32000,
+   "reputasi": 1419,
+   "fans": 28000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 104.2,
+    "skor": 73.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9811,8 +9817,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 274000,
+    "merch_konten": 13000,
+    "gaji_pemain": 455000,
     "estimasi": true
    }
   },
@@ -9842,14 +9848,14 @@
     "p_beeb"
    ],
    "staf": [],
-   "reputasi": 1344,
-   "fans": 30000,
+   "reputasi": 1197,
+   "fans": 24000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 43.8,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -9861,9 +9867,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 162000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
+    "gaji_pemain": 166000,
     "estimasi": true
    }
   },
@@ -9896,14 +9902,14 @@
    "staf": [
     "s_meco1e"
    ],
-   "reputasi": 1097,
-   "fans": 21000,
+   "reputasi": 1058,
+   "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
@@ -9911,7 +9917,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 241000,
+    "gaji_pemain": 247000,
     "estimasi": true
    }
   },
@@ -9954,7 +9960,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 51000,
+    "gaji_pemain": 52000,
     "estimasi": true
    }
   },
@@ -10028,21 +10034,21 @@
    "staf": [
     "s_daeda"
    ],
-   "reputasi": 1392,
-   "fans": 32000,
+   "reputasi": 1197,
+   "fans": 24000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 51.6,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -10071,22 +10077,22 @@
     "p_shion"
    ],
    "staf": [],
-   "reputasi": 1355,
-   "fans": 34000,
+   "reputasi": 1251,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 22.2,
+    "skor": 7.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
-    "gaji_pemain": 52000,
+    "sponsor": 80000,
+    "merch_konten": 14000,
+    "gaji_pemain": 56000,
     "estimasi": true
    }
   },
@@ -10117,22 +10123,22 @@
    "staf": [
     "s_carlao"
    ],
-   "reputasi": 1445,
-   "fans": 38000,
+   "reputasi": 1306,
+   "fans": 32000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 36.0,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 17000,
-    "gaji_pemain": 100000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 102000,
     "estimasi": true
    }
   },
@@ -10167,14 +10173,14 @@
     "s_bonzitt",
     "s_mizu"
    ],
-   "reputasi": 1025,
-   "fans": 16000,
+   "reputasi": 964,
+   "fans": 15000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
@@ -10182,7 +10188,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 264000,
+    "gaji_pemain": 268000,
     "estimasi": true
    }
   },
@@ -10216,14 +10222,14 @@
     "s_joman",
     "s_bione"
    ],
-   "reputasi": 1284,
-   "fans": 24000,
+   "reputasi": 1128,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 58.8,
+    "skor": 33.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10235,9 +10241,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
-    "gaji_pemain": 270000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
+    "gaji_pemain": 356000,
     "estimasi": true
    }
   },
@@ -10316,14 +10322,14 @@
     "s_lrojo",
     "s_soren"
    ],
-   "reputasi": 1271,
-   "fans": 24000,
+   "reputasi": 1116,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 54.0,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10335,9 +10341,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
-    "gaji_pemain": 309000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
+    "gaji_pemain": 314000,
     "estimasi": true
    }
   },
@@ -10367,22 +10373,22 @@
     "p_turkish"
    ],
    "staf": [],
-   "reputasi": 1475,
-   "fans": 39000,
+   "reputasi": 1327,
+   "fans": 33000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 193000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
+    "gaji_pemain": 209000,
     "estimasi": true
    }
   },
@@ -10412,22 +10418,22 @@
     "p_monsi"
    ],
    "staf": [],
-   "reputasi": 1325,
-   "fans": 29000,
+   "reputasi": 1156,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 40.8,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 185000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 190000,
     "estimasi": true
    }
   },
@@ -10455,14 +10461,14 @@
     "p_haeyoday"
    ],
    "staf": [],
-   "reputasi": 1431,
-   "fans": 33000,
+   "reputasi": 1237,
+   "fans": 26000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 58.2,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10474,8 +10480,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
     "gaji_pemain": 50000,
     "estimasi": true
    }
@@ -10513,14 +10519,14 @@
     "s_deigara",
     "s_bidoof"
    ],
-   "reputasi": 1203,
-   "fans": 21000,
+   "reputasi": 1093,
+   "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 43.2,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10533,8 +10539,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 300000,
+    "merch_konten": 8000,
+    "gaji_pemain": 318000,
     "estimasi": true
    }
   },
@@ -10565,21 +10571,21 @@
     "p_hiiik"
    ],
    "staf": [],
-   "reputasi": 1355,
-   "fans": 34000,
+   "reputasi": 1251,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 22.2,
+    "skor": 7.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
+    "sponsor": 80000,
+    "merch_konten": 14000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -10612,22 +10618,22 @@
    "staf": [
     "s_arubyz"
    ],
-   "reputasi": 1260,
-   "fans": 27000,
+   "reputasi": 1114,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 30.6,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 156000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 161000,
     "estimasi": true
    }
   },
@@ -10659,14 +10665,14 @@
    "staf": [
     "s_dragzikw"
    ],
-   "reputasi": 1490,
-   "fans": 40000,
+   "reputasi": 1347,
+   "fans": 34000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 43.2,
+    "skor": 21.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10678,9 +10684,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 150000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
+    "gaji_pemain": 152000,
     "estimasi": true
    }
   },
@@ -10716,22 +10722,22 @@
    "staf": [
     "s_qip"
    ],
-   "reputasi": 1220,
-   "fans": 25000,
+   "reputasi": 1123,
+   "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 19.8,
+    "skor": 3.6,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
-    "gaji_pemain": 352000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 357000,
     "estimasi": true
    }
   },
@@ -10765,14 +10771,14 @@
    "staf": [
     "s_godspeed"
    ],
-   "reputasi": 1556,
-   "fans": 33000,
+   "reputasi": 1325,
+   "fans": 25000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 90.1,
+    "skor": 46.2,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -10789,9 +10795,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 15000,
-    "gaji_pemain": 319000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
+    "gaji_pemain": 348000,
     "estimasi": true
    }
   },
@@ -10822,14 +10828,14 @@
    "staf": [
     "s_gtnzin"
    ],
-   "reputasi": 1457,
-   "fans": 39000,
+   "reputasi": 1327,
+   "fans": 33000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 37.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -10841,9 +10847,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 101000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
+    "gaji_pemain": 103000,
     "estimasi": true
    }
   },
@@ -10874,22 +10880,22 @@
     "p_dre"
    ],
    "staf": [],
-   "reputasi": 1272,
-   "fans": 27000,
+   "reputasi": 1123,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 32.4,
+    "skor": 10.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 200000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 201000,
     "estimasi": true
    }
   },
@@ -10923,21 +10929,21 @@
    "staf": [
     "s_napz"
    ],
-   "reputasi": 1247,
-   "fans": 30000,
+   "reputasi": 1208,
+   "fans": 28000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 14000,
+    "merch_konten": 13000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -10970,21 +10976,21 @@
    "staf": [
     "s_nckzera"
    ],
-   "reputasi": 1273,
-   "fans": 31000,
+   "reputasi": 1221,
+   "fans": 29000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
+    "sponsor": 80000,
+    "merch_konten": 13000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -11020,14 +11026,14 @@
     "s_goodlike",
     "s_matts"
    ],
-   "reputasi": 1091,
-   "fans": 18000,
+   "reputasi": 1020,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11039,9 +11045,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 8000,
-    "gaji_pemain": 250000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
+    "gaji_pemain": 252000,
     "estimasi": true
    }
   },
@@ -11073,22 +11079,22 @@
     "p_aleksandar"
    ],
    "staf": [],
-   "reputasi": 1255,
-   "fans": 27000,
+   "reputasi": 1198,
+   "fans": 25000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 311000,
+    "merch_konten": 11000,
+    "gaji_pemain": 329000,
     "estimasi": true
    }
   },
@@ -11118,14 +11124,14 @@
     "p_ada"
    ],
    "staf": [],
-   "reputasi": 1345,
-   "fans": 27000,
+   "reputasi": 1145,
+   "fans": 21000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 60.6,
+    "skor": 28.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11137,8 +11143,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 175000,
     "estimasi": true
    }
@@ -11167,14 +11173,14 @@
     "p_guardy"
    ],
    "staf": [],
-   "reputasi": 1655,
-   "fans": 39000,
+   "reputasi": 1480,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 110000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 120.6,
+    "skor": 85.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11191,9 +11197,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
-    "gaji_pemain": 55000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 52000,
     "estimasi": true
    }
   },
@@ -11226,14 +11232,14 @@
     "s_tpape",
     "s_kinnay"
    ],
-   "reputasi": 1818,
-   "fans": 43000,
+   "reputasi": 1446,
+   "fans": 29000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "GB",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 171.7,
+    "skor": 88.2,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -11260,8 +11266,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 19000,
+    "sponsor": 90000,
+    "merch_konten": 13000,
     "gaji_pemain": 161000,
     "estimasi": true
    }
@@ -11298,14 +11304,14 @@
     "s_r1ch",
     "s_tsack"
    ],
-   "reputasi": 1347,
-   "fans": 23000,
+   "reputasi": 1140,
+   "fans": 18000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "PT",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 69.6,
+    "skor": 33.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11317,9 +11323,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 10000,
-    "gaji_pemain": 333000,
+    "sponsor": 70000,
+    "merch_konten": 8000,
+    "gaji_pemain": 344000,
     "estimasi": true
    }
   },
@@ -11352,14 +11358,14 @@
     "p_sajid"
    ],
    "staf": [],
-   "reputasi": 1191,
-   "fans": 19000,
+   "reputasi": 1003,
+   "fans": 14000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "TN",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 54.0,
+    "skor": 24.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11371,9 +11377,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 300000,
+    "sponsor": 60000,
+    "merch_konten": 6000,
+    "gaji_pemain": 306000,
     "estimasi": true
    }
   },
@@ -11405,14 +11411,14 @@
     "s_bacon9",
     "s_getdeluxe"
    ],
-   "reputasi": 1650,
-   "fans": 33000,
+   "reputasi": 1315,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "RS",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 154.2,
+    "skor": 82.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11429,8 +11435,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 15000,
+    "sponsor": 80000,
+    "merch_konten": 10000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -11463,22 +11469,22 @@
    "staf": [
     "s_klj"
    ],
-   "reputasi": 918,
-   "fans": 12000,
+   "reputasi": 830,
+   "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "BG",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 16.8,
+    "skor": 4.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 50000,
-    "merch_konten": 5000,
-    "gaji_pemain": 164000,
+    "merch_konten": 4000,
+    "gaji_pemain": 163000,
     "estimasi": true
    }
   },
@@ -11507,14 +11513,14 @@
     "p_olizera"
    ],
    "staf": [],
-   "reputasi": 1665,
-   "fans": 32000,
+   "reputasi": 1438,
+   "fans": 25000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "FI",
    "faktor_pasar": 0.85,
    "hasil": {
-    "skor": 171.0,
+    "skor": 117.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11541,8 +11547,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -11624,14 +11630,14 @@
    "staf": [
     "s_stepheen"
    ],
-   "reputasi": 1266,
-   "fans": 23000,
+   "reputasi": 1132,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 48.0,
+    "skor": 24.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11643,9 +11649,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 10000,
-    "gaji_pemain": 318000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
+    "gaji_pemain": 328000,
     "estimasi": true
    }
   },
@@ -11679,14 +11685,14 @@
    "staf": [
     "s_fr1x"
    ],
-   "reputasi": 1365,
-   "fans": 27000,
+   "reputasi": 1217,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 63.6,
+    "skor": 36.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11698,9 +11704,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 270000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 283000,
     "estimasi": true
    }
   },
@@ -11735,22 +11741,22 @@
     "s_grizzly",
     "s_xzulf"
    ],
-   "reputasi": 1123,
-   "fans": 19000,
+   "reputasi": 1004,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 31.2,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 265000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
+    "gaji_pemain": 266000,
     "estimasi": true
    }
   },
@@ -11783,22 +11789,22 @@
    "staf": [
     "s_get0verit"
    ],
-   "reputasi": 1175,
-   "fans": 21000,
+   "reputasi": 1027,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 228000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
+    "gaji_pemain": 235000,
     "estimasi": true
    }
   },
@@ -11829,14 +11835,14 @@
     "p_dragon"
    ],
    "staf": [],
-   "reputasi": 1493,
-   "fans": 31000,
+   "reputasi": 1424,
+   "fans": 29000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 93.6,
+    "skor": 78.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11854,8 +11860,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 290000,
+    "merch_konten": 13000,
+    "gaji_pemain": 325000,
     "estimasi": true
    }
   },
@@ -11892,21 +11898,21 @@
     "s_kp0",
     "s_zekenotgio"
    ],
-   "reputasi": 1010,
-   "fans": 16000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -11943,14 +11949,14 @@
    "staf": [
     "s_juanma"
    ],
-   "reputasi": 1091,
-   "fans": 18000,
+   "reputasi": 1006,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -11962,8 +11968,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 8000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -11999,14 +12005,14 @@
     "s_asi",
     "s_bnwgiggs"
    ],
-   "reputasi": 1472,
-   "fans": 30000,
+   "reputasi": 1295,
+   "fans": 24000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "TH",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 76.8,
+    "skor": 45.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12023,9 +12029,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 282000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
+    "gaji_pemain": 283000,
     "estimasi": true
    }
   },
@@ -12059,14 +12065,14 @@
    "staf": [
     "s_kawa"
    ],
-   "reputasi": 1455,
-   "fans": 31000,
+   "reputasi": 1301,
+   "fans": 26000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "VN",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 55.2,
+    "skor": 30.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12083,9 +12089,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 296000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 304000,
     "estimasi": true
    }
   },
@@ -12120,7 +12126,7 @@
    "staf": [
     "s_antidote"
    ],
-   "reputasi": 1367,
+   "reputasi": 1375,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -12141,7 +12147,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 310000,
+    "gaji_pemain": 314000,
     "estimasi": true
    }
   },
@@ -12176,7 +12182,7 @@
     "s_fadezis",
     "s_tisoyy"
    ],
-   "reputasi": 888,
+   "reputasi": 897,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -12191,7 +12197,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 277000,
+    "gaji_pemain": 297000,
     "estimasi": true
    }
   },
@@ -12274,21 +12280,21 @@
    "staf": [
     "s_skeltzy"
    ],
-   "reputasi": 1226,
-   "fans": 26000,
+   "reputasi": 1133,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "ID",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 20.4,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -12321,14 +12327,14 @@
     "p_d3ffo"
    ],
    "staf": [],
-   "reputasi": 2096,
-   "fans": 63000,
+   "reputasi": 1623,
+   "fans": 41000,
    "fasilitas": 1,
-   "saldo": 130000,
+   "saldo": 110000,
    "pasar": "ID",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 184.9,
+    "skor": 77.4,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -12355,9 +12361,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 28000,
-    "gaji_pemain": 264000,
+    "sponsor": 100000,
+    "merch_konten": 18000,
+    "gaji_pemain": 266000,
     "estimasi": true
    }
   },
@@ -12391,14 +12397,14 @@
    "staf": [
     "s_rabbet"
    ],
-   "reputasi": 1279,
-   "fans": 26000,
+   "reputasi": 1183,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 33.6,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12410,9 +12416,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 254000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 255000,
     "estimasi": true
    }
   },
@@ -12447,21 +12453,21 @@
     "p_vociment"
    ],
    "staf": [],
-   "reputasi": 1162,
-   "fans": 22000,
+   "reputasi": 1100,
+   "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 400000,
     "estimasi": true
    }
@@ -12497,22 +12503,22 @@
     "s_retrac",
     "s_eraxx"
    ],
-   "reputasi": 1334,
-   "fans": 28000,
+   "reputasi": 1191,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 250000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -12548,21 +12554,21 @@
     "s_sozi",
     "s_zilu"
    ],
-   "reputasi": 1035,
-   "fans": 17000,
+   "reputasi": 987,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "VN",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -12609,7 +12615,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 6000,
-    "gaji_pemain": 107000,
+    "gaji_pemain": 109000,
     "estimasi": true
    }
   },
@@ -12641,22 +12647,22 @@
     "p_140"
    ],
    "staf": [],
-   "reputasi": 1131,
-   "fans": 17000,
+   "reputasi": 988,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "MN",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 8000,
-    "gaji_pemain": 259000,
+    "sponsor": 60000,
+    "merch_konten": 6000,
+    "gaji_pemain": 260000,
     "estimasi": true
    }
   },
@@ -12686,22 +12692,22 @@
     "p_xiaofeng"
    ],
    "staf": [],
-   "reputasi": 923,
-   "fans": 13000,
+   "reputasi": 871,
+   "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "TW",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 50000,
-    "merch_konten": 6000,
-    "gaji_pemain": 162000,
+    "merch_konten": 5000,
+    "gaji_pemain": 164000,
     "estimasi": true
    }
   },
@@ -12737,14 +12743,14 @@
     "s_jcl",
     "s_2766"
    ],
-   "reputasi": 1367,
-   "fans": 29000,
+   "reputasi": 1169,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 38.8,
+    "skor": 8.2,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12756,9 +12762,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 13000,
-    "gaji_pemain": 316000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 319000,
     "estimasi": true
    }
   },
@@ -12792,21 +12798,21 @@
     "s_sovamellow",
     "s_fr0m"
    ],
-   "reputasi": 1464,
-   "fans": 40000,
+   "reputasi": 1335,
+   "fans": 35000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 31.2,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
+    "sponsor": 90000,
+    "merch_konten": 16000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -12840,14 +12846,14 @@
     "p_clashy"
    ],
    "staf": [],
-   "reputasi": 1356,
-   "fans": 26000,
+   "reputasi": 1193,
+   "fans": 21000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 61.2,
+    "skor": 33.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12864,9 +12870,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 307000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
+    "gaji_pemain": 310000,
     "estimasi": true
    }
   },
@@ -12899,21 +12905,21 @@
     "p_once_he_was"
    ],
    "staf": [],
-   "reputasi": 1145,
-   "fans": 20000,
+   "reputasi": 1006,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 36.0,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -12949,14 +12955,14 @@
    "staf": [
     "s_godspeedxd"
    ],
-   "reputasi": 1500,
-   "fans": 31000,
+   "reputasi": 1321,
+   "fans": 25000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 76.8,
+    "skor": 45.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -12973,9 +12979,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 14000,
-    "gaji_pemain": 317000,
+    "sponsor": 80000,
+    "merch_konten": 11000,
+    "gaji_pemain": 325000,
     "estimasi": true
    }
   },
@@ -13009,14 +13015,14 @@
    "staf": [
     "s_hacker"
    ],
-   "reputasi": 1613,
-   "fans": 35000,
+   "reputasi": 1536,
+   "fans": 33000,
    "fasilitas": 1,
    "saldo": 110000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 103.2,
+    "skor": 87.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -13033,9 +13039,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 16000,
-    "gaji_pemain": 257000,
+    "sponsor": 90000,
+    "merch_konten": 15000,
+    "gaji_pemain": 259000,
     "estimasi": true
    }
   },
@@ -13072,21 +13078,21 @@
     "s_ragnarok",
     "s_shoxx"
    ],
-   "reputasi": 1071,
-   "fans": 18000,
+   "reputasi": 997,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -13121,21 +13127,21 @@
     "p_snipst"
    ],
    "staf": [],
-   "reputasi": 1175,
-   "fans": 21000,
+   "reputasi": 1031,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -13171,21 +13177,21 @@
     "p_shivam"
    ],
    "staf": [],
-   "reputasi": 1011,
-   "fans": 16000,
+   "reputasi": 949,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 400000,
     "estimasi": true
    }
@@ -13222,7 +13228,7 @@
     "s_dabizas",
     "s_qlove"
    ],
-   "reputasi": 1024,
+   "reputasi": 1027,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13237,7 +13243,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 284000,
+    "gaji_pemain": 286000,
     "estimasi": true
    }
   },
@@ -13269,7 +13275,7 @@
     "p_hyzee"
    ],
    "staf": [],
-   "reputasi": 1015,
+   "reputasi": 1018,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13284,7 +13290,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 268000,
+    "gaji_pemain": 272000,
     "estimasi": true
    }
   },
@@ -13332,7 +13338,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 300000,
+    "gaji_pemain": 301000,
     "estimasi": true
    }
   },
@@ -13412,7 +13418,7 @@
     "p_hippo"
    ],
    "staf": [],
-   "reputasi": 972,
+   "reputasi": 976,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13427,7 +13433,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -13462,7 +13468,7 @@
     "s_tripciew",
     "s_killian"
    ],
-   "reputasi": 1017,
+   "reputasi": 1022,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13477,7 +13483,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 255000,
+    "gaji_pemain": 257000,
     "estimasi": true
    }
   },
@@ -13511,7 +13517,7 @@
    "staf": [
     "s_b3ta"
    ],
-   "reputasi": 916,
+   "reputasi": 922,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13524,7 +13530,7 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 50000,
+    "sponsor": 60000,
     "merch_konten": 6000,
     "gaji_pemain": 250000,
     "estimasi": true
@@ -13611,7 +13617,7 @@
     "s_rrn",
     "s_vociment"
    ],
-   "reputasi": 934,
+   "reputasi": 936,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13624,7 +13630,7 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 50000,
+    "sponsor": 60000,
     "merch_konten": 6000,
     "gaji_pemain": 261000,
     "estimasi": true
@@ -13661,8 +13667,8 @@
    "staf": [
     "s_tora"
    ],
-   "reputasi": 961,
-   "fans": 15000,
+   "reputasi": 966,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "VN",
@@ -13676,7 +13682,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 305000,
+    "gaji_pemain": 307000,
     "estimasi": true
    }
   },
@@ -13708,7 +13714,7 @@
     "p_w1sh"
    ],
    "staf": [],
-   "reputasi": 1080,
+   "reputasi": 1082,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13803,21 +13809,21 @@
     "p_darkw0w"
    ],
    "staf": [],
-   "reputasi": 1073,
-   "fans": 19000,
+   "reputasi": 1002,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 306000,
     "estimasi": true
    }
@@ -13852,21 +13858,21 @@
     "p_velgirtas"
    ],
    "staf": [],
-   "reputasi": 847,
-   "fans": 11000,
+   "reputasi": 808,
+   "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "LT",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 50000,
-    "merch_konten": 5000,
+    "merch_konten": 4000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -13898,22 +13904,22 @@
     "p_pyrolll"
    ],
    "staf": [],
-   "reputasi": 1013,
-   "fans": 15000,
+   "reputasi": 935,
+   "fans": 13000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "RU",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 23.4,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 60000,
-    "merch_konten": 7000,
-    "gaji_pemain": 211000,
+    "sponsor": 50000,
+    "merch_konten": 6000,
+    "gaji_pemain": 210000,
     "estimasi": true
    }
   },
@@ -13946,7 +13952,7 @@
     "p_keatz"
    ],
    "staf": [],
-   "reputasi": 948,
+   "reputasi": 940,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13997,21 +14003,21 @@
     "s_shanker",
     "s_franvix"
    ],
-   "reputasi": 1229,
-   "fans": 26000,
+   "reputasi": 1114,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 25.8,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -14048,21 +14054,21 @@
     "s_genius",
     "s_qun"
    ],
-   "reputasi": 1160,
-   "fans": 23000,
+   "reputasi": 1093,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14094,21 +14100,21 @@
     "p_skylen"
    ],
    "staf": [],
-   "reputasi": 1160,
-   "fans": 23000,
+   "reputasi": 1093,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -14145,21 +14151,21 @@
     "s_kekse",
     "s_pr0d1gy"
    ],
-   "reputasi": 1152,
-   "fans": 19000,
+   "reputasi": 974,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "PL",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 41.4,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 6000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14193,14 +14199,14 @@
     "p_koszer"
    ],
    "staf": [],
-   "reputasi": 1162,
-   "fans": 19000,
+   "reputasi": 993,
+   "fans": 15000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "PL",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 46.8,
+    "skor": 20.4,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14212,8 +14218,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14245,21 +14251,21 @@
    "staf": [
     "s_naked"
    ],
-   "reputasi": 1123,
-   "fans": 22000,
+   "reputasi": 1071,
+   "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -14294,14 +14300,14 @@
     "p_puma"
    ],
    "staf": [],
-   "reputasi": 1453,
-   "fans": 31000,
+   "reputasi": 1409,
+   "fans": 30000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 70.2,
+    "skor": 63.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14351,21 +14357,21 @@
     "s_bouncy",
     "s_cookie"
    ],
-   "reputasi": 987,
-   "fans": 14000,
+   "reputasi": 851,
+   "fans": 11000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "SE",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 27.0,
+    "skor": 7.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 60000,
-    "merch_konten": 6000,
+    "sponsor": 50000,
+    "merch_konten": 5000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14401,21 +14407,21 @@
    "staf": [
     "s_porridge"
    ],
-   "reputasi": 981,
-   "fans": 15000,
+   "reputasi": 924,
+   "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "GB",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14449,14 +14455,14 @@
     "p_zarz1s"
    ],
    "staf": [],
-   "reputasi": 1240,
-   "fans": 24000,
+   "reputasi": 1137,
+   "fans": 20000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 43.2,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14468,8 +14474,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14500,21 +14506,21 @@
     "p_fistie"
    ],
    "staf": [],
-   "reputasi": 1093,
-   "fans": 19000,
+   "reputasi": 1014,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -14547,14 +14553,14 @@
     "p_chrollo"
    ],
    "staf": [],
-   "reputasi": 1185,
-   "fans": 22000,
+   "reputasi": 1096,
+   "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14567,7 +14573,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -14602,21 +14608,21 @@
     "s_hojjke",
     "s_willow"
    ],
-   "reputasi": 989,
-   "fans": 15000,
+   "reputasi": 901,
+   "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "RU",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 19.8,
+    "skor": 7.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 60000,
-    "merch_konten": 7000,
+    "sponsor": 50000,
+    "merch_konten": 5000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -14651,21 +14657,21 @@
     "p_fianso"
    ],
    "staf": [],
-   "reputasi": 1060,
-   "fans": 18000,
+   "reputasi": 993,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -14696,21 +14702,21 @@
     "p_jn3v1ceee"
    ],
    "staf": [],
-   "reputasi": 1325,
-   "fans": 29000,
+   "reputasi": 1156,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "TR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 40.8,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -14750,21 +14756,21 @@
     "s_sn1ps",
     "s_giovi"
    ],
-   "reputasi": 847,
-   "fans": 11000,
+   "reputasi": 808,
+   "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "LV",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 50000,
-    "merch_konten": 5000,
+    "merch_konten": 4000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -14847,14 +14853,14 @@
     "p_aljassmi"
    ],
    "staf": [],
-   "reputasi": 1267,
-   "fans": 25000,
+   "reputasi": 1163,
+   "fans": 21000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 43.2,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14866,8 +14872,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -14902,22 +14908,22 @@
     "p_nobara"
    ],
    "staf": [],
-   "reputasi": 1113,
-   "fans": 20000,
+   "reputasi": 1035,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 370000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
+    "gaji_pemain": 375000,
     "estimasi": true
    }
   },
@@ -14951,14 +14957,14 @@
     "p_snipkw"
    ],
    "staf": [],
-   "reputasi": 1222,
-   "fans": 23000,
+   "reputasi": 1135,
+   "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -14971,7 +14977,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 367000,
     "estimasi": true
    }
@@ -15005,7 +15011,7 @@
     "p_shawaterr"
    ],
    "staf": [],
-   "reputasi": 952,
+   "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -15053,21 +15059,21 @@
     "p_supernova"
    ],
    "staf": [],
-   "reputasi": 1060,
-   "fans": 18000,
+   "reputasi": 993,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -15154,14 +15160,14 @@
     "s_gainpe",
     "s_sitimentyo"
    ],
-   "reputasi": 1615,
-   "fans": 48000,
+   "reputasi": 1451,
+   "fans": 40000,
    "fasilitas": 1,
    "saldo": 110000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 54.0,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -15173,9 +15179,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 22000,
-    "gaji_pemain": 300000,
+    "sponsor": 100000,
+    "merch_konten": 18000,
+    "gaji_pemain": 302000,
     "estimasi": true
    }
   },
@@ -15359,21 +15365,21 @@
     "s_jinbay",
     "s_taki"
    ],
-   "reputasi": 1323,
-   "fans": 34000,
+   "reputasi": 1271,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "JP",
    "faktor_pasar": 1.35,
    "hasil": {
-    "skor": 10.2,
+    "skor": 3.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 90000,
-    "merch_konten": 15000,
+    "merch_konten": 14000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -15404,21 +15410,21 @@
    "staf": [
     "s_tanguy"
    ],
-   "reputasi": 1225,
-   "fans": 23000,
+   "reputasi": 1077,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 50000,
     "estimasi": true
    }
@@ -15452,14 +15458,14 @@
    "staf": [
     "s_aphun"
    ],
-   "reputasi": 1714,
-   "fans": 41000,
+   "reputasi": 1429,
+   "fans": 30000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 100000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 133.9,
+    "skor": 75.6,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -15481,8 +15487,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 100000,
-    "merch_konten": 18000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -15516,21 +15522,21 @@
    "staf": [
     "s_noa"
    ],
-   "reputasi": 1195,
-   "fans": 22000,
+   "reputasi": 1056,
+   "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 36.0,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 10000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -15566,21 +15572,21 @@
     "s_josusojo",
     "s_mo1onbo6"
    ],
-   "reputasi": 1164,
-   "fans": 21000,
+   "reputasi": 1035,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 31.2,
+    "skor": 12.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -15614,14 +15620,14 @@
     "s_element",
     "s_cizza"
    ],
-   "reputasi": 1270,
-   "fans": 25000,
+   "reputasi": 1117,
+   "fans": 20000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 48.0,
+    "skor": 24.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -15633,8 +15639,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 11000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 154000,
     "estimasi": true
    }
@@ -15717,21 +15723,21 @@
    "staf": [
     "s_rau7e"
    ],
-   "reputasi": 1195,
-   "fans": 22000,
+   "reputasi": 1056,
+   "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 36.0,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 10000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -15812,14 +15818,14 @@
     "p_nohelp"
    ],
    "staf": [],
-   "reputasi": 1362,
-   "fans": 28000,
+   "reputasi": 1195,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 63.6,
+    "skor": 36.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -15831,8 +15837,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 211000,
     "estimasi": true
    }
@@ -15866,21 +15872,21 @@
    "staf": [
     "s_unfacted"
    ],
-   "reputasi": 1060,
-   "fans": 18000,
+   "reputasi": 993,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -15915,14 +15921,14 @@
    "staf": [
     "s_kronn"
    ],
-   "reputasi": 1306,
-   "fans": 26000,
+   "reputasi": 1137,
+   "fans": 20000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 54.0,
+    "skor": 27.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -15934,9 +15940,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 256000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
+    "gaji_pemain": 258000,
     "estimasi": true
    }
   },
@@ -15971,21 +15977,21 @@
    "staf": [
     "s_anf"
    ],
-   "reputasi": 1227,
-   "fans": 23000,
+   "reputasi": 1085,
+   "fans": 19000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 36.0,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 10000,
+    "sponsor": 70000,
+    "merch_konten": 9000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -16067,7 +16073,7 @@
     "p_weneq"
    ],
    "staf": [],
-   "reputasi": 828,
+   "reputasi": 832,
    "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16114,7 +16120,7 @@
     "p_dhindea"
    ],
    "staf": [],
-   "reputasi": 1004,
+   "reputasi": 1008,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16161,7 +16167,7 @@
     "p_kruzel"
    ],
    "staf": [],
-   "reputasi": 919,
+   "reputasi": 924,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16211,7 +16217,7 @@
    "staf": [
     "s_ruby4d"
    ],
-   "reputasi": 820,
+   "reputasi": 822,
    "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16258,7 +16264,7 @@
     "p_liq"
    ],
    "staf": [],
-   "reputasi": 812,
+   "reputasi": 816,
    "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16307,7 +16313,7 @@
     "p_grrrrrrrrrrrrrrr"
    ],
    "staf": [],
-   "reputasi": 1001,
+   "reputasi": 1008,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16354,7 +16360,7 @@
     "p_allice"
    ],
    "staf": [],
-   "reputasi": 1078,
+   "reputasi": 1081,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16416,7 +16422,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -16451,7 +16457,7 @@
    "staf": [
     "s_margiela"
    ],
-   "reputasi": 1149,
+   "reputasi": 1154,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16466,7 +16472,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 308000,
+    "gaji_pemain": 311000,
     "estimasi": true
    }
   },
@@ -16499,7 +16505,7 @@
     "p_d3rn"
    ],
    "staf": [],
-   "reputasi": 1096,
+   "reputasi": 1099,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16514,7 +16520,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 318000,
+    "gaji_pemain": 324000,
     "estimasi": true
    }
   },
@@ -16547,7 +16553,7 @@
     "p_binzo"
    ],
    "staf": [],
-   "reputasi": 1079,
+   "reputasi": 1085,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16741,22 +16747,22 @@
     "s_joegray123",
     "s_gobby"
    ],
-   "reputasi": 1031,
-   "fans": 16000,
+   "reputasi": 971,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "SG",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
-    "gaji_pemain": 259000,
+    "merch_konten": 6000,
+    "gaji_pemain": 262000,
     "estimasi": true
    }
   },
@@ -16788,14 +16794,14 @@
     "p_jaigrayray"
    ],
    "staf": [],
-   "reputasi": 1115,
-   "fans": 19000,
+   "reputasi": 1007,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "TH",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 26.5,
+    "skor": 10.2,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -16807,8 +16813,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
     "gaji_pemain": 255000,
     "estimasi": true
    }
@@ -16841,7 +16847,7 @@
     "p_aimsick"
    ],
    "staf": [],
-   "reputasi": 906,
+   "reputasi": 912,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16892,7 +16898,7 @@
     "s_salvisdead",
     "s_jdn"
    ],
-   "reputasi": 878,
+   "reputasi": 882,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16907,7 +16913,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 301000,
+    "gaji_pemain": 304000,
     "estimasi": true
    }
   },
@@ -16939,7 +16945,7 @@
     "p_bababui"
    ],
    "staf": [],
-   "reputasi": 917,
+   "reputasi": 920,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16986,7 +16992,7 @@
     "p_monica"
    ],
    "staf": [],
-   "reputasi": 936,
+   "reputasi": 942,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -17001,7 +17007,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 255000,
+    "gaji_pemain": 259000,
     "estimasi": true
    }
   },
@@ -17033,7 +17039,7 @@
     "p_chuchu"
    ],
    "staf": [],
-   "reputasi": 1060,
+   "reputasi": 1064,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17048,7 +17054,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 257000,
+    "gaji_pemain": 261000,
     "estimasi": true
    }
   },
@@ -17082,21 +17088,21 @@
     "p_xanarchy"
    ],
    "staf": [],
-   "reputasi": 1045,
-   "fans": 17000,
+   "reputasi": 972,
+   "fans": 15000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -17134,21 +17140,21 @@
     "s_bubu",
     "s_benny"
    ],
-   "reputasi": 1191,
-   "fans": 21000,
+   "reputasi": 1039,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 40.8,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -17184,14 +17190,14 @@
     "s_vinzenz",
     "s_knivezzz"
    ],
-   "reputasi": 1244,
-   "fans": 23000,
+   "reputasi": 1089,
+   "fans": 18000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 48.0,
+    "skor": 24.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -17204,8 +17210,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
-    "gaji_pemain": 252000,
+    "merch_konten": 8000,
+    "gaji_pemain": 254000,
     "estimasi": true
    }
   },
@@ -17238,21 +17244,21 @@
     "p_appa"
    ],
    "staf": [],
-   "reputasi": 1010,
-   "fans": 16000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -17285,14 +17291,14 @@
     "p_deyten"
    ],
    "staf": [],
-   "reputasi": 1249,
-   "fans": 23000,
+   "reputasi": 1085,
+   "fans": 18000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 49.2,
+    "skor": 24.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -17305,7 +17311,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 8000,
     "gaji_pemain": 265000,
     "estimasi": true
    }
@@ -17335,21 +17341,21 @@
     "p_yuno_yuno_mexican_player"
    ],
    "staf": [],
-   "reputasi": 1010,
-   "fans": 16000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "MX",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -17385,21 +17391,21 @@
     "s_98cho",
     "s_nameless"
    ],
-   "reputasi": 1160,
-   "fans": 23000,
+   "reputasi": 1093,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -17485,21 +17491,21 @@
     "s_luke",
     "s_xank"
    ],
-   "reputasi": 1160,
-   "fans": 23000,
+   "reputasi": 1093,
+   "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "KR",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 70000,
-    "merch_konten": 10000,
+    "merch_konten": 9000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -17534,21 +17540,21 @@
     "p_cobra_cobra_indian_player"
    ],
    "staf": [],
-   "reputasi": 1010,
-   "fans": 16000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -17577,14 +17583,14 @@
     "p_b00nrealcul"
    ],
    "staf": [],
-   "reputasi": 1130,
-   "fans": 19000,
+   "reputasi": 1027,
+   "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 33.6,
+    "skor": 18.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -17596,8 +17602,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
     "gaji_pemain": 50000,
     "estimasi": true
    }
@@ -17631,21 +17637,21 @@
     "p_mighty"
    ],
    "staf": [],
-   "reputasi": 1014,
-   "fans": 16000,
+   "reputasi": 952,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "IN",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -17727,21 +17733,21 @@
    "staf": [
     "s_diasz"
    ],
-   "reputasi": 1247,
-   "fans": 30000,
+   "reputasi": 1208,
+   "fans": 28000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
-    "skor": 6.6,
+    "skor": 1.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 80000,
-    "merch_konten": 14000,
+    "merch_konten": 13000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -17775,14 +17781,14 @@
    "staf": [
     "s_spin"
    ],
-   "reputasi": 1490,
-   "fans": 29000,
+   "reputasi": 1382,
+   "fans": 26000,
    "fasilitas": 1,
-   "saldo": 110000,
+   "saldo": 100000,
    "pasar": "SG",
    "faktor_pasar": 0.95,
    "hasil": {
-    "skor": 106.9,
+    "skor": 85.5,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -17799,9 +17805,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 90000,
-    "merch_konten": 13000,
-    "gaji_pemain": 200000,
+    "sponsor": 80000,
+    "merch_konten": 12000,
+    "gaji_pemain": 216000,
     "estimasi": true
    }
   },
@@ -17835,14 +17841,14 @@
    "staf": [
     "s_aimix"
    ],
-   "reputasi": 1337,
-   "fans": 28000,
+   "reputasi": 1155,
+   "fans": 22000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "PH",
    "faktor_pasar": 1.1,
    "hasil": {
-    "skor": 50.3,
+    "skor": 21.3,
     "hadiah_2024_2026": 2026,
     "riwayat": [
      {
@@ -17854,8 +17860,8 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -17888,7 +17894,7 @@
     "p_el1te"
    ],
    "staf": [],
-   "reputasi": 904,
+   "reputasi": 905,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18029,7 +18035,7 @@
     "p_ado_enjoyer"
    ],
    "staf": [],
-   "reputasi": 902,
+   "reputasi": 910,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18076,7 +18082,7 @@
     "p_konstant"
    ],
    "staf": [],
-   "reputasi": 900,
+   "reputasi": 901,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18123,7 +18129,7 @@
     "p_zaidan"
    ],
    "staf": [],
-   "reputasi": 900,
+   "reputasi": 905,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18268,21 +18274,21 @@
    "staf": [
     "s_crist0"
    ],
-   "reputasi": 1043,
-   "fans": 17000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "GB",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 20.4,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 6000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -18316,22 +18322,22 @@
     "p_luca"
    ],
    "staf": [],
-   "reputasi": 1075,
-   "fans": 18000,
+   "reputasi": 971,
+   "fans": 15000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "GB",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 20.4,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
-    "gaji_pemain": 315000,
+    "merch_konten": 7000,
+    "gaji_pemain": 313000,
     "estimasi": true
    }
   },
@@ -18362,21 +18368,21 @@
     "p_doodkevv"
    ],
    "staf": [],
-   "reputasi": 918,
-   "fans": 12000,
+   "reputasi": 830,
+   "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "SE",
    "faktor_pasar": 0.9,
    "hasil": {
-    "skor": 16.8,
+    "skor": 4.2,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 50000,
-    "merch_konten": 5000,
+    "merch_konten": 4000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -18407,21 +18413,21 @@
     "p_vain"
    ],
    "staf": [],
-   "reputasi": 1060,
-   "fans": 18000,
+   "reputasi": 993,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 150000,
     "estimasi": true
    }
@@ -18453,21 +18459,21 @@
     "p_k1ng"
    ],
    "staf": [],
-   "reputasi": 1093,
-   "fans": 19000,
+   "reputasi": 1014,
+   "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
+    "sponsor": 60000,
+    "merch_konten": 8000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -18497,21 +18503,21 @@
     "p_kendo"
    ],
    "staf": [],
-   "reputasi": 1043,
-   "fans": 17000,
+   "reputasi": 964,
+   "fans": 15000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 20.4,
+    "skor": 9.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 100000,
     "estimasi": true
    }
@@ -18545,21 +18551,21 @@
    "staf": [
     "s_sharky"
    ],
-   "reputasi": 1010,
-   "fans": 16000,
+   "reputasi": 943,
+   "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 7000,
+    "merch_konten": 6000,
     "gaji_pemain": 200000,
     "estimasi": true
    }
@@ -18723,14 +18729,14 @@
    "staf": [
     "s_who"
    ],
-   "reputasi": 1241,
-   "fans": 26000,
+   "reputasi": 1156,
+   "fans": 23000,
    "fasilitas": 1,
-   "saldo": 100000,
+   "saldo": 90000,
    "pasar": "US",
    "faktor_pasar": 1.15,
    "hasil": {
-    "skor": 27.6,
+    "skor": 15.0,
     "hadiah_2024_2026": 0,
     "riwayat": [
      {
@@ -18742,9 +18748,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 12000,
-    "gaji_pemain": 109000,
+    "sponsor": 70000,
+    "merch_konten": 10000,
+    "gaji_pemain": 115000,
     "estimasi": true
    }
   },
@@ -18825,7 +18831,7 @@
     "p_kei"
    ],
    "staf": [],
-   "reputasi": 1002,
+   "reputasi": 1006,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -18873,7 +18879,7 @@
     "p_virgo"
    ],
    "staf": [],
-   "reputasi": 1058,
+   "reputasi": 1062,
    "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -18888,7 +18894,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 302000,
+    "gaji_pemain": 304000,
     "estimasi": true
    }
   },
@@ -19015,7 +19021,7 @@
     "p_seafone"
    ],
    "staf": [],
-   "reputasi": 860,
+   "reputasi": 863,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19030,7 +19036,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -19109,7 +19115,7 @@
     "p_kestrel"
    ],
    "staf": [],
-   "reputasi": 894,
+   "reputasi": 900,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19156,7 +19162,7 @@
     "p_exotic"
    ],
    "staf": [],
-   "reputasi": 1004,
+   "reputasi": 1006,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -19204,7 +19210,7 @@
     "p_finalmouse_user"
    ],
    "staf": [],
-   "reputasi": 907,
+   "reputasi": 913,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19355,7 +19361,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 100000,
+    "gaji_pemain": 101000,
     "estimasi": true
    }
   },
@@ -19483,21 +19489,21 @@
    "staf": [
     "s_drazix"
    ],
-   "reputasi": 1060,
-   "fans": 18000,
+   "reputasi": 993,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
-    "skor": 15.6,
+    "skor": 6.0,
     "hadiah_2024_2026": 0,
     "riwayat": []
    },
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 200000,
     "estimasi": true
    }

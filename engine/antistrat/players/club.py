@@ -26,7 +26,8 @@ import re
 from collections import Counter, defaultdict
 
 # Placement -> share of the event's value. Uses the top of a range ("5-6" -> 5).
-PLACE_FACTOR = [(1, 1.0), (2, 0.72), (3, 0.56), (4, 0.46), (6, 0.34), (8, 0.26), (12, 0.17), (16, 0.11)]
+# Steep on purpose: winning is worth far more than a deep run.
+PLACE_FACTOR = [(1, 1.0), (2, 0.45), (3, 0.3), (4, 0.25), (6, 0.15), (8, 0.1), (12, 0.05), (16, 0.02)]
 EVENT_WEIGHT = {
     "champions": 1000, "masters": 620, "league": 260, "kickoff": 220, "ascension": 170, "challengers": 60,
 }
@@ -95,7 +96,7 @@ def results_by_team(results: dict) -> dict[str, dict]:
             r = out[_key(team)]
             r["skor"] += w * place_factor(place)
             r["hadiah"] += usd
-            if kind != "challengers" or place_factor(place) >= 0.46:
+            if kind != "challengers" or place_factor(place) >= 0.25:
                 r["riwayat"].append({"event": page, "tempat": place, "usd": usd})
     return out
 
@@ -150,25 +151,55 @@ def team_economy(teams: list[dict], players: list[dict], results: dict, rng_seed
 
 
 # Player achievements: only the international stage counts (GDD "reputasi pemain").
-PRESTIGE_WEIGHT = {"champions": 1.0, "masters": 0.6}
+PRESTIGE_WEIGHT = {"champions": 1.0, "masters": 0.55, "league": 0.18, "kickoff": 0.12}
 
 
-def player_prestige(results: dict) -> dict[str, dict]:
-    """{normalized player id: {"skor": float, "prestasi": [...]}} from Masters/Champions rosters + placements."""
+def player_prestige(results: dict, current: dict[str, list[tuple[str, str | None]]] | None = None) -> dict[str, dict]:
+    """{normalized player id: {"skor": float, "prestasi": [...]}}.
+
+    Masters/Champions use the event roster. Regional league stages and Kickoffs have no roster in the
+    snapshot, so they credit the players of ``current`` ({team name: [(player id, join date)]}) who had
+    joined the team before the event ended.
+    """
     out: dict[str, dict] = defaultdict(lambda: {"skor": 0.0, "prestasi": []})
+    current = {_key(k): v for k, v in (current or {}).items()}
     for page, ev in results.items():
         kind = event_kind(page)
         if kind not in PRESTIGE_WEIGHT:
             continue
         year = int(page.split("/")[1])
         place_of = {_key(team): place for place, team, _usd in ev["placements"]}
-        for team, roster in (ev.get("roster") or {}).items():
+        roster_of = ev.get("roster")
+        if roster_of is None:
+            end = ev.get("tanggal") or f"{year}-12-31"
+            roster_of = {}
+            for _place, team, _usd in ev["placements"]:
+                members = current.get(_key(team)) or []
+                roster_of[team] = [pid for pid, joined in members if joined and joined[:10] <= end]
+        for team, roster in roster_of.items():
             place = place_of.get(_key(team))
             if place is None:
                 continue
             pts = PRESTIGE_WEIGHT[kind] * place_factor(place) * SEASON_DECAY.get(year, 0.2)
+            if kind in ("league", "kickoff") and place_factor(place) < 0.25:
+                continue  # regional results only count for a top-4 finish
             for pid in roster:
                 r = out[_key(pid)]
                 r["skor"] += pts
                 r["prestasi"].append({"event": page, "tim": team, "tempat": place})
     return out
+
+
+def region_results(results: dict, teams: list[dict]) -> dict[str, float]:
+    """Mean Masters/Champions placement factor (season-decayed) of each league region's teams."""
+    region = {_key(t["nama"]): t["region"] for t in teams}
+    agg: dict[str, list[float]] = defaultdict(list)
+    for page, ev in results.items():
+        if event_kind(page) not in ("champions", "masters"):
+            continue
+        year = int(page.split("/")[1])
+        for place, team, _usd in ev["placements"]:
+            r = region.get(_key(team))
+            if r:
+                agg[r].append(place_factor(place) * SEASON_DECAY.get(year, 0.2))
+    return {r: sum(v) / len(v) for r, v in agg.items() if v}
