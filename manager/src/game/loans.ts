@@ -43,13 +43,16 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
 /** Clubs in the league that would take this player on loan, best playing-time chance first. */
 export function loanTargets(g: GameState, p: Player) {
   const ca = computeCA(p);
-  return leagueTeams(g).filter((t) => t.id !== g.userTeamId && t.playerIds.length < MAX_ROSTER)
+  // VCT clubs of the league, plus the region's Challengers clubs (regular minutes at a lower level)
+  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && t.region === g.region)];
+  return pool.filter((t) => t.id !== g.userTeamId && t.playerIds.length < MAX_ROSTER)
     .map((t) => {
       const weakest = Math.min(...lineupFor(g, t).map((id) => computeCA(g.players[id])));
       return { t, starts: ca >= weakest - 2, weakest };
     })
     .filter((x) => ca >= x.weakest - 12)
-    .sort((a, b) => Number(b.starts) - Number(a.starts) || a.weakest - b.weakest);
+    .sort((a, b) => Number(b.starts) - Number(a.starts) || Number(!!a.t.tier) - Number(!!b.t.tier) || (a.t.tier ? b.weakest - a.weakest : a.weakest - b.weakest))
+    .slice(0, 12);
 }
 
 export function loanOut(g: GameState, p: Player, to: Team) {

@@ -161,6 +161,7 @@ export interface Team {
   champPoints: number;
   tier?: 2;                     // Challengers / tier-2 club (absent = VCT league team)
   subregion?: string;           // tier 2: Challengers league ("Indonesia", "North America", ...)
+  country?: string;             // home country (ISO-2), real world only
   city?: string;
   history?: string[];           // recent real results, newest first
 }
@@ -327,4 +328,25 @@ export interface GameState {
   gameOver?: string;
   idCounter: number;
   world?: "asli" | "fiksi";     // real 2027 database or the fictional world
+  challengers?: ChallengersState;
+}
+
+// ---------------------------------------------------------------- tier 2
+
+export interface ChRow { w: number; l: number; mw: number; ml: number }
+export interface ChSeries { a: string; b: string; date: string; round: string; score?: [number, number]; winner?: string }
+export interface ChLeague {
+  id: string; region: RegionId; name: string; teams: string[];
+  split: 1 | 2;
+  tables: [Record<string, ChRow>, Record<string, ChRow>];
+  series: ChSeries[];                    // league matches and playoffs of both splits
+  champions: (string | undefined)[];     // split winners
+  points: Record<string, number>;        // Ascension points from split placings
+}
+export interface ChallengersState {
+  season: number;
+  leagues: ChLeague[];
+  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string }>>;
+  promoted?: Partial<Record<RegionId, string>>;
+  history?: string[];                    // promotion/relegation log, newest first
 }

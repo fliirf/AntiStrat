@@ -12,6 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
+import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
@@ -720,6 +721,7 @@ function newSeason(g: GameState, rng: Rng) {
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
   const retired = seasonRetirements(g, rng);
+  promoteRelegate(g);
   g.season++;
   const ids = leagueTeams(g).map((t) => t.id);
   const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
@@ -731,6 +733,7 @@ function newSeason(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
+  if (g.world === "asli") ensureChallengers(g);
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = ownerTargets(Math.max(0, rank - 1));
@@ -758,6 +761,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)]);
     applySeries(g, f, res);
   }
+  if (g.world === "asli") challengersDaily(g, rng);
   loansDaily(g, rng);
   contracts(g, rng);
   staffContractsDaily(g);

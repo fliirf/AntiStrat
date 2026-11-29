@@ -9,6 +9,7 @@ import { Rng, clamp } from "./rng";
 import { defaultTactics } from "./tactics";
 import { buildRealWorld } from "./realworld";
 import { addMsg } from "./inbox";
+import { ensureChallengers } from "./challengers";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
 } from "./types";
@@ -306,6 +307,7 @@ export function newGame(o: NewGameOpts): GameState {
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
   ensureWorldLeagues(g, rng);
+  if (world === "asli") ensureChallengers(g);
   g.rngSeed = rng.seed;
   return g;
 }

@@ -199,7 +199,9 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
       id: d.id, name: d.n, short, region: d.r as RegionId, colors: [c1, c2], reputation: d.rep, partner: d.p27,
       balance: Math.round(d.saldo / 1000) * 1000, fans: d.fans, facilities: clamp(d.fas, 1, 5), playerIds: [], starters: [], staffIds: [],
       tactics: undefined as unknown as Team["tactics"], aiStyle: rng.pick(["agresif", "hemat", "pengembang"] as const), champPoints: 0,
-      ...(isT1 ? {} : { tier: 2 as const, subregion: d.sr ?? undefined }),
+      ...(isT1 ? {} : { tier: 2 as const }),
+      ...(d.sr ? { subregion: d.sr } : {}),
+      ...(d.cc ? { country: d.cc } : {}),
       ...(d.city ? { city: d.city } : {}),
       ...(d.res.length ? { history: d.res.map(([ev, pl]) => `${pl === "1" ? "Juara" : `#${pl}`} ${ev.replace(/\//g, " ")}`) } : {}),
     };
