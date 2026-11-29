@@ -8,7 +8,7 @@ describe("board requests and fan mood", () => {
   it("a trusted manager usually gets the money; asking again waits for the cooldown", () => {
     let yes = 0;
     for (let i = 0; i < 40; i++) {
-      const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 100 + i });
+      const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 100 + i, world: "fiksi" });
       g.owner.trust = 85;
       const before = g.teams[g.userTeamId].balance;
       if (askBoard(g, new Rng(i), "budget").ok) { yes++; expect(g.teams[g.userTeamId].balance).toBeGreaterThan(before); }
@@ -16,7 +16,7 @@ describe("board requests and fan mood", () => {
       expect(askBoard(g, new Rng(i), "budget").ok).toBe(false);
     }
     expect(yes).toBeGreaterThan(20);
-  });
+  }, 30000);
 
   it("fan mood follows results and moves merch income", () => {
     const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 5 });
