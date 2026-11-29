@@ -5,7 +5,7 @@
 import { MAP_POOL, PATCH } from "./data/agents";
 import { Rng, clamp, sigmoid } from "./rng";
 import { pairKey } from "./world";
-import { playParams, styleBias } from "./style";
+import { instructionDelta, playParams, styleBias } from "./style";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
 export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
@@ -56,11 +56,12 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
     const p = g.players[id];
     const d = modifiers(g, team, p, mapId, comp[id] ?? "", chem).total;
     const a = p.attrs;
-    const v = (x: number) => clamp(x + d, 1, 20);
+    const ins = instructionDelta(p, team.tactics.instructions?.[id]);
+    const v = (x: number, k: string) => clamp(x + d + (ins[k] ?? 0), 1, 20);
     return {
-      aim: v(a.aim), reaksi: v(a.reaksi), headshot: v(a.headshot), spray: v(a.spray), movement: v(a.movement),
-      positioning: v(a.positioning), trading: v(a.trading), teamwork: v(a.teamwork), clutch: v(a.clutch),
-      composure: v(a.composure), konsistensi: p.hidden.konsistensi, agresi: a.agresi,
+      aim: v(a.aim, "aim"), reaksi: v(a.reaksi, "reaksi"), headshot: v(a.headshot, "headshot"), spray: v(a.spray, "spray"), movement: v(a.movement, "movement"),
+      positioning: v(a.positioning, "positioning"), trading: v(a.trading, "trading"), teamwork: v(a.teamwork, "teamwork"), clutch: v(a.clutch, "clutch"),
+      composure: v(a.composure, "composure"), konsistensi: p.hidden.konsistensi, agresi: clamp(a.agresi + (ins.agresi ?? 0), 1, 20),
     };
   });
   return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team) };

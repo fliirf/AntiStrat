@@ -118,7 +118,12 @@ export interface Tactics {
   mapPriority: string[];                           // best map first
   training: TrainingPlan;
   familiarity: Record<string, number>;             // mapId -> 0-100 playbook familiarity
+  playbook?: Record<string, { atk?: string; def?: string }>; // mapId -> default round plan per side
+  instructions?: Record<string, Instruction>;      // playerId -> individual instruction
+  liveOver?: Partial<Record<SliderKey, number>>;   // transient: plans called during a live match
 }
+
+export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
 
 export interface Team {
   id: string;

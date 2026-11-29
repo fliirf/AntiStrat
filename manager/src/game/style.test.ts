@@ -20,3 +20,30 @@ describe("team identity", () => {
     expect(Math.abs(attackEdge(g, a, b, "haven").v)).toBeLessThanOrEqual(0.25);
   });
 });
+
+describe("playbook and instructions", () => {
+  it("a playbook plan changes the side bias, and a live plan overrides it", async () => {
+    const { styleBias, withPlan } = await import("./style");
+    const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
+    const [a, b] = Object.values(g.teams).filter((t) => t.region === "emea");
+    for (const t of [a, b]) for (const k of Object.keys(t.tactics.sliders) as (keyof typeof t.tactics.sliders)[]) t.tactics.sliders[k] = 50;
+    for (const t of [a, b]) for (const m of Object.keys(t.tactics.familiarity)) t.tactics.familiarity[m] = 80;
+    b.tactics.sliders.agresiDefense = 15; // passive defense
+    const base = styleBias(g, a, b, "haven")[0];
+    a.tactics.playbook = { haven: { atk: "rush" } };
+    const rush = styleBias(g, a, b, "haven")[0];
+    expect(rush).toBeGreaterThan(base);
+    expect(styleBias(g, withPlan(a, ["default"]), b, "haven")[0]).toBeLessThan(rush);
+  });
+
+  it("instructions shift effective attributes", async () => {
+    const { simTeam } = await import("./sim");
+    const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
+    const t = g.teams[g.userTeamId];
+    const before = simTeam(g, t, t.starters, "haven").attrs[0];
+    t.tactics.instructions = { [t.starters[0]]: "aman" };
+    const after = simTeam(g, t, t.starters, "haven").attrs[0];
+    expect(after.trading).toBeGreaterThan(before.trading);
+    expect(after.agresi).toBeLessThan(before.agresi);
+  });
+});

@@ -37,9 +37,19 @@ export function attackEdge(g: GameState, att: Team, def: Team, mapId: string): {
   return { v, lines };
 }
 
+/** The team as it plays one side of a map: playbook plan first, then any plan called live on top. */
+export function sideTeam(t: Team, mapId: string, side: "atk" | "def"): Team {
+  const k = t.tactics.playbook?.[mapId]?.[side];
+  const pb = k ? ROUND_PLANS.find((x) => x.key === k)?.over ?? {} : {};
+  const live = t.tactics.liveOver ?? {};
+  if (!Object.keys(pb).length && !Object.keys(live).length) return t;
+  return { ...t, tactics: { ...t.tactics, sliders: { ...t.tactics.sliders, ...pb, ...live } } };
+}
+
 /** [edge for home attacking, edge for away attacking] */
 export function styleBias(g: GameState, home: Team, away: Team, mapId: string): [number, number] {
-  return [attackEdge(g, home, away, mapId).v, attackEdge(g, away, home, mapId).v];
+  return [attackEdge(g, sideTeam(home, mapId, "atk"), sideTeam(away, mapId, "def"), mapId).v,
+    attackEdge(g, sideTeam(away, mapId, "atk"), sideTeam(home, mapId, "def"), mapId).v];
 }
 
 /** Buy behaviour and trade spacing derived from sliders. */
@@ -81,5 +91,25 @@ export const PLAN_GROUPS: { label: string; keys: string[] }[] = [
 export function withPlan(t: Team, planKeys: string[]): Team {
   const over = Object.assign({}, ...planKeys.map((k) => ROUND_PLANS.find((x) => x.key === k)?.over ?? {}));
   if (!Object.keys(over).length) return t;
-  return { ...t, tactics: { ...t.tactics, sliders: { ...t.tactics.sliders, ...over } } };
+  return { ...t, tactics: { ...t.tactics, sliders: { ...t.tactics.sliders, ...over }, liveOver: { ...(t.tactics.liveOver ?? {}), ...over } } };
+}
+
+/** Individual instructions: they shift a player's effective attributes, and suit some players more than others. */
+export const INSTRUCTIONS: { key: import("./types").Instruction; label: string; help: string }[] = [
+  { key: "bebas", label: "Bebas (sesuai role)", help: "Tanpa instruksi khusus." },
+  { key: "agresif", label: "Ambil duel pembuka", help: "Lebih sering entry. Cocok untuk pemain agresif, berisiko kalau pemainnya pasif." },
+  { key: "aman", label: "Main aman, siap trade", help: "Duel lebih sedikit, trade lebih rapat. Cocok untuk pemain teamwork tinggi." },
+  { key: "lurk", label: "Lurk sendirian", help: "Posisi dan clutch lebih baik, kerja sama tim berkurang. Butuh composure." },
+  { key: "operator", label: "Pegang Operator", help: "Hold angle jauh. Spray dan movement turun." },
+];
+
+export function instructionDelta(p: import("./types").Player, ins?: import("./types").Instruction): Partial<Record<string, number>> {
+  const a = p.attrs;
+  switch (ins) {
+    case "agresif": { const fit = a.agresi >= 12 ? 0.3 : a.agresi < 9 ? -0.5 : 0; return { agresi: 6, aim: 0.4 + fit, reaksi: 0.3 + fit, trading: -1, positioning: -0.6 }; }
+    case "aman": { const fit = a.teamwork >= 13 ? 0.3 : 0; return { agresi: -5, trading: 2 + fit, teamwork: 1, aim: -0.3 }; }
+    case "lurk": { const fit = a.composure >= 13 ? 0.4 : -0.3; return { agresi: -3, positioning: 1.5 + fit, clutch: 1.5 + fit, teamwork: -1 }; }
+    case "operator": { const fit = a.aim >= 14 && a.reaksi >= 13 ? 0.5 : -0.3; return { positioning: 1 + fit, reaksi: 0.5 + fit, spray: -1.5, movement: -0.5 }; }
+    default: return {};
+  }
 }
