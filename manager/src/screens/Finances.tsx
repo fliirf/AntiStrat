@@ -3,6 +3,7 @@ import { seasonNet } from "../game/advance";
 import { fmtShort, monthName, toDate } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
+import { FIN, projectedYear } from "../game/finance";
 import { PageHead, Panel, Stat, Tabs } from "../components/ui";
 
 export function Finances() {
@@ -59,6 +60,14 @@ export function Finances() {
             <div className="row" style={{ gap: 14, fontSize: 12 }}><span className="row"><i style={{ width: 10, height: 10, background: "var(--good)", borderRadius: 2, display: "inline-block" }} /> Pemasukan</span><span className="row"><i style={{ width: 10, height: 10, background: "var(--bad)", borderRadius: 2, display: "inline-block" }} /> Pengeluaran</span></div>
           </Panel>
           <div className="col" style={{ gap: 14 }}>
+            <Panel title="Proyeksi setahun" tight>
+              {(() => { const p = projectedYear(g, team); return (<>
+                <div className="list-item"><span className="grow">Pemasukan tetap (partner, sponsor, merch)</span><span className="mono good">{money(p.income)}</span></div>
+                <div className="list-item"><span className="grow">Gaji, fasilitas, perjalanan</span><span className="mono bad">{money(-p.costs)}</span></div>
+                <div className="list-item"><span className="grow"><b>Sebelum hadiah & bonus</b></span><span className={`mono ${p.net >= 0 ? "good" : "bad"}`}><b>{money(p.net)}</b></span></div>
+                <div className="faint" style={{ fontSize: 12, padding: "6px 12px" }}>Selisihnya ditutup hadiah turnamen dan bonus performa Riot ({money(FIN.bonusPerCP)} per Championship Point di akhir musim).</div>
+              </>); })()}
+            </Panel>
             <Panel title="Pemasukan" tight>
               {income.map(([k, v]) => <div key={k} className="list-item"><span className="grow">{k}</span><span className="faint" style={{ fontSize: 12 }}>{Math.round((v / totalIn) * 100)}%</span><span className="mono good">{money(v)}</span></div>)}
               {!income.length && <div className="empty">–</div>}

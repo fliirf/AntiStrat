@@ -189,7 +189,7 @@ export function newGame(o: NewGameOpts): GameState {
     const teamCA = 143 - rank * 2.3;
     const t: Team = {
       id: ids.next("t"), name: d.name, short: d.short, region: o.region, colors: d.colors, reputation: rep, partner: true,
-      balance: Math.round((1.2e6 + rep * 420 + rng.gauss(0, 2e5)) / 1000) * 1000, fans: Math.round(rep * 55 + rng.gauss(0, 20000)),
+      balance: Math.round((5e5 + rep * 150 + rng.gauss(0, 1e5)) / 1000) * 1000, fans: Math.round(rep * 55 + rng.gauss(0, 20000)),
       facilities: clamp(Math.round(rep / 1800), 1, 5), playerIds: [], starters: [], staffIds: [],
       tactics: undefined as unknown as Team["tactics"], aiStyle: rng.pick(["agresif", "hemat", "pengembang"] as const), champPoints: 0,
     };

@@ -1,0 +1,38 @@
+// Money model (GDD "Keuangan, sponsor, dan owner"). Tuned so an average partner team roughly
+// breaks even only with some prize money and performance bonus; wages are the main brake.
+import type { GameState, Team } from "./types";
+
+export const FIN = {
+  partnerBase: 900000,          // Riot partner payment per year (base)
+  bonusPerCP: 30000,            // season-end performance bonus per Championship Point
+  sponsorPerRep: 60,            // sponsor value per year per reputation point
+  merchPerFan: 0.45,            // merch & content per fan per year
+  facilityMonthly: 12000,       // per facility level per month
+  travelMonthly: 8000,          // base travel & bootcamp per month
+  travelPerFacility: 2000,
+};
+
+export function monthlyFlows(t: Team) {
+  return {
+    partner: Math.round(FIN.partnerBase / 12),
+    sponsor: Math.round((t.reputation * FIN.sponsorPerRep) / 12),
+    merch: Math.round((t.fans * FIN.merchPerFan) / 12),
+    facilities: -t.facilities * FIN.facilityMonthly,
+    travel: -(FIN.travelMonthly + t.facilities * FIN.travelPerFacility),
+  };
+}
+
+export function annualWages(g: GameState, t: Team) {
+  const players = t.playerIds.reduce((s, id) => s + (g.players[id]?.contract?.wage ?? 0), 0);
+  const staff = t.staffIds.reduce((s, id) => s + (g.staff[id]?.wage ?? 0), 0);
+  return { players, staff };
+}
+
+/** Projected result for a full year at current wages, reputation and fans, before prizes and bonus. */
+export function projectedYear(g: GameState, t: Team) {
+  const m = monthlyFlows(t);
+  const w = annualWages(g, t);
+  const income = (m.partner + m.sponsor + m.merch) * 12;
+  const costs = -(m.facilities + m.travel) * 12 + w.players + w.staff;
+  return { income, costs, net: income - costs };
+}

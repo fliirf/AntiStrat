@@ -6,6 +6,7 @@ import { addDays, ageOn, toDate, weekday } from "./dates";
 import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
+import { FIN, monthlyFlows } from "./finance";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
 import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
@@ -290,18 +291,18 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  const partner = Math.round(1200000 / 12);
-  const sponsor = Math.round((user.reputation * 70) / 12);
-  const merch = Math.round((user.fans * 0.9) / 12);
-  const facilities = user.facilities * 9000;
-  const travel = 6000 + user.facilities * 1000;
-  user.balance += partner + sponsor + merch - facilities - travel;
-  ledger(g, "Partner Riot", partner, "Pembayaran bulanan");
-  ledger(g, "Sponsor", sponsor, "Kontrak sponsor");
-  ledger(g, "Merch & konten", merch, "Penjualan dan konten");
-  ledger(g, "Fasilitas", -facilities, "Gaming house dan peralatan");
-  ledger(g, "Perjalanan", -travel, "Perjalanan dan bootcamp");
-  for (const t of Object.values(g.teams)) if (t.id !== user.id) t.balance += partner + Math.round((t.reputation * 70 + t.fans * 0.9) / 12) - t.facilities * 9000;
+  for (const t of Object.values(g.teams)) {
+    const m = monthlyFlows(t);
+    const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
+    t.balance += net;
+    if (t.id === user.id) {
+      ledger(g, "Partner Riot", m.partner, "Pembayaran bulanan");
+      ledger(g, "Sponsor", m.sponsor, "Kontrak sponsor");
+      ledger(g, "Merch & konten", m.merch, "Penjualan dan konten");
+      ledger(g, "Fasilitas", m.facilities, "Gaming house dan peralatan");
+      ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
+    }
+  }
   for (const p of Object.values(g.players)) {
     const ca = computeCA(p);
     p.caHistory.push({ date: g.date, ca });
@@ -505,6 +506,12 @@ function newSeason(g: GameState, rng: Rng) {
     g.gameOver = `Owner kehilangan kepercayaan (${g.owner.trust}/100) dan memberhentikan kamu setelah musim ${g.season}.`;
     addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kamu diberhentikan", body: g.gameOver });
     return;
+  }
+  for (const t of Object.values(g.teams)) {
+    const bonus = t.champPoints * FIN.bonusPerCP;
+    if (!bonus) continue;
+    t.balance += bonus;
+    if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
   g.season++;
   const ids = Object.keys(g.teams);
