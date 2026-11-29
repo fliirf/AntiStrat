@@ -1,10 +1,11 @@
 // Season calendar, modelled on Ruleset A (VCT 2026 style): Kickoff, Masters, Stage 1, Masters,
-// Stage 2, Champions. League stages use two groups of six with single round robin (Bo3) and a
-// four-team playoff (Bo3 semifinals, Bo5 final). Kickoff's real triple-elimination format is
-// simplified to the same structure for now.
+// Stage 2, Champions. Kickoff is a 12-team triple-elimination bracket (upper, middle and lower
+// bracket winners go to Masters). Stages 1 and 2 use two groups of six with single round robin (Bo3)
+// and a four-team playoff (Bo3 semifinals, Bo5 final).
 import { REGION_NAMES } from "./data/countries";
 import type { Competition, Fixture, RegionId } from "./types";
 import type { Rng } from "./rng";
+import { KICKOFF_DAYS } from "./brackets";
 
 interface StageDef {
   id: string; name: string; short: string; weeks: string[]; sf: string; final: string;
@@ -55,6 +56,13 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
   const pre = o.region ? `${o.region}-` : "";
   for (const st0 of stageDefs(year)) {
     const st = { ...st0, id: pre + st0.id, name: o.region ? st0.name.replace("VCT", `VCT ${REGION_NAMES[o.region]}`) : st0.name };
+    if (st0.short === "Kickoff") {
+      const end = new Date(`${st.weeks[0]}T00:00:00Z`); end.setUTCDate(end.getUTCDate() + KICKOFF_DAYS);
+      comps.push({ id: st.id, name: st.name, short: st.short, kind: "league", start: st.weeks[0], end: end.toISOString().slice(0, 10),
+        format: "triple", seeds: [...order], rosterLock: st.lock, prize: [100000, 60000, 40000, 25000, 20000, 15000, 10000, 10000, 5000, 5000, 5000, 5000],
+        champPoints: [3, 2, 1], status: "upcoming", ...(o.region ? { region: o.region } : {}) });
+      continue;
+    }
     // snake draw by seed order so both groups are balanced, with a little shuffle inside pots
     const pots: string[][] = [];
     for (let i = 0; i < order.length; i += 2) pots.push(rng.shuffle(order.slice(i, i + 2)));
@@ -74,10 +82,10 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
   }
   if (o.events === false) return { comps, fixtures };
   comps.push(
-    { id: `masters1-${year}`, name: `Masters Santiago ${year}`, short: "Masters 1", kind: "event",
+    { id: `masters1-${year}`, name: `Masters Santiago ${year}`, short: "Masters 1", kind: "event", format: "double",
       start: `${year}-02-20`, end: `${year}-03-08`, status: "upcoming", prize: [350000, 175000, 100000, 60000, 40000, 40000, 25000, 25000],
       champPoints: [7, 5, 4, 3, 2, 2, 1, 1] },
-    { id: `masters2-${year}`, name: `Masters London ${year}`, short: "Masters 2", kind: "event",
+    { id: `masters2-${year}`, name: `Masters London ${year}`, short: "Masters 2", kind: "event", format: "double",
       start: `${year}-06-07`, end: `${year}-06-22`, status: "upcoming", prize: [350000, 175000, 100000, 60000, 40000, 40000, 25000, 25000],
       champPoints: [7, 5, 4, 3, 2, 2, 1, 1] },
     { id: `champions-${year}`, name: `VCT Champions ${year}`, short: "Champions", kind: "event",

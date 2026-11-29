@@ -66,7 +66,7 @@ describe("a full season", () => {
 
   it("standings rank by wins", () => {
     const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 7 });
-    const c = g.comps.find((x) => x.kind === "league")!;
+    const c = g.comps.find((x) => x.kind === "league" && x.groups)!;
     expect(standings(g, c, "A")).toHaveLength(6);
   });
 });

@@ -12,6 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
+import { bracketOrder, DOUBLE8, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
@@ -69,7 +70,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
       const played = lu.includes(id);
       if (played) {
         recordSeries(p, won);
-        if (!f.group) bigStageAftermath(p, won, f.round === "Final", Math.max(...res.score) - Math.min(...res.score) >= 2);
+        if (!f.group) bigStageAftermath(p, won, /Final$/.test(f.round), Math.max(...res.score) - Math.min(...res.score) >= 2);
       }
       p.morale = clamp(p.morale + (won ? (played ? 5 : 2) : (played ? -5 : -2)), 0, 100);
       if (played) p.fatigue = clamp(p.fatigue + 6, 0, 100);
@@ -518,7 +519,6 @@ function makePlayoffs(g: GameState, c: Competition) {
 }
 
 const EVENT_LABELS = ["Juara", "Runner-up", "3-4", "3-4", "5-8", "5-8", "5-8", "5-8"];
-const placeLabel = (i: number, n: number) => EVENT_LABELS[i] ?? (n > 12 ? "9-16" : "9-12");
 
 const starterStrength = (g: GameState, id: string) => {
   const t = g.teams[id];
@@ -608,7 +608,27 @@ function progressSwiss(g: GameState, c: Competition): string[] | null {
   return [...at(2, 0), ...r3.map((f) => f.result!.winner)];
 }
 
+/** Masters playoffs: 8-team double elimination after the Swiss stage. */
+function progressDouble(g: GameState, c: Competition) {
+  if (!c.seeds) {
+    const q = progressSwiss(g, c);
+    if (!q) return;
+    const d = c.field ?? [];
+    c.seeds = [d[0], d[1], d[2], d[3], q[0], q[1], q[2], q[3]];
+    if ((c.swiss ?? []).includes(g.userTeamId) || d.includes(g.userTeamId)) addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: Swiss stage selesai`,
+      body: `Lolos ke playoff: ${q.map((id) => g.teams[id].short).join(", ")}. Playoff double elimination: kalah sekali turun ke lower bracket, kalah dua kali gugur. ${[...q, ...d].includes(g.userTeamId) ? "Tim kamu masih bertahan." : "Tim kamu tersingkir di Swiss stage."}`, important: true, link: `/competitions/${c.id}` });
+  }
+  const done = progressBracket(g, c, DOUBLE8, c.seeds, c.playoff!.qf!, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  if (!done || c.status === "done") return;
+  const gf = fxOf(g, c, "Grand Final")[0];
+  const rec = swissRecord(g, c);
+  const swissOut = (c.swiss ?? []).filter((id) => rec[id].l >= 2).sort((a, b) => rec[b].w - rec[a].w);
+  const order = [...bracketOrder(g, c, DOUBLE8, [gf.result!.winner]), ...swissOut];
+  finishEvent(g, c, order, gf, ["Juara", "Runner-up", "3", "4", "5-6", "5-6", "7-8", "7-8"]);
+}
+
 function progressEvent(g: GameState, c: Competition) {
+  if (c.format === "double") { progressDouble(g, c); return; }
   let qf = fxOf(g, c, "Perempat");
   if (c.swiss && !qf.length) {
     const q = progressSwiss(g, c);
@@ -639,13 +659,18 @@ function progressEvent(g: GameState, c: Competition) {
   const rec = swissRecord(g, c);
   const swissOut = (c.swiss ?? []).filter((id) => rec[id].l >= 2).sort((a, b) => rec[b].w - rec[a].w);
   const order = [fin[0].result.winner, loserOf(fin[0]), ...sf.map(loserOf), ...qf.map(loserOf), ...r16.map(loserOf), ...swissOut];
+  finishEvent(g, c, order, fin[0], EVENT_LABELS);
+}
+
+function finishEvent(g: GameState, c: Competition, order: string[], final: Fixture, labels: string[]) {
+  const lab = (i: number) => labels[i] ?? (order.length > 12 ? "9-16" : "9-12");
   c.placings = {};
   c.champion = order[0];
   if (!g.unemployed && order[0] === g.userTeamId) { managerRep(g, 12); fansEvent(g, 18, `Juara ${c.name}!`); }
   else if (!g.unemployed && order.slice(0, 4).includes(g.userTeamId)) managerRep(g, 4);
   order.forEach((id, i) => {
     const t = g.teams[id];
-    c.placings![id] = placeLabel(i, order.length);
+    c.placings![id] = lab(i);
     const prize = c.prize?.[i] ?? 15000;
     t.balance += prize;
     t.champPoints += c.champPoints?.[i] ?? 0;
@@ -656,8 +681,43 @@ function progressEvent(g: GameState, c: Competition) {
   c.status = "done";
   const ours = order.filter((id) => g.teams[id].region === g.region);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[order[0]].name} juara ${c.name}`,
-    body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${fin[0].result.score.join("-")} di final.\n` +
+    body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${final.result!.score.join("-")} di final.\n` +
       `Wakil liga kamu: ${ours.map((id) => `${g.teams[id].name} (${c.placings![id]})`).join(", ") || "-"}.`, link: `/competitions/${c.id}` });
+}
+
+/** Kickoff: 12-team triple elimination; the three bracket winners go to Masters. */
+function progressKickoff(g: GameState, c: Competition) {
+  const seeds = c.seeds ?? [];
+  const done = progressBracket(g, c, KICKOFF, seeds, c.start, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  if (!done || c.status === "done") return;
+  const winners = KICKOFF_WINNERS.map((id) => nodeWinner(g, c, KICKOFF, id)!);
+  const order = bracketOrder(g, c, KICKOFF, winners);
+  const labels = ["Juara Upper", "Juara Middle", "Juara Lower", "4", "5", "6", "7-8", "7-8", "9-10", "9-10", "11-12", "11-12"];
+  c.champion = winners[0];
+  c.placings = Object.fromEntries(order.map((id, i) => [id, labels[i] ?? "-"]));
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    const prize = c.prize?.[i] ?? 0;
+    t.balance += prize;
+    t.champPoints += c.champPoints?.[i] ?? 0;
+    t.reputation = clamp(t.reputation + ([250, 160, 120, 60, 40, 30][i] ?? 0) - (i >= 10 ? 60 : 0), 500, 10000);
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
+  });
+  c.status = "done";
+  const mine = !c.region || c.region === g.region;
+  const ev = g.comps.find((x) => x.id === `masters1-${g.season}`);
+  const region = c.region ?? g.region;
+  if (ev) { ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: winners }; if (mine) ev.qualified = winners; }
+  if (!mine) return;
+  const pos = order.indexOf(g.userTeamId);
+  if (!g.unemployed && pos === 0) { managerRep(g, 6); fansEvent(g, 10, `${g.teams[winners[0]].name} juara upper bracket ${c.name}!`); }
+  for (const tg of g.owner.targets) {
+    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 10) tg.status = "gagal";
+    if (tg.key === "playoff" && tg.status === "berjalan" && !tg.label.includes("setiap") && pos >= 0 && pos < 6) tg.status = "tercapai";
+  }
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${c.name} selesai`,
+    body: `Lolos ke ${ev?.name ?? "Masters"}: ${winners.map((id, i) => `${g.teams[id].name} (${["upper", "middle", "lower"][i]} bracket)`).join(", ")}.` +
+      (pos >= 0 ? `\nTim kamu: ${c.placings[g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
 }
 
 function progressComps(g: GameState, rng: Rng) {
@@ -666,10 +726,12 @@ function progressComps(g: GameState, rng: Rng) {
       c.status = "running";
       if (c.kind === "league" && c.region && c.region !== g.region) { /* background league */ }
       else if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
-        body: `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
+        body: c.format === "triple"
+          ? "Triple elimination 12 tim: kalah di upper turun ke middle, kalah di middle turun ke lower, kalah di lower gugur. Juara upper, middle, dan lower lolos ke Masters. Empat unggulan teratas langsung ke perempat final upper."
+          : `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
       else startEvent(g, rng, c);
     }
-    if (c.kind === "league" && c.status === "running") makePlayoffs(g, c);
+    if (c.kind === "league" && c.status === "running") { if (c.format === "triple") progressKickoff(g, c); else makePlayoffs(g, c); }
     if (c.kind === "event" && c.status === "running") progressEvent(g, c);
   }
 }

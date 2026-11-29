@@ -91,6 +91,12 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 
 ## Sistem yang sudah jalan
 
+- Format turnamen: Kickoff 12 tim triple elimination (empat unggulan langsung ke perempat final
+  upper; juara upper, middle, dan lower lolos ke Masters). Masters: Swiss stage lalu playoff 8 tim
+  double elimination dengan grand final Bo5.
+- Challengers (dunia asli): liga tier 2 per subregion, dua split + playoff, Ascension per region,
+  juara Ascension promosi ke liga VCT dan tim non-partner terlemah terdegradasi.
+
 - Perkembangan mingguan = umur × celah ke PA × (50% latihan + 30% pengalaman match + 20% performa)
   × morale/hasil. Pengalaman dihitung per map dan diberi bobot level (Champions 2.0, Masters 1.6,
   liga 1.0, Challengers 0.35, scrim 0.2). Performa = rating map dari box score dibanding ekspektasi
@@ -167,6 +173,5 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 
 ## Belum ada (berikutnya)
 
-- Kickoff masih format grup (aslinya triple elimination); playoff Masters single elimination
-  (aslinya double elimination).
+- Playoff Champions masih sistem gugur setelah babak 16 besar.
 - Rencana round live di engine Python (mode manajer memakai simulator TS).

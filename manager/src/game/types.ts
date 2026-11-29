@@ -186,6 +186,8 @@ export interface Competition {
   rosterLock?: [string, string];
   playoff?: { r16?: string; qf?: string; sf: string; final: string };
   field?: string[];             // events: the 8 teams in seed order
+  format?: "triple" | "double"; // Kickoff triple elimination / Masters double-elimination playoffs
+  seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
   status: "upcoming" | "running" | "done";
 }
