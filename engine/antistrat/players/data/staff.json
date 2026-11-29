@@ -15,9 +15,9 @@
   },
   "kekuatan_region": {
    "Americas": 0.03,
-   "China": -0.042,
-   "EMEA": -0.004,
-   "Pacific": 0.014
+   "China": -0.041,
+   "EMEA": -0.005,
+   "Pacific": 0.016
   },
   "results_snapshot": "2026-11-29",
   "atribusi": [
@@ -26,12 +26,13 @@
    "Riot Games VCT Global Contract Database (public sheet)"
   ],
   "lisensi": "Data from Liquipedia is CC-BY-SA 3.0; this derived file is shared under the same license.",
+  "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
   "jumlah": {
-   "tim": 333,
-   "pemain": 1573,
+   "tim": 337,
+   "pemain": 1671,
    "staf": 421,
    "tim_tier1": 34,
-   "tim_tier2": 299
+   "tim_tier2": 303
   }
  },
  "staff": [
@@ -47,7 +48,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Nbs"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 14,
+    "latih_taktik": 14,
+    "latih_muda": 14,
+    "manajemen_pemain": 15,
+    "analisis": 17,
+    "motivasi": 14
+   },
+   "reputasi": 8205,
+   "atribut_estimasi": true
   },
   {
    "id": "s_d00mbr0s",
@@ -61,7 +73,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "D00mbr0s"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 13,
+    "latih_taktik": 13,
+    "latih_muda": 14,
+    "manajemen_pemain": 12,
+    "analisis": 14,
+    "motivasi": 12
+   },
+   "reputasi": 7705,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kaimera",
@@ -75,7 +98,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kaimera"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 11,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 15,
+    "analisis": 15,
+    "motivasi": 16
+   },
+   "reputasi": 6431,
+   "atribut_estimasi": true
   },
   {
    "id": "s_immi",
@@ -89,7 +123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Immi"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 4624,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gaylen",
@@ -103,7 +148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gaylen (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 7,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 7
+   },
+   "reputasi": 3934,
+   "atribut_estimasi": true
   },
   {
    "id": "s_johnny",
@@ -117,7 +173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Johnny (Johnny Pulatie) (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 6,
+    "latih_taktik": 6,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3934,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zaz",
@@ -131,7 +198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Zaz (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 5,
+    "latih_mekanik": 3,
+    "latih_taktik": 7,
+    "latih_muda": 5,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3034,
+   "atribut_estimasi": true
   },
   {
    "id": "s_torito",
@@ -145,7 +223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Torito (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 4,
+    "latih_taktik": 6,
+    "latih_muda": 6,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3827,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zonyk",
@@ -159,7 +248,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "ZONYK"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 9,
+    "manajemen_pemain": 11,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 5853,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fadeout",
@@ -173,7 +273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fadeout"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 9
+   },
+   "reputasi": 4015,
+   "atribut_estimasi": true
   },
   {
    "id": "s_flyoum",
@@ -187,7 +298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Flyoum (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 6,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 4592,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nyogen",
@@ -201,7 +323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "counterstrike:Nyogen"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 13,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 4686,
+   "atribut_estimasi": true
   },
   {
    "id": "s_salva",
@@ -215,7 +348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Salva (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 13,
+    "analisis": 10,
+    "motivasi": 13
+   },
+   "reputasi": 4592,
+   "atribut_estimasi": true
   },
   {
    "id": "s_atom",
@@ -229,7 +373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Atom"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 7,
+    "manajemen_pemain": 12,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3775,
+   "atribut_estimasi": true
   },
   {
    "id": "s_boia",
@@ -243,7 +398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Boia (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 7,
+    "manajemen_pemain": 14,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 5800,
+   "atribut_estimasi": true
   },
   {
    "id": "s_onur",
@@ -257,7 +423,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Onur"
-   }
+   },
+   "atribut": {
+    "taktik": 17,
+    "latih_mekanik": 15,
+    "latih_taktik": 15,
+    "latih_muda": 14,
+    "manajemen_pemain": 15,
+    "analisis": 16,
+    "motivasi": 13
+   },
+   "reputasi": 8333,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jhein",
@@ -271,7 +448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jhein"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 15,
+    "manajemen_pemain": 12,
+    "analisis": 13,
+    "motivasi": 14
+   },
+   "reputasi": 7833,
+   "atribut_estimasi": true
   },
   {
    "id": "s_c22azy",
@@ -285,7 +473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "C22azy (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 12,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 13,
+    "analisis": 15,
+    "motivasi": 13
+   },
+   "reputasi": 6448,
+   "atribut_estimasi": true
   },
   {
    "id": "s_candy",
@@ -299,7 +498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Candy (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 15,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 6355,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nachuss",
@@ -313,7 +523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Nachuss (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 9,
+    "manajemen_pemain": 17,
+    "analisis": 14,
+    "motivasi": 12
+   },
+   "reputasi": 6448,
+   "atribut_estimasi": true
   },
   {
    "id": "s_romanilly",
@@ -327,7 +548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Romanilly"
-   }
+   },
+   "atribut": {
+    "taktik": 18,
+    "latih_mekanik": 17,
+    "latih_taktik": 17,
+    "latih_muda": 14,
+    "manajemen_pemain": 17,
+    "analisis": 14,
+    "motivasi": 16
+   },
+   "reputasi": 8984,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bati",
@@ -341,7 +573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bati"
-   }
+   },
+   "atribut": {
+    "taktik": 16,
+    "latih_mekanik": 12,
+    "latih_taktik": 14,
+    "latih_muda": 12,
+    "manajemen_pemain": 15,
+    "analisis": 15,
+    "motivasi": 15
+   },
+   "reputasi": 8468,
+   "atribut_estimasi": true
   },
   {
    "id": "s_chivitz",
@@ -355,7 +598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Chivitz (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 13,
+    "analisis": 9,
+    "motivasi": 13
+   },
+   "reputasi": 5027,
+   "atribut_estimasi": true
   },
   {
    "id": "s_frod",
@@ -369,7 +623,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "FRoD"
-   }
+   },
+   "atribut": {
+    "taktik": 16,
+    "latih_mekanik": 11,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 7078,
+   "atribut_estimasi": true
   },
   {
    "id": "s_happy",
@@ -383,7 +648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Happy"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 9
+   },
+   "reputasi": 5936,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bonkar",
@@ -397,7 +673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bonkar"
-   }
+   },
+   "atribut": {
+    "taktik": 17,
+    "latih_mekanik": 17,
+    "latih_taktik": 18,
+    "latih_muda": 16,
+    "manajemen_pemain": 19,
+    "analisis": 15,
+    "motivasi": 15
+   },
+   "reputasi": 9534,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mitch",
@@ -411,7 +698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mitch"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 11,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 15
+   },
+   "reputasi": 7213,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bikeage",
@@ -425,7 +723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bikeage (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 9,
+    "manajemen_pemain": 14,
+    "analisis": 15,
+    "motivasi": 15
+   },
+   "reputasi": 6679,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ewok",
@@ -439,7 +748,18 @@
    "kontrak_habis": "2028-12",
    "sumber": {
     "liquipedia": "Ewok"
-   }
+   },
+   "atribut": {
+    "taktik": 16,
+    "latih_mekanik": 11,
+    "latih_taktik": 16,
+    "latih_muda": 11,
+    "manajemen_pemain": 14,
+    "analisis": 14,
+    "motivasi": 14
+   },
+   "reputasi": 6455,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gunter",
@@ -453,7 +773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GUNTER"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 12,
+    "latih_taktik": 15,
+    "latih_muda": 11,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 7344,
+   "atribut_estimasi": true
   },
   {
    "id": "s_charlie_lipsie",
@@ -467,7 +798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Charlie Lipsie (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 11,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 16,
+    "analisis": 15,
+    "motivasi": 13
+   },
+   "reputasi": 6477,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ambrose",
@@ -481,7 +823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ambrose (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 5899,
+   "atribut_estimasi": true
   },
   {
    "id": "s_joshrt",
@@ -495,7 +848,18 @@
    "kontrak_habis": "2028-12",
    "sumber": {
     "liquipedia": "JoshRT"
-   }
+   },
+   "atribut": {
+    "taktik": 19,
+    "latih_mekanik": 19,
+    "latih_taktik": 18,
+    "latih_muda": 17,
+    "manajemen_pemain": 18,
+    "analisis": 17,
+    "motivasi": 17
+   },
+   "reputasi": 9900,
+   "atribut_estimasi": true
   },
   {
    "id": "s_shhhack",
@@ -509,7 +873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Shhhack"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 11,
+    "latih_muda": 14,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 13
+   },
+   "reputasi": 6431,
+   "atribut_estimasi": true
   },
   {
    "id": "s_robert_yip",
@@ -523,7 +898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Robert Yip (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 15,
+    "latih_taktik": 17,
+    "latih_muda": 11,
+    "manajemen_pemain": 13,
+    "analisis": 16,
+    "motivasi": 13
+   },
+   "reputasi": 8552,
+   "atribut_estimasi": true
   },
   {
    "id": "s_stunner",
@@ -537,7 +923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Stunner"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 11,
+    "latih_taktik": 11,
+    "latih_muda": 14,
+    "manajemen_pemain": 13,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 5558,
+   "atribut_estimasi": true
   },
   {
    "id": "s_septem7",
@@ -551,7 +948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Septem7"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 11,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 5695,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jason",
@@ -565,7 +973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jason (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 5966,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xu",
@@ -579,7 +998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xu (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 5724,
+   "atribut_estimasi": true
   },
   {
    "id": "s_anxios",
@@ -593,7 +1023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ANXiOS"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 13,
+    "motivasi": 9
+   },
+   "reputasi": 4293,
+   "atribut_estimasi": true
   },
   {
    "id": "s_master",
@@ -607,7 +1048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Master (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 5,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 14
+   },
+   "reputasi": 5338,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gandolf",
@@ -621,7 +1073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gandolf (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 15,
+    "analisis": 13,
+    "motivasi": 12
+   },
+   "reputasi": 5349,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hibari",
@@ -635,7 +1098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hibari (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 16,
+    "analisis": 14,
+    "motivasi": 13
+   },
+   "reputasi": 5805,
+   "atribut_estimasi": true
   },
   {
    "id": "s_autumn",
@@ -649,7 +1123,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Autumn"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 14,
+    "latih_taktik": 16,
+    "latih_muda": 16,
+    "manajemen_pemain": 16,
+    "analisis": 16,
+    "motivasi": 16
+   },
+   "reputasi": 8115,
+   "atribut_estimasi": true
   },
   {
    "id": "s_indigo",
@@ -663,7 +1148,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Indigo"
-   }
+   },
+   "atribut": {
+    "taktik": 17,
+    "latih_mekanik": 12,
+    "latih_taktik": 15,
+    "latih_muda": 16,
+    "manajemen_pemain": 14,
+    "analisis": 14,
+    "motivasi": 16
+   },
+   "reputasi": 7899,
+   "atribut_estimasi": true
   },
   {
    "id": "s_signed",
@@ -677,7 +1173,18 @@
    "kontrak_habis": "2029-12",
    "sumber": {
     "liquipedia": "Signed"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 14,
+    "latih_taktik": 14,
+    "latih_muda": 11,
+    "manajemen_pemain": 14,
+    "analisis": 13,
+    "motivasi": 16
+   },
+   "reputasi": 7158,
+   "atribut_estimasi": true
   },
   {
    "id": "s_robot",
@@ -691,7 +1198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ali"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 14,
+    "manajemen_pemain": 17,
+    "analisis": 16,
+    "motivasi": 15
+   },
+   "reputasi": 7152,
+   "atribut_estimasi": true
   },
   {
    "id": "s_9hr",
@@ -705,7 +1223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "9hr (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 7,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 4621,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ann",
@@ -719,7 +1248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ann (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 5283,
+   "atribut_estimasi": true
   },
   {
    "id": "s_steven",
@@ -733,7 +1273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Steven (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 4,
+    "manajemen_pemain": 13,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 4413,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bail",
@@ -747,7 +1298,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Bail"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 15,
+    "latih_muda": 11,
+    "manajemen_pemain": 13,
+    "analisis": 15,
+    "motivasi": 16
+   },
+   "reputasi": 6482,
+   "atribut_estimasi": true
   },
   {
    "id": "s_desire",
@@ -761,7 +1323,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Desire (Chinese coach) (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 5982,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jexen",
@@ -775,7 +1348,18 @@
    "kontrak_habis": "2025-12",
    "sumber": {
     "liquipedia": "JeXeN"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 12,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 12
+   },
+   "reputasi": 5281,
+   "atribut_estimasi": true
   },
   {
    "id": "s_24k",
@@ -789,7 +1373,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "24K"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 5778,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gazero",
@@ -803,7 +1398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gazero (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 5,
+    "latih_muda": 3,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3627,
+   "atribut_estimasi": true
   },
   {
    "id": "s_anaks",
@@ -817,7 +1423,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Anaks"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 8
+   },
+   "reputasi": 4578,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sora",
@@ -831,7 +1448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sora (Chinese analyst) (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 6,
+    "manajemen_pemain": 11,
+    "analisis": 13,
+    "motivasi": 9
+   },
+   "reputasi": 3560,
+   "atribut_estimasi": true
   },
   {
    "id": "s_after",
@@ -845,7 +1473,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "AfteR"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 10,
+    "latih_taktik": 15,
+    "latih_muda": 12,
+    "manajemen_pemain": 14,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 5865,
+   "atribut_estimasi": true
   },
   {
    "id": "s_destroyer",
@@ -859,7 +1498,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "DestroyeR"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 14,
+    "latih_taktik": 14,
+    "latih_muda": 12,
+    "manajemen_pemain": 15,
+    "analisis": 14,
+    "motivasi": 11
+   },
+   "reputasi": 7203,
+   "atribut_estimasi": true
   },
   {
    "id": "s_viva",
@@ -873,7 +1523,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Viva"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 5469,
+   "atribut_estimasi": true
   },
   {
    "id": "s_3water",
@@ -887,7 +1548,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "3water"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 14
+   },
+   "reputasi": 5365,
+   "atribut_estimasi": true
   },
   {
    "id": "s_muggle",
@@ -901,7 +1573,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Muggle"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 13
+   },
+   "reputasi": 5365,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fc4t",
@@ -915,7 +1598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fc4t (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 9,
+    "manajemen_pemain": 13,
+    "analisis": 10,
+    "motivasi": 14
+   },
+   "reputasi": 5021,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hypnotizing",
@@ -929,7 +1623,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Hypnotizing"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 13,
+    "latih_taktik": 14,
+    "latih_muda": 13,
+    "manajemen_pemain": 16,
+    "analisis": 15,
+    "motivasi": 13
+   },
+   "reputasi": 7254,
+   "atribut_estimasi": true
   },
   {
    "id": "s_billyo",
@@ -943,7 +1648,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Billyo"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 13,
+    "latih_taktik": 13,
+    "latih_muda": 11,
+    "manajemen_pemain": 14,
+    "analisis": 12,
+    "motivasi": 11
+   },
+   "reputasi": 6817,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sword9",
@@ -957,7 +1673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sword9"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 14,
+    "manajemen_pemain": 14,
+    "analisis": 10,
+    "motivasi": 13
+   },
+   "reputasi": 6443,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ominous",
@@ -971,7 +1698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ominous"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 6,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 4832,
+   "atribut_estimasi": true
   },
   {
    "id": "s_simpler",
@@ -985,7 +1723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Simpler (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 5,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 9
+   },
+   "reputasi": 4164,
+   "atribut_estimasi": true
   },
   {
    "id": "s_claire_teng",
@@ -999,7 +1748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Claire Teng (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 5,
+    "manajemen_pemain": 13,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 4210,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nathand",
@@ -1013,7 +1773,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "NaThanD"
-   }
+   },
+   "atribut": {
+    "taktik": 16,
+    "latih_mekanik": 14,
+    "latih_taktik": 14,
+    "latih_muda": 17,
+    "manajemen_pemain": 15,
+    "analisis": 15,
+    "motivasi": 15
+   },
+   "reputasi": 7585,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jkh",
@@ -1027,7 +1798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JKH"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 13,
+    "latih_taktik": 13,
+    "latih_muda": 10,
+    "manajemen_pemain": 14,
+    "analisis": 13,
+    "motivasi": 15
+   },
+   "reputasi": 7361,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lt",
@@ -1041,7 +1823,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "LT"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 15,
+    "analisis": 11,
+    "motivasi": 14
+   },
+   "reputasi": 7085,
+   "atribut_estimasi": true
   },
   {
    "id": "s_melon",
@@ -1055,7 +1848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Melon (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 6,
+    "latih_muda": 5,
+    "manajemen_pemain": 11,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 4182,
+   "atribut_estimasi": true
   },
   {
    "id": "s_aqua",
@@ -1069,7 +1873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Aqua (Chinese player) (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 13
+   },
+   "reputasi": 4710,
+   "atribut_estimasi": true
   },
   {
    "id": "s_steady",
@@ -1083,7 +1898,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Steady"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 13,
+    "latih_taktik": 15,
+    "latih_muda": 15,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 6890,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lateu",
@@ -1097,7 +1923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Lateu"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 4,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 9
+   },
+   "reputasi": 4133,
+   "atribut_estimasi": true
   },
   {
    "id": "s_key",
@@ -1111,7 +1948,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "KEY"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 15,
+    "latih_muda": 12,
+    "manajemen_pemain": 14,
+    "analisis": 13,
+    "motivasi": 15
+   },
+   "reputasi": 7319,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tropik",
@@ -1125,7 +1973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tropik (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 14,
+    "analisis": 10,
+    "motivasi": 13
+   },
+   "reputasi": 5020,
+   "atribut_estimasi": true
   },
   {
    "id": "s_anne_mathews",
@@ -1139,7 +1998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Anne Mathews (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 16,
+    "analisis": 15,
+    "motivasi": 14
+   },
+   "reputasi": 6715,
+   "atribut_estimasi": true
   },
   {
    "id": "s_cojo",
@@ -1153,7 +2023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "CoJo (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 14,
+    "analisis": 16,
+    "motivasi": 15
+   },
+   "reputasi": 6715,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mighty",
@@ -1167,7 +2048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mighty (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 11,
+    "analisis": 12,
+    "motivasi": 10
+   },
+   "reputasi": 4736,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mavera",
@@ -1181,7 +2073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mavera"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 11,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 14,
+    "motivasi": 13
+   },
+   "reputasi": 6087,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bambino",
@@ -1195,7 +2098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bambino"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 13,
+    "latih_taktik": 13,
+    "latih_muda": 9,
+    "manajemen_pemain": 14,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 6564,
+   "atribut_estimasi": true
   },
   {
    "id": "s_baki_can_kadoglu",
@@ -1209,7 +2123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Baki Can Kadıoğlu (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 7,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 5398,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ze1sh",
@@ -1223,7 +2148,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "ZE1SH"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 13,
+    "latih_taktik": 15,
+    "latih_muda": 12,
+    "manajemen_pemain": 16,
+    "analisis": 16,
+    "motivasi": 16
+   },
+   "reputasi": 7148,
+   "atribut_estimasi": true
   },
   {
    "id": "s_simoz",
@@ -1237,7 +2173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Simoz"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 12,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 6611,
+   "atribut_estimasi": true
   },
   {
    "id": "s_youenn",
@@ -1251,7 +2198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Youenn (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 13,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 14,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 7705,
+   "atribut_estimasi": true
   },
   {
    "id": "s_p4tz",
@@ -1265,7 +2223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "P4tz (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 10,
+    "latih_taktik": 8,
+    "latih_muda": 6,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 5591,
+   "atribut_estimasi": true
   },
   {
    "id": "s_m1ke",
@@ -1279,7 +2248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "M1ke (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 6,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3879,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rin_hallward",
@@ -1293,7 +2273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rin Hallward (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 2,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3729,
+   "atribut_estimasi": true
   },
   {
    "id": "s_qmis1k",
@@ -1307,7 +2298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Qmis1k (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 4,
+    "latih_taktik": 6,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3408,
+   "atribut_estimasi": true
   },
   {
    "id": "s_neilzinho",
@@ -1321,7 +2323,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Neilzinho"
-   }
+   },
+   "atribut": {
+    "taktik": 19,
+    "latih_mekanik": 15,
+    "latih_taktik": 19,
+    "latih_muda": 14,
+    "manajemen_pemain": 16,
+    "analisis": 17,
+    "motivasi": 14
+   },
+   "reputasi": 9345,
+   "atribut_estimasi": true
   },
   {
    "id": "s_weber",
@@ -1335,7 +2348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Weber"
-   }
+   },
+   "atribut": {
+    "taktik": 18,
+    "latih_mekanik": 15,
+    "latih_taktik": 15,
+    "latih_muda": 15,
+    "manajemen_pemain": 14,
+    "analisis": 14,
+    "motivasi": 18
+   },
+   "reputasi": 8970,
+   "atribut_estimasi": true
   },
   {
    "id": "s_beni",
@@ -1349,7 +2373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Beni (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 11
+   },
+   "reputasi": 5259,
+   "atribut_estimasi": true
   },
   {
    "id": "s_niklas",
@@ -1363,7 +2398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Niklas (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 11,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 16
+   },
+   "reputasi": 6446,
+   "atribut_estimasi": true
   },
   {
    "id": "s_esportsryan",
@@ -1377,7 +2423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "EsportsRyan (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 14,
+    "latih_taktik": 15,
+    "latih_muda": 13,
+    "manajemen_pemain": 13,
+    "analisis": 15,
+    "motivasi": 14
+   },
+   "reputasi": 7938,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mol",
@@ -1391,7 +2448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mol (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 4,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 4743,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lohan",
@@ -1405,7 +2473,18 @@
    "kontrak_habis": "2028-12",
    "sumber": {
     "liquipedia": "LohaN"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 13,
+    "latih_taktik": 15,
+    "latih_muda": 14,
+    "manajemen_pemain": 15,
+    "analisis": 15,
+    "motivasi": 15
+   },
+   "reputasi": 8341,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yaotzin",
@@ -1419,7 +2498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "YaotziN"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 16,
+    "manajemen_pemain": 15,
+    "analisis": 14,
+    "motivasi": 12
+   },
+   "reputasi": 7841,
+   "atribut_estimasi": true
   },
   {
    "id": "s_7teen",
@@ -1433,7 +2523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "7Teen"
-   }
+   },
+   "atribut": {
+    "taktik": 16,
+    "latih_mekanik": 13,
+    "latih_taktik": 12,
+    "latih_muda": 16,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 15
+   },
+   "reputasi": 7970,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tephus",
@@ -1447,7 +2548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tephus (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 15,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 5884,
+   "atribut_estimasi": true
   },
   {
    "id": "s_junothecat",
@@ -1461,7 +2573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JunoTheCat (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 13,
+    "analisis": 14,
+    "motivasi": 11
+   },
+   "reputasi": 5884,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kili",
@@ -1475,7 +2598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kili (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 14,
+    "analisis": 14,
+    "motivasi": 10
+   },
+   "reputasi": 5703,
+   "atribut_estimasi": true
   },
   {
    "id": "s_scuttt",
@@ -1489,7 +2623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Scuttt"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 15,
+    "latih_muda": 16,
+    "manajemen_pemain": 13,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 6576,
+   "atribut_estimasi": true
   },
   {
    "id": "s_slk",
@@ -1503,7 +2648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Slk"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 13,
+    "latih_muda": 14,
+    "manajemen_pemain": 11,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 6076,
+   "atribut_estimasi": true
   },
   {
    "id": "s_szed",
@@ -1517,7 +2673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Szed (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 6076,
+   "atribut_estimasi": true
   },
   {
    "id": "s_marcus_askildsen",
@@ -1531,7 +2698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Marcus askildsen (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 11,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 15,
+    "analisis": 15,
+    "motivasi": 12
+   },
+   "reputasi": 6402,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bangovic",
@@ -1545,7 +2723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bangovic (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 8,
+    "manajemen_pemain": 14,
+    "analisis": 12,
+    "motivasi": 14
+   },
+   "reputasi": 6234,
+   "atribut_estimasi": true
   },
   {
    "id": "s_malek",
@@ -1559,7 +2748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MaLeK (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 11,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 14,
+    "analisis": 13,
+    "motivasi": 11
+   },
+   "reputasi": 6234,
+   "atribut_estimasi": true
   },
   {
    "id": "s_aska",
@@ -1573,7 +2773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Aska"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 15,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 5140,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jtay",
@@ -1587,7 +2798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jtay"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 4640,
+   "atribut_estimasi": true
   },
   {
    "id": "s_noelia",
@@ -1601,7 +2823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Noelia (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 4073,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hehnal",
@@ -1615,7 +2848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hehnal (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 4,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 4073,
+   "atribut_estimasi": true
   },
   {
    "id": "s_eternity",
@@ -1629,7 +2873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Eternity (French manager) (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 4,
+    "latih_taktik": 6,
+    "latih_muda": 5,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 9
+   },
+   "reputasi": 3751,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kaplan",
@@ -1643,7 +2898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kaplan"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 14,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 5751,
+   "atribut_estimasi": true
   },
   {
    "id": "s_desmo",
@@ -1657,7 +2923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Desmo"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 5251,
+   "atribut_estimasi": true
   },
   {
    "id": "s_shiji_mm",
@@ -1671,7 +2948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Shiji mm (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 11,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 5251,
+   "atribut_estimasi": true
   },
   {
    "id": "s_placido",
@@ -1685,7 +2973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Placido (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 4,
+    "manajemen_pemain": 13,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 4379,
+   "atribut_estimasi": true
   },
   {
    "id": "s_manyfender",
@@ -1699,7 +2998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ManyFender (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 9,
+    "latih_muda": 3,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3751,
+   "atribut_estimasi": true
   },
   {
    "id": "s_luinwes",
@@ -1713,7 +3023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Luinwes (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 7,
+    "manajemen_pemain": 12,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3751,
+   "atribut_estimasi": true
   },
   {
    "id": "s_aron",
@@ -1727,7 +3048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ARon (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 5,
+    "latih_mekanik": 2,
+    "latih_taktik": 5,
+    "latih_muda": 4,
+    "manajemen_pemain": 10,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 3012,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hansek",
@@ -1741,7 +3073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hansek (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 4,
+    "latih_taktik": 5,
+    "latih_muda": 2,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2979,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pedro7",
@@ -1755,7 +3098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pedro7 (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 10,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 4650,
+   "atribut_estimasi": true
   },
   {
    "id": "s_berke_ozmen",
@@ -1769,7 +3123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Berke Özmen (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 4,
+    "latih_taktik": 5,
+    "latih_muda": 7,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3106,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tunay_baybure",
@@ -1783,7 +3148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tunay Baybüre (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 5,
+    "latih_mekanik": 6,
+    "latih_taktik": 4,
+    "latih_muda": 6,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3012,
+   "atribut_estimasi": true
   },
   {
    "id": "s_big_poppa",
@@ -1797,7 +3173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Big Poppa (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 5,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 7
+   },
+   "reputasi": 3234,
+   "atribut_estimasi": true
   },
   {
    "id": "s_afr0nfire",
@@ -1811,7 +3198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Afr0nfire"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 14
+   },
+   "reputasi": 5062,
+   "atribut_estimasi": true
   },
   {
    "id": "s_castell0",
@@ -1825,7 +3223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "CasteLL0"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 4313,
+   "atribut_estimasi": true
   },
   {
    "id": "s_draen",
@@ -1839,7 +3248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Draen (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 6,
+    "latih_muda": 3,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3663,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kecthie",
@@ -1853,7 +3273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kecthie (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 4,
+    "latih_taktik": 8,
+    "latih_muda": 5,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 3663,
+   "atribut_estimasi": true
   },
   {
    "id": "s_h_tsukamoto",
@@ -1867,7 +3298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "H Tsukamoto (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 5,
+    "latih_muda": 6,
+    "manajemen_pemain": 12,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3250,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yamauchi",
@@ -1881,7 +3323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Yamauchi"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 9
+   },
+   "reputasi": 3748,
+   "atribut_estimasi": true
   },
   {
    "id": "s_simon_moon",
@@ -1895,7 +3348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Simon Moon (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 12,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 5527,
+   "atribut_estimasi": true
   },
   {
    "id": "s_glow",
@@ -1909,7 +3373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Glow"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 12,
+    "latih_taktik": 14,
+    "latih_muda": 15,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 5584,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xeta",
@@ -1923,7 +3398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xeta"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 11,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 13
+   },
+   "reputasi": 5209,
+   "atribut_estimasi": true
   },
   {
    "id": "s_buddha",
@@ -1937,7 +3423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Buddha (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 12,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 5621,
+   "atribut_estimasi": true
   },
   {
    "id": "s_miryu",
@@ -1951,7 +3448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Miryu (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 15,
+    "analisis": 10,
+    "motivasi": 14
+   },
+   "reputasi": 5527,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zelgadiss",
@@ -1965,7 +3473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "overwatch:zelgadiss"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 13,
+    "motivasi": 8
+   },
+   "reputasi": 5462,
+   "atribut_estimasi": true
   },
   {
    "id": "s_solo",
@@ -1979,7 +3498,18 @@
    "kontrak_habis": "2027-12",
    "sumber": {
     "liquipedia": "Solo"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 11,
+    "latih_taktik": 15,
+    "latih_muda": 15,
+    "manajemen_pemain": 14,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 6631,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hsk",
@@ -1993,7 +3523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "HSK"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 11,
+    "manajemen_pemain": 14,
+    "analisis": 11,
+    "motivasi": 14
+   },
+   "reputasi": 6256,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fifahun",
@@ -2007,7 +3548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "leagueoflegends:FIFAHUN"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 15,
+    "analisis": 13,
+    "motivasi": 16
+   },
+   "reputasi": 6544,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mioken",
@@ -2021,7 +3573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MiokeN (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 12,
+    "motivasi": 10
+   },
+   "reputasi": 4772,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tommy",
@@ -2035,7 +3598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tommy"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 11,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 15,
+    "analisis": 16,
+    "motivasi": 13
+   },
+   "reputasi": 7140,
+   "atribut_estimasi": true
   },
   {
    "id": "s_alecks",
@@ -2049,7 +3623,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Alecks"
-   }
+   },
+   "atribut": {
+    "taktik": 18,
+    "latih_mekanik": 14,
+    "latih_taktik": 18,
+    "latih_muda": 14,
+    "manajemen_pemain": 17,
+    "analisis": 15,
+    "motivasi": 19
+   },
+   "reputasi": 9900,
+   "atribut_estimasi": true
   },
   {
    "id": "s_panda",
@@ -2063,7 +3648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Panda (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 18,
+    "latih_mekanik": 13,
+    "latih_taktik": 18,
+    "latih_muda": 17,
+    "manajemen_pemain": 16,
+    "analisis": 17,
+    "motivasi": 15
+   },
+   "reputasi": 9760,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sleepy",
@@ -2077,7 +3673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sleepy (Indonesian coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 9,
+    "latih_taktik": 14,
+    "latih_muda": 9,
+    "manajemen_pemain": 17,
+    "analisis": 13,
+    "motivasi": 12
+   },
+   "reputasi": 7302,
+   "atribut_estimasi": true
   },
   {
    "id": "s_raddish",
@@ -2091,7 +3698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Raddish (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 15,
+    "latih_muda": 15,
+    "manajemen_pemain": 19,
+    "analisis": 16,
+    "motivasi": 14
+   },
+   "reputasi": 7320,
+   "atribut_estimasi": true
   },
   {
    "id": "s_seasonz",
@@ -2105,7 +3723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "SeasoNz (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 4,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 4263,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sacy",
@@ -2119,7 +3748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sacy"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 14,
+    "latih_taktik": 14,
+    "latih_muda": 15,
+    "manajemen_pemain": 14,
+    "analisis": 14,
+    "motivasi": 15
+   },
+   "reputasi": 6554,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sungmin",
@@ -2133,7 +3773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sungmin"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 11,
+    "manajemen_pemain": 14,
+    "analisis": 13,
+    "motivasi": 12
+   },
+   "reputasi": 6179,
+   "atribut_estimasi": true
   },
   {
    "id": "s_norman",
@@ -2147,7 +3798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Norman (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 16,
+    "analisis": 14,
+    "motivasi": 14
+   },
+   "reputasi": 6292,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yamyam_yui",
@@ -2161,7 +3823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Yamyam Yui (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 4,
+    "latih_taktik": 7,
+    "latih_muda": 4,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3544,
+   "atribut_estimasi": true
   },
   {
    "id": "s_erika",
@@ -2175,7 +3848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ERIKA (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 4,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 4138,
+   "atribut_estimasi": true
   },
   {
    "id": "s_astell",
@@ -2189,7 +3873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Astell"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 12,
+    "latih_taktik": 13,
+    "latih_muda": 12,
+    "manajemen_pemain": 12,
+    "analisis": 13,
+    "motivasi": 10
+   },
+   "reputasi": 5766,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xqq",
@@ -2203,7 +3898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "XQQ"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 11,
+    "manajemen_pemain": 13,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 5391,
+   "atribut_estimasi": true
   },
   {
    "id": "s_junior",
@@ -2217,7 +3923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JUNiOR"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 5266,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gya9",
@@ -2231,7 +3948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gya9"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 5,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 4325,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pangtong",
@@ -2245,7 +3973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "overwatch:PangTong"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 6,
+    "latih_muda": 6,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 4138,
+   "atribut_estimasi": true
   },
   {
    "id": "s_daniel_cao",
@@ -2259,7 +3998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Daniel Cao (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 7,
+    "latih_muda": 5,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 13
+   },
+   "reputasi": 3966,
+   "atribut_estimasi": true
   },
   {
    "id": "s_crws",
@@ -2273,7 +4023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Crws"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 11,
+    "latih_taktik": 14,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 12,
+    "motivasi": 12
+   },
+   "reputasi": 5412,
+   "atribut_estimasi": true
   },
   {
    "id": "s_thee",
@@ -2287,7 +4048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "THEE"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 4964,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pannys",
@@ -2301,7 +4073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pannys (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 6,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 13
+   },
+   "reputasi": 4032,
+   "atribut_estimasi": true
   },
   {
    "id": "s_silkanon",
@@ -2315,7 +4098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "SilKanoN"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 16,
+    "latih_taktik": 15,
+    "latih_muda": 17,
+    "manajemen_pemain": 14,
+    "analisis": 15,
+    "motivasi": 16
+   },
+   "reputasi": 8395,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hype",
@@ -2329,7 +4123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hype (Korean player)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 13
+   },
+   "reputasi": 5420,
+   "atribut_estimasi": true
   },
   {
    "id": "s_persia",
@@ -2343,7 +4148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Persia"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 5420,
+   "atribut_estimasi": true
   },
   {
    "id": "s_cha_min_kyu",
@@ -2357,7 +4173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Cha Min-kyu (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 12,
+    "analisis": 12,
+    "motivasi": 15
+   },
+   "reputasi": 5733,
+   "atribut_estimasi": true
   },
   {
    "id": "s_summerrain",
@@ -2371,7 +4198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "rainbowsix:SummerRain"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 4,
+    "latih_taktik": 5,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3437,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tk9",
@@ -2385,7 +4223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "TK9 주"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 13,
+    "latih_muda": 15,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 14
+   },
+   "reputasi": 4991,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jovi",
@@ -2399,7 +4248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jovi"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 13
+   },
+   "reputasi": 4616,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yoichi_tomori",
@@ -2413,7 +4273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Yoichi Tomori (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 4,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 6,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3370,
+   "atribut_estimasi": true
   },
   {
    "id": "s_axin",
@@ -2427,7 +4298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Axin (page does not exist)"
-   }
+   },
+   "atribut": {
+    "taktik": 5,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 3,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3421,
+   "atribut_estimasi": true
   },
   {
    "id": "s_milan",
@@ -2441,7 +4323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Milan"
-   }
+   },
+   "atribut": {
+    "taktik": 15,
+    "latih_mekanik": 13,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 10
+   },
+   "reputasi": 5312,
+   "atribut_estimasi": true
   },
   {
    "id": "s_senny",
@@ -2455,7 +4348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Senny"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 4812,
+   "atribut_estimasi": true
   },
   {
    "id": "s_twinkl",
@@ -2469,7 +4373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Twinkl"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3412,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gaabxx",
@@ -2483,7 +4398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gaabxx"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 4313,
+   "atribut_estimasi": true
   },
   {
    "id": "s_valadao",
@@ -2497,7 +4423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Valadão"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3516,
+   "atribut_estimasi": true
   },
   {
    "id": "s_luck",
@@ -2511,7 +4448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Luck"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 7,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 3016,
+   "atribut_estimasi": true
   },
   {
    "id": "s_faithz0r",
@@ -2525,7 +4473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Faithz0r"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 7,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 3510,
+   "atribut_estimasi": true
   },
   {
    "id": "s_eternal",
@@ -2539,7 +4498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Eternal"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3712,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bzly",
@@ -2553,7 +4523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bzly"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3212,
+   "atribut_estimasi": true
   },
   {
    "id": "s_stk",
@@ -2567,7 +4548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Stk"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 3550,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gorilla",
@@ -2581,7 +4573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gorilla"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3609,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zelo",
@@ -2595,7 +4598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Zelo"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 5
+   },
+   "reputasi": 3109,
+   "atribut_estimasi": true
   },
   {
    "id": "s_raafa",
@@ -2609,7 +4623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Raafa"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3512,
+   "atribut_estimasi": true
   },
   {
    "id": "s_negaral",
@@ -2623,7 +4648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "NegaraL"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3501,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mce",
@@ -2637,7 +4673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MCe"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3420,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fns",
@@ -2651,7 +4698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "FNS"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 3480,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tanizhq",
@@ -2665,7 +4723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tanizhq"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 5
+   },
+   "reputasi": 2980,
+   "atribut_estimasi": true
   },
   {
    "id": "s_veer",
@@ -2679,7 +4748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Veer"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3043,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mikey",
@@ -2693,7 +4773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mikey"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3753,
+   "atribut_estimasi": true
   },
   {
    "id": "s_scorezy",
@@ -2707,7 +4798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Scorezy"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 8,
+    "latih_muda": 13,
+    "manajemen_pemain": 7,
+    "analisis": 7,
+    "motivasi": 6
+   },
+   "reputasi": 3753,
+   "atribut_estimasi": true
   },
   {
    "id": "s_style",
@@ -2721,7 +4823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Style"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3440,
+   "atribut_estimasi": true
   },
   {
    "id": "s_effys",
@@ -2735,7 +4848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Effys"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 4224,
+   "atribut_estimasi": true
   },
   {
    "id": "s_oderus",
@@ -2749,7 +4873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Oderus"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 3724,
+   "atribut_estimasi": true
   },
   {
    "id": "s_monsi",
@@ -2763,7 +4898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MonSi"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3417,
+   "atribut_estimasi": true
   },
   {
    "id": "s_intlekt",
@@ -2777,7 +4923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "InTLekt"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3157,
+   "atribut_estimasi": true
   },
   {
    "id": "s_peu",
@@ -2791,7 +4948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Peu"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 15,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 4550,
+   "atribut_estimasi": true
   },
   {
    "id": "s_vkzinn",
@@ -2805,7 +4973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Vkzinn"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 4050,
+   "atribut_estimasi": true
   },
   {
    "id": "s_elevated",
@@ -2819,7 +4998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Elevated"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3456,
+   "atribut_estimasi": true
   },
   {
    "id": "s_slow",
@@ -2833,7 +5023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Slow"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3708,
+   "atribut_estimasi": true
   },
   {
    "id": "s_wendler",
@@ -2847,7 +5048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Wendler"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 6,
+    "latih_muda": 7,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 2890,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ivansk1r",
@@ -2861,7 +5073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ivansk1r"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3552,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hvoya",
@@ -2875,7 +5098,18 @@
    "kontrak_habis": "2026-12",
    "sumber": {
     "liquipedia": "Hvoya"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3377,
+   "atribut_estimasi": true
   },
   {
    "id": "s_meison",
@@ -2889,7 +5123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MeisoN"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 8,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 3330,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xikii",
@@ -2903,7 +5148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xikii"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 10,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 9
+   },
+   "reputasi": 2830,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gais",
@@ -2917,7 +5173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GAIS"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 7
+   },
+   "reputasi": 3920,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kapio",
@@ -2931,7 +5198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kapio"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 4497,
+   "atribut_estimasi": true
   },
   {
    "id": "s_amcar",
@@ -2945,7 +5223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Amcar"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3625,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tony",
@@ -2959,7 +5248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "TonY"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 12,
+    "motivasi": 8
+   },
+   "reputasi": 4000,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fields",
@@ -2973,7 +5273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fields"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 6,
+    "motivasi": 7
+   },
+   "reputasi": 3500,
+   "atribut_estimasi": true
   },
   {
    "id": "s_thinkii",
@@ -2987,7 +5298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Thinkii"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 13,
+    "latih_muda": 15,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 14
+   },
+   "reputasi": 5667,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zaes",
@@ -3001,7 +5323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ZaeS"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 5167,
+   "atribut_estimasi": true
   },
   {
    "id": "s_finalmoment",
@@ -3015,7 +5348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "FinalMoment"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3576,
+   "atribut_estimasi": true
   },
   {
    "id": "s_eghe",
@@ -3029,7 +5373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Eghe"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3719,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jonsyp",
@@ -3043,7 +5398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jonsyp"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 4094,
+   "atribut_estimasi": true
   },
   {
    "id": "s_viento",
@@ -3057,7 +5423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Viento"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 12
+   },
+   "reputasi": 3623,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fleecs",
@@ -3071,7 +5448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fleecs"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 8,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 9
+   },
+   "reputasi": 3248,
+   "atribut_estimasi": true
   },
   {
    "id": "s_baros",
@@ -3085,7 +5473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Baroś"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 9
+   },
+   "reputasi": 3123,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kny",
@@ -3099,7 +5498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kny"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 3435,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pakko",
@@ -3113,7 +5523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pakko"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 13,
+    "analisis": 13,
+    "motivasi": 13
+   },
+   "reputasi": 4843,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nanochon",
@@ -3127,7 +5548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Nanochon"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 3898,
+   "atribut_estimasi": true
   },
   {
    "id": "s_cyvoph",
@@ -3141,7 +5573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "CyvOph"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 12
+   },
+   "reputasi": 3993,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hyp",
@@ -3155,7 +5598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "HyP"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3993,
+   "atribut_estimasi": true
   },
   {
    "id": "s_larsson",
@@ -3169,7 +5623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Larsson"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 13,
+    "latih_muda": 13,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 4368,
+   "atribut_estimasi": true
   },
   {
    "id": "s_skazz",
@@ -3183,7 +5648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "SKAZZ"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3868,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pops",
@@ -3197,7 +5673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pops"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 13,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3364,
+   "atribut_estimasi": true
   },
   {
    "id": "s_draken",
@@ -3211,7 +5698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Draken (Turkish coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 11,
+    "latih_taktik": 9,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 4344,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fistie",
@@ -3225,7 +5723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fistie"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3349,
+   "atribut_estimasi": true
   },
   {
    "id": "s_n_joy",
@@ -3239,7 +5748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "N-Joy"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 2974,
+   "atribut_estimasi": true
   },
   {
    "id": "s_madrix",
@@ -3253,7 +5773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Madrix"
-   }
+   },
+   "atribut": {
+    "taktik": 3,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 2,
+    "manajemen_pemain": 7,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 2137,
+   "atribut_estimasi": true
   },
   {
    "id": "s_warclown",
@@ -3267,7 +5798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Warclown"
-   }
+   },
+   "atribut": {
+    "taktik": 3,
+    "latih_mekanik": 2,
+    "latih_taktik": 4,
+    "latih_muda": 3,
+    "manajemen_pemain": 7,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 2137,
+   "atribut_estimasi": true
   },
   {
    "id": "s_johnta",
@@ -3281,7 +5823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Johnta"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3765,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bababeast",
@@ -3295,7 +5848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "BABABEAST"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3396,
+   "atribut_estimasi": true
   },
   {
    "id": "s_victorson",
@@ -3309,7 +5873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "VictorsoN"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3475,
+   "atribut_estimasi": true
   },
   {
    "id": "s_andreas",
@@ -3323,7 +5898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Andreas"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 8
+   },
+   "reputasi": 3939,
+   "atribut_estimasi": true
   },
   {
    "id": "s_uveys094",
@@ -3337,7 +5923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "UVEYS094"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 3380,
+   "atribut_estimasi": true
   },
   {
    "id": "s_arde",
@@ -3351,7 +5948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ArdE"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 5,
+    "motivasi": 9
+   },
+   "reputasi": 2880,
+   "atribut_estimasi": true
   },
   {
    "id": "s_blackswan",
@@ -3365,7 +5973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "BlackSwan"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 3422,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hershill",
@@ -3379,7 +5998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hershill"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 2922,
+   "atribut_estimasi": true
   },
   {
    "id": "s_falperenty",
@@ -3393,7 +6023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Falperenty"
-   }
+   },
+   "atribut": {
+    "taktik": 5,
+    "latih_mekanik": 4,
+    "latih_taktik": 4,
+    "latih_muda": 4,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2191,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bromas",
@@ -3407,7 +6048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bromas"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3334,
+   "atribut_estimasi": true
   },
   {
    "id": "s_celo",
@@ -3421,7 +6073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Celo"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3837,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rober",
@@ -3435,7 +6098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rober"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3337,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lobat",
@@ -3449,7 +6123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Lobat"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 6,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 2503,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hocky",
@@ -3463,7 +6148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hocky"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3230,
+   "atribut_estimasi": true
   },
   {
    "id": "s_peri",
@@ -3477,7 +6173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Peri"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 13
+   },
+   "reputasi": 3745,
+   "atribut_estimasi": true
   },
   {
    "id": "s_euler",
@@ -3491,7 +6198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Euler"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3765,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sieg",
@@ -3505,7 +6223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sieg"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3765,
+   "atribut_estimasi": true
   },
   {
    "id": "s_melofovia",
@@ -3519,7 +6248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Melofovia"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 3134,
+   "atribut_estimasi": true
   },
   {
    "id": "s_reita",
@@ -3533,7 +6273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Reita"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3249,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mltdwn",
@@ -3547,7 +6298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mltdwn"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 7,
+    "manajemen_pemain": 6,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3249,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lefiedot",
@@ -3561,7 +6323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Lefiedot"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 3,
+    "latih_taktik": 3,
+    "latih_muda": 4,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 2343,
+   "atribut_estimasi": true
   },
   {
    "id": "s_od",
@@ -3575,7 +6348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "OD"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3399,
+   "atribut_estimasi": true
   },
   {
    "id": "s_roler",
@@ -3589,7 +6373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Roler"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 6,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3024,
+   "atribut_estimasi": true
   },
   {
    "id": "s_onbush",
@@ -3603,7 +6398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "OnbusH"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 14,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 4265,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kleine",
@@ -3617,7 +6423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kleine"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 4265,
+   "atribut_estimasi": true
   },
   {
    "id": "s_relife",
@@ -3631,7 +6448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Relife"
-   }
+   },
+   "atribut": {
+    "taktik": 14,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 15,
+    "manajemen_pemain": 12,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 4523,
+   "atribut_estimasi": true
   },
   {
    "id": "s_egi",
@@ -3645,7 +6473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Egi"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 4477,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bullco",
@@ -3659,7 +6498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bullco"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3977,
+   "atribut_estimasi": true
   },
   {
    "id": "s_shu",
@@ -3673,7 +6523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "shu (Japanese Coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 4102,
+   "atribut_estimasi": true
   },
   {
    "id": "s_metasla",
@@ -3687,7 +6548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Metasla"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 5,
+    "latih_muda": 5,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 2983,
+   "atribut_estimasi": true
   },
   {
    "id": "s_art",
@@ -3701,7 +6573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Art"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3530,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hatty",
@@ -3715,7 +6598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hatty"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3155,
+   "atribut_estimasi": true
   },
   {
    "id": "s_norisen",
@@ -3729,7 +6623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "NoriseN"
-   }
+   },
+   "atribut": {
+    "taktik": 3,
+    "latih_mekanik": 5,
+    "latih_taktik": 4,
+    "latih_muda": 1,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 2272,
+   "atribut_estimasi": true
   },
   {
    "id": "s_leaf",
@@ -3743,7 +6648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Leaf (Thai player)"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 4234,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mym",
@@ -3757,7 +6673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MYM"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 7,
+    "latih_muda": 10,
+    "manajemen_pemain": 7,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3734,
+   "atribut_estimasi": true
   },
   {
    "id": "s_malix",
@@ -3771,7 +6698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Malix"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 7
+   },
+   "reputasi": 3453,
+   "atribut_estimasi": true
   },
   {
    "id": "s_742",
@@ -3785,7 +6723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "742"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 2953,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sunshine",
@@ -3799,7 +6748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sunshine (Chinese coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3462,
+   "atribut_estimasi": true
   },
   {
    "id": "s_carry",
@@ -3813,7 +6773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Carry (Chinese coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 6,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 5
+   },
+   "reputasi": 2962,
+   "atribut_estimasi": true
   },
   {
    "id": "s_coldfish",
@@ -3827,7 +6798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "COLDFISH"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 11
+   },
+   "reputasi": 3491,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xive",
@@ -3841,7 +6823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xive"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3698,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yorkmonster",
@@ -3855,7 +6848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "YorkMonster"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 12,
+    "motivasi": 10
+   },
+   "reputasi": 3917,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mikiya",
@@ -3869,7 +6873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mikiya"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3417,
+   "atribut_estimasi": true
   },
   {
    "id": "s_biank",
@@ -3883,7 +6898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Biank"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 8,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 3426,
+   "atribut_estimasi": true
   },
   {
    "id": "s_heav1n",
@@ -3897,7 +6923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Heav1n"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3035,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rin",
@@ -3911,7 +6948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rin"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 3035,
+   "atribut_estimasi": true
   },
   {
    "id": "s_swish",
@@ -3925,7 +6973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Swish (Venezuelan coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 3741,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xpp",
@@ -3939,7 +6998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xpp"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3708,
+   "atribut_estimasi": true
   },
   {
    "id": "s_unhappy",
@@ -3953,7 +7023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Juhy"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 6,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 3066,
+   "atribut_estimasi": true
   },
   {
    "id": "s_inpa",
@@ -3967,7 +7048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "INPA"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3532,
+   "atribut_estimasi": true
   },
   {
    "id": "s_puleule",
@@ -3981,7 +7073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Puleule"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3368,
+   "atribut_estimasi": true
   },
   {
    "id": "s_d1",
@@ -3995,7 +7098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "D1"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 3503,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kimmy",
@@ -4009,7 +7123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kimmy"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 11,
+    "motivasi": 10
+   },
+   "reputasi": 3502,
+   "atribut_estimasi": true
   },
   {
    "id": "s_phonics",
@@ -4023,7 +7148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Phonics"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3615,
+   "atribut_estimasi": true
   },
   {
    "id": "s_meco1e",
@@ -4037,7 +7173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Meco1e"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3391,
+   "atribut_estimasi": true
   },
   {
    "id": "s_daeda",
@@ -4051,7 +7198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Daeda"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3592,
+   "atribut_estimasi": true
   },
   {
    "id": "s_carlao",
@@ -4065,7 +7223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Carlão"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 12,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3622,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bonzitt",
@@ -4079,7 +7248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bonzitt"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3361,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mizu",
@@ -4093,7 +7273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Mizu"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 6,
+    "analisis": 5,
+    "motivasi": 5
+   },
+   "reputasi": 2861,
+   "atribut_estimasi": true
   },
   {
    "id": "s_joman",
@@ -4107,7 +7298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Joman"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3619,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bione",
@@ -4121,7 +7323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bione"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3119,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lrojo",
@@ -4135,7 +7348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "LRojo"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 3578,
+   "atribut_estimasi": true
   },
   {
    "id": "s_soren",
@@ -4149,7 +7373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Soren (Colombian coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 5,
+    "motivasi": 11
+   },
+   "reputasi": 3078,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pr0ks",
@@ -4163,7 +7398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pr0ks"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 3157,
+   "atribut_estimasi": true
   },
   {
    "id": "s_deigara",
@@ -4177,7 +7423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Deigara"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 7,
+    "analisis": 5,
+    "motivasi": 5
+   },
+   "reputasi": 3032,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bidoof",
@@ -4191,7 +7448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bidoof"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 2,
+    "latih_taktik": 3,
+    "latih_muda": 2,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2274,
+   "atribut_estimasi": true
   },
   {
    "id": "s_arubyz",
@@ -4205,7 +7473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ARubyz"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3471,
+   "atribut_estimasi": true
   },
   {
    "id": "s_dragzikw",
@@ -4219,7 +7498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "DRAGziKW"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3307,
+   "atribut_estimasi": true
   },
   {
    "id": "s_qip",
@@ -4233,7 +7523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Qip"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3445,
+   "atribut_estimasi": true
   },
   {
    "id": "s_godspeed",
@@ -4247,7 +7548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Godspeed"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3824,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gtnzin",
@@ -4261,7 +7573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GtnziN"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 3277,
+   "atribut_estimasi": true
   },
   {
    "id": "s_napz",
@@ -4275,7 +7598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Napz"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 12,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3481,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nckzera",
@@ -4289,7 +7623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Nckzera"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_goodlike",
@@ -4303,7 +7648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Goodlike"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3452,
+   "atribut_estimasi": true
   },
   {
    "id": "s_matts",
@@ -4317,7 +7673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Matts"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 5
+   },
+   "reputasi": 3077,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tpape",
@@ -4331,7 +7698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "TPape"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 11,
+    "manajemen_pemain": 10,
+    "analisis": 12,
+    "motivasi": 10
+   },
+   "reputasi": 4121,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kinnay",
@@ -4345,7 +7723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kinnay"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 3621,
+   "atribut_estimasi": true
   },
   {
    "id": "s_r1ch",
@@ -4359,7 +7748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "R1ch"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3625,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tsack",
@@ -4373,7 +7773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tsack"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bacon9",
@@ -4387,7 +7798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bacon9"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 3624,
+   "atribut_estimasi": true
   },
   {
    "id": "s_getdeluxe",
@@ -4401,7 +7823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Getdeluxe"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 7
+   },
+   "reputasi": 3499,
+   "atribut_estimasi": true
   },
   {
    "id": "s_klj",
@@ -4415,7 +7848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "KLj"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 8,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 9
+   },
+   "reputasi": 2898,
+   "atribut_estimasi": true
   },
   {
    "id": "s_reveur",
@@ -4429,7 +7873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rêveur"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 8,
+    "latih_muda": 13,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 3380,
+   "atribut_estimasi": true
   },
   {
    "id": "s_stepheen",
@@ -4443,7 +7898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "StepheeN"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 3194,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fr1x",
@@ -4457,7 +7923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "FR1X"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3316,
+   "atribut_estimasi": true
   },
   {
    "id": "s_grizzly",
@@ -4471,7 +7948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Grizzly"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 3050,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xzulf",
@@ -4485,7 +7973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Xzulf"
-   }
+   },
+   "atribut": {
+    "taktik": 4,
+    "latih_mekanik": 3,
+    "latih_taktik": 3,
+    "latih_muda": 3,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2194,
+   "atribut_estimasi": true
   },
   {
    "id": "s_get0verit",
@@ -4499,7 +7998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GeT0veRiT"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 9
+   },
+   "reputasi": 3097,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kp0",
@@ -4513,7 +8023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kp0"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3351,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zekenotgio",
@@ -4527,7 +8048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ZekeNotGio"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 4,
+    "latih_taktik": 7,
+    "latih_muda": 6,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2851,
+   "atribut_estimasi": true
   },
   {
    "id": "s_juanma",
@@ -4541,7 +8073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Juanma"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 12,
+    "manajemen_pemain": 7,
+    "analisis": 9,
+    "motivasi": 6
+   },
+   "reputasi": 3067,
+   "atribut_estimasi": true
   },
   {
    "id": "s_asi",
@@ -4555,7 +8098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ASI"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3788,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bnwgiggs",
@@ -4569,7 +8123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "BnwGiggs"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 6,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 8
+   },
+   "reputasi": 3288,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kawa",
@@ -4583,7 +8148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kawa"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3331,
+   "atribut_estimasi": true
   },
   {
    "id": "s_antidote",
@@ -4597,7 +8173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Antidote"
-   }
+   },
+   "atribut": {
+    "taktik": 13,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3918,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fadezis",
@@ -4611,7 +8198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fadezis"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 10,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 2913,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tisoyy",
@@ -4625,7 +8223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tisoyy"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 7,
+    "latih_taktik": 6,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 2788,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lev",
@@ -4639,7 +8248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Lêv"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 13,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 7
+   },
+   "reputasi": 3380,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xovlov",
@@ -4653,7 +8273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "XovLoV"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 6,
+    "latih_muda": 7,
+    "manajemen_pemain": 9,
+    "analisis": 5,
+    "motivasi": 7
+   },
+   "reputasi": 2880,
+   "atribut_estimasi": true
   },
   {
    "id": "s_skeltzy",
@@ -4667,7 +8298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Skeltzy"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3464,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rabbet",
@@ -4681,7 +8323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rabbet"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 11,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3564,
+   "atribut_estimasi": true
   },
   {
    "id": "s_retrac",
@@ -4695,7 +8348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Retrac"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 9
+   },
+   "reputasi": 3195,
+   "atribut_estimasi": true
   },
   {
    "id": "s_eraxx",
@@ -4709,7 +8373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Eraxx"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 6
+   },
+   "reputasi": 3195,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sozi",
@@ -4723,7 +8398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sozi"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 2984,
+   "atribut_estimasi": true
   },
   {
    "id": "s_zilu",
@@ -4737,7 +8423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Zilu"
-   }
+   },
+   "atribut": {
+    "taktik": 4,
+    "latih_mekanik": 2,
+    "latih_taktik": 5,
+    "latih_muda": 3,
+    "manajemen_pemain": 7,
+    "analisis": 11,
+    "motivasi": 8
+   },
+   "reputasi": 2144,
+   "atribut_estimasi": true
   },
   {
    "id": "s_psychopath",
@@ -4751,7 +8448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Psychopath"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 3,
+    "latih_taktik": 3,
+    "latih_muda": 2,
+    "manajemen_pemain": 7,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 2092,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jcl",
@@ -4765,7 +8473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JCL"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 3490,
+   "atribut_estimasi": true
   },
   {
    "id": "s_2766",
@@ -4779,7 +8498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "2766"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 5,
+    "latih_taktik": 7,
+    "latih_muda": 7,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 2990,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pirateflag",
@@ -4793,7 +8523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "PirateFlag"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 8,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3247,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sovamellow",
@@ -4807,7 +8548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sovamellow"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 7,
+    "analisis": 7,
+    "motivasi": 5
+   },
+   "reputasi": 3247,
+   "atribut_estimasi": true
   },
   {
    "id": "s_fr0m",
@@ -4821,7 +8573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Fr0m"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 5
+   },
+   "reputasi": 3122,
+   "atribut_estimasi": true
   },
   {
    "id": "s_godspeedxd",
@@ -4835,7 +8598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GodspeedxD"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 12,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3803,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hacker",
@@ -4849,7 +8623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hacker"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 8,
+    "motivasi": 11
+   },
+   "reputasi": 4158,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ragnarok",
@@ -4863,7 +8648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ragnarok"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 11
+   },
+   "reputasi": 3402,
+   "atribut_estimasi": true
   },
   {
    "id": "s_shoxx",
@@ -4877,7 +8673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Shoxx"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 5,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 2902,
+   "atribut_estimasi": true
   },
   {
    "id": "s_teacher_wood",
@@ -4891,7 +8698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Teacher Wood"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3366,
+   "atribut_estimasi": true
   },
   {
    "id": "s_dabizas",
@@ -4905,7 +8723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Dabizas"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 8,
+    "manajemen_pemain": 6,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 2991,
+   "atribut_estimasi": true
   },
   {
    "id": "s_qlove",
@@ -4919,7 +8748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Qlove"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 6,
+    "latih_muda": 10,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 2866,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tripciew",
@@ -4933,7 +8773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tripciew"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3360,
+   "atribut_estimasi": true
   },
   {
    "id": "s_killian",
@@ -4947,7 +8798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Killian"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 2985,
+   "atribut_estimasi": true
   },
   {
    "id": "s_b3ta",
@@ -4961,7 +8823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "B3ta"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 5,
+    "motivasi": 7
+   },
+   "reputasi": 2927,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ascend",
@@ -4975,7 +8848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ascend"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3230,
+   "atribut_estimasi": true
   },
   {
    "id": "s_stoddy",
@@ -4989,7 +8873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Stoddy"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 12
+   },
+   "reputasi": 3311,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rrn",
@@ -5003,7 +8898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rrn"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 7
+   },
+   "reputasi": 2936,
+   "atribut_estimasi": true
   },
   {
    "id": "s_vociment",
@@ -5017,7 +8923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Vociment"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 6,
+    "analisis": 6,
+    "motivasi": 7
+   },
+   "reputasi": 2936,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tora",
@@ -5031,7 +8948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tora (Vietnamese coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 6,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 5
+   },
+   "reputasi": 2953,
+   "atribut_estimasi": true
   },
   {
    "id": "s_danze",
@@ -5045,7 +8973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "DanZe"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3471,
+   "atribut_estimasi": true
   },
   {
    "id": "s_shanker",
@@ -5059,7 +8998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ShaNker"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3096,
+   "atribut_estimasi": true
   },
   {
    "id": "s_franvix",
@@ -5073,7 +9023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Franvix"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3096,
+   "atribut_estimasi": true
   },
   {
    "id": "s_genius",
@@ -5087,7 +9048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Genius"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3441,
+   "atribut_estimasi": true
   },
   {
    "id": "s_qun",
@@ -5101,7 +9073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "QUN"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 7,
+    "latih_muda": 11,
+    "manajemen_pemain": 6,
+    "analisis": 7,
+    "motivasi": 9
+   },
+   "reputasi": 3066,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kekse",
@@ -5115,7 +9098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Kekse"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 3424,
+   "atribut_estimasi": true
   },
   {
    "id": "s_pr0d1gy",
@@ -5129,7 +9123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Pr0d1gy"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 9,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 2924,
+   "atribut_estimasi": true
   },
   {
    "id": "s_naked",
@@ -5143,7 +9148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "NAked"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 10
+   },
+   "reputasi": 2910,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bouncy",
@@ -5157,7 +9173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bouncy"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 7,
+    "manajemen_pemain": 7,
+    "analisis": 8,
+    "motivasi": 7
+   },
+   "reputasi": 2928,
+   "atribut_estimasi": true
   },
   {
    "id": "s_cookie",
@@ -5171,7 +9198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Cookie"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 2803,
+   "atribut_estimasi": true
   },
   {
    "id": "s_porridge",
@@ -5185,7 +9223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Porridge"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 2947,
+   "atribut_estimasi": true
   },
   {
    "id": "s_hojjke",
@@ -5199,7 +9248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Hojjke"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 9
+   },
+   "reputasi": 2958,
+   "atribut_estimasi": true
   },
   {
    "id": "s_willow",
@@ -5213,7 +9273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Willow"
-   }
+   },
+   "atribut": {
+    "taktik": 6,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 6,
+    "analisis": 8,
+    "motivasi": 5
+   },
+   "reputasi": 2833,
+   "atribut_estimasi": true
   },
   {
    "id": "s_blocbloc",
@@ -5227,7 +9298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Blocbloc"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 3241,
+   "atribut_estimasi": true
   },
   {
    "id": "s_snoggy",
@@ -5241,7 +9323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Snoggy"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 5,
+    "latih_taktik": 6,
+    "latih_muda": 6,
+    "manajemen_pemain": 9,
+    "analisis": 5,
+    "motivasi": 5
+   },
+   "reputasi": 2741,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sn1ps",
@@ -5255,7 +9348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sn1ps"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 5,
+    "latih_taktik": 9,
+    "latih_muda": 11,
+    "manajemen_pemain": 6,
+    "analisis": 5,
+    "motivasi": 9
+   },
+   "reputasi": 2741,
+   "atribut_estimasi": true
   },
   {
    "id": "s_giovi",
@@ -5269,7 +9373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Giovi"
-   }
+   },
+   "atribut": {
+    "taktik": 3,
+    "latih_mekanik": 2,
+    "latih_taktik": 2,
+    "latih_muda": 2,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 5
+   },
+   "reputasi": 2056,
+   "atribut_estimasi": true
   },
   {
    "id": "s_murata",
@@ -5283,7 +9398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Murata"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 14,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3500,
+   "atribut_estimasi": true
   },
   {
    "id": "s_snow",
@@ -5297,7 +9423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "snow (Japanese Coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 5,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 7
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gainpe",
@@ -5311,7 +9448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Gainpe"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 6
+   },
+   "reputasi": 3404,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sitimentyo",
@@ -5325,7 +9473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sitimentyo"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 7,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3404,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tinder",
@@ -5339,7 +9498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tinder"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_lapina",
@@ -5353,7 +9523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Lapina"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nino",
@@ -5367,7 +9548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Nino"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 7,
+    "latih_muda": 12,
+    "manajemen_pemain": 7,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jinbay",
@@ -5381,7 +9573,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Jinbay"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 7,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 7
+   },
+   "reputasi": 3030,
+   "atribut_estimasi": true
   },
   {
    "id": "s_taki",
@@ -5395,7 +9598,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "TAKI"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 7,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 7,
+    "motivasi": 6
+   },
+   "reputasi": 3155,
+   "atribut_estimasi": true
   },
   {
    "id": "s_tanguy",
@@ -5409,7 +9623,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Tanguy"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 7,
+    "analisis": 5,
+    "motivasi": 9
+   },
+   "reputasi": 3002,
+   "atribut_estimasi": true
   },
   {
    "id": "s_aphun",
@@ -5423,7 +9648,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "APHUN"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 11,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 4069,
+   "atribut_estimasi": true
   },
   {
    "id": "s_noa",
@@ -5437,7 +9673,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "noa (French coach)"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 9
+   },
+   "reputasi": 3472,
+   "atribut_estimasi": true
   },
   {
    "id": "s_josusojo",
@@ -5451,7 +9698,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JosuSojo"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3442,
+   "atribut_estimasi": true
   },
   {
    "id": "s_mo1onbo6",
@@ -5465,7 +9723,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "MO1ONBO6"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 8,
+    "manajemen_pemain": 6,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 2942,
+   "atribut_estimasi": true
   },
   {
    "id": "s_element",
@@ -5479,7 +9748,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "ElemeNt"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 8,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3561,
+   "atribut_estimasi": true
   },
   {
    "id": "s_cizza",
@@ -5493,7 +9773,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Cizza"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 7,
+    "latih_muda": 6,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 6
+   },
+   "reputasi": 3061,
+   "atribut_estimasi": true
   },
   {
    "id": "s_rau7e",
@@ -5507,7 +9798,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Rau7e"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 9,
+    "analisis": 11,
+    "motivasi": 9
+   },
+   "reputasi": 3472,
+   "atribut_estimasi": true
   },
   {
    "id": "s_unfacted",
@@ -5521,7 +9823,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Unfacted"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 7,
+    "analisis": 7,
+    "motivasi": 10
+   },
+   "reputasi": 3006,
+   "atribut_estimasi": true
   },
   {
    "id": "s_kronn",
@@ -5535,7 +9848,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "KronN"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 12
+   },
+   "reputasi": 3590,
+   "atribut_estimasi": true
   },
   {
    "id": "s_anf",
@@ -5549,7 +9873,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Anf"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 3488,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ruby4d",
@@ -5563,7 +9898,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "RUBY4D"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 10,
+    "manajemen_pemain": 7,
+    "analisis": 9,
+    "motivasi": 6
+   },
+   "reputasi": 2867,
+   "atribut_estimasi": true
   },
   {
    "id": "s_margiela",
@@ -5577,7 +9923,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Margiela"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 10,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 8
+   },
+   "reputasi": 3441,
+   "atribut_estimasi": true
   },
   {
    "id": "s_joegray123",
@@ -5591,7 +9948,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JoeGray123"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3367,
+   "atribut_estimasi": true
   },
   {
    "id": "s_gobby",
@@ -5605,7 +9973,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "GOBBY"
-   }
+   },
+   "atribut": {
+    "taktik": 4,
+    "latih_mekanik": 5,
+    "latih_taktik": 3,
+    "latih_muda": 4,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 2150,
+   "atribut_estimasi": true
   },
   {
    "id": "s_salvisdead",
@@ -5619,7 +9998,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Salvisdead"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 10,
+    "latih_taktik": 9,
+    "latih_muda": 14,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 11
+   },
+   "reputasi": 3277,
+   "atribut_estimasi": true
   },
   {
    "id": "s_jdn",
@@ -5633,7 +10023,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "JDN"
-   }
+   },
+   "atribut": {
+    "taktik": 7,
+    "latih_mekanik": 5,
+    "latih_taktik": 10,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 2777,
+   "atribut_estimasi": true
   },
   {
    "id": "s_bubu",
@@ -5647,7 +10048,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Bubu"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 9,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3480,
+   "atribut_estimasi": true
   },
   {
    "id": "s_benny",
@@ -5661,7 +10073,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "BennY"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 10,
+    "manajemen_pemain": 8,
+    "analisis": 7,
+    "motivasi": 8
+   },
+   "reputasi": 2980,
+   "atribut_estimasi": true
   },
   {
    "id": "s_vinzenz",
@@ -5675,7 +10098,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Vinzenz"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 8,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 8,
+    "motivasi": 8
+   },
+   "reputasi": 3543,
+   "atribut_estimasi": true
   },
   {
    "id": "s_knivezzz",
@@ -5689,7 +10123,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Knivezzz"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 5
+   },
+   "reputasi": 3043,
+   "atribut_estimasi": true
   },
   {
    "id": "s_98cho",
@@ -5703,7 +10148,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "98cho"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 6,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 9
+   },
+   "reputasi": 3066,
+   "atribut_estimasi": true
   },
   {
    "id": "s_nameless",
@@ -5717,7 +10173,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Nameless (Korean player)"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 9,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 10
+   },
+   "reputasi": 3066,
+   "atribut_estimasi": true
   },
   {
    "id": "s_woo",
@@ -5731,7 +10198,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Woo"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 8,
+    "latih_taktik": 7,
+    "latih_muda": 9,
+    "manajemen_pemain": 9,
+    "analisis": 9,
+    "motivasi": 10
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_ryoma",
@@ -5745,7 +10223,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Ryoma"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 9,
+    "latih_taktik": 9,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 9
+   },
+   "reputasi": 3125,
+   "atribut_estimasi": true
   },
   {
    "id": "s_luke",
@@ -5759,7 +10248,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "LUKE"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 7,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 8,
+    "motivasi": 9
+   },
+   "reputasi": 3441,
+   "atribut_estimasi": true
   },
   {
    "id": "s_xank",
@@ -5773,7 +10273,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "XanK"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 6,
+    "latih_taktik": 11,
+    "latih_muda": 8,
+    "manajemen_pemain": 10,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3066,
+   "atribut_estimasi": true
   },
   {
    "id": "s_yngpierre",
@@ -5787,7 +10298,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Yngpierre"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 6,
+    "latih_taktik": 10,
+    "latih_muda": 11,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 6
+   },
+   "reputasi": 2915,
+   "atribut_estimasi": true
   },
   {
    "id": "s_diasz",
@@ -5801,7 +10323,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "DiasZ"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 8,
+    "analisis": 9,
+    "motivasi": 11
+   },
+   "reputasi": 3481,
+   "atribut_estimasi": true
   },
   {
    "id": "s_spin",
@@ -5815,7 +10348,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Spin"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 11,
+    "latih_muda": 12,
+    "manajemen_pemain": 10,
+    "analisis": 12,
+    "motivasi": 11
+   },
+   "reputasi": 4087,
+   "atribut_estimasi": true
   },
   {
    "id": "s_aimix",
@@ -5829,7 +10373,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Aimix"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 11,
+    "latih_muda": 11,
+    "manajemen_pemain": 11,
+    "analisis": 10,
+    "motivasi": 11
+   },
+   "reputasi": 3589,
+   "atribut_estimasi": true
   },
   {
    "id": "s_crist0",
@@ -5843,7 +10398,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Crist0"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 7,
+    "latih_taktik": 9,
+    "latih_muda": 9,
+    "manajemen_pemain": 7,
+    "analisis": 6,
+    "motivasi": 8
+   },
+   "reputasi": 2976,
+   "atribut_estimasi": true
   },
   {
    "id": "s_sharky",
@@ -5857,7 +10423,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Sharky (Irish player)"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 9,
+    "latih_taktik": 8,
+    "latih_muda": 8,
+    "manajemen_pemain": 9,
+    "analisis": 7,
+    "motivasi": 7
+   },
+   "reputasi": 3351,
+   "atribut_estimasi": true
   },
   {
    "id": "s_who",
@@ -5871,7 +10448,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Who"
-   }
+   },
+   "atribut": {
+    "taktik": 10,
+    "latih_mekanik": 10,
+    "latih_taktik": 10,
+    "latih_muda": 12,
+    "manajemen_pemain": 11,
+    "analisis": 11,
+    "motivasi": 7
+   },
+   "reputasi": 3532,
+   "atribut_estimasi": true
   },
   {
    "id": "s_akg",
@@ -5885,7 +10473,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "AKG"
-   }
+   },
+   "atribut": {
+    "taktik": 8,
+    "latih_mekanik": 8,
+    "latih_taktik": 8,
+    "latih_muda": 13,
+    "manajemen_pemain": 10,
+    "analisis": 10,
+    "motivasi": 7
+   },
+   "reputasi": 3260,
+   "atribut_estimasi": true
   },
   {
    "id": "s_miki",
@@ -5899,7 +10498,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "Miki"
-   }
+   },
+   "atribut": {
+    "taktik": 11,
+    "latih_mekanik": 8,
+    "latih_taktik": 10,
+    "latih_muda": 13,
+    "manajemen_pemain": 9,
+    "analisis": 10,
+    "motivasi": 10
+   },
+   "reputasi": 3260,
+   "atribut_estimasi": true
   },
   {
    "id": "s_severine",
@@ -5913,7 +10523,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "SEVERiNE"
-   }
+   },
+   "atribut": {
+    "taktik": 9,
+    "latih_mekanik": 10,
+    "latih_taktik": 8,
+    "latih_muda": 12,
+    "manajemen_pemain": 8,
+    "analisis": 10,
+    "motivasi": 12
+   },
+   "reputasi": 3380,
+   "atribut_estimasi": true
   },
   {
    "id": "s_drazix",
@@ -5927,7 +10548,18 @@
    "kontrak_habis": null,
    "sumber": {
     "liquipedia": "DraZix"
-   }
+   },
+   "atribut": {
+    "taktik": 12,
+    "latih_mekanik": 7,
+    "latih_taktik": 12,
+    "latih_muda": 10,
+    "manajemen_pemain": 11,
+    "analisis": 9,
+    "motivasi": 9
+   },
+   "reputasi": 3381,
+   "atribut_estimasi": true
   }
  ]
 }

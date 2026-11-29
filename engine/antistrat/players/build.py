@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 from . import club, liquipedia, vlr
-from . import skills
+from . import roster_fix, skills
 from .attributes import build_attributes, growth_trend, level_offsets, pool_seasons, primary_role, region_offsets, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
@@ -174,6 +174,9 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     infobox = json.loads((raw_dir / "players.json").read_text(encoding="utf-8"))["players"]
     vlr_raw = json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8"))["players"]
     gcd = load_gcd(raw_dir / "gcd.tsv")
+    fa_path = raw_dir / "free_agents.json"
+    roster_report = roster_fix.apply(teams_raw, infobox, gcd,
+                                     json.loads(fa_path.read_text(encoding="utf-8")) if fa_path.exists() else None)
     season_path = raw_dir / "vlr_season.json"
     season_raw = json.loads(season_path.read_text(encoding="utf-8")) if season_path.exists() else {"data": {}}
     season_sets = season_raw["data"]
@@ -269,7 +272,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 "umur": _age(ib.get("birth_date"), SEASON_START),
                 "negara": iso, "negara_nama": country_name, "kewarganegaraan_lain": extra,
                 "residensi": residency, "status_impor": (residency != t["region"]) if residency else None,
-                "tim": tid, "tier": t["tier"], "status_roster": roster_status(e), "bergabung": e["joined"],
+                "tim": tid, "tier": t["tier"], "status_roster": "bebas" if t.get("type") == "free_agent" else roster_status(e), "bergabung": e["joined"],
                 "peran_utama": prole, "peran": [prole] + (["igl"] if igl else []), "igl": igl,
                 "agent": {}, "map": {},
                 "kontrak": {
@@ -320,6 +323,31 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         if p["sumber"]["vlr_cocok_nama"] and vid_count[p["sumber"]["vlr_id"]] > 1:
             p["sumber"].update(vlr_id=None, vlr_cocok_nama=False)
             p["statistik"], p["_pooled"], p["_intl"], p["_seasons"], p["_vsum"] = None, {"rnd": 0}, None, {}, None
+    # Same vlr id on two Liquipedia pages: a redirect pair for one person listed by two tier-2 event rosters
+    # (same handle) -> keep the first (tier-1 teams come first); otherwise a wrong id on a page -> keep it on the
+    # player whose handle matches the vlr name only.
+    by_vid: dict[str, list[dict]] = {}
+    for p in players:
+        if p["sumber"]["vlr_id"]:
+            by_vid.setdefault(p["sumber"]["vlr_id"], []).append(p)
+    drop: set[str] = set()
+    for vid, group in by_vid.items():
+        if len(group) < 2:
+            continue
+        vname = next((norm_handle(rows[vid][0]) for rows in season_sets.values() if vid in rows), None)
+        keep = next((p for p in group if norm_handle(p["nama"]) == vname), group[0])
+        for p in group:
+            if p is keep:
+                continue
+            if norm_handle(p["nama"]) == norm_handle(keep["nama"]):
+                drop.add(p["id"])
+            else:
+                p["sumber"].update(vlr_id=None, vlr_cocok_nama=False)
+                p["statistik"], p["_pooled"], p["_intl"], p["_seasons"], p["_vsum"] = None, {"rnd": 0}, None, {}, None
+    if drop:
+        players = [p for p in players if p["id"] not in drop]
+        for t in teams:
+            t["pemain"] = [i for i in t["pemain"] if i not in drop]
 
     results_path = raw_dir / "results.json"
     results = json.loads(results_path.read_text(encoding="utf-8")) if results_path.exists() else None
@@ -371,6 +399,25 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         if p["statistik"] and per_map:
             p["statistik"]["per_map"] = skills.per_map_stats(per_map)
 
+    # Photos and logos: URLs + file page only (no image files in the repo); the game downloads and caches them.
+    media_path = raw_dir / "media.json"
+    media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else {"pages": {}, "files": {}}
+
+    def _img(fname):
+        if fname and fname.startswith("VALORANT "):  # Liquipedia's game/league placeholder, not the team's logo
+            return None
+        f = media["files"].get(fname) if fname else None
+        return None if not f else {"url": f["url"], "lebar": f.get("w"), "tinggi": f.get("h"), "halaman_file": f.get("desc"),
+                                    "lisensi": f.get("license"), "pembuat": f.get("artist")}
+
+    for p in players:
+        m = media["pages"].get(p["sumber"]["liquipedia"] or "") or {}
+        p["foto"] = _img(m.get("image"))
+    for t in teams:
+        m = media["pages"].get(t.get("halaman_liquipedia") or "") or {}
+        logo = {"terang": _img(m.get("image")), "gelap": _img(m.get("imagedark"))}
+        t["logo"] = logo if any(logo.values()) else None
+
     build_attributes(players)
     manual_path = raw_dir / "trait_manual.json"
     manual = json.loads(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else {}
@@ -392,10 +439,18 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         p.pop("_umur_perkiraan", None)
         p.pop("_tenure_years")
 
+    for p in players:  # free agents hold no contract; gaji_tahunan stays as the asking wage
+        if p["status_roster"] == "bebas":
+            p["kontrak"]["tim"] = None
+            p["kontrak"]["buyout"] = None
+
     if results_path.exists():
         econ = club.team_economy(teams, players, results["events"])
         for t in teams:
-            t.update(econ[t["id"]])
+            if t.get("tipe") == "free_agent":  # a pool, not a club: no economy, players unsigned
+                t.update({k: None for k in econ[t["id"]]})
+            else:
+                t.update(econ[t["id"]])
 
     meta = {
         "schema_version": SCHEMA_VERSION,
@@ -410,10 +465,13 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         "atribusi": [liquipedia.ATTRIBUTION, vlr.ATTRIBUTION,
                      "Riot Games VCT Global Contract Database (public sheet)"],
         "lisensi": "Data from Liquipedia is CC-BY-SA 3.0; this derived file is shared under the same license.",
+        "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; "
+                  "lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
         "jumlah": {"tim": len(teams), "pemain": len(players), "staf": len(staff),
                    "tim_tier1": sum(t["tier"] == 1 for t in teams), "tim_tier2": sum(t["tier"] == 2 for t in teams)},
     }
     out_dir.mkdir(parents=True, exist_ok=True)
+    club.staff_ratings(staff, teams, results["events"] if results else None)
     for name, rows in (("teams", teams), ("players", players), ("staff", staff)):
         (out_dir / f"{name}.json").write_text(
             json.dumps({"meta": meta, name: rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"

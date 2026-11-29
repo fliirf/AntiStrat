@@ -203,3 +203,46 @@ def region_results(results: dict, teams: list[dict]) -> dict[str, float]:
             if r:
                 agg[r].append(place_factor(place) * SEASON_DECAY.get(year, 0.2))
     return {r: sum(v) / len(v) for r, v in agg.items() if v}
+
+
+# Staff (coach, analyst, manager): no public measure exists, so ratings are estimates from what is public:
+# the job, the level of the team, and how the team placed in events since the person joined.
+STAFF_BASE = {"head coach": 11, "coach": 9.5, "assistant coach": 9, "analyst": 9, "performance coach": 9,
+              "manager": 8, "general manager": 8, "team manager": 8}
+STAFF_ATTRS = ("taktik", "latih_mekanik", "latih_taktik", "latih_muda", "manajemen_pemain", "analisis", "motivasi")
+
+
+def staff_ratings(staff: list[dict], teams: list[dict], results: dict | None, seed: int = 2027) -> None:
+    """Fill ``s["atribut"]`` (1-20, all estimates) and ``s["reputasi"]`` (0-10000) in place."""
+    import random
+
+    rng = random.Random(seed)
+    team_of = {t["id"]: t for t in teams}
+    events = []
+    for page, ev in (results or {}).items():
+        kind = event_kind(page)
+        w = {"champions": 1.0, "masters": 0.7, "league": 0.35, "kickoff": 0.3, "ascension": 0.25, "challengers": 0.12}[kind]
+        events.append((ev.get("tanggal") or page.split("/")[1] + "-12-31", w, {_key(t): place for place, t, _u in ev["placements"]}))
+    for s in staff:
+        t = team_of.get(s["tim"]) or {}
+        job = (s.get("jabatan") or "").lower()
+        base = next((v for k, v in STAFF_BASE.items() if k == job), None) or next(
+            (v for k, v in STAFF_BASE.items() if k in job), 8.5)
+        rep = t.get("reputasi") or 900
+        joined = (s.get("bergabung") or "0000")[:10]
+        key = _key(t.get("nama") or "")
+        won = sum(w * place_factor(places[key]) for end, w, places in events if key in places and end >= joined)
+        level = 4 * max(-0.5, min(1.0, (rep - 3000) / 5000))
+        form = 4 * (1 - math.exp(-won / 1.2))
+        q = base + level + form
+
+        def r(bias=0.0, spread=2.0):
+            return int(max(1, min(20, round(q + bias + rng.uniform(-spread, spread)))))
+        coach = "coach" in job
+        s["atribut"] = {
+            "taktik": r(1 if coach else -3), "latih_mekanik": r(-1 if coach else -4), "latih_taktik": r(0.5 if coach else -3),
+            "latih_muda": r((1.5 if t.get("tier") == 2 else -0.5) if coach else -4, 3), "manajemen_pemain": r(0 if coach else 1),
+            "analisis": r(1.5 if "analyst" in job else -0.5), "motivasi": r(0, 3),
+        }
+        s["reputasi"] = int(max(300, min(9900, (rep * 0.6 + 900 * form + 250 * base) * (1.0 if coach else 0.75))))
+        s["atribut_estimasi"] = True

@@ -11,7 +11,14 @@ export interface Meta {
   snapshot: { liquipedia: string | null; vlr: string | null; gcd: string[] };
   atribusi: string[]; // show these in the UI (Liquipedia is CC-BY-SA 3.0)
   lisensi: string;
+  gambar?: string; // rules for foto/logo: credit, cache on device, don't redistribute
   jumlah: { tim: number; pemain: number; staf: number; tim_tier1: number; tim_tier2: number };
+}
+
+// Liquipedia Commons image. Load from url at runtime, cache locally, credit halaman_file. lisensi/pembuat
+// are usually null (Commons metadata is empty), so the file page is the attribution.
+export interface Media {
+  url: string; lebar: number; tinggi: number; halaman_file: string; lisensi: string | null; pembuat: string | null;
 }
 
 export interface Team {
@@ -24,13 +31,15 @@ export interface Team {
   roster_sumber: { halaman: string; tanggal: string | null }; // Liquipedia page the roster came from
   partner_2026: boolean;
   partner_2027: boolean;
-  tipe: string | null; // "Partner" | "Ascended"
+  tipe: string | null; // "Partner" | "Ascended" | "free_agent" (per-region pool "Bebas transfer (<region>)")
   musim_pertama: string | null;
   pemilik: string | null;
   markas: { kota: string | null; negara: string | null }; // ISO alpha-2
+  logo: { terang: Media | null; gelap: Media | null } | null; // gelap = dark-background variant
   pemain: string[]; // player ids
   staf: string[]; // staff ids
   // Economy (estimates, same units as the manager Team type). Present when raw/results.json exists.
+  // All economy fields are null on tipe "free_agent" pools (they are not clubs).
   reputasi: number; // 0-10000, from status + 2024-2026 results + market + legacy + roster quality
   fans: number;
   fasilitas: 1 | 2 | 3 | 4 | 5;
@@ -69,9 +78,10 @@ export interface Player {
   kewarganegaraan_lain: string[];
   residensi: Region | null; // league region the player counts as resident of
   status_impor: boolean | null; // residensi !== team region
-  tim: string; // team id
+  tim: string; // team id (a "free_agent" pool team for free agents)
   tier: 1 | 2; // tier of the team
-  status_roster: "starter" | "cadangan" | "tidak_aktif" | "dipinjamkan" | "stand_in";
+  foto: Media | null;
+  status_roster: "starter" | "cadangan" | "tidak_aktif" | "dipinjamkan" | "stand_in" | "bebas"; // bebas = free agent
   bergabung: string | null; // join date
   peran_utama: RoleClass;
   peran: string[]; // e.g. ["controller", "igl"]
@@ -86,7 +96,7 @@ export interface Player {
   map: Record<string, number>; // map -> 0-20; unplayed maps = 7 and listed in estimasi as "map:<name>"
   trait: PlayerTrait[]; // max 5, most distinctive first; catalog in data/traits.json
   kontrak: {
-    tim: string;
+    tim: string | null; // null for free agents (gaji_tahunan is then the asking wage)
     habis: string | null; // "2028-12" (season end) from Riot GCD, null if unknown
     sumber: "riot_gcd" | null;
     gcd_diperbarui: string | null;
@@ -128,6 +138,10 @@ export interface Staff {
   bergabung: string | null;
   kontrak_habis: string | null;
   sumber: { liquipedia: string | null };
+  // 1-20, estimated from job, team reputation and team results since joining
+  atribut: Record<"taktik" | "latih_mekanik" | "latih_taktik" | "latih_muda" | "manajemen_pemain" | "analisis" | "motivasi", number>;
+  reputasi: number; // 0-10000
+  atribut_estimasi: true;
 }
 
 export interface TeamsFile { meta: Meta; teams: Team[] }

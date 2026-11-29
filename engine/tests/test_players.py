@@ -275,3 +275,50 @@ def test_skills_map_agent_and_traits():
     assert ids[0] == "sheriff" and "main_chamber" in ids and len(ids) <= skills.MAX_TRAITS
     ids_cat = {t["id"] for t in skills.catalog()}
     assert len(ids_cat) >= 40 and all(k in ids_cat for t in skills.catalog() for k in t["konflik"])
+
+
+def test_roster_fix_gcd_move_and_free_agents():
+    from antistrat.players import roster_fix
+
+    def roster(*ids):
+        return [{"h2": "Player Roster", "h3": "Active", "h4": None, "hdr": [],
+                 "rows": [{"page": i, "id": i, "flag": None, "cells": ["", "", None]} for i in ids]}]
+    teams_raw = {"teams": [
+        {"team": "Sentinels", "region": "Americas", "partner_2027": True, "tables": roster("zekken")},
+        {"team": "Old Team", "region": "Americas", "partner_2027": False, "tables": roster("johnqt")},
+    ], "tier2": [{"persons": [{"id": "johnqt", "type": "player"}]}]}
+    infobox = {"johnqt": {"id": "johnqt", "vlr": "1265", "country": "Morocco"}, "kiwi": {"id": "kiwi", "vlr": ""}}
+    gcd = [{"team": "SENTINELS", "tag": "SEN", "handle": "johnqt", "role": "PLAYER", "status": "Active", "updated": "19/11/2026"}]
+    fa = {"players": {
+        "77": {"handle": "kiwi", "page": None, "region": "Americas"},  # links vlr id to the rostered-less page
+        "88": {"handle": "nova", "page": None, "region": "EMEA", "infobox": {"id": "nova", "country": "Germany"}},
+        "99": {"handle": "zekken", "page": None, "region": "Americas"},  # already rostered -> not a free agent
+    }}
+    rep = roster_fix.apply(teams_raw, infobox, gcd, fa)
+    sen, old = teams_raw["teams"][0], teams_raw["teams"][1]
+    assert rep["gcd_pindah"] == ["johnqt -> Sentinels"]
+    assert roster_fix._active_ids(sen) == {"zekken", "johnqt"} and not roster_fix._active_ids(old)
+    assert teams_raw["tier2"][0]["persons"] == []
+    assert sen["tables"][-1]["rows"][0]["cells"][2] == "2026-11-19"
+    assert infobox["kiwi"]["vlr"] == "77" and rep["vlr_ditautkan"] == ["kiwi"]
+    pools = {t["team"]: t for t in teams_raw["teams"] if t.get("type") == "free_agent"}
+    assert set(pools) == {"Bebas transfer (Americas)", "Bebas transfer (EMEA)"}
+    assert [r["id"] for r in pools["Bebas transfer (EMEA)"]["tables"][0]["rows"]] == ["nova"]
+    assert rep["bebas_transfer"] == 2
+
+
+def test_staff_ratings_follow_reputation_and_results():
+    from antistrat.players import club
+    teams = [{"id": "t_a", "nama": "Alpha", "reputasi": 8000, "tier": 1}, {"id": "t_b", "nama": "Beta", "reputasi": 900, "tier": 2}]
+    staff = [{"tim": "t_a", "jabatan": "Head Coach", "bergabung": "2025-01-01"},
+             {"tim": "t_b", "jabatan": "Head Coach", "bergabung": "2025-01-01"},
+             {"tim": "t_a", "jabatan": "Analyst", "bergabung": "2025-01-01"}]
+    results = {"VCT/2026/Champions": {"tanggal": "2026-10-18", "placements": [["1", "Alpha", 1000000]]}}
+    club.staff_ratings(staff, teams, results)
+    a, b, an = staff
+    for s in staff:
+        assert set(s["atribut"]) == {"taktik", "latih_mekanik", "latih_taktik", "latih_muda", "manajemen_pemain",
+                                     "analisis", "motivasi"}
+        assert all(1 <= v <= 20 for v in s["atribut"].values()) and s["atribut_estimasi"] is True
+    assert sum(a["atribut"].values()) > sum(b["atribut"].values())
+    assert a["reputasi"] > b["reputasi"] and a["reputasi"] > an["reputasi"]

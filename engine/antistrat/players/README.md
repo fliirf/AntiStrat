@@ -49,6 +49,50 @@ python -m antistrat.players.build
 python -m pytest tests/test_players.py
 ```
 
+### Update tiap jendela transfer
+
+Kalau jaringan bisa ke liquipedia.net dan vlr.gg, `fetch.py` cukup. Kalau tidak (mis. dari cloud),
+pakai skrip di [`browser/`](browser/): tempel di console DevTools tab situsnya, skrip mengunduh JSON,
+lalu ubah jadi file `raw/` dengan `ingest.py` (hanya pemain yang dipakai build yang disimpan):
+
+| Skrip | Tab | Hasil | Lalu |
+| --- | --- | --- | --- |
+| `vlr_stats.js` | vlr.gg | statistik per musim/level (`SETS`: Champions, Masters, liga, Challengers, kualifikasi) | `ingest stats <file>` → `raw/vlr_season.json` |
+| `vlr_maps.js` | vlr.gg | statistik per map 2025–2026 (VCT + Challengers) | `ingest maps <file>` → `raw/vlr_maps.json` |
+| `liquipedia_media.js` | liquipedia.net | foto pemain, logo tim (isi `PAGES` dari `ingest pages`) | `ingest media <file>` → `raw/media.json` (digabung) |
+
+Urutan: roster Liquipedia + GCD (`fetch.py`) → `build` → statistik/map/media → `build` lagi.
+Tiap musim baru: geser tanggal di `SETS`/`FROM`/`TO`, tambah map baru di `MAPS`.
+
+### Koreksi roster (`roster_fix.py`)
+
+Saat offseason halaman tim Liquipedia sering tertinggal dari Riot Global Contract Database.
+Sebelum build:
+
+1. Pemain dengan kontrak aktif di GCD untuk tim partner dipindah ke tim itu (tabel roster `h4: "GCD"`)
+   dan dihapus dari roster lain.
+2. Pemain yang main VCT/Challengers 2025–26 tapi tidak di roster mana pun (`raw/free_agents.json`) masuk
+   tim semu **"Bebas transfer (<region>)"** (`tipe: "free_agent"`, tier 2). Pemainnya
+   `status_roster: "bebas"`, `kontrak.tim: null`, dan `kontrak.gaji_tahunan` = gaji yang diminta.
+   Tim semu ini tidak punya ekonomi (reputasi, fans, keuangan = null). Game bisa merekrut dari sini.
+3. Halaman pemain tanpa id vlr ditautkan lewat id vlr pemain bebas transfer dengan handle yang sama.
+
+Id vlr ganda (satu orang dua halaman) dibersihkan di build: nama sama → duplikat dibuang, nama beda →
+id yang salah dihapus.
+
+## Foto dan logo
+
+`pemain.foto` dan `tim.logo.{terang,gelap}` berisi URL Liquipedia Commons, ukuran, dan `halaman_file`
+(tidak ada file gambar di repo). Lisensi foto beragam dan metadata lisensi di Commons umumnya kosong,
+jadi: unduh dan cache di perangkat saat runtime, tampilkan kredit (link `halaman_file`), jangan
+didistribusikan ulang dalam paket game. Placeholder Liquipedia ("VALORANT …") dibuang.
+
+## Staf
+
+`staff.json` mendapat `atribut` 1–20 (taktik, latih_mekanik, latih_taktik, latih_muda,
+manajemen_pemain, analisis, motivasi) dan `reputasi` 0–10000, diperkirakan dari jabatan, reputasi tim,
+dan hasil tim sejak staf itu bergabung (`atribut_estimasi: true`).
+
 ## Dari statistik ke atribut
 
 Lihat docstring `attributes.py`. Ringkasnya:

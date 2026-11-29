@@ -15,9 +15,9 @@
   },
   "kekuatan_region": {
    "Americas": 0.03,
-   "China": -0.042,
-   "EMEA": -0.004,
-   "Pacific": 0.014
+   "China": -0.041,
+   "EMEA": -0.005,
+   "Pacific": 0.016
   },
   "results_snapshot": "2026-11-29",
   "atribusi": [
@@ -26,12 +26,13 @@
    "Riot Games VCT Global Contract Database (public sheet)"
   ],
   "lisensi": "Data from Liquipedia is CC-BY-SA 3.0; this derived file is shared under the same license.",
+  "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
   "jumlah": {
-   "tim": 333,
-   "pemain": 1573,
+   "tim": 337,
+   "pemain": 1671,
    "staf": 421,
    "tim_tier1": 34,
-   "tim_tier2": 299
+   "tim_tier2": 303
   }
  },
  "teams": [
@@ -67,7 +68,25 @@
     "s_d00mbr0s",
     "s_kaimera"
    ],
-   "reputasi": 6217,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/49/100_Thieves_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1748,
+     "halaman_file": "https://liquipedia.net/commons/File:100_Thieves_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/57/100_Thieves_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1748,
+     "halaman_file": "https://liquipedia.net/commons/File:100_Thieves_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 6218,
    "fans": 403000,
    "fasilitas": 3,
    "saldo": 1430000,
@@ -138,7 +157,7 @@
     "stipend_riot": 900000,
     "sponsor": 400000,
     "merch_konten": 181000,
-    "gaji_pemain": 1214000,
+    "gaji_pemain": 1215000,
     "estimasi": true
    }
   },
@@ -174,7 +193,18 @@
     "s_gaylen",
     "s_johnny"
    ],
-   "reputasi": 3919,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a2/Cloud9_2023_full_allmode.png",
+     "lebar": 3000,
+     "tinggi": 2995,
+     "halaman_file": "https://liquipedia.net/commons/File:Cloud9_2023_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 3923,
    "fans": 184000,
    "fasilitas": 2,
    "saldo": 220000,
@@ -235,7 +265,7 @@
     "stipend_riot": 0,
     "sponsor": 250000,
     "merch_konten": 83000,
-    "gaji_pemain": 429000,
+    "gaji_pemain": 447000,
     "estimasi": true
    }
   },
@@ -261,6 +291,24 @@
    },
    "pemain": [],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b9/Evil_Geniuses_2024_full_lightmode.png",
+     "lebar": 1034,
+     "tinggi": 832,
+     "halaman_file": "https://liquipedia.net/commons/File:Evil_Geniuses_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ae/Evil_Geniuses_2024_full_darkmode.png",
+     "lebar": 1034,
+     "tinggi": 832,
+     "halaman_file": "https://liquipedia.net/commons/File:Evil_Geniuses_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3862,
    "fans": 179000,
    "fasilitas": 2,
@@ -350,6 +398,24 @@
    "staf": [
     "s_zaz"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/bd/FURIA_Esports_full_lightmode.png",
+     "lebar": 1808,
+     "tinggi": 2258,
+     "halaman_file": "https://liquipedia.net/commons/File:FURIA_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ad/FURIA_Esports_full_darkmode.png",
+     "lebar": 1808,
+     "tinggi": 2258,
+     "halaman_file": "https://liquipedia.net/commons/File:FURIA_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3127,
    "fans": 142000,
    "fasilitas": 2,
@@ -407,6 +473,24 @@
     "s_salva",
     "s_atom"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/0a/KRU_Esports_full_lightmode.png",
+     "lebar": 821,
+     "tinggi": 906,
+     "halaman_file": "https://liquipedia.net/commons/File:KRU_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ac/KRU_Esports_full_darkmode.png",
+     "lebar": 821,
+     "tinggi": 906,
+     "halaman_file": "https://liquipedia.net/commons/File:KRU_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 4762,
    "fans": 223000,
    "fasilitas": 3,
@@ -473,7 +557,7 @@
     "stipend_riot": 900000,
     "sponsor": 290000,
     "merch_konten": 100000,
-    "gaji_pemain": 154000,
+    "gaji_pemain": 162000,
     "estimasi": true
    }
   },
@@ -510,6 +594,17 @@
     "s_candy",
     "s_nachuss"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/da/Leviatan_2023_full_allmode.png",
+     "lebar": 2369,
+     "tinggi": 3072,
+     "halaman_file": "https://liquipedia.net/commons/File:Leviatan_2023_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 6047,
    "fans": 334000,
    "fasilitas": 3,
@@ -586,7 +681,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 150000,
-    "gaji_pemain": 765000,
+    "gaji_pemain": 764000,
     "estimasi": true
    }
   },
@@ -611,16 +706,29 @@
     "negara": "BR"
    },
    "pemain": [
-    "p_davih"
+    "p_davih",
+    "p_erde",
+    "p_lukxo"
    ],
    "staf": [
     "s_romanilly",
     "s_bati"
    ],
-   "reputasi": 6550,
-   "fans": 498000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e2/LOUD_2025_full_allmode.png",
+     "lebar": 1920,
+     "tinggi": 355,
+     "halaman_file": "https://liquipedia.net/commons/File:LOUD_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 6585,
+   "fans": 503000,
    "fasilitas": 4,
-   "saldo": 1480000,
+   "saldo": 1490000,
    "pasar": "BR",
    "faktor_pasar": 1.3,
    "hasil": {
@@ -687,8 +795,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 440000,
-    "merch_konten": 224000,
-    "gaji_pemain": 186000,
+    "merch_konten": 226000,
+    "gaji_pemain": 849000,
     "estimasi": true
    }
   },
@@ -721,6 +829,24 @@
     "s_frod",
     "s_happy"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/85/MIBR_2018_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1198,
+     "halaman_file": "https://liquipedia.net/commons/File:MIBR_2018_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/72/MIBR_2018_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1198,
+     "halaman_file": "https://liquipedia.net/commons/File:MIBR_2018_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 5308,
    "fans": 348000,
    "fasilitas": 3,
@@ -792,7 +918,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 157000,
-    "gaji_pemain": 375000,
+    "gaji_pemain": 385000,
     "estimasi": true
    }
   },
@@ -827,7 +953,18 @@
     "s_mitch",
     "s_bikeage"
    ],
-   "reputasi": 6585,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/16/NRG_2024_allmode.png",
+     "lebar": 4104,
+     "tinggi": 976,
+     "halaman_file": "https://liquipedia.net/commons/File:NRG_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 6589,
    "fans": 445000,
    "fasilitas": 4,
    "saldo": 1490000,
@@ -903,7 +1040,7 @@
     "stipend_riot": 900000,
     "sponsor": 420000,
     "merch_konten": 200000,
-    "gaji_pemain": 929000,
+    "gaji_pemain": 963000,
     "estimasi": true
    }
   },
@@ -940,7 +1077,25 @@
     "s_gunter",
     "s_charlie_lipsie"
    ],
-   "reputasi": 6003,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/30/Sentinels_2025_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 455,
+     "halaman_file": "https://liquipedia.net/commons/File:Sentinels_2025_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/17/Sentinels_2025_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 455,
+     "halaman_file": "https://liquipedia.net/commons/File:Sentinels_2025_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 6004,
    "fans": 380000,
    "fasilitas": 3,
    "saldo": 1400000,
@@ -1016,7 +1171,7 @@
     "stipend_riot": 900000,
     "sponsor": 380000,
     "merch_konten": 171000,
-    "gaji_pemain": 1307000,
+    "gaji_pemain": 1308000,
     "estimasi": true
    }
   },
@@ -1042,7 +1197,10 @@
    },
    "pemain": [
     "p_trent",
-    "p_leaf"
+    "p_leaf",
+    "p_hyunmin",
+    "p_kingg",
+    "p_sato"
    ],
    "staf": [
     "s_ambrose",
@@ -1050,10 +1208,28 @@
     "s_shhhack",
     "s_robert_yip"
    ],
-   "reputasi": 6647,
-   "fans": 393000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/27/G2_Esports_2020_full_lightmode.png",
+     "lebar": 4259,
+     "tinggi": 1659,
+     "halaman_file": "https://liquipedia.net/commons/File:G2_Esports_2020_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/9/9e/G2_Esports_2020_full_darkmode.png",
+     "lebar": 4259,
+     "tinggi": 1659,
+     "halaman_file": "https://liquipedia.net/commons/File:G2_Esports_2020_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 6969,
+   "fans": 426000,
    "fasilitas": 4,
-   "saldo": 1500000,
+   "saldo": 1550000,
    "pasar": "DE",
    "faktor_pasar": 1.0,
    "hasil": {
@@ -1124,9 +1300,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 400000,
-    "merch_konten": 177000,
-    "gaji_pemain": 660000,
+    "sponsor": 420000,
+    "merch_konten": 192000,
+    "gaji_pemain": 1390000,
     "estimasi": true
    }
   },
@@ -1165,7 +1341,25 @@
    "staf": [
     "s_stunner"
    ],
-   "reputasi": 3976,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7c/ENVY_2025_full_lightmode.png",
+     "lebar": 2299,
+     "tinggi": 546,
+     "halaman_file": "https://liquipedia.net/commons/File:ENVY_2025_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/6/67/ENVY_2025_full_darkmode.png",
+     "lebar": 2299,
+     "tinggi": 546,
+     "halaman_file": "https://liquipedia.net/commons/File:ENVY_2025_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 3978,
    "fans": 189000,
    "fasilitas": 2,
    "saldo": 220000,
@@ -1201,7 +1395,7 @@
     "stipend_riot": 0,
     "sponsor": 250000,
     "merch_konten": 85000,
-    "gaji_pemain": 1111000,
+    "gaji_pemain": 1123000,
     "estimasi": true
    }
   },
@@ -1231,7 +1425,8 @@
     "p_iamgrq",
     "p_f4ngeer",
     "p_spring",
-    "p_jinggg"
+    "p_jinggg",
+    "p_bai"
    ],
    "staf": [
     "s_septem7",
@@ -1240,7 +1435,18 @@
     "s_anxios",
     "s_master"
    ],
-   "reputasi": 5533,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/1f/All_Gamers_full_allmode.png",
+     "lebar": 2074,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:All_Gamers_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5534,
    "fans": 345000,
    "fasilitas": 3,
    "saldo": 1330000,
@@ -1306,7 +1512,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 155000,
-    "gaji_pemain": 754000,
+    "gaji_pemain": 808000,
     "estimasi": true
    }
   },
@@ -1338,14 +1544,24 @@
     "p_bud",
     "p_yilai",
     "p_ft",
-    "p_smoggy",
     "p_alvinboy"
    ],
    "staf": [
     "s_gandolf"
    ],
-   "reputasi": 5526,
-   "fans": 344000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/00/Bilibili_Gaming_Valorant_full_allmode.png",
+     "lebar": 2030,
+     "tinggi": 953,
+     "halaman_file": "https://liquipedia.net/commons/File:Bilibili_Gaming_Valorant_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5510,
+   "fans": 343000,
    "fasilitas": 3,
    "saldo": 1330000,
    "pasar": "CN",
@@ -1419,8 +1635,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 360000,
-    "merch_konten": 155000,
-    "gaji_pemain": 821000,
+    "merch_konten": 154000,
+    "gaji_pemain": 693000,
     "estimasi": true
    }
   },
@@ -1446,7 +1662,11 @@
    },
    "pemain": [
     "p_jieni7",
-    "p_stew"
+    "p_stew",
+    "p_chichoo",
+    "p_nobody",
+    "p_smoggy",
+    "p_zmjjkk"
    ],
    "staf": [
     "s_hibari",
@@ -1455,10 +1675,28 @@
     "s_signed",
     "s_robot"
    ],
-   "reputasi": 6612,
-   "fans": 467000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/98/EDward_Gaming_2017_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:EDward_Gaming_2017_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/c/c9/EDward_Gaming_2017_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:EDward_Gaming_2017_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 6854,
+   "fans": 497000,
    "fasilitas": 4,
-   "saldo": 1490000,
+   "saldo": 1530000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
@@ -1529,9 +1767,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 430000,
-    "merch_konten": 210000,
-    "gaji_pemain": 146000,
+    "sponsor": 440000,
+    "merch_konten": 224000,
+    "gaji_pemain": 759000,
     "estimasi": true
    }
   },
@@ -1566,7 +1804,18 @@
     "s_9hr",
     "s_ann"
    ],
-   "reputasi": 4219,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/20/FunPlus_Phoenix_2021_allmode.png",
+     "lebar": 4509,
+     "tinggi": 1494,
+     "halaman_file": "https://liquipedia.net/commons/File:FunPlus_Phoenix_2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 4223,
    "fans": 218000,
    "fasilitas": 2,
    "saldo": 230000,
@@ -1642,7 +1891,7 @@
     "stipend_riot": 0,
     "sponsor": 270000,
     "merch_konten": 98000,
-    "gaji_pemain": 276000,
+    "gaji_pemain": 281000,
     "estimasi": true
    }
   },
@@ -1680,8 +1929,19 @@
     "s_desire",
     "s_jexen"
    ],
-   "reputasi": 5070,
-   "fans": 297000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f3/JD_Gaming_2021_full_allmode.png",
+     "lebar": 3000,
+     "tinggi": 2412,
+     "halaman_file": "https://liquipedia.net/commons/File:JD_Gaming_2021_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5052,
+   "fans": 296000,
    "fasilitas": 3,
    "saldo": 1260000,
    "pasar": "CN",
@@ -1745,8 +2005,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 330000,
-    "merch_konten": 134000,
-    "gaji_pemain": 411000,
+    "merch_konten": 133000,
+    "gaji_pemain": 360000,
     "estimasi": true
    }
   },
@@ -1782,7 +2042,18 @@
    "staf": [
     "s_24k"
    ],
-   "reputasi": 4626,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e9/Nova_Esports_2025_full_allmode.png",
+     "lebar": 3531,
+     "tinggi": 1789,
+     "halaman_file": "https://liquipedia.net/commons/File:Nova_Esports_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 4625,
    "fans": 191000,
    "fasilitas": 3,
    "saldo": 1190000,
@@ -1843,7 +2114,7 @@
     "stipend_riot": 900000,
     "sponsor": 270000,
     "merch_konten": 86000,
-    "gaji_pemain": 532000,
+    "gaji_pemain": 530000,
     "estimasi": true
    }
   },
@@ -1878,6 +2149,24 @@
     "s_anaks",
     "s_sora"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/0b/Titan_Esports_Club_2025_full_lightmode.png",
+     "lebar": 600,
+     "tinggi": 869,
+     "halaman_file": "https://liquipedia.net/commons/File:Titan_Esports_Club_2025_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/78/Titan_Esports_Club_2025_full_darkmode.png",
+     "lebar": 600,
+     "tinggi": 869,
+     "halaman_file": "https://liquipedia.net/commons/File:Titan_Esports_Club_2025_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3672,
    "fans": 172000,
    "fasilitas": 2,
@@ -1939,7 +2228,7 @@
     "stipend_riot": 0,
     "sponsor": 240000,
     "merch_konten": 77000,
-    "gaji_pemain": 218000,
+    "gaji_pemain": 222000,
     "estimasi": true
    }
   },
@@ -1970,9 +2259,7 @@
     "p_delb",
     "p_abo",
     "p_toosy",
-    "p_chichoo",
-    "p_nobody",
-    "p_nicc"
+    "p_fkey"
    ],
    "staf": [
     "s_after",
@@ -1981,10 +2268,21 @@
     "s_3water",
     "s_muggle"
    ],
-   "reputasi": 5252,
-   "fans": 316000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3f/Trace_Esports_2025_allmode.png",
+     "lebar": 3200,
+     "tinggi": 3013,
+     "halaman_file": "https://liquipedia.net/commons/File:Trace_Esports_2025_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5193,
+   "fans": 310000,
    "fasilitas": 3,
-   "saldo": 1290000,
+   "saldo": 1280000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
@@ -2051,8 +2349,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 340000,
-    "merch_konten": 142000,
-    "gaji_pemain": 877000,
+    "merch_konten": 140000,
+    "gaji_pemain": 501000,
     "estimasi": true
    }
   },
@@ -2081,7 +2379,8 @@
     "p_splash",
     "p_erv",
     "p_siufatbb",
-    "p_xihe"
+    "p_xihe",
+    "p_scales"
    ],
    "staf": [
     "s_fc4t",
@@ -2090,8 +2389,19 @@
     "s_sword9",
     "s_ominous"
    ],
-   "reputasi": 5382,
-   "fans": 329000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5f/TyLoo_2016_allmode.png",
+     "lebar": 3000,
+     "tinggi": 2698,
+     "halaman_file": "https://liquipedia.net/commons/File:TyLoo_2016_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5398,
+   "fans": 331000,
    "fasilitas": 3,
    "saldo": 1310000,
    "pasar": "CN",
@@ -2155,8 +2465,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 350000,
-    "merch_konten": 148000,
-    "gaji_pemain": 553000,
+    "merch_konten": 149000,
+    "gaji_pemain": 633000,
     "estimasi": true
    }
   },
@@ -2188,6 +2498,24 @@
     "s_simpler",
     "s_claire_teng"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/38/Wolves_Esports_full_lightmode.png",
+     "lebar": 778,
+     "tinggi": 763,
+     "halaman_file": "https://liquipedia.net/commons/File:Wolves_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/35/Wolves_Esports_full_darkmode.png",
+     "lebar": 778,
+     "tinggi": 763,
+     "halaman_file": "https://liquipedia.net/commons/File:Wolves_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 4105,
    "fans": 208000,
    "fasilitas": 2,
@@ -2254,7 +2582,7 @@
     "stipend_riot": 0,
     "sponsor": 270000,
     "merch_konten": 94000,
-    "gaji_pemain": 116000,
+    "gaji_pemain": 114000,
     "estimasi": true
    }
   },
@@ -2283,7 +2611,9 @@
     "p_flex1n",
     "p_life",
     "p_verse",
-    "p_lucas"
+    "p_lucas",
+    "p_nicc",
+    "p_vo0kashu"
    ],
    "staf": [
     "s_nathand",
@@ -2291,10 +2621,21 @@
     "s_lt",
     "s_melon"
    ],
-   "reputasi": 5421,
-   "fans": 333000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a0/Dragon_Ranger_Gaming_full_allmode.png",
+     "lebar": 1535,
+     "tinggi": 1743,
+     "halaman_file": "https://liquipedia.net/commons/File:Dragon_Ranger_Gaming_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5457,
+   "fans": 337000,
    "fasilitas": 3,
-   "saldo": 1310000,
+   "saldo": 1320000,
    "pasar": "CN",
    "faktor_pasar": 1.2,
    "hasil": {
@@ -2366,8 +2707,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 350000,
-    "merch_konten": 150000,
-    "gaji_pemain": 393000,
+    "merch_konten": 152000,
+    "gaji_pemain": 630000,
     "estimasi": true
    }
   },
@@ -2396,14 +2737,26 @@
     "p_lysoar",
     "p_sharks",
     "p_wsleo",
-    "p_noman"
+    "p_noman",
+    "p_rarga"
    ],
    "staf": [
     "s_aqua",
     "s_steady"
    ],
-   "reputasi": 5646,
-   "fans": 357000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5a/XLG_China_2024_allmode.png",
+     "lebar": 3200,
+     "tinggi": 2330,
+     "halaman_file": "https://liquipedia.net/commons/File:XLG_China_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5673,
+   "fans": 360000,
    "fasilitas": 3,
    "saldo": 1350000,
    "pasar": "CN",
@@ -2472,8 +2825,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 370000,
-    "merch_konten": 161000,
-    "gaji_pemain": 489000,
+    "merch_konten": 162000,
+    "gaji_pemain": 611000,
     "estimasi": true
    }
   },
@@ -2511,7 +2864,25 @@
     "s_key",
     "s_tropik"
    ],
-   "reputasi": 5593,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/df/BBL_Esports_2022_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 2996,
+     "halaman_file": "https://liquipedia.net/commons/File:BBL_Esports_2022_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/d/dd/BBL_Esports_2022_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 2996,
+     "halaman_file": "https://liquipedia.net/commons/File:BBL_Esports_2022_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5596,
    "fans": 337000,
    "fasilitas": 3,
    "saldo": 1340000,
@@ -2577,7 +2948,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 152000,
-    "gaji_pemain": 633000,
+    "gaji_pemain": 642000,
     "estimasi": true
    }
   },
@@ -2612,6 +2983,24 @@
     "s_anne_mathews",
     "s_cojo"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/10/Fnatic_2020_full_lightmode.png",
+     "lebar": 5232,
+     "tinggi": 767,
+     "halaman_file": "https://liquipedia.net/commons/File:Fnatic_2020_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/e/ea/Fnatic_2020_full_darkmode.png",
+     "lebar": 5232,
+     "tinggi": 767,
+     "halaman_file": "https://liquipedia.net/commons/File:Fnatic_2020_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 6217,
    "fans": 351000,
    "fasilitas": 3,
@@ -2725,7 +3114,25 @@
     "s_bambino",
     "s_baki_can_kadoglu"
    ],
-   "reputasi": 5566,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/90/Futbolist_2021_lightmode.png",
+     "lebar": 1584,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Futbolist_2021_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/0/08/Futbolist_2021_darkmode.png",
+     "lebar": 1584,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Futbolist_2021_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5563,
    "fans": 334000,
    "fasilitas": 3,
    "saldo": 1330000,
@@ -2801,7 +3208,7 @@
     "stipend_riot": 900000,
     "sponsor": 350000,
     "merch_konten": 150000,
-    "gaji_pemain": 671000,
+    "gaji_pemain": 652000,
     "estimasi": true
    }
   },
@@ -2839,10 +3246,28 @@
     "s_youenn",
     "s_p4tz"
    ],
-   "reputasi": 5561,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e1/Karmine_Corp_full_lightmode.png",
+     "lebar": 3282,
+     "tinggi": 2110,
+     "halaman_file": "https://liquipedia.net/commons/File:Karmine_Corp_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ae/Karmine_Corp_full_allmode.png",
+     "lebar": 3282,
+     "tinggi": 2110,
+     "halaman_file": "https://liquipedia.net/commons/File:Karmine_Corp_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5568,
    "fans": 305000,
    "fasilitas": 3,
-   "saldo": 1330000,
+   "saldo": 1340000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
@@ -2910,7 +3335,7 @@
     "stipend_riot": 900000,
     "sponsor": 340000,
     "merch_konten": 137000,
-    "gaji_pemain": 878000,
+    "gaji_pemain": 914000,
     "estimasi": true
    }
   },
@@ -2942,6 +3367,24 @@
     "s_rin_hallward",
     "s_qmis1k"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3f/Natus_Vincere_2021_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 2640,
+     "halaman_file": "https://liquipedia.net/commons/File:Natus_Vincere_2021_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/9/95/Natus_Vincere_2021_allmode.png",
+     "lebar": 3000,
+     "tinggi": 2640,
+     "halaman_file": "https://liquipedia.net/commons/File:Natus_Vincere_2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3571,
    "fans": 123000,
    "fasilitas": 2,
@@ -3003,7 +3446,7 @@
     "stipend_riot": 0,
     "sponsor": 210000,
     "merch_konten": 55000,
-    "gaji_pemain": 95000,
+    "gaji_pemain": 98000,
     "estimasi": true
    }
   },
@@ -3029,7 +3472,8 @@
    },
    "pemain": [
     "p_benjyfishy",
-    "p_riens"
+    "p_riens",
+    "p_weber"
    ],
    "staf": [
     "s_neilzinho",
@@ -3038,6 +3482,24 @@
     "s_niklas",
     "s_esportsryan"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/9d/Team_Heretics_2022_full_lightmode.png",
+     "lebar": 672,
+     "tinggi": 780,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Heretics_2022_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/6/66/Team_Heretics_2022_full_darkmode.png",
+     "lebar": 672,
+     "tinggi": 780,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Heretics_2022_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 5951,
    "fans": 342000,
    "fasilitas": 3,
@@ -3114,7 +3576,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 154000,
-    "gaji_pemain": 400000,
+    "gaji_pemain": 516000,
     "estimasi": true
    }
   },
@@ -3141,7 +3603,9 @@
    "pemain": [
     "p_kamo",
     "p_gsr",
-    "p_nats"
+    "p_nats",
+    "p_purp0",
+    "p_kicks"
    ],
    "staf": [
     "s_mol",
@@ -3151,10 +3615,28 @@
     "s_tephus",
     "s_junothecat"
    ],
-   "reputasi": 5406,
-   "fans": 249000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f5/Team_Liquid_2024_full_lightmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/28/Team_Liquid_2024_full_darkmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5625,
+   "fans": 266000,
    "fasilitas": 3,
-   "saldo": 1310000,
+   "saldo": 1340000,
    "pasar": "NL",
    "faktor_pasar": 0.9,
    "hasil": {
@@ -3225,9 +3707,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 310000,
-    "merch_konten": 112000,
-    "gaji_pemain": 477000,
+    "sponsor": 320000,
+    "merch_konten": 120000,
+    "gaji_pemain": 623000,
     "estimasi": true
    }
   },
@@ -3267,7 +3749,18 @@
     "s_bangovic",
     "s_malek"
    ],
-   "reputasi": 6373,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/6/63/Team_Vitality_2026_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 864,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Vitality_2026_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 6378,
    "fans": 384000,
    "fasilitas": 3,
    "saldo": 1460000,
@@ -3343,7 +3836,7 @@
     "stipend_riot": 900000,
     "sponsor": 390000,
     "merch_konten": 173000,
-    "gaji_pemain": 910000,
+    "gaji_pemain": 941000,
     "estimasi": true
    }
   },
@@ -3380,7 +3873,25 @@
     "s_noelia",
     "s_hehnal"
    ],
-   "reputasi": 3981,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/8e/GIANTX_full_lightmode.png",
+     "lebar": 3750,
+     "tinggi": 3162,
+     "halaman_file": "https://liquipedia.net/commons/File:GIANTX_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/d/db/GIANTX_full_darkmode.png",
+     "lebar": 3750,
+     "tinggi": 3162,
+     "halaman_file": "https://liquipedia.net/commons/File:GIANTX_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 3984,
    "fans": 173000,
    "fasilitas": 2,
    "saldo": 220000,
@@ -3446,7 +3957,7 @@
     "stipend_riot": 0,
     "sponsor": 240000,
     "merch_konten": 78000,
-    "gaji_pemain": 282000,
+    "gaji_pemain": 285000,
     "estimasi": true
    }
   },
@@ -3486,8 +3997,9 @@
     "s_manyfender",
     "s_luinwes"
    ],
-   "reputasi": 5009,
-   "fans": 255000,
+   "logo": null,
+   "reputasi": 5003,
+   "fans": 254000,
    "fasilitas": 3,
    "saldo": 1250000,
    "pasar": "FR",
@@ -3551,8 +4063,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 310000,
-    "merch_konten": 115000,
-    "gaji_pemain": 744000,
+    "merch_konten": 114000,
+    "gaji_pemain": 716000,
     "estimasi": true
    }
   },
@@ -3590,7 +4102,18 @@
     "s_berke_ozmen",
     "s_tunay_baybure"
    ],
-   "reputasi": 3170,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/81/PCIFIC_Esports_2025_full_allmode.png",
+     "lebar": 3736,
+     "tinggi": 749,
+     "halaman_file": "https://liquipedia.net/commons/File:PCIFIC_Esports_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 3167,
    "fans": 128000,
    "fasilitas": 2,
    "saldo": 180000,
@@ -3621,7 +4144,7 @@
     "stipend_riot": 0,
     "sponsor": 200000,
     "merch_konten": 58000,
-    "gaji_pemain": 252000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -3659,7 +4182,18 @@
     "s_afr0nfire",
     "s_castell0"
    ],
-   "reputasi": 3347,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/ec/Eternal_Fire_2023_allmode.png",
+     "lebar": 3000,
+     "tinggi": 1594,
+     "halaman_file": "https://liquipedia.net/commons/File:Eternal_Fire_2023_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 3352,
    "fans": 104000,
    "fasilitas": 2,
    "saldo": 190000,
@@ -3685,7 +4219,7 @@
     "stipend_riot": 0,
     "sponsor": 190000,
     "merch_konten": 47000,
-    "gaji_pemain": 514000,
+    "gaji_pemain": 534000,
     "estimasi": true
    }
   },
@@ -3714,6 +4248,24 @@
     "s_draen",
     "s_kecthie"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/45/ULF_Esports_lightmode.png",
+     "lebar": 1000,
+     "tinggi": 738,
+     "halaman_file": "https://liquipedia.net/commons/File:ULF_Esports_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/13/ULF_Esports_darkmode.png",
+     "lebar": 1000,
+     "tinggi": 738,
+     "halaman_file": "https://liquipedia.net/commons/File:ULF_Esports_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3619,
    "fans": 161000,
    "fasilitas": 2,
@@ -3771,6 +4323,24 @@
     "s_h_tsukamoto",
     "s_yamauchi"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/ea/DetonatioN_FocusMe_2022_full_lightmode.png",
+     "lebar": 1568,
+     "tinggi": 1294,
+     "halaman_file": "https://liquipedia.net/commons/File:DetonatioN_FocusMe_2022_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/0/08/DetonatioN_FocusMe_2022_full_darkmode.png",
+     "lebar": 1568,
+     "tinggi": 1294,
+     "halaman_file": "https://liquipedia.net/commons/File:DetonatioN_FocusMe_2022_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3889,
    "fans": 213000,
    "fasilitas": 2,
@@ -3871,8 +4441,26 @@
     "s_miryu",
     "s_zelgadiss"
    ],
-   "reputasi": 4719,
-   "fans": 252000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a5/DRX_2026_full_lightmode.png",
+     "lebar": 2900,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:DRX_2026_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/d/de/DRX_2026_full_darkmode.png",
+     "lebar": 2900,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:DRX_2026_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 4724,
+   "fans": 253000,
    "fasilitas": 3,
    "saldo": 250000,
    "pasar": "KR",
@@ -3946,7 +4534,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 300000,
-    "merch_konten": 113000,
+    "merch_konten": 114000,
     "gaji_pemain": 250000,
     "estimasi": true
    }
@@ -3986,7 +4574,18 @@
     "s_hsk",
     "s_fifahun"
    ],
-   "reputasi": 6056,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/07/Gen.G_Esports_2026_allmode.png",
+     "lebar": 1500,
+     "tinggi": 1286,
+     "halaman_file": "https://liquipedia.net/commons/File:Gen.G_Esports_2026_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 6059,
    "fans": 386000,
    "fasilitas": 3,
    "saldo": 1410000,
@@ -4062,7 +4661,7 @@
     "stipend_riot": 900000,
     "sponsor": 390000,
     "merch_konten": 174000,
-    "gaji_pemain": 944000,
+    "gaji_pemain": 966000,
     "estimasi": true
    }
   },
@@ -4090,6 +4689,17 @@
    "staf": [
     "s_mioken"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/23/Global_Esports_2020_allmode.png",
+     "lebar": 3000,
+     "tinggi": 1800,
+     "halaman_file": "https://liquipedia.net/commons/File:Global_Esports_2020_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 4405,
    "fans": 195000,
    "fasilitas": 2,
@@ -4199,7 +4809,25 @@
     "s_sleepy",
     "s_raddish"
    ],
-   "reputasi": 7184,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3c/Paper_Rex_lightmode_full.png",
+     "lebar": 1736,
+     "tinggi": 935,
+     "halaman_file": "https://liquipedia.net/commons/File:Paper_Rex_lightmode_full.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/8/80/Paper_Rex_darkmode_full.png",
+     "lebar": 1736,
+     "tinggi": 935,
+     "halaman_file": "https://liquipedia.net/commons/File:Paper_Rex_darkmode_full.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 7190,
    "fans": 426000,
    "fasilitas": 4,
    "saldo": 1580000,
@@ -4275,7 +4903,7 @@
     "stipend_riot": 900000,
     "sponsor": 420000,
     "merch_konten": 192000,
-    "gaji_pemain": 1043000,
+    "gaji_pemain": 1082000,
     "estimasi": true
    }
   },
@@ -4303,15 +4931,34 @@
     "p_xffero",
     "p_jemkin",
     "p_monyet",
-    "p_kushy"
+    "p_kushy",
+    "p_crazyguy"
    ],
    "staf": [
     "s_seasonz"
    ],
-   "reputasi": 5389,
-   "fans": 316000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/6/65/Rex_Regum_Qeon_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1167,
+     "halaman_file": "https://liquipedia.net/commons/File:Rex_Regum_Qeon_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/c/c6/Rex_Regum_Qeon_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1167,
+     "halaman_file": "https://liquipedia.net/commons/File:Rex_Regum_Qeon_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5505,
+   "fans": 328000,
    "fasilitas": 3,
-   "saldo": 1310000,
+   "saldo": 1330000,
    "pasar": "ID",
    "faktor_pasar": 1.15,
    "hasil": {
@@ -4377,9 +5024,9 @@
    },
    "keuangan": {
     "stipend_riot": 900000,
-    "sponsor": 340000,
-    "merch_konten": 142000,
-    "gaji_pemain": 484000,
+    "sponsor": 350000,
+    "merch_konten": 148000,
+    "gaji_pemain": 560000,
     "estimasi": true
    }
   },
@@ -4415,8 +5062,19 @@
     "s_sungmin",
     "s_norman"
    ],
-   "reputasi": 6334,
-   "fans": 416000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e4/T1_2019_allmode.png",
+     "lebar": 2149,
+     "tinggi": 850,
+     "halaman_file": "https://liquipedia.net/commons/File:T1_2019_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 6340,
+   "fans": 417000,
    "fasilitas": 3,
    "saldo": 1450000,
    "pasar": "KR",
@@ -4490,8 +5148,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 400000,
-    "merch_konten": 187000,
-    "gaji_pemain": 709000,
+    "merch_konten": 188000,
+    "gaji_pemain": 730000,
     "estimasi": true
    }
   },
@@ -4521,6 +5179,24 @@
    "staf": [
     "s_yamyam_yui"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/45/Team_Secret_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1897,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Secret_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/23/Team_Secret_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1897,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Secret_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 3457,
    "fans": 142000,
    "fasilitas": 2,
@@ -4582,7 +5258,7 @@
     "stipend_riot": 0,
     "sponsor": 220000,
     "merch_konten": 64000,
-    "gaji_pemain": 103000,
+    "gaji_pemain": 109000,
     "estimasi": true
    }
   },
@@ -4622,8 +5298,26 @@
     "s_pangtong",
     "s_daniel_cao"
    ],
-   "reputasi": 5024,
-   "fans": 329000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/4f/ZETA_DIVISION_lightmode.png",
+     "lebar": 2000,
+     "tinggi": 2000,
+     "halaman_file": "https://liquipedia.net/commons/File:ZETA_DIVISION_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/9/95/ZETA_DIVISION_darkmode.png",
+     "lebar": 2000,
+     "tinggi": 2000,
+     "halaman_file": "https://liquipedia.net/commons/File:ZETA_DIVISION_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 5027,
+   "fans": 330000,
    "fasilitas": 3,
    "saldo": 1250000,
    "pasar": "JP",
@@ -4678,7 +5372,7 @@
     "stipend_riot": 900000,
     "sponsor": 340000,
     "merch_konten": 148000,
-    "gaji_pemain": 323000,
+    "gaji_pemain": 331000,
     "estimasi": true
    }
   },
@@ -4713,10 +5407,28 @@
     "s_thee",
     "s_pannys"
    ],
-   "reputasi": 4432,
-   "fans": 197000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/d3/FULL_SENSE_2025_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 2180,
+     "halaman_file": "https://liquipedia.net/commons/File:FULL_SENSE_2025_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/8/8b/FULL_SENSE_2025_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 2180,
+     "halaman_file": "https://liquipedia.net/commons/File:FULL_SENSE_2025_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 4438,
+   "fans": 198000,
    "fasilitas": 2,
-   "saldo": 1160000,
+   "saldo": 1170000,
    "pasar": "TH",
    "faktor_pasar": 1.0,
    "hasil": {
@@ -4754,7 +5466,7 @@
     "stipend_riot": 900000,
     "sponsor": 270000,
     "merch_konten": 89000,
-    "gaji_pemain": 314000,
+    "gaji_pemain": 335000,
     "estimasi": true
    }
   },
@@ -4791,7 +5503,18 @@
     "s_persia",
     "s_cha_min_kyu"
    ],
-   "reputasi": 5072,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/de/Nongshim_RedForce_allmode.png",
+     "lebar": 2230,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Nongshim_RedForce_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 5075,
    "fans": 285000,
    "fasilitas": 3,
    "saldo": 270000,
@@ -4852,7 +5575,7 @@
     "stipend_riot": 0,
     "sponsor": 320000,
     "merch_konten": 128000,
-    "gaji_pemain": 634000,
+    "gaji_pemain": 645000,
     "estimasi": true
    }
   },
@@ -4888,7 +5611,18 @@
     "s_jovi",
     "s_yoichi_tomori"
    ],
-   "reputasi": 3739,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/78/VARREL_2026_full_allmode.png",
+     "lebar": 3107,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:VARREL_2026_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 3735,
    "fans": 199000,
    "fasilitas": 2,
    "saldo": 210000,
@@ -4919,7 +5653,7 @@
     "stipend_riot": 0,
     "sponsor": 260000,
     "merch_konten": 90000,
-    "gaji_pemain": 305000,
+    "gaji_pemain": 295000,
     "estimasi": true
    }
   },
@@ -4955,7 +5689,25 @@
     "s_milan",
     "s_senny"
    ],
-   "reputasi": 4266,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/48/Weibo_Gaming_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 2650,
+     "halaman_file": "https://liquipedia.net/commons/File:Weibo_Gaming_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/0/0e/Weibo_Gaming_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 2650,
+     "halaman_file": "https://liquipedia.net/commons/File:Weibo_Gaming_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 4270,
    "fans": 222000,
    "fasilitas": 2,
    "saldo": 1140000,
@@ -4970,7 +5722,7 @@
     "stipend_riot": 900000,
     "sponsor": 280000,
     "merch_konten": 100000,
-    "gaji_pemain": 404000,
+    "gaji_pemain": 411000,
     "estimasi": true
    }
   },
@@ -4998,6 +5750,17 @@
    "staf": [
     "s_twinkl"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/fc/Crazy_Raccoon_2021_allmode.png",
+     "lebar": 1760,
+     "tinggi": 2323,
+     "halaman_file": "https://liquipedia.net/commons/File:Crazy_Raccoon_2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 4250,
    "fans": 248000,
    "fasilitas": 2,
@@ -5037,10 +5800,19 @@
     "kota": "Ho Chi Minh City",
     "negara": "VN"
    },
-   "pemain": [
-    "p_crazyguy"
-   ],
+   "pemain": [],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/72/GAM_Esports_2021_full_allmode.png",
+     "lebar": 3000,
+     "tinggi": 2400,
+     "halaman_file": "https://liquipedia.net/commons/File:GAM_Esports_2021_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 3950,
    "fans": 170000,
    "fasilitas": 2,
@@ -5056,9 +5828,229 @@
     "stipend_riot": 900000,
     "sponsor": 240000,
     "merch_konten": 76000,
-    "gaji_pemain": 68000,
+    "gaji_pemain": 0,
     "estimasi": true
    }
+  },
+  {
+   "id": "t_bebas_transfer_americas",
+   "nama": "Bebas transfer (Americas)",
+   "halaman_liquipedia": "Bebas transfer (Americas)",
+   "region": "Americas",
+   "subregion": null,
+   "tier": 2,
+   "roster_sumber": {
+    "halaman": "Bebas transfer (Americas)",
+    "tanggal": null
+   },
+   "partner_2026": false,
+   "partner_2027": false,
+   "tipe": "free_agent",
+   "musim_pertama": null,
+   "pemilik": null,
+   "markas": {
+    "kota": null,
+    "negara": null
+   },
+   "pemain": [
+    "p_inspire",
+    "p_boostio",
+    "p_mitch",
+    "p_c0m",
+    "p_nozwerr",
+    "p_saadhak",
+    "p_fns",
+    "p_supamen",
+    "p_khalil",
+    "p_koalanoob",
+    "p_virtyy",
+    "p_zekken",
+    "p_jonahp",
+    "p_nature",
+    "p_cortezia",
+    "p_artzin",
+    "p_seven",
+    "p_reduxx",
+    "p_dgzin",
+    "p_darker",
+    "p_chloric",
+    "p_raafa",
+    "p_basic",
+    "p_dantedeu5",
+    "p_jackk"
+   ],
+   "staf": [],
+   "logo": null,
+   "reputasi": null,
+   "fans": null,
+   "fasilitas": null,
+   "saldo": null,
+   "pasar": null,
+   "faktor_pasar": null,
+   "hasil": null,
+   "keuangan": null
+  },
+  {
+   "id": "t_bebas_transfer_china",
+   "nama": "Bebas transfer (China)",
+   "halaman_liquipedia": "Bebas transfer (China)",
+   "region": "China",
+   "subregion": null,
+   "tier": 2,
+   "roster_sumber": {
+    "halaman": "Bebas transfer (China)",
+    "tanggal": null
+   },
+   "partner_2026": false,
+   "partner_2027": false,
+   "tipe": "free_agent",
+   "musim_pertama": null,
+   "pemilik": null,
+   "markas": {
+    "kota": null,
+    "negara": null
+   },
+   "pemain": [
+    "p_o0o0o",
+    "p_ffs",
+    "p_babyblue",
+    "p_midi",
+    "p_waituu"
+   ],
+   "staf": [],
+   "logo": null,
+   "reputasi": null,
+   "fans": null,
+   "fasilitas": null,
+   "saldo": null,
+   "pasar": null,
+   "faktor_pasar": null,
+   "hasil": null,
+   "keuangan": null
+  },
+  {
+   "id": "t_bebas_transfer_emea",
+   "nama": "Bebas transfer (EMEA)",
+   "halaman_liquipedia": "Bebas transfer (EMEA)",
+   "region": "EMEA",
+   "subregion": null,
+   "tier": 2,
+   "roster_sumber": {
+    "halaman": "Bebas transfer (EMEA)",
+    "tanggal": null
+   },
+   "partner_2026": false,
+   "partner_2027": false,
+   "tipe": "free_agent",
+   "musim_pertama": null,
+   "pemilik": null,
+   "markas": {
+    "kota": null,
+    "negara": null
+   },
+   "pemain": [
+    "p_zyppan",
+    "p_soulcas",
+    "p_ange1",
+    "p_vakk",
+    "p_patitek",
+    "p_sayf",
+    "p_cned",
+    "p_qraxs",
+    "p_doma",
+    "p_avova",
+    "p_baddyg",
+    "p_unfake",
+    "p_grubinho",
+    "p_kr1stal",
+    "p_ata_kaptan",
+    "p_click",
+    "p_kovaq",
+    "p_lime",
+    "p_ara",
+    "p_cyvoph",
+    "p_elite",
+    "p_kadavra",
+    "p_alexiiik",
+    "p_ninja",
+    "p_hiro",
+    "p_jamelinho213"
+   ],
+   "staf": [],
+   "logo": null,
+   "reputasi": null,
+   "fans": null,
+   "fasilitas": null,
+   "saldo": null,
+   "pasar": null,
+   "faktor_pasar": null,
+   "hasil": null,
+   "keuangan": null
+  },
+  {
+   "id": "t_bebas_transfer_pacific",
+   "nama": "Bebas transfer (Pacific)",
+   "halaman_liquipedia": "Bebas transfer (Pacific)",
+   "region": "Pacific",
+   "subregion": null,
+   "tier": 2,
+   "roster_sumber": {
+    "halaman": "Bebas transfer (Pacific)",
+    "tanggal": null
+   },
+   "partner_2026": false,
+   "partner_2027": false,
+   "tipe": "free_agent",
+   "musim_pertama": null,
+   "pemilik": null,
+   "markas": {
+    "kota": null,
+    "negara": null
+   },
+   "pemain": [
+    "p_autumn",
+    "p_free1ng",
+    "p_jessievash",
+    "p_famouz",
+    "p_munchkin",
+    "p_clz",
+    "p_crws",
+    "p_persia",
+    "p_beyn",
+    "p_berserx",
+    "p_ban",
+    "p_sugarz3ro",
+    "p_meiy",
+    "p_kellys",
+    "p_xavi8k",
+    "p_mindfreak",
+    "p_d4v41",
+    "p_art",
+    "p_wayne",
+    "p_yoman",
+    "p_carpe",
+    "p_margaret",
+    "p_bao",
+    "p_oonzmlp",
+    "p_flashback",
+    "p_zexy",
+    "p_mrcani",
+    "p_thyy",
+    "p_youze",
+    "p_zeus",
+    "p_cangshu",
+    "p_gyen"
+   ],
+   "staf": [],
+   "logo": null,
+   "reputasi": null,
+   "fans": null,
+   "fasilitas": null,
+   "saldo": null,
+   "pasar": null,
+   "faktor_pasar": null,
+   "hasil": null,
+   "keuangan": null
   },
   {
    "id": "t_0_intelecto",
@@ -5089,6 +6081,7 @@
     "p_dragonzyn"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1200,
    "fans": 28000,
    "fasilitas": 1,
@@ -5138,7 +6131,25 @@
    "staf": [
     "s_gaabxx"
    ],
-   "reputasi": 1834,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7f/2GAME_Esports_2024_allmode.png",
+     "lebar": 657,
+     "tinggi": 910,
+     "halaman_file": "https://liquipedia.net/commons/File:2GAME_Esports_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/7f/2GAME_Esports_2024_allmode.png",
+     "lebar": 657,
+     "tinggi": 910,
+     "halaman_file": "https://liquipedia.net/commons/File:2GAME_Esports_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1835,
    "fans": 57000,
    "fasilitas": 1,
    "saldo": 120000,
@@ -5184,7 +6195,7 @@
     "stipend_riot": 0,
     "sponsor": 120000,
     "merch_konten": 26000,
-    "gaji_pemain": 390000,
+    "gaji_pemain": 392000,
     "estimasi": true
    }
   },
@@ -5219,7 +6230,8 @@
     "s_valadao",
     "s_luck"
    ],
-   "reputasi": 1276,
+   "logo": null,
+   "reputasi": 1277,
    "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5234,7 +6246,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 289000,
+    "gaji_pemain": 290000,
     "estimasi": true
    }
   },
@@ -5266,7 +6278,8 @@
     "p_duht"
    ],
    "staf": [],
-   "reputasi": 1200,
+   "logo": null,
+   "reputasi": 1202,
    "fans": 28000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5315,7 +6328,8 @@
    "staf": [
     "s_faithz0r"
    ],
-   "reputasi": 1270,
+   "logo": null,
+   "reputasi": 1267,
    "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5362,7 +6376,8 @@
     "p_zoestol"
    ],
    "staf": [],
-   "reputasi": 1164,
+   "logo": null,
+   "reputasi": 1163,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5377,7 +6392,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 356000,
+    "gaji_pemain": 354000,
     "estimasi": true
    }
   },
@@ -5412,7 +6427,25 @@
     "s_eternal",
     "s_bzly"
    ],
-   "reputasi": 1395,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/35/Elevate_2020_full_lightmode.png",
+     "lebar": 1000,
+     "tinggi": 717,
+     "halaman_file": "https://liquipedia.net/commons/File:Elevate_2020_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/e/e3/Elevate_2020_full_darkmode.png",
+     "lebar": 1000,
+     "tinggi": 717,
+     "halaman_file": "https://liquipedia.net/commons/File:Elevate_2020_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1397,
    "fans": 36000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5433,7 +6466,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 16000,
-    "gaji_pemain": 281000,
+    "gaji_pemain": 284000,
     "estimasi": true
    }
   },
@@ -5467,6 +6500,7 @@
    "staf": [
     "s_stk"
    ],
+   "logo": null,
    "reputasi": 1300,
    "fans": 32000,
    "fasilitas": 1,
@@ -5523,7 +6557,8 @@
     "s_gorilla",
     "s_zelo"
    ],
-   "reputasi": 1272,
+   "logo": null,
+   "reputasi": 1273,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5544,7 +6579,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 331000,
+    "gaji_pemain": 332000,
     "estimasi": true
    }
   },
@@ -5578,7 +6613,8 @@
    "staf": [
     "s_raafa"
    ],
-   "reputasi": 1272,
+   "logo": null,
+   "reputasi": 1271,
    "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5593,7 +6629,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 272000,
+    "gaji_pemain": 271000,
     "estimasi": true
    }
   },
@@ -5628,6 +6664,7 @@
    "staf": [
     "s_negaral"
    ],
+   "logo": null,
    "reputasi": 1252,
    "fans": 30000,
    "fasilitas": 1,
@@ -5643,7 +6680,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 14000,
-    "gaji_pemain": 353000,
+    "gaji_pemain": 348000,
     "estimasi": true
    }
   },
@@ -5675,7 +6712,8 @@
     "p_tisora"
    ],
    "staf": [],
-   "reputasi": 1248,
+   "logo": null,
+   "reputasi": 1253,
    "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -5690,7 +6728,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 14000,
-    "gaji_pemain": 262000,
+    "gaji_pemain": 263000,
     "estimasi": true
    }
   },
@@ -5724,7 +6762,18 @@
    "staf": [
     "s_mce"
    ],
-   "reputasi": 1118,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f8/Maryville_Esports_allmode.png",
+     "lebar": 899,
+     "tinggi": 712,
+     "halaman_file": "https://liquipedia.net/commons/File:Maryville_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1117,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5771,6 +6820,7 @@
     "p_carmine"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1200,
    "fans": 28000,
    "fasilitas": 1,
@@ -5786,7 +6836,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 252000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -5821,7 +6871,8 @@
     "s_fns",
     "s_tanizhq"
    ],
-   "reputasi": 1219,
+   "logo": null,
+   "reputasi": 1218,
    "fans": 25000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5836,7 +6887,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 586000,
+    "gaji_pemain": 589000,
     "estimasi": true
    }
   },
@@ -5868,7 +6919,8 @@
     "p_stwz1"
    ],
    "staf": [],
-   "reputasi": 1220,
+   "logo": null,
+   "reputasi": 1221,
    "fans": 29000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -5917,6 +6969,7 @@
    "staf": [
     "s_veer"
    ],
+   "logo": null,
    "reputasi": 1114,
    "fans": 22000,
    "fasilitas": 1,
@@ -5932,7 +6985,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 302000,
+    "gaji_pemain": 301000,
     "estimasi": true
    }
   },
@@ -5965,7 +7018,8 @@
     "p_mattpia"
    ],
    "staf": [],
-   "reputasi": 1214,
+   "logo": null,
+   "reputasi": 1212,
    "fans": 28000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -6015,7 +7069,18 @@
     "s_mikey",
     "s_scorezy"
    ],
-   "reputasi": 1594,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/00/QoR_2022_allmode.png",
+     "lebar": 1258,
+     "tinggi": 1402,
+     "halaman_file": "https://liquipedia.net/commons/File:QoR_2022_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1593,
    "fans": 40000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -6070,7 +7135,18 @@
    "staf": [
     "s_style"
    ],
-   "reputasi": 1398,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/32/SaD_Esports_Blue_allmode.png",
+     "lebar": 993,
+     "tinggi": 1144,
+     "halaman_file": "https://liquipedia.net/commons/File:SaD_Esports_Blue_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1399,
    "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -6096,7 +7172,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 290000,
+    "gaji_pemain": 292000,
     "estimasi": true
    }
   },
@@ -6131,7 +7207,25 @@
     "s_effys",
     "s_oderus"
    ],
-   "reputasi": 1700,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/08/Shopify_Rebellion_Black_lightmode.png",
+     "lebar": 1240,
+     "tinggi": 1834,
+     "halaman_file": "https://liquipedia.net/commons/File:Shopify_Rebellion_Black_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/3a/Shopify_Rebellion_Black_darkmode.png",
+     "lebar": 1240,
+     "tinggi": 1834,
+     "halaman_file": "https://liquipedia.net/commons/File:Shopify_Rebellion_Black_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1699,
    "fans": 44000,
    "fasilitas": 1,
    "saldo": 120000,
@@ -6162,7 +7256,7 @@
     "stipend_riot": 0,
     "sponsor": 110000,
     "merch_konten": 20000,
-    "gaji_pemain": 409000,
+    "gaji_pemain": 406000,
     "estimasi": true
    }
   },
@@ -6196,7 +7290,25 @@
    "staf": [
     "s_monsi"
    ],
-   "reputasi": 1099,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5b/Shopify_Rebellion_Gold_lightmode.png",
+     "lebar": 1240,
+     "tinggi": 1831,
+     "halaman_file": "https://liquipedia.net/commons/File:Shopify_Rebellion_Gold_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/74/Shopify_Rebellion_Gold_darkmode.png",
+     "lebar": 1115,
+     "tinggi": 1714,
+     "halaman_file": "https://liquipedia.net/commons/File:Shopify_Rebellion_Gold_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1100,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -6247,6 +7359,7 @@
    "staf": [
     "s_intlekt"
    ],
+   "logo": null,
    "reputasi": 1304,
    "fans": 32000,
    "fasilitas": 1,
@@ -6262,7 +7375,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 443000,
+    "gaji_pemain": 447000,
     "estimasi": true
    }
   },
@@ -6297,8 +7410,26 @@
     "s_peu",
     "s_vkzinn"
    ],
-   "reputasi": 1945,
-   "fans": 63000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/24/Team_Solid_2024_lightmode.png",
+     "lebar": 2611,
+     "tinggi": 2728,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Solid_2024_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/34/Team_Solid_2024_darkmode.png",
+     "lebar": 2611,
+     "tinggi": 2729,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Solid_2024_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1951,
+   "fans": 64000,
    "fasilitas": 1,
    "saldo": 130000,
    "pasar": "BR",
@@ -6327,8 +7458,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 130000,
-    "merch_konten": 28000,
-    "gaji_pemain": 418000,
+    "merch_konten": 29000,
+    "gaji_pemain": 443000,
     "estimasi": true
    }
   },
@@ -6360,7 +7491,8 @@
     "p_pancada"
    ],
    "staf": [],
-   "reputasi": 1306,
+   "logo": null,
+   "reputasi": 1308,
    "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -6375,7 +7507,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 414000,
+    "gaji_pemain": 421000,
     "estimasi": true
    }
   },
@@ -6409,7 +7541,25 @@
    "staf": [
     "s_elevated"
    ],
-   "reputasi": 1179,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/40/Wildcard_2024_full_lightmode.png",
+     "lebar": 3450,
+     "tinggi": 900,
+     "halaman_file": "https://liquipedia.net/commons/File:Wildcard_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/14/Wildcard_2024_full_darkmode.png",
+     "lebar": 3450,
+     "tinggi": 900,
+     "halaman_file": "https://liquipedia.net/commons/File:Wildcard_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1177,
    "fans": 24000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -6424,7 +7574,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 11000,
-    "gaji_pemain": 370000,
+    "gaji_pemain": 363000,
     "estimasi": true
    }
   },
@@ -6458,7 +7608,18 @@
    "staf": [
     "s_slow"
    ],
-   "reputasi": 1277,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/4c/Winthrop_University_allmode.png",
+     "lebar": 1200,
+     "tinggi": 1051,
+     "halaman_file": "https://liquipedia.net/commons/File:Winthrop_University_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1281,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -6479,7 +7640,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 274000,
+    "gaji_pemain": 277000,
     "estimasi": true
    }
   },
@@ -6511,6 +7672,7 @@
     "p_hasagi"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -6560,8 +7722,9 @@
    "staf": [
     "s_wendler"
    ],
-   "reputasi": 1086,
-   "fans": 21000,
+   "logo": null,
+   "reputasi": 1067,
+   "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -6575,7 +7738,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 274000,
+    "gaji_pemain": 273000,
     "estimasi": true
    }
   },
@@ -6609,7 +7772,18 @@
    "staf": [
     "s_ivansk1r"
    ],
-   "reputasi": 1217,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f1/YFP_2025_blue_full_allmode.png",
+     "lebar": 3840,
+     "tinggi": 1412,
+     "halaman_file": "https://liquipedia.net/commons/File:YFP_2025_blue_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1218,
    "fans": 25000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -6624,7 +7798,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 297000,
+    "gaji_pemain": 299000,
     "estimasi": true
    }
   },
@@ -6658,7 +7832,18 @@
    "staf": [
     "s_hvoya"
    ],
-   "reputasi": 1044,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/32/Aurora_Gaming_2025_full_allmode.png",
+     "lebar": 4066,
+     "tinggi": 1161,
+     "halaman_file": "https://liquipedia.net/commons/File:Aurora_Gaming_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1046,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -6673,7 +7858,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 579000,
+    "gaji_pemain": 596000,
     "estimasi": true
    }
   },
@@ -6699,7 +7884,6 @@
    },
    "pemain": [
     "p_fit1nho",
-    "p_purp0",
     "p_proxh",
     "p_monsteerr",
     "p_pa1ze"
@@ -6708,10 +7892,21 @@
     "s_meison",
     "s_xikii"
    ],
-   "reputasi": 1084,
-   "fans": 19000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/01/FC_Barcelona_2002_allmode.png",
+     "lebar": 1935,
+     "tinggi": 1958,
+     "halaman_file": "https://liquipedia.net/commons/File:FC_Barcelona_2002_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 967,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "ES",
    "faktor_pasar": 1.05,
    "hasil": {
@@ -6721,9 +7916,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 70000,
-    "merch_konten": 9000,
-    "gaji_pemain": 358000,
+    "sponsor": 60000,
+    "merch_konten": 7000,
+    "gaji_pemain": 270000,
     "estimasi": true
    }
   },
@@ -6757,7 +7952,18 @@
    "staf": [
     "s_gais"
    ],
-   "reputasi": 1458,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/8f/Be%C5%9Fikta%C5%9F_Esports_2019_allmode.png",
+     "lebar": 1358,
+     "tinggi": 1397,
+     "halaman_file": "https://liquipedia.net/commons/File:Be%C5%9Fikta%C5%9F_Esports_2019_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1462,
    "fans": 34000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -6783,7 +7989,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 295000,
+    "gaji_pemain": 303000,
     "estimasi": true
    }
   },
@@ -6817,6 +8023,24 @@
    "staf": [
     "s_kapio"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/15/CGN_Esports_full_lightmode.png",
+     "lebar": 1214,
+     "tinggi": 777,
+     "halaman_file": "https://liquipedia.net/commons/File:CGN_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/15/CGN_Esports_full_darkmode.png",
+     "lebar": 1214,
+     "tinggi": 777,
+     "halaman_file": "https://liquipedia.net/commons/File:CGN_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1742,
    "fans": 40000,
    "fasilitas": 1,
@@ -6879,7 +8103,18 @@
     "s_tony",
     "s_fields"
    ],
-   "reputasi": 1465,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/cb/Eintracht_Frankfurt_1998_allmode.png",
+     "lebar": 1200,
+     "tinggi": 1200,
+     "halaman_file": "https://liquipedia.net/commons/File:Eintracht_Frankfurt_1998_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1464,
    "fans": 30000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -6910,7 +8145,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 14000,
-    "gaji_pemain": 272000,
+    "gaji_pemain": 271000,
     "estimasi": true
    }
   },
@@ -6945,7 +8180,18 @@
     "s_thinkii",
     "s_zaes"
    ],
-   "reputasi": 2255,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/89/ENTERPRISE_esports_2023_allmode.svg",
+     "lebar": 512,
+     "tinggi": 347,
+     "halaman_file": "https://liquipedia.net/commons/File:ENTERPRISE_esports_2023_allmode.svg",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 2257,
    "fans": 53000,
    "fasilitas": 1,
    "saldo": 140000,
@@ -6996,7 +8242,7 @@
     "stipend_riot": 0,
     "sponsor": 130000,
     "merch_konten": 24000,
-    "gaji_pemain": 287000,
+    "gaji_pemain": 288000,
     "estimasi": true
    }
   },
@@ -7030,7 +8276,8 @@
    "staf": [
     "s_finalmoment"
    ],
-   "reputasi": 1172,
+   "logo": null,
+   "reputasi": 1171,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7051,7 +8298,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 255000,
+    "gaji_pemain": 254000,
     "estimasi": true
    }
   },
@@ -7085,6 +8332,24 @@
     "s_eghe",
     "s_jonsyp"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b9/Fire_Flux_Esports_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1559,
+     "halaman_file": "https://liquipedia.net/commons/File:Fire_Flux_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/6/66/Fire_Flux_Esports_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1559,
+     "halaman_file": "https://liquipedia.net/commons/File:Fire_Flux_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1600,
    "fans": 40000,
    "fasilitas": 1,
@@ -7111,7 +8376,7 @@
     "stipend_riot": 0,
     "sponsor": 100000,
     "merch_konten": 18000,
-    "gaji_pemain": 225000,
+    "gaji_pemain": 222000,
     "estimasi": true
    }
   },
@@ -7147,7 +8412,18 @@
     "s_fleecs",
     "s_baros"
    ],
-   "reputasi": 1274,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/1d/Galatasaray_Esports_allmode_full.png",
+     "lebar": 327,
+     "tinggi": 534,
+     "halaman_file": "https://liquipedia.net/commons/File:Galatasaray_Esports_allmode_full.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1278,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -7162,7 +8438,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 276000,
+    "gaji_pemain": 280000,
     "estimasi": true
    }
   },
@@ -7196,6 +8472,17 @@
    "staf": [
     "s_kny"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/16/Gamax_Esports_2023_allmode.png",
+     "lebar": 1902,
+     "tinggi": 1920,
+     "halaman_file": "https://liquipedia.net/commons/File:Gamax_Esports_2023_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1054,
    "fans": 18000,
    "fasilitas": 1,
@@ -7245,7 +8532,25 @@
    "staf": [
     "s_pakko"
    ],
-   "reputasi": 1913,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/0d/Joblife_full_lightmode.png",
+     "lebar": 3662,
+     "tinggi": 2756,
+     "halaman_file": "https://liquipedia.net/commons/File:Joblife_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/b/b0/Joblife_full_darkmode.png",
+     "lebar": 3662,
+     "tinggi": 2756,
+     "halaman_file": "https://liquipedia.net/commons/File:Joblife_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1909,
    "fans": 45000,
    "fasilitas": 1,
    "saldo": 130000,
@@ -7291,7 +8596,7 @@
     "stipend_riot": 0,
     "sponsor": 110000,
     "merch_konten": 20000,
-    "gaji_pemain": 280000,
+    "gaji_pemain": 271000,
     "estimasi": true
    }
   },
@@ -7325,6 +8630,7 @@
    "staf": [
     "s_nanochon"
    ],
+   "logo": null,
    "reputasi": 1343,
    "fans": 27000,
    "fasilitas": 1,
@@ -7374,7 +8680,6 @@
     "p_veqaj",
     "p_starxo",
     "p_runner",
-    "p_kicks",
     "p_miniboo"
    ],
    "staf": [
@@ -7383,10 +8688,21 @@
     "s_larsson",
     "s_skazz"
    ],
-   "reputasi": 1757,
-   "fans": 43000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c0/Mandatory_2026_full_allmode.png",
+     "lebar": 3101,
+     "tinggi": 303,
+     "halaman_file": "https://liquipedia.net/commons/File:Mandatory_2026_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1647,
+   "fans": 38000,
    "fasilitas": 1,
-   "saldo": 120000,
+   "saldo": 110000,
    "pasar": "FR",
    "faktor_pasar": 1.05,
    "hasil": {
@@ -7417,9 +8733,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 110000,
-    "merch_konten": 19000,
-    "gaji_pemain": 399000,
+    "sponsor": 100000,
+    "merch_konten": 17000,
+    "gaji_pemain": 328000,
     "estimasi": true
    }
   },
@@ -7453,6 +8769,7 @@
    "staf": [
     "s_pops"
    ],
+   "logo": null,
    "reputasi": 1177,
    "fans": 20000,
    "fasilitas": 1,
@@ -7514,7 +8831,18 @@
    "staf": [
     "s_draken"
    ],
-   "reputasi": 1720,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/32/Misa_Esports_2023_full_allmode.png",
+     "lebar": 2497,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Misa_Esports_2023_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1719,
    "fans": 45000,
    "fasilitas": 1,
    "saldo": 120000,
@@ -7582,10 +8910,11 @@
     "s_madrix",
     "s_warclown"
    ],
-   "reputasi": 1002,
-   "fans": 17000,
+   "logo": null,
+   "reputasi": 999,
+   "fans": 16000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "SA",
    "faktor_pasar": 1.05,
    "hasil": {
@@ -7596,7 +8925,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 8000,
+    "merch_konten": 7000,
     "gaji_pemain": 256000,
     "estimasi": true
    }
@@ -7631,7 +8960,25 @@
    "staf": [
     "s_johnta"
    ],
-   "reputasi": 1178,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/df/Natus_Vincere_Junior_2021_lightmode.png",
+     "lebar": 2500,
+     "tinggi": 2528,
+     "halaman_file": "https://liquipedia.net/commons/File:Natus_Vincere_Junior_2021_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/7c/Natus_Vincere_Junior_2021_darkmode.png",
+     "lebar": 1500,
+     "tinggi": 1518,
+     "halaman_file": "https://liquipedia.net/commons/File:Natus_Vincere_Junior_2021_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1176,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7691,6 +9038,7 @@
    "staf": [
     "s_bababeast"
    ],
+   "logo": null,
    "reputasi": 1078,
    "fans": 19000,
    "fasilitas": 1,
@@ -7706,7 +9054,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 328000,
+    "gaji_pemain": 326000,
     "estimasi": true
    }
   },
@@ -7740,7 +9088,18 @@
    "staf": [
     "s_victorson"
    ],
-   "reputasi": 1280,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b9/Pixel_Lumina_2026_lightmode.png",
+     "lebar": 207,
+     "tinggi": 299,
+     "halaman_file": "https://liquipedia.net/commons/File:Pixel_Lumina_2026_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1279,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -7801,6 +9160,17 @@
    "staf": [
     "s_andreas"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/1c/Stallions_%28Saudi_Arabian_team%29_allmode.png",
+     "lebar": 887,
+     "tinggi": 1442,
+     "halaman_file": "https://liquipedia.net/commons/File:Stallions_(Saudi_Arabian_team)_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1401,
    "fans": 29000,
    "fasilitas": 1,
@@ -7857,6 +9227,7 @@
     "s_uveys094",
     "s_arde"
    ],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -7908,7 +9279,8 @@
     "s_hershill",
     "s_falperenty"
    ],
-   "reputasi": 1122,
+   "logo": null,
+   "reputasi": 1120,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -7923,7 +9295,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -7957,7 +9329,8 @@
    "staf": [
     "s_bromas"
    ],
-   "reputasi": 966,
+   "logo": null,
+   "reputasi": 974,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -7972,7 +9345,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 338000,
+    "gaji_pemain": 361000,
     "estimasi": true
    }
   },
@@ -8008,7 +9381,8 @@
     "s_rober",
     "s_lobat"
    ],
-   "reputasi": 1371,
+   "logo": null,
+   "reputasi": 1368,
    "fans": 31000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -8068,6 +9442,7 @@
    "staf": [
     "s_hocky"
    ],
+   "logo": null,
    "reputasi": 800,
    "fans": 10000,
    "fasilitas": 1,
@@ -8115,7 +9490,8 @@
     "p_vape"
    ],
    "staf": [],
-   "reputasi": 1055,
+   "logo": null,
+   "reputasi": 1058,
    "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8164,8 +9540,26 @@
    "staf": [
     "s_peri"
    ],
-   "reputasi": 1330,
-   "fans": 29000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/ba/Dplus_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 974,
+     "halaman_file": "https://liquipedia.net/commons/File:Dplus_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/23/Dplus_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 974,
+     "halaman_file": "https://liquipedia.net/commons/File:Dplus_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1338,
+   "fans": 30000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "KR",
@@ -8188,9 +9582,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 80000,
-    "merch_konten": 13000,
-    "gaji_pemain": 259000,
+    "sponsor": 90000,
+    "merch_konten": 14000,
+    "gaji_pemain": 264000,
     "estimasi": true
    }
   },
@@ -8225,8 +9619,26 @@
     "s_euler",
     "s_sieg"
    ],
-   "reputasi": 1743,
-   "fans": 54000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f8/FENNEL_2021_May_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 3299,
+     "halaman_file": "https://liquipedia.net/commons/File:FENNEL_2021_May_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/f/f7/FENNEL_2021_May_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 3299,
+     "halaman_file": "https://liquipedia.net/commons/File:FENNEL_2021_May_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1746,
+   "fans": 55000,
    "fasilitas": 1,
    "saldo": 120000,
    "pasar": "JP",
@@ -8255,8 +9667,8 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 120000,
-    "merch_konten": 24000,
-    "gaji_pemain": 269000,
+    "merch_konten": 25000,
+    "gaji_pemain": 267000,
     "estimasi": true
    }
   },
@@ -8288,6 +9700,7 @@
     "p_haemul"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1084,
    "fans": 21000,
    "fasilitas": 1,
@@ -8338,8 +9751,9 @@
    "staf": [
     "s_melofovia"
    ],
-   "reputasi": 1262,
-   "fans": 31000,
+   "logo": null,
+   "reputasi": 1265,
+   "fans": 32000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "JP",
@@ -8389,7 +9803,25 @@
     "s_mltdwn",
     "s_lefiedot"
    ],
-   "reputasi": 1394,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a5/MURASH_GAMING_logo_2026_lightmode.png",
+     "lebar": 728,
+     "tinggi": 656,
+     "halaman_file": "https://liquipedia.net/commons/File:MURASH_GAMING_logo_2026_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/e/ed/MURASH_GAMING_logo_2026_darkmode.png",
+     "lebar": 728,
+     "tinggi": 656,
+     "halaman_file": "https://liquipedia.net/commons/File:MURASH_GAMING_logo_2026_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1397,
    "fans": 37000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -8404,7 +9836,7 @@
     "stipend_riot": 0,
     "sponsor": 100000,
     "merch_konten": 17000,
-    "gaji_pemain": 282000,
+    "gaji_pemain": 285000,
     "estimasi": true
    }
   },
@@ -8439,7 +9871,8 @@
     "s_od",
     "s_roler"
    ],
-   "reputasi": 1079,
+   "logo": null,
+   "reputasi": 1082,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8489,7 +9922,25 @@
     "s_onbush",
     "s_kleine"
    ],
-   "reputasi": 1920,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/9a/ONSIDE_Gaming_full_lightmode.png",
+     "lebar": 1000,
+     "tinggi": 1530,
+     "halaman_file": "https://liquipedia.net/commons/File:ONSIDE_Gaming_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/4/4d/ONSIDE_Gaming_full_darkmode.png",
+     "lebar": 500,
+     "tinggi": 761,
+     "halaman_file": "https://liquipedia.net/commons/File:ONSIDE_Gaming_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1922,
    "fans": 55000,
    "fasilitas": 1,
    "saldo": 130000,
@@ -8554,7 +10005,18 @@
    "staf": [
     "s_relife"
    ],
-   "reputasi": 1961,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f7/QT_DIG_2025_allmode.png",
+     "lebar": 1300,
+     "tinggi": 1500,
+     "halaman_file": "https://liquipedia.net/commons/File:QT_DIG_2025_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1964,
    "fans": 67000,
    "fasilitas": 1,
    "saldo": 130000,
@@ -8590,7 +10052,7 @@
     "stipend_riot": 0,
     "sponsor": 130000,
     "merch_konten": 30000,
-    "gaji_pemain": 347000,
+    "gaji_pemain": 343000,
     "estimasi": true
    }
   },
@@ -8627,8 +10089,26 @@
     "s_shu",
     "s_metasla"
    ],
-   "reputasi": 1934,
-   "fans": 65000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e6/REJECT_2020_full_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 672,
+     "halaman_file": "https://liquipedia.net/commons/File:REJECT_2020_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/56/REJECT_2020_full_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 672,
+     "halaman_file": "https://liquipedia.net/commons/File:REJECT_2020_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1992,
+   "fans": 68000,
    "fasilitas": 1,
    "saldo": 130000,
    "pasar": "JP",
@@ -8651,9 +10131,9 @@
    },
    "keuangan": {
     "stipend_riot": 0,
-    "sponsor": 130000,
-    "merch_konten": 29000,
-    "gaji_pemain": 320000,
+    "sponsor": 140000,
+    "merch_konten": 31000,
+    "gaji_pemain": 366000,
     "estimasi": true
    }
   },
@@ -8689,7 +10169,25 @@
     "s_hatty",
     "s_norisen"
    ],
-   "reputasi": 1298,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7a/SCARZ_2022_full_lightmode.png",
+     "lebar": 2999,
+     "tinggi": 1764,
+     "halaman_file": "https://liquipedia.net/commons/File:SCARZ_2022_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/b/bc/SCARZ_2022_full_darkmode.png",
+     "lebar": 2999,
+     "tinggi": 1764,
+     "halaman_file": "https://liquipedia.net/commons/File:SCARZ_2022_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1301,
    "fans": 33000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -8704,7 +10202,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 264000,
+    "gaji_pemain": 265000,
     "estimasi": true
    }
   },
@@ -8739,7 +10237,8 @@
     "s_leaf",
     "s_mym"
    ],
-   "reputasi": 1585,
+   "logo": null,
+   "reputasi": 1589,
    "fans": 34000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -8770,7 +10269,7 @@
     "stipend_riot": 0,
     "sponsor": 100000,
     "merch_konten": 15000,
-    "gaji_pemain": 252000,
+    "gaji_pemain": 254000,
     "estimasi": true
    }
   },
@@ -8802,6 +10301,7 @@
     "p_yurimu"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -8853,6 +10353,7 @@
     "s_malix",
     "s_742"
    ],
+   "logo": null,
    "reputasi": 1137,
    "fans": 23000,
    "fasilitas": 1,
@@ -8909,7 +10410,25 @@
     "s_sunshine",
     "s_carry"
    ],
-   "reputasi": 1178,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/8b/Any_Questions_lightmode.png",
+     "lebar": 1118,
+     "tinggi": 1117,
+     "halaman_file": "https://liquipedia.net/commons/File:Any_Questions_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/c/cd/Any_Questions_darkmode.png",
+     "lebar": 1118,
+     "tinggi": 1117,
+     "halaman_file": "https://liquipedia.net/commons/File:Any_Questions_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1187,
    "fans": 25000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8924,7 +10443,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 299000,
+    "gaji_pemain": 303000,
     "estimasi": true
    }
   },
@@ -8958,7 +10477,18 @@
    "staf": [
     "s_coldfish"
    ],
-   "reputasi": 1204,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3f/KeepBest_Gaming_full_allmode.png",
+     "lebar": 2500,
+     "tinggi": 1785,
+     "halaman_file": "https://liquipedia.net/commons/File:KeepBest_Gaming_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1201,
    "fans": 26000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -8979,7 +10509,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 257000,
+    "gaji_pemain": 256000,
     "estimasi": true
    }
   },
@@ -9014,6 +10544,7 @@
    "staf": [
     "s_xive"
    ],
+   "logo": null,
    "reputasi": 1277,
    "fans": 29000,
    "fasilitas": 1,
@@ -9072,7 +10603,18 @@
     "s_yorkmonster",
     "s_mikiya"
    ],
-   "reputasi": 1408,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5d/Rare_Atom_full_allmode.png",
+     "lebar": 2727,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Rare_Atom_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1409,
    "fans": 34000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -9128,6 +10670,17 @@
    "staf": [
     "s_biank"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5f/Unsettled_Resentment_2026_allmode.png",
+     "lebar": 2184,
+     "tinggi": 1690,
+     "halaman_file": "https://liquipedia.net/commons/File:Unsettled_Resentment_2026_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1127,
    "fans": 23000,
    "fasilitas": 1,
@@ -9143,7 +10696,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 300000,
+    "gaji_pemain": 302000,
     "estimasi": true
    }
   },
@@ -9177,6 +10730,7 @@
    "staf": [
     "s_heav1n"
    ],
+   "logo": null,
    "reputasi": 1100,
    "fans": 22000,
    "fasilitas": 1,
@@ -9226,6 +10780,7 @@
    "staf": [
     "s_rin"
    ],
+   "logo": null,
    "reputasi": 1100,
    "fans": 22000,
    "fasilitas": 1,
@@ -9275,7 +10830,25 @@
    "staf": [
     "s_swish"
    ],
-   "reputasi": 1464,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/58/Contra_2024_lightmode.png",
+     "lebar": 1936,
+     "tinggi": 726,
+     "halaman_file": "https://liquipedia.net/commons/File:Contra_2024_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/a1/Contra_2024_darkmode.png",
+     "lebar": 1936,
+     "tinggi": 726,
+     "halaman_file": "https://liquipedia.net/commons/File:Contra_2024_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1467,
    "fans": 30000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -9334,7 +10907,8 @@
     "p_lynx"
    ],
    "staf": [],
-   "reputasi": 1315,
+   "logo": null,
+   "reputasi": 1316,
    "fans": 29000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -9383,6 +10957,24 @@
     "p_krexx"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a5/DRX_2026_full_lightmode.png",
+     "lebar": 2900,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:DRX_2026_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/d/de/DRX_2026_full_darkmode.png",
+     "lebar": 2900,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:DRX_2026_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1177,
    "fans": 24000,
    "fasilitas": 1,
@@ -9431,6 +11023,7 @@
    "staf": [
     "s_xpp"
    ],
+   "logo": null,
    "reputasi": 1276,
    "fans": 27000,
    "fasilitas": 1,
@@ -9485,6 +11078,7 @@
    "staf": [
     "s_unhappy"
    ],
+   "logo": null,
    "reputasi": 1093,
    "fans": 21000,
    "fasilitas": 1,
@@ -9528,6 +11122,17 @@
     "p_dh"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e4/T1_2019_allmode.png",
+     "lebar": 2149,
+     "tinggi": 850,
+     "halaman_file": "https://liquipedia.net/commons/File:T1_2019_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1237,
    "fans": 26000,
    "fasilitas": 1,
@@ -9583,6 +11188,7 @@
    "staf": [
     "s_inpa"
    ],
+   "logo": null,
    "reputasi": 1156,
    "fans": 23000,
    "fasilitas": 1,
@@ -9638,6 +11244,24 @@
    "staf": [
     "s_puleule"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/87/9z_Team_2026_lightmode.png",
+     "lebar": 1875,
+     "tinggi": 1575,
+     "halaman_file": "https://liquipedia.net/commons/File:9z_Team_2026_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/f/f1/9z_Team_2026_darkmode.png",
+     "lebar": 1875,
+     "tinggi": 1575,
+     "halaman_file": "https://liquipedia.net/commons/File:9z_Team_2026_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1216,
    "fans": 22000,
    "fasilitas": 1,
@@ -9698,7 +11322,8 @@
    "staf": [
     "s_d1"
    ],
-   "reputasi": 1165,
+   "logo": null,
+   "reputasi": 1167,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -9713,7 +11338,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 267000,
+    "gaji_pemain": 268000,
     "estimasi": true
    }
   },
@@ -9744,6 +11369,7 @@
    "staf": [
     "s_kimmy"
    ],
+   "logo": null,
    "reputasi": 1135,
    "fans": 22000,
    "fasilitas": 1,
@@ -9792,7 +11418,25 @@
    "staf": [
     "s_phonics"
    ],
-   "reputasi": 1419,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3b/BESTIA_full_lightmode.png",
+     "lebar": 1642,
+     "tinggi": 323,
+     "halaman_file": "https://liquipedia.net/commons/File:BESTIA_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/5d/BESTIA_full_darkmode.png",
+     "lebar": 1642,
+     "tinggi": 323,
+     "halaman_file": "https://liquipedia.net/commons/File:BESTIA_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1418,
    "fans": 28000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -9818,7 +11462,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 13000,
-    "gaji_pemain": 455000,
+    "gaji_pemain": 438000,
     "estimasi": true
    }
   },
@@ -9848,6 +11492,7 @@
     "p_beeb"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1197,
    "fans": 24000,
    "fasilitas": 1,
@@ -9869,7 +11514,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 166000,
+    "gaji_pemain": 165000,
     "estimasi": true
    }
   },
@@ -9902,6 +11547,7 @@
    "staf": [
     "s_meco1e"
    ],
+   "logo": null,
    "reputasi": 1058,
    "fans": 20000,
    "fasilitas": 1,
@@ -9917,7 +11563,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 247000,
+    "gaji_pemain": 245000,
     "estimasi": true
    }
   },
@@ -9945,6 +11591,7 @@
     "p_pkx"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1200,
    "fans": 28000,
    "fasilitas": 1,
@@ -9960,7 +11607,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 13000,
-    "gaji_pemain": 52000,
+    "gaji_pemain": 53000,
     "estimasi": true
    }
   },
@@ -9988,6 +11635,7 @@
     "p_v1nny"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1200,
    "fans": 28000,
    "fasilitas": 1,
@@ -10034,6 +11682,24 @@
    "staf": [
     "s_daeda"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b9/Evil_Geniuses_2024_full_lightmode.png",
+     "lebar": 1034,
+     "tinggi": 832,
+     "halaman_file": "https://liquipedia.net/commons/File:Evil_Geniuses_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ae/Evil_Geniuses_2024_full_darkmode.png",
+     "lebar": 1034,
+     "tinggi": 832,
+     "halaman_file": "https://liquipedia.net/commons/File:Evil_Geniuses_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1197,
    "fans": 24000,
    "fasilitas": 1,
@@ -10077,6 +11743,7 @@
     "p_shion"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1251,
    "fans": 30000,
    "fasilitas": 1,
@@ -10092,7 +11759,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 14000,
-    "gaji_pemain": 56000,
+    "gaji_pemain": 58000,
     "estimasi": true
    }
   },
@@ -10123,6 +11790,17 @@
    "staf": [
     "s_carlao"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c6/INTZ_2026_allmode.png",
+     "lebar": 3330,
+     "tinggi": 2655,
+     "halaman_file": "https://liquipedia.net/commons/File:INTZ_2026_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1306,
    "fans": 32000,
    "fasilitas": 1,
@@ -10173,7 +11851,8 @@
     "s_bonzitt",
     "s_mizu"
    ],
-   "reputasi": 964,
+   "logo": null,
+   "reputasi": 960,
    "fans": 15000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -10188,7 +11867,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 268000,
+    "gaji_pemain": 265000,
     "estimasi": true
    }
   },
@@ -10222,6 +11901,7 @@
     "s_joman",
     "s_bione"
    ],
+   "logo": null,
    "reputasi": 1128,
    "fans": 19000,
    "fasilitas": 1,
@@ -10243,7 +11923,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 356000,
+    "gaji_pemain": 352000,
     "estimasi": true
    }
   },
@@ -10271,6 +11951,7 @@
     "p_stk"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1200,
    "fans": 28000,
    "fasilitas": 1,
@@ -10322,7 +12003,18 @@
     "s_lrojo",
     "s_soren"
    ],
-   "reputasi": 1116,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/da/Leviatan_2023_full_allmode.png",
+     "lebar": 2369,
+     "tinggi": 3072,
+     "halaman_file": "https://liquipedia.net/commons/File:Leviatan_2023_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1117,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -10373,6 +12065,24 @@
     "p_turkish"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/fc/MIBR_Academy_lightmode.png",
+     "lebar": 2900,
+     "tinggi": 1535,
+     "halaman_file": "https://liquipedia.net/commons/File:MIBR_Academy_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/6/6f/MIBR_Academy_darkmode.png",
+     "lebar": 2900,
+     "tinggi": 1535,
+     "halaman_file": "https://liquipedia.net/commons/File:MIBR_Academy_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1327,
    "fans": 33000,
    "fasilitas": 1,
@@ -10388,7 +12098,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 209000,
+    "gaji_pemain": 208000,
     "estimasi": true
    }
   },
@@ -10418,6 +12128,24 @@
     "p_monsi"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/02/Nightblood_Gaming_lightmode.png",
+     "lebar": 1272,
+     "tinggi": 201,
+     "halaman_file": "https://liquipedia.net/commons/File:Nightblood_Gaming_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/c/c8/Nightblood_Gaming_darkmode.png",
+     "lebar": 1272,
+     "tinggi": 201,
+     "halaman_file": "https://liquipedia.net/commons/File:Nightblood_Gaming_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1156,
    "fans": 23000,
    "fasilitas": 1,
@@ -10461,6 +12189,17 @@
     "p_haeyoday"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/16/NRG_2024_allmode.png",
+     "lebar": 4104,
+     "tinggi": 976,
+     "halaman_file": "https://liquipedia.net/commons/File:NRG_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1237,
    "fans": 26000,
    "fasilitas": 1,
@@ -10519,7 +12258,25 @@
     "s_deigara",
     "s_bidoof"
    ],
-   "reputasi": 1093,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b4/OXEN_full_lightmode.png",
+     "lebar": 650,
+     "tinggi": 800,
+     "halaman_file": "https://liquipedia.net/commons/File:OXEN_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/3e/OXEN_full_darkmode.png",
+     "lebar": 650,
+     "tinggi": 800,
+     "halaman_file": "https://liquipedia.net/commons/File:OXEN_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1097,
    "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -10540,7 +12297,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 8000,
-    "gaji_pemain": 318000,
+    "gaji_pemain": 324000,
     "estimasi": true
    }
   },
@@ -10571,6 +12328,17 @@
     "p_hiiik"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/12/PEEK_allmode.png",
+     "lebar": 512,
+     "tinggi": 512,
+     "halaman_file": "https://liquipedia.net/commons/File:PEEK_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1251,
    "fans": 30000,
    "fasilitas": 1,
@@ -10618,6 +12386,7 @@
    "staf": [
     "s_arubyz"
    ],
+   "logo": null,
    "reputasi": 1114,
    "fans": 22000,
    "fasilitas": 1,
@@ -10659,12 +12428,22 @@
    },
    "pemain": [
     "p_urango",
-    "p_sw",
-    "p_rglm_rglm"
+    "p_sw"
    ],
    "staf": [
     "s_dragzikw"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3b/Red_Canids_allmode.png",
+     "lebar": 1065,
+     "tinggi": 931,
+     "halaman_file": "https://liquipedia.net/commons/File:Red_Canids_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1347,
    "fans": 34000,
    "fasilitas": 1,
@@ -10686,7 +12465,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 152000,
+    "gaji_pemain": 100000,
     "estimasi": true
    }
   },
@@ -10722,6 +12501,7 @@
    "staf": [
     "s_qip"
    ],
+   "logo": null,
    "reputasi": 1123,
    "fans": 22000,
    "fasilitas": 1,
@@ -10737,7 +12517,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 357000,
+    "gaji_pemain": 356000,
     "estimasi": true
    }
   },
@@ -10771,6 +12551,17 @@
    "staf": [
     "s_godspeed"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/6/65/ShindeN_lightmode.png",
+     "lebar": 871,
+     "tinggi": 801,
+     "halaman_file": "https://liquipedia.net/commons/File:ShindeN_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1325,
    "fans": 25000,
    "fasilitas": 1,
@@ -10797,7 +12588,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 348000,
+    "gaji_pemain": 346000,
     "estimasi": true
    }
   },
@@ -10828,6 +12619,17 @@
    "staf": [
     "s_gtnzin"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/da/TBK_Esports_allmode.png",
+     "lebar": 611,
+     "tinggi": 913,
+     "halaman_file": "https://liquipedia.net/commons/File:TBK_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1327,
    "fans": 33000,
    "fasilitas": 1,
@@ -10849,7 +12651,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 15000,
-    "gaji_pemain": 103000,
+    "gaji_pemain": 104000,
     "estimasi": true
    }
   },
@@ -10880,6 +12682,24 @@
     "p_dre"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/8a/Team_Evictix_allmode.png",
+     "lebar": 1600,
+     "tinggi": 1575,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Evictix_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/8/8a/Team_Evictix_allmode.png",
+     "lebar": 1600,
+     "tinggi": 1575,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Evictix_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1123,
    "fans": 22000,
    "fasilitas": 1,
@@ -10895,7 +12715,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 201000,
+    "gaji_pemain": 200000,
     "estimasi": true
    }
   },
@@ -10929,6 +12749,24 @@
    "staf": [
     "s_napz"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f5/Team_Liquid_2024_full_lightmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/28/Team_Liquid_2024_full_darkmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1208,
    "fans": 28000,
    "fasilitas": 1,
@@ -10976,6 +12814,7 @@
    "staf": [
     "s_nckzera"
    ],
+   "logo": null,
    "reputasi": 1221,
    "fans": 29000,
    "fasilitas": 1,
@@ -11026,7 +12865,8 @@
     "s_goodlike",
     "s_matts"
    ],
-   "reputasi": 1020,
+   "logo": null,
+   "reputasi": 1023,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -11047,7 +12887,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 252000,
+    "gaji_pemain": 253000,
     "estimasi": true
    }
   },
@@ -11079,8 +12919,9 @@
     "p_aleksandar"
    ],
    "staf": [],
-   "reputasi": 1198,
-   "fans": 25000,
+   "logo": null,
+   "reputasi": 1197,
+   "fans": 24000,
    "fasilitas": 1,
    "saldo": 90000,
    "pasar": "US",
@@ -11094,7 +12935,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 11000,
-    "gaji_pemain": 329000,
+    "gaji_pemain": 328000,
     "estimasi": true
    }
   },
@@ -11124,6 +12965,17 @@
     "p_ada"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/d2/Al_Qadsiah_2024_full_allmode.png",
+     "lebar": 968,
+     "tinggi": 2042,
+     "halaman_file": "https://liquipedia.net/commons/File:Al_Qadsiah_2024_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1145,
    "fans": 21000,
    "fasilitas": 1,
@@ -11145,7 +12997,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 175000,
+    "gaji_pemain": 177000,
     "estimasi": true
    }
   },
@@ -11173,6 +13025,7 @@
     "p_guardy"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1480,
    "fans": 32000,
    "fasilitas": 1,
@@ -11232,6 +13085,17 @@
     "s_tpape",
     "s_kinnay"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/fa/FOKUS_full_allmode.png",
+     "lebar": 999,
+     "tinggi": 320,
+     "halaman_file": "https://liquipedia.net/commons/File:FOKUS_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1446,
    "fans": 29000,
    "fasilitas": 1,
@@ -11268,7 +13132,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 13000,
-    "gaji_pemain": 161000,
+    "gaji_pemain": 159000,
     "estimasi": true
    }
   },
@@ -11304,7 +13168,18 @@
     "s_r1ch",
     "s_tsack"
    ],
-   "reputasi": 1140,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7f/Formulation_Gaming_2021_allmode_full.png",
+     "lebar": 750,
+     "tinggi": 692,
+     "halaman_file": "https://liquipedia.net/commons/File:Formulation_Gaming_2021_allmode_full.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1138,
    "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -11325,7 +13200,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 8000,
-    "gaji_pemain": 344000,
+    "gaji_pemain": 342000,
     "estimasi": true
    }
   },
@@ -11358,10 +13233,21 @@
     "p_sajid"
    ],
    "staf": [],
-   "reputasi": 1003,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7a/Ghools_Esports_allmode.png",
+     "lebar": 737,
+     "tinggi": 1000,
+     "halaman_file": "https://liquipedia.net/commons/File:Ghools_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1000,
    "fans": 14000,
    "fasilitas": 1,
-   "saldo": 90000,
+   "saldo": 80000,
    "pasar": "TN",
    "faktor_pasar": 0.9,
    "hasil": {
@@ -11379,7 +13265,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 306000,
+    "gaji_pemain": 305000,
     "estimasi": true
    }
   },
@@ -11411,6 +13297,24 @@
     "s_bacon9",
     "s_getdeluxe"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f5/Team_Liquid_2024_full_lightmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/28/Team_Liquid_2024_full_darkmode.png",
+     "lebar": 3092,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_Liquid_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1315,
    "fans": 22000,
    "fasilitas": 1,
@@ -11469,6 +13373,17 @@
    "staf": [
     "s_klj"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7a/Twisted_Saints_Esports_allmode.png",
+     "lebar": 2708,
+     "tinggi": 4000,
+     "halaman_file": "https://liquipedia.net/commons/File:Twisted_Saints_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 830,
    "fans": 10000,
    "fasilitas": 1,
@@ -11484,7 +13399,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 4000,
-    "gaji_pemain": 163000,
+    "gaji_pemain": 158000,
     "estimasi": true
    }
   },
@@ -11513,6 +13428,24 @@
     "p_olizera"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/31/UCAM_Esports_Club_full_lightmode.png",
+     "lebar": 2600,
+     "tinggi": 2385,
+     "halaman_file": "https://liquipedia.net/commons/File:UCAM_Esports_Club_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/55/UCAM_Esports_Club_full_darkmode.png",
+     "lebar": 2600,
+     "tinggi": 2385,
+     "halaman_file": "https://liquipedia.net/commons/File:UCAM_Esports_Club_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1438,
    "fans": 25000,
    "fasilitas": 1,
@@ -11580,6 +13513,7 @@
    "staf": [
     "s_reveur"
    ],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -11630,7 +13564,18 @@
    "staf": [
     "s_stepheen"
    ],
-   "reputasi": 1132,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c6/Chivas_esports_full_allmode.png",
+     "lebar": 821,
+     "tinggi": 1008,
+     "halaman_file": "https://liquipedia.net/commons/File:Chivas_esports_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1131,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -11651,7 +13596,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 328000,
+    "gaji_pemain": 329000,
     "estimasi": true
    }
   },
@@ -11685,7 +13630,25 @@
    "staf": [
     "s_fr1x"
    ],
-   "reputasi": 1217,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/93/Fuego_full_lightmode.png",
+     "lebar": 1163,
+     "tinggi": 1341,
+     "halaman_file": "https://liquipedia.net/commons/File:Fuego_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/5a/Fuego_full_darkmode.png",
+     "lebar": 1163,
+     "tinggi": 1341,
+     "halaman_file": "https://liquipedia.net/commons/File:Fuego_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1219,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -11706,7 +13669,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 283000,
+    "gaji_pemain": 284000,
     "estimasi": true
    }
   },
@@ -11741,7 +13704,25 @@
     "s_grizzly",
     "s_xzulf"
    ],
-   "reputasi": 1004,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/9/9b/FUSION_2023_lightmode.png",
+     "lebar": 1556,
+     "tinggi": 1920,
+     "halaman_file": "https://liquipedia.net/commons/File:FUSION_2023_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/ad/FUSION_2023_darkmode.png",
+     "lebar": 1556,
+     "tinggi": 1920,
+     "halaman_file": "https://liquipedia.net/commons/File:FUSION_2023_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1007,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -11789,6 +13770,17 @@
    "staf": [
     "s_get0verit"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/6/6d/LAZER_2021_allmode.png",
+     "lebar": 1066,
+     "tinggi": 1355,
+     "halaman_file": "https://liquipedia.net/commons/File:LAZER_2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1027,
    "fans": 16000,
    "fasilitas": 1,
@@ -11804,7 +13796,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 235000,
+    "gaji_pemain": 238000,
     "estimasi": true
    }
   },
@@ -11835,7 +13827,18 @@
     "p_dragon"
    ],
    "staf": [],
-   "reputasi": 1424,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/47/LYON_2025_full_allmode.png",
+     "lebar": 3247,
+     "tinggi": 1400,
+     "halaman_file": "https://liquipedia.net/commons/File:LYON_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1426,
    "fans": 29000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -11861,7 +13864,7 @@
     "stipend_riot": 0,
     "sponsor": 90000,
     "merch_konten": 13000,
-    "gaji_pemain": 325000,
+    "gaji_pemain": 329000,
     "estimasi": true
    }
   },
@@ -11898,6 +13901,7 @@
     "s_kp0",
     "s_zekenotgio"
    ],
+   "logo": null,
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -11949,6 +13953,7 @@
    "staf": [
     "s_juanma"
    ],
+   "logo": null,
    "reputasi": 1006,
    "fans": 16000,
    "fasilitas": 1,
@@ -12005,7 +14010,8 @@
     "s_asi",
     "s_bnwgiggs"
    ],
-   "reputasi": 1295,
+   "logo": null,
+   "reputasi": 1297,
    "fans": 24000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -12065,6 +14071,17 @@
    "staf": [
     "s_kawa"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/0e/Fancy_United_Esports_2026_allmode.png",
+     "lebar": 761,
+     "tinggi": 1138,
+     "halaman_file": "https://liquipedia.net/commons/File:Fancy_United_Esports_2026_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1301,
    "fans": 26000,
    "fasilitas": 1,
@@ -12126,7 +14143,8 @@
    "staf": [
     "s_antidote"
    ],
-   "reputasi": 1375,
+   "logo": null,
+   "reputasi": 1376,
    "fans": 27000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -12182,6 +14200,17 @@
     "s_fadezis",
     "s_tisoyy"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/1c/E-KING_2025_allmode.png",
+     "lebar": 534,
+     "tinggi": 542,
+     "halaman_file": "https://liquipedia.net/commons/File:E-KING_2025_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 897,
    "fans": 12000,
    "fasilitas": 1,
@@ -12197,7 +14226,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 297000,
+    "gaji_pemain": 299000,
     "estimasi": true
    }
   },
@@ -12229,6 +14258,24 @@
     "s_lev",
     "s_xovlov"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/70/REBORN_full_lightmode.png",
+     "lebar": 503,
+     "tinggi": 644,
+     "halaman_file": "https://liquipedia.net/commons/File:REBORN_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/8/8f/REBORN_full_darkmode.png",
+     "lebar": 503,
+     "tinggi": 644,
+     "halaman_file": "https://liquipedia.net/commons/File:REBORN_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -12280,7 +14327,18 @@
    "staf": [
     "s_skeltzy"
    ],
-   "reputasi": 1133,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f2/Alter_Ego_July2021_allmode.png",
+     "lebar": 1139,
+     "tinggi": 1118,
+     "halaman_file": "https://liquipedia.net/commons/File:Alter_Ego_July2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1131,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -12327,7 +14385,18 @@
     "p_d3ffo"
    ],
    "staf": [],
-   "reputasi": 1623,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/d0/Boom_Esports_allmode.png",
+     "lebar": 2244,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Boom_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1627,
    "fans": 41000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -12363,7 +14432,7 @@
     "stipend_riot": 0,
     "sponsor": 100000,
     "merch_konten": 18000,
-    "gaji_pemain": 266000,
+    "gaji_pemain": 268000,
     "estimasi": true
    }
   },
@@ -12397,7 +14466,8 @@
    "staf": [
     "s_rabbet"
    ],
-   "reputasi": 1183,
+   "logo": null,
+   "reputasi": 1180,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -12453,6 +14523,7 @@
     "p_vociment"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1100,
    "fans": 20000,
    "fasilitas": 1,
@@ -12503,6 +14574,17 @@
     "s_retrac",
     "s_eraxx"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b4/Oasis_Gaming_2021_allmode.png",
+     "lebar": 528,
+     "tinggi": 946,
+     "halaman_file": "https://liquipedia.net/commons/File:Oasis_Gaming_2021_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1191,
    "fans": 23000,
    "fasilitas": 1,
@@ -12554,7 +14636,8 @@
     "s_sozi",
     "s_zilu"
    ],
-   "reputasi": 987,
+   "logo": null,
+   "reputasi": 986,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -12600,6 +14683,17 @@
    "staf": [
     "s_psychopath"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3c/Sharper_Esports_2026_full_allmode.png",
+     "lebar": 1867,
+     "tinggi": 1920,
+     "halaman_file": "https://liquipedia.net/commons/File:Sharper_Esports_2026_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -12615,7 +14709,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 6000,
-    "gaji_pemain": 109000,
+    "gaji_pemain": 107000,
     "estimasi": true
    }
   },
@@ -12647,7 +14741,8 @@
     "p_140"
    ],
    "staf": [],
-   "reputasi": 988,
+   "logo": null,
+   "reputasi": 986,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -12662,7 +14757,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 260000,
+    "gaji_pemain": 259000,
     "estimasi": true
    }
   },
@@ -12692,6 +14787,7 @@
     "p_xiaofeng"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 871,
    "fans": 12000,
    "fasilitas": 1,
@@ -12743,7 +14839,18 @@
     "s_jcl",
     "s_2766"
    ],
-   "reputasi": 1169,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7e/Xipto_Esports_2025_allmode.png",
+     "lebar": 2909,
+     "tinggi": 2543,
+     "halaman_file": "https://liquipedia.net/commons/File:Xipto_Esports_2025_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1170,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -12764,7 +14871,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 319000,
+    "gaji_pemain": 320000,
     "estimasi": true
    }
   },
@@ -12798,6 +14905,7 @@
     "s_sovamellow",
     "s_fr0m"
    ],
+   "logo": null,
    "reputasi": 1335,
    "fans": 35000,
    "fasilitas": 1,
@@ -12846,7 +14954,25 @@
     "p_clashy"
    ],
    "staf": [],
-   "reputasi": 1193,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/40/Asterisk_full_lightmode.png",
+     "lebar": 1126,
+     "tinggi": 203,
+     "halaman_file": "https://liquipedia.net/commons/File:Asterisk_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/c/cd/Asterisk_full_darkmode.png",
+     "lebar": 1126,
+     "tinggi": 203,
+     "halaman_file": "https://liquipedia.net/commons/File:Asterisk_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1192,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -12872,7 +14998,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 310000,
+    "gaji_pemain": 309000,
     "estimasi": true
    }
   },
@@ -12905,6 +15031,7 @@
     "p_once_he_was"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1006,
    "fans": 16000,
    "fasilitas": 1,
@@ -12955,7 +15082,8 @@
    "staf": [
     "s_godspeedxd"
    ],
-   "reputasi": 1321,
+   "logo": null,
+   "reputasi": 1323,
    "fans": 25000,
    "fasilitas": 1,
    "saldo": 100000,
@@ -13015,7 +15143,18 @@
    "staf": [
     "s_hacker"
    ],
-   "reputasi": 1536,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/1/1d/S8UL_allmode.png",
+     "lebar": 894,
+     "tinggi": 1198,
+     "halaman_file": "https://liquipedia.net/commons/File:S8UL_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1538,
    "fans": 33000,
    "fasilitas": 1,
    "saldo": 110000,
@@ -13078,7 +15217,8 @@
     "s_ragnarok",
     "s_shoxx"
    ],
-   "reputasi": 997,
+   "logo": null,
+   "reputasi": 998,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13127,6 +15267,7 @@
     "p_snipst"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1031,
    "fans": 17000,
    "fasilitas": 1,
@@ -13177,7 +15318,8 @@
     "p_shivam"
    ],
    "staf": [],
-   "reputasi": 949,
+   "logo": null,
+   "reputasi": 950,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13228,7 +15370,8 @@
     "s_dabizas",
     "s_qlove"
    ],
-   "reputasi": 1027,
+   "logo": null,
+   "reputasi": 1028,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13275,7 +15418,8 @@
     "p_hyzee"
    ],
    "staf": [],
-   "reputasi": 1018,
+   "logo": null,
+   "reputasi": 1015,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13290,7 +15434,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 272000,
+    "gaji_pemain": 268000,
     "estimasi": true
    }
   },
@@ -13323,6 +15467,7 @@
     "p_whysoez"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -13371,6 +15516,7 @@
     "p_l1nggx"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -13418,7 +15564,8 @@
     "p_hippo"
    ],
    "staf": [],
-   "reputasi": 976,
+   "logo": null,
+   "reputasi": 977,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13433,7 +15580,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 251000,
+    "gaji_pemain": 250000,
     "estimasi": true
    }
   },
@@ -13468,7 +15615,8 @@
     "s_tripciew",
     "s_killian"
    ],
-   "reputasi": 1022,
+   "logo": null,
+   "reputasi": 1018,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13483,7 +15631,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 257000,
+    "gaji_pemain": 255000,
     "estimasi": true
    }
   },
@@ -13517,7 +15665,8 @@
    "staf": [
     "s_b3ta"
    ],
-   "reputasi": 922,
+   "logo": null,
+   "reputasi": 921,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -13566,6 +15715,7 @@
    "staf": [
     "s_ascend"
    ],
+   "logo": null,
    "reputasi": 800,
    "fans": 10000,
    "fasilitas": 1,
@@ -13617,6 +15767,7 @@
     "s_rrn",
     "s_vociment"
    ],
+   "logo": null,
    "reputasi": 936,
    "fans": 13000,
    "fasilitas": 1,
@@ -13667,8 +15818,9 @@
    "staf": [
     "s_tora"
    ],
-   "reputasi": 966,
-   "fans": 16000,
+   "logo": null,
+   "reputasi": 964,
+   "fans": 15000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "VN",
@@ -13682,7 +15834,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 307000,
+    "gaji_pemain": 305000,
     "estimasi": true
    }
   },
@@ -13714,7 +15866,8 @@
     "p_w1sh"
    ],
    "staf": [],
-   "reputasi": 1082,
+   "logo": null,
+   "reputasi": 1081,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13761,6 +15914,7 @@
     "p_teukuumar"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -13809,7 +15963,18 @@
     "p_darkw0w"
    ],
    "staf": [],
-   "reputasi": 1002,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3e/BAAM_Esports_2024_allmode.png",
+     "lebar": 495,
+     "tinggi": 635,
+     "halaman_file": "https://liquipedia.net/commons/File:BAAM_Esports_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1001,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -13824,7 +15989,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 306000,
+    "gaji_pemain": 305000,
     "estimasi": true
    }
   },
@@ -13858,6 +16023,7 @@
     "p_velgirtas"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 808,
    "fans": 10000,
    "fasilitas": 1,
@@ -13904,6 +16070,24 @@
     "p_pyrolll"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f7/Bitfix_Gaming_2021_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1660,
+     "halaman_file": "https://liquipedia.net/commons/File:Bitfix_Gaming_2021_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/aa/Bitfix_Gaming_2021_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1660,
+     "halaman_file": "https://liquipedia.net/commons/File:Bitfix_Gaming_2021_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 935,
    "fans": 13000,
    "fasilitas": 1,
@@ -13952,7 +16136,8 @@
     "p_keatz"
    ],
    "staf": [],
-   "reputasi": 940,
+   "logo": null,
+   "reputasi": 941,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -14003,6 +16188,7 @@
     "s_shanker",
     "s_franvix"
    ],
+   "logo": null,
    "reputasi": 1114,
    "fans": 22000,
    "fasilitas": 1,
@@ -14054,6 +16240,24 @@
     "s_genius",
     "s_qun"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/79/Dark_Passage_2023_full_lightmode.png",
+     "lebar": 2287,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Dark_Passage_2023_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/b/b9/Dark_Passage_2023_full_darkmode.png",
+     "lebar": 2423,
+     "tinggi": 3178,
+     "halaman_file": "https://liquipedia.net/commons/File:Dark_Passage_2023_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1093,
    "fans": 21000,
    "fasilitas": 1,
@@ -14094,12 +16298,22 @@
     "negara": null
    },
    "pemain": [
-    "p_sterben_sterben",
     "p_glovee",
     "p_sturnn",
     "p_skylen"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/ec/Eternal_Fire_2023_allmode.png",
+     "lebar": 3000,
+     "tinggi": 1594,
+     "halaman_file": "https://liquipedia.net/commons/File:Eternal_Fire_2023_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1093,
    "fans": 21000,
    "fasilitas": 1,
@@ -14115,7 +16329,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 200000,
+    "gaji_pemain": 150000,
     "estimasi": true
    }
   },
@@ -14151,7 +16365,18 @@
     "s_kekse",
     "s_pr0d1gy"
    ],
-   "reputasi": 974,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/d8/Evoplay_allmode.png",
+     "lebar": 600,
+     "tinggi": 515,
+     "halaman_file": "https://liquipedia.net/commons/File:Evoplay_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 976,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -14199,6 +16424,7 @@
     "p_koszer"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 993,
    "fans": 15000,
    "fasilitas": 1,
@@ -14251,6 +16477,7 @@
    "staf": [
     "s_naked"
    ],
+   "logo": null,
    "reputasi": 1071,
    "fans": 20000,
    "fasilitas": 1,
@@ -14300,8 +16527,19 @@
     "p_puma"
    ],
    "staf": [],
-   "reputasi": 1409,
-   "fans": 30000,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/cc/GnG_Amazigh_ESPORTS_2024_allmode.png",
+     "lebar": 306,
+     "tinggi": 346,
+     "halaman_file": "https://liquipedia.net/commons/File:GnG_Amazigh_ESPORTS_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1406,
+   "fans": 29000,
    "fasilitas": 1,
    "saldo": 100000,
    "pasar": "SA",
@@ -14320,7 +16558,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 90000,
-    "merch_konten": 14000,
+    "merch_konten": 13000,
     "gaji_pemain": 350000,
     "estimasi": true
    }
@@ -14357,6 +16595,24 @@
     "s_bouncy",
     "s_cookie"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/f/f5/LEO_Esports_full_lightmode.png",
+     "lebar": 2177,
+     "tinggi": 524,
+     "halaman_file": "https://liquipedia.net/commons/File:LEO_Esports_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/a1/LEO_Esports_full_darkmode.png",
+     "lebar": 2177,
+     "tinggi": 524,
+     "halaman_file": "https://liquipedia.net/commons/File:LEO_Esports_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 851,
    "fans": 11000,
    "fasilitas": 1,
@@ -14407,7 +16663,18 @@
    "staf": [
     "s_porridge"
    ],
-   "reputasi": 924,
+   "logo": {
+    "terang": null,
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/1e/Lost_Puppies_2025_darkmode.png",
+     "lebar": 2904,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Lost_Puppies_2025_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 925,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -14455,6 +16722,17 @@
     "p_zarz1s"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b1/One_More_Esports_2024_allmode.png",
+     "lebar": 2187,
+     "tinggi": 2768,
+     "halaman_file": "https://liquipedia.net/commons/File:One_More_Esports_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1137,
    "fans": 20000,
    "fasilitas": 1,
@@ -14506,6 +16784,24 @@
     "p_fistie"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/d7/RAFHA_eSPORTS_2025_full_lightmode.png",
+     "lebar": 1320,
+     "tinggi": 1346,
+     "halaman_file": "https://liquipedia.net/commons/File:RAFHA_eSPORTS_2025_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/1/17/RAFHA_eSPORTS_2025_full_darkmode.png",
+     "lebar": 1320,
+     "tinggi": 1346,
+     "halaman_file": "https://liquipedia.net/commons/File:RAFHA_eSPORTS_2025_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1014,
    "fans": 17000,
    "fasilitas": 1,
@@ -14553,6 +16849,17 @@
     "p_chrollo"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/40/Team_RA%27AD_2022_allmode.png",
+     "lebar": 2622,
+     "tinggi": 3000,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_RA%27AD_2022_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1096,
    "fans": 19000,
    "fasilitas": 1,
@@ -14608,6 +16915,7 @@
     "s_hojjke",
     "s_willow"
    ],
+   "logo": null,
    "reputasi": 901,
    "fans": 12000,
    "fasilitas": 1,
@@ -14657,6 +16965,7 @@
     "p_fianso"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 993,
    "fans": 16000,
    "fasilitas": 1,
@@ -14702,6 +17011,7 @@
     "p_jn3v1ceee"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1156,
    "fans": 23000,
    "fasilitas": 1,
@@ -14756,6 +17066,7 @@
     "s_sn1ps",
     "s_giovi"
    ],
+   "logo": null,
    "reputasi": 808,
    "fans": 10000,
    "fasilitas": 1,
@@ -14805,6 +17116,7 @@
     "p_marshy"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -14853,7 +17165,18 @@
     "p_aljassmi"
    ],
    "staf": [],
-   "reputasi": 1163,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/b5/Fraggerz_allmode.png",
+     "lebar": 387,
+     "tinggi": 374,
+     "halaman_file": "https://liquipedia.net/commons/File:Fraggerz_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1159,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -14908,7 +17231,8 @@
     "p_nobara"
    ],
    "staf": [],
-   "reputasi": 1035,
+   "logo": null,
+   "reputasi": 1034,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -14923,7 +17247,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 8000,
-    "gaji_pemain": 375000,
+    "gaji_pemain": 372000,
     "estimasi": true
    }
   },
@@ -14957,7 +17281,8 @@
     "p_snipkw"
    ],
    "staf": [],
-   "reputasi": 1135,
+   "logo": null,
+   "reputasi": 1134,
    "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -15011,6 +17336,7 @@
     "p_shawaterr"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -15059,6 +17385,7 @@
     "p_supernova"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 993,
    "fans": 16000,
    "fasilitas": 1,
@@ -15109,6 +17436,7 @@
     "s_murata",
     "s_snow"
    ],
+   "logo": null,
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -15160,6 +17488,24 @@
     "s_gainpe",
     "s_sitimentyo"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a9/IGZIST_lightmode.png",
+     "lebar": 760,
+     "tinggi": 305,
+     "halaman_file": "https://liquipedia.net/commons/File:IGZIST_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/57/IGZIST_darkmode.png",
+     "lebar": 771,
+     "tinggi": 309,
+     "halaman_file": "https://liquipedia.net/commons/File:IGZIST_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1451,
    "fans": 40000,
    "fasilitas": 1,
@@ -15215,6 +17561,7 @@
    "staf": [
     "s_tinder"
    ],
+   "logo": null,
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -15264,6 +17611,7 @@
     "s_lapina",
     "s_nino"
    ],
+   "logo": null,
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -15314,6 +17662,7 @@
     "p_narwal"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -15365,6 +17714,7 @@
     "s_jinbay",
     "s_taki"
    ],
+   "logo": null,
    "reputasi": 1271,
    "fans": 32000,
    "fasilitas": 1,
@@ -15410,6 +17760,7 @@
    "staf": [
     "s_tanguy"
    ],
+   "logo": null,
    "reputasi": 1077,
    "fans": 19000,
    "fasilitas": 1,
@@ -15458,6 +17809,24 @@
    "staf": [
     "s_aphun"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/4/4b/DNSTY_full_lightmode.png",
+     "lebar": 1824,
+     "tinggi": 1314,
+     "halaman_file": "https://liquipedia.net/commons/File:DNSTY_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/a8/DNSTY_full_darkmode.png",
+     "lebar": 912,
+     "tinggi": 657,
+     "halaman_file": "https://liquipedia.net/commons/File:DNSTY_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1429,
    "fans": 30000,
    "fasilitas": 1,
@@ -15522,6 +17891,7 @@
    "staf": [
     "s_noa"
    ],
+   "logo": null,
    "reputasi": 1056,
    "fans": 18000,
    "fasilitas": 1,
@@ -15572,6 +17942,7 @@
     "s_josusojo",
     "s_mo1onbo6"
    ],
+   "logo": null,
    "reputasi": 1035,
    "fans": 17000,
    "fasilitas": 1,
@@ -15620,6 +17991,24 @@
     "s_element",
     "s_cizza"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/34/Galions_lightmode.png",
+     "lebar": 2500,
+     "tinggi": 2838,
+     "halaman_file": "https://liquipedia.net/commons/File:Galions_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/32/Galions_darkmode.png",
+     "lebar": 2500,
+     "tinggi": 2838,
+     "halaman_file": "https://liquipedia.net/commons/File:Galions_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1117,
    "fans": 20000,
    "fasilitas": 1,
@@ -15673,6 +18062,24 @@
     "p_vurtex"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/8d/HGE_Esports_2024_full_lightmode.png",
+     "lebar": 3105,
+     "tinggi": 3970,
+     "halaman_file": "https://liquipedia.net/commons/File:HGE_Esports_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/2/25/HGE_Esports_2024_full_darkmode.png",
+     "lebar": 3105,
+     "tinggi": 3970,
+     "halaman_file": "https://liquipedia.net/commons/File:HGE_Esports_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -15723,6 +18130,17 @@
    "staf": [
     "s_rau7e"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/23/KPI_Gaming_2024_allmode.png",
+     "lebar": 3000,
+     "tinggi": 747,
+     "halaman_file": "https://liquipedia.net/commons/File:KPI_Gaming_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1056,
    "fans": 18000,
    "fasilitas": 1,
@@ -15772,6 +18190,24 @@
     "p_chechuu"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/54/Melilla_Titans_full_lightmode.png",
+     "lebar": 759,
+     "tinggi": 1103,
+     "halaman_file": "https://liquipedia.net/commons/File:Melilla_Titans_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/3/3f/Melilla_Titans_full_darkmode.png",
+     "lebar": 759,
+     "tinggi": 1103,
+     "halaman_file": "https://liquipedia.net/commons/File:Melilla_Titans_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -15818,6 +18254,17 @@
     "p_nohelp"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/27/NOVO_Esports_2024_full_allmode.png",
+     "lebar": 3463,
+     "tinggi": 981,
+     "halaman_file": "https://liquipedia.net/commons/File:NOVO_Esports_2024_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1195,
    "fans": 22000,
    "fasilitas": 1,
@@ -15839,7 +18286,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 211000,
+    "gaji_pemain": 209000,
     "estimasi": true
    }
   },
@@ -15872,6 +18319,7 @@
    "staf": [
     "s_unfacted"
    ],
+   "logo": null,
    "reputasi": 993,
    "fans": 16000,
    "fasilitas": 1,
@@ -15921,6 +18369,24 @@
    "staf": [
     "s_kronn"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/2/25/Otakar_Esports_lightmode.png",
+     "lebar": 815,
+     "tinggi": 808,
+     "halaman_file": "https://liquipedia.net/commons/File:Otakar_Esports_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/9/9e/Otakar_Esports_darkmode.png",
+     "lebar": 815,
+     "tinggi": 808,
+     "halaman_file": "https://liquipedia.net/commons/File:Otakar_Esports_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1137,
    "fans": 20000,
    "fasilitas": 1,
@@ -15942,7 +18408,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 258000,
+    "gaji_pemain": 256000,
     "estimasi": true
    }
   },
@@ -15977,7 +18443,25 @@
    "staf": [
     "s_anf"
    ],
-   "reputasi": 1085,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/e/e5/Ramboot_Club_2022_full_lightmode.png",
+     "lebar": 1125,
+     "tinggi": 181,
+     "halaman_file": "https://liquipedia.net/commons/File:Ramboot_Club_2022_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/71/Ramboot_Club_2022_full_darkmode.png",
+     "lebar": 1125,
+     "tinggi": 181,
+     "halaman_file": "https://liquipedia.net/commons/File:Ramboot_Club_2022_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1082,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16025,6 +18509,7 @@
     "p_kimmy_braindead"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -16073,6 +18558,7 @@
     "p_weneq"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 832,
    "fans": 10000,
    "fasilitas": 1,
@@ -16120,6 +18606,7 @@
     "p_dhindea"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1008,
    "fans": 17000,
    "fasilitas": 1,
@@ -16167,7 +18654,8 @@
     "p_kruzel"
    ],
    "staf": [],
-   "reputasi": 924,
+   "logo": null,
+   "reputasi": 927,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16182,7 +18670,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 250000,
+    "gaji_pemain": 251000,
     "estimasi": true
    }
   },
@@ -16217,7 +18705,8 @@
    "staf": [
     "s_ruby4d"
    ],
-   "reputasi": 822,
+   "logo": null,
+   "reputasi": 821,
    "fans": 10000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16264,6 +18753,7 @@
     "p_liq"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 816,
    "fans": 10000,
    "fasilitas": 1,
@@ -16313,7 +18803,8 @@
     "p_grrrrrrrrrrrrrrr"
    ],
    "staf": [],
-   "reputasi": 1008,
+   "logo": null,
+   "reputasi": 1007,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16360,6 +18851,7 @@
     "p_allice"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1081,
    "fans": 21000,
    "fasilitas": 1,
@@ -16407,6 +18899,7 @@
     "p_moon"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1000,
    "fans": 17000,
    "fasilitas": 1,
@@ -16457,7 +18950,8 @@
    "staf": [
     "s_margiela"
    ],
-   "reputasi": 1154,
+   "logo": null,
+   "reputasi": 1152,
    "fans": 23000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16472,7 +18966,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 311000,
+    "gaji_pemain": 310000,
     "estimasi": true
    }
   },
@@ -16505,7 +18999,8 @@
     "p_d3rn"
    ],
    "staf": [],
-   "reputasi": 1099,
+   "logo": null,
+   "reputasi": 1098,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16520,7 +19015,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 324000,
+    "gaji_pemain": 322000,
     "estimasi": true
    }
   },
@@ -16553,7 +19048,8 @@
     "p_binzo"
    ],
    "staf": [],
-   "reputasi": 1085,
+   "logo": null,
+   "reputasi": 1083,
    "fans": 21000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16601,6 +19097,7 @@
     "p_kfye"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -16649,6 +19146,7 @@
     "p_dandelion"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -16697,6 +19195,7 @@
     "p_eepy"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1000,
    "fans": 17000,
    "fasilitas": 1,
@@ -16747,7 +19246,25 @@
     "s_joegray123",
     "s_gobby"
    ],
-   "reputasi": 971,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/b/be/Rival_Esports_new_lightmode.png",
+     "lebar": 642,
+     "tinggi": 669,
+     "halaman_file": "https://liquipedia.net/commons/File:Rival_Esports_new_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/5d/Rival_Esports_new_darkmode.png",
+     "lebar": 642,
+     "tinggi": 669,
+     "halaman_file": "https://liquipedia.net/commons/File:Rival_Esports_new_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 970,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16762,7 +19279,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 6000,
-    "gaji_pemain": 262000,
+    "gaji_pemain": 260000,
     "estimasi": true
    }
   },
@@ -16794,7 +19311,25 @@
     "p_jaigrayray"
    ],
    "staf": [],
-   "reputasi": 1007,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/5c/Team_NKT_2024_full_lightmode.png",
+     "lebar": 3840,
+     "tinggi": 2348,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_NKT_2024_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/e/e1/Team_NKT_2024_full_darkmode.png",
+     "lebar": 3840,
+     "tinggi": 2348,
+     "halaman_file": "https://liquipedia.net/commons/File:Team_NKT_2024_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1013,
    "fans": 16000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -16815,7 +19350,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 255000,
+    "gaji_pemain": 257000,
     "estimasi": true
    }
   },
@@ -16847,7 +19382,8 @@
     "p_aimsick"
    ],
    "staf": [],
-   "reputasi": 912,
+   "logo": null,
+   "reputasi": 910,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16898,7 +19434,8 @@
     "s_salvisdead",
     "s_jdn"
    ],
-   "reputasi": 882,
+   "logo": null,
+   "reputasi": 879,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16913,7 +19450,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 304000,
+    "gaji_pemain": 301000,
     "estimasi": true
    }
   },
@@ -16945,7 +19482,8 @@
     "p_bababui"
    ],
    "staf": [],
-   "reputasi": 920,
+   "logo": null,
+   "reputasi": 924,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -16992,7 +19530,8 @@
     "p_monica"
    ],
    "staf": [],
-   "reputasi": 942,
+   "logo": null,
+   "reputasi": 940,
    "fans": 14000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -17039,7 +19578,8 @@
     "p_chuchu"
    ],
    "staf": [],
-   "reputasi": 1064,
+   "logo": null,
+   "reputasi": 1062,
    "fans": 19000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17054,7 +19594,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 9000,
-    "gaji_pemain": 261000,
+    "gaji_pemain": 259000,
     "estimasi": true
    }
   },
@@ -17088,6 +19628,7 @@
     "p_xanarchy"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 972,
    "fans": 15000,
    "fasilitas": 1,
@@ -17140,7 +19681,18 @@
     "s_bubu",
     "s_benny"
    ],
-   "reputasi": 1039,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/06/ALTERNATE_aTTaX_2020_allmode.png",
+     "lebar": 3500,
+     "tinggi": 2897,
+     "halaman_file": "https://liquipedia.net/commons/File:ALTERNATE_aTTaX_2020_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1040,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17190,7 +19742,8 @@
     "s_vinzenz",
     "s_knivezzz"
    ],
-   "reputasi": 1089,
+   "logo": null,
+   "reputasi": 1088,
    "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17244,6 +19797,7 @@
     "p_appa"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -17291,7 +19845,25 @@
     "p_deyten"
    ],
    "staf": [],
-   "reputasi": 1085,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/6/66/RIZON_2023_full_lightmode.png",
+     "lebar": 2000,
+     "tinggi": 2270,
+     "halaman_file": "https://liquipedia.net/commons/File:RIZON_2023_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/a/af/RIZON_2023_full_darkmode.png",
+     "lebar": 2000,
+     "tinggi": 2270,
+     "halaman_file": "https://liquipedia.net/commons/File:RIZON_2023_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 1087,
    "fans": 18000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17341,6 +19913,17 @@
     "p_yuno_yuno_mexican_player"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/dc/AB3_Esports_2024_allmode.png",
+     "lebar": 470,
+     "tinggi": 894,
+     "halaman_file": "https://liquipedia.net/commons/File:AB3_Esports_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -17391,6 +19974,17 @@
     "s_98cho",
     "s_nameless"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/a/a8/FEARX_2025_full_allmode.png",
+     "lebar": 475,
+     "tinggi": 475,
+     "halaman_file": "https://liquipedia.net/commons/File:FEARX_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1093,
    "fans": 21000,
    "fasilitas": 1,
@@ -17441,6 +20035,17 @@
     "s_woo",
     "s_ryoma"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c9/Insomnia_Japanese_Team_May_2026_full_allmode.webp",
+     "lebar": 1656,
+     "tinggi": 1688,
+     "halaman_file": "https://liquipedia.net/commons/File:Insomnia_Japanese_Team_May_2026_full_allmode.webp",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1250,
    "fans": 31000,
    "fasilitas": 1,
@@ -17491,6 +20096,17 @@
     "s_luke",
     "s_xank"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c2/Mir_Gaming_2024_allmode.png",
+     "lebar": 555,
+     "tinggi": 487,
+     "halaman_file": "https://liquipedia.net/commons/File:Mir_Gaming_2024_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1093,
    "fans": 21000,
    "fasilitas": 1,
@@ -17540,6 +20156,7 @@
     "p_cobra_cobra_indian_player"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -17583,6 +20200,17 @@
     "p_b00nrealcul"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/df/Gods_Reign_2025_full_allmode.png",
+     "lebar": 918,
+     "tinggi": 998,
+     "halaman_file": "https://liquipedia.net/commons/File:Gods_Reign_2025_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
    "reputasi": 1027,
    "fans": 16000,
    "fasilitas": 1,
@@ -17637,8 +20265,9 @@
     "p_mighty"
    ],
    "staf": [],
-   "reputasi": 952,
-   "fans": 14000,
+   "logo": null,
+   "reputasi": 955,
+   "fans": 15000,
    "fasilitas": 1,
    "saldo": 80000,
    "pasar": "IN",
@@ -17651,7 +20280,7 @@
    "keuangan": {
     "stipend_riot": 0,
     "sponsor": 60000,
-    "merch_konten": 6000,
+    "merch_konten": 7000,
     "gaji_pemain": 300000,
     "estimasi": true
    }
@@ -17686,6 +20315,7 @@
    "staf": [
     "s_yngpierre"
    ],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -17733,6 +20363,7 @@
    "staf": [
     "s_diasz"
    ],
+   "logo": null,
    "reputasi": 1208,
    "fans": 28000,
    "fasilitas": 1,
@@ -17781,6 +20412,24 @@
    "staf": [
     "s_spin"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/8/85/Motiv_Esports_allmode.png",
+     "lebar": 1018,
+     "tinggi": 556,
+     "halaman_file": "https://liquipedia.net/commons/File:Motiv_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/8/85/Motiv_Esports_allmode.png",
+     "lebar": 1018,
+     "tinggi": 556,
+     "halaman_file": "https://liquipedia.net/commons/File:Motiv_Esports_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 1382,
    "fans": 26000,
    "fasilitas": 1,
@@ -17807,7 +20456,7 @@
     "stipend_riot": 0,
     "sponsor": 80000,
     "merch_konten": 12000,
-    "gaji_pemain": 216000,
+    "gaji_pemain": 220000,
     "estimasi": true
    }
   },
@@ -17841,7 +20490,18 @@
    "staf": [
     "s_aimix"
    ],
-   "reputasi": 1155,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/3/3b/NAOS_Esports_full_allmode.png",
+     "lebar": 1912,
+     "tinggi": 1710,
+     "halaman_file": "https://liquipedia.net/commons/File:NAOS_Esports_full_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": null
+   },
+   "reputasi": 1157,
    "fans": 22000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -17894,7 +20554,8 @@
     "p_el1te"
    ],
    "staf": [],
-   "reputasi": 905,
+   "logo": null,
+   "reputasi": 908,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -17941,6 +20602,7 @@
     "p_forken"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -17988,6 +20650,7 @@
     "p_falcon"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -18035,7 +20698,8 @@
     "p_ado_enjoyer"
    ],
    "staf": [],
-   "reputasi": 910,
+   "logo": null,
+   "reputasi": 908,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18082,7 +20746,8 @@
     "p_konstant"
    ],
    "staf": [],
-   "reputasi": 901,
+   "logo": null,
+   "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18129,6 +20794,7 @@
     "p_zaidan"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 905,
    "fans": 13000,
    "fasilitas": 1,
@@ -18176,6 +20842,7 @@
     "p_xebec"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -18223,6 +20890,7 @@
     "p_lavish"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -18274,6 +20942,24 @@
    "staf": [
     "s_crist0"
    ],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/70/Coalesce_full_lightmode.png",
+     "lebar": 1500,
+     "tinggi": 727,
+     "halaman_file": "https://liquipedia.net/commons/File:Coalesce_full_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/9/93/Coalesce_full_darkmode.png",
+     "lebar": 1500,
+     "tinggi": 727,
+     "halaman_file": "https://liquipedia.net/commons/File:Coalesce_full_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -18322,7 +21008,25 @@
     "p_luca"
    ],
    "staf": [],
-   "reputasi": 971,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/0/03/CTRL_Esports_2026_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 1231,
+     "halaman_file": "https://liquipedia.net/commons/File:CTRL_Esports_2026_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/b/bc/CTRL_Esports_2026_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 1231,
+     "halaman_file": "https://liquipedia.net/commons/File:CTRL_Esports_2026_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
+   "reputasi": 969,
    "fans": 15000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -18337,7 +21041,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 313000,
+    "gaji_pemain": 315000,
     "estimasi": true
    }
   },
@@ -18368,6 +21072,7 @@
     "p_doodkevv"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 830,
    "fans": 10000,
    "fasilitas": 1,
@@ -18413,6 +21118,24 @@
     "p_vain"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/7/7c/NOBLES_2025_lightmode.png",
+     "lebar": 2052,
+     "tinggi": 1744,
+     "halaman_file": "https://liquipedia.net/commons/File:NOBLES_2025_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/7/77/NOBLES_2025_darkmode.png",
+     "lebar": 2052,
+     "tinggi": 1744,
+     "halaman_file": "https://liquipedia.net/commons/File:NOBLES_2025_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 993,
    "fans": 16000,
    "fasilitas": 1,
@@ -18459,6 +21182,7 @@
     "p_k1ng"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1014,
    "fans": 17000,
    "fasilitas": 1,
@@ -18503,6 +21227,7 @@
     "p_kendo"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 964,
    "fans": 15000,
    "fasilitas": 1,
@@ -18551,6 +21276,7 @@
    "staf": [
     "s_sharky"
    ],
+   "logo": null,
    "reputasi": 943,
    "fans": 14000,
    "fasilitas": 1,
@@ -18594,6 +21320,24 @@
     "p_kitipuni"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/d/da/Blue_Eyes_White_Dragon_allmode.png",
+     "lebar": 588,
+     "tinggi": 1092,
+     "halaman_file": "https://liquipedia.net/commons/File:Blue_Eyes_White_Dragon_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/d/da/Blue_Eyes_White_Dragon_allmode.png",
+     "lebar": 588,
+     "tinggi": 1092,
+     "halaman_file": "https://liquipedia.net/commons/File:Blue_Eyes_White_Dragon_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -18638,6 +21382,7 @@
     "p_em3rald"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 800,
    "fans": 10000,
    "fasilitas": 1,
@@ -18683,6 +21428,7 @@
     "p_xiaoyan"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 950,
    "fans": 15000,
    "fasilitas": 1,
@@ -18729,6 +21475,7 @@
    "staf": [
     "s_who"
    ],
+   "logo": null,
    "reputasi": 1156,
    "fans": 23000,
    "fasilitas": 1,
@@ -18750,7 +21497,7 @@
     "stipend_riot": 0,
     "sponsor": 70000,
     "merch_konten": 10000,
-    "gaji_pemain": 115000,
+    "gaji_pemain": 113000,
     "estimasi": true
    }
   },
@@ -18783,6 +21530,7 @@
     "p_kagami666"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1000,
    "fans": 17000,
    "fasilitas": 1,
@@ -18831,6 +21579,7 @@
     "p_kei"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1006,
    "fans": 17000,
    "fasilitas": 1,
@@ -18879,7 +21628,8 @@
     "p_virgo"
    ],
    "staf": [],
-   "reputasi": 1062,
+   "logo": null,
+   "reputasi": 1060,
    "fans": 20000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -18928,6 +21678,7 @@
     "p_kooniiee"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 850,
    "fans": 11000,
    "fasilitas": 1,
@@ -18974,6 +21725,7 @@
     "p_miyu"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -19021,7 +21773,8 @@
     "p_seafone"
    ],
    "staf": [],
-   "reputasi": 863,
+   "logo": null,
+   "reputasi": 862,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19036,7 +21789,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 251000,
+    "gaji_pemain": 250000,
     "estimasi": true
    }
   },
@@ -19068,6 +21821,7 @@
     "p_slash"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -19115,7 +21869,8 @@
     "p_kestrel"
    ],
    "staf": [],
-   "reputasi": 900,
+   "logo": null,
+   "reputasi": 898,
    "fans": 12000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19162,7 +21917,8 @@
     "p_exotic"
    ],
    "staf": [],
-   "reputasi": 1006,
+   "logo": null,
+   "reputasi": 1003,
    "fans": 17000,
    "fasilitas": 1,
    "saldo": 90000,
@@ -19210,7 +21966,8 @@
     "p_finalmouse_user"
    ],
    "staf": [],
-   "reputasi": 913,
+   "logo": null,
+   "reputasi": 912,
    "fans": 13000,
    "fasilitas": 1,
    "saldo": 80000,
@@ -19255,6 +22012,24 @@
     "p_fontuz"
    ],
    "staf": [],
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/5/53/Z11_2022_allmode.png",
+     "lebar": 660,
+     "tinggi": 524,
+     "halaman_file": "https://liquipedia.net/commons/File:Z11_2022_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/5/53/Z11_2022_allmode.png",
+     "lebar": 660,
+     "tinggi": 524,
+     "halaman_file": "https://liquipedia.net/commons/File:Z11_2022_allmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 900,
    "fans": 13000,
    "fasilitas": 1,
@@ -19300,6 +22075,7 @@
     "p_lee"
    ],
    "staf": [],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -19346,6 +22122,7 @@
    "staf": [
     "s_akg"
    ],
+   "logo": null,
    "reputasi": 850,
    "fans": 11000,
    "fasilitas": 1,
@@ -19361,7 +22138,7 @@
     "stipend_riot": 0,
     "sponsor": 50000,
     "merch_konten": 5000,
-    "gaji_pemain": 101000,
+    "gaji_pemain": 100000,
     "estimasi": true
    }
   },
@@ -19395,6 +22172,7 @@
    "staf": [
     "s_miki"
    ],
+   "logo": null,
    "reputasi": 850,
    "fans": 11000,
    "fasilitas": 1,
@@ -19441,6 +22219,7 @@
    "staf": [
     "s_severine"
    ],
+   "logo": null,
    "reputasi": 1050,
    "fans": 20000,
    "fasilitas": 1,
@@ -19489,6 +22268,7 @@
    "staf": [
     "s_drazix"
    ],
+   "logo": null,
    "reputasi": 993,
    "fans": 16000,
    "fasilitas": 1,
