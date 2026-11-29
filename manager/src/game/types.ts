@@ -285,6 +285,7 @@ export interface GameState {
   sponsors?: SponsorDeal[];
   academy?: { level: number; season: { w: number; l: number }; lastMonth?: string };
   scrimSettings?: ScrimSettings;
+  talkDone?: string;            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
   owner: { trust: number; targets: OwnerTarget[]; personality: string };

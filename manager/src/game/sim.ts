@@ -140,6 +140,7 @@ export class MapSim {
   lossRun: [number, number] = [0, 0];
   timeouts: [number, number] = [2, 2];
   boost: [number, number] = [0, 0];          // rounds of timeout boost left
+  extra: [number, number] = [0, 0];          // half-time talk edge for the rest of the map
   timeoutLog: { round: number; team: 0 | 1 }[] = [];
   done = false;
   private n = 0;
@@ -184,7 +185,7 @@ export class MapSim {
     const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].pp?.forceStreak));
     const def = (1 - attacker) as 0 | 1;
     const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
-    const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0);
+    const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0) + this.extra[t];
     const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], this.form[attacker], this.form[def],
       this.bias + armor + this.teamBias[attacker] + mom(attacker) - mom(def));
     for (const t of [0, 1] as const) if (this.boost[t] > 0) this.boost[t]--;

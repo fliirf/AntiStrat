@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { compById } from "../game/competition";
 import { fmtLong } from "../game/dates";
@@ -16,6 +16,7 @@ import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "
 import { Crest, PageHead, Panel } from "../components/ui";
 import { StyleMatchup } from "../components/StyleMatchup";
 import { RoundReplay } from "../components/RoundReplay";
+import { giveTalk, halftimeEdge, oppReport, planLabel, reactionLabel, talkContext, TONES, type Tone } from "../game/talks";
 
 const BUY: Record<string, string> = { pistol: "P", eco: "E", force: "F", bonus: "B", full: "" };
 const HOW: Record<string, string> = { elim: "eliminasi", detonate: "spike meledak", defuse: "defuse", time: "waktu habis" };
@@ -153,6 +154,9 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
               {issues.length ? <div className="note bad">{issues.map((x, i) => <div key={i}>⚠ {x}</div>)}</div> : <div className="note good">Lineup sah menurut aturan liga.</div>}
             </div>
           </Panel>
+          <div className="col" style={{ gap: 14 }}>
+          <OppReportPanel g={g} me={me} opp={opp} />
+          <TalkPanel g={g} f={f} me={me} opp={opp} />
           <Panel title="Lawan">
             <div className="kv">
               <span>Chemistry starter</span><span>{Math.round(teamChemistry(g, opp.starters))}</span>
@@ -166,6 +170,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
             <div className="sp" />
             <button className="btn primary" disabled={issues.length > 0} onClick={() => setStep("veto")}>Lanjut ke pick-ban ▶</button>
           </Panel>
+          </div>
         </div>
       )}
       {step === "veto" && (
@@ -378,8 +383,12 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
   const maps = useMemo(() => veto.filter((v) => v.action !== "ban").map((v) => v.map), [veto]);
   const lineups = useMemo<[string[], string[]]>(() => [lineupFor(g, teams[0]), lineupFor(g, teams[1])], [g, teams]);
   const rng = useRef(new Rng(g.rngSeed ^ 0x2c1b3c6d));
-  const [plans, setPlans] = useState<string[]>(["identitas", "identitas", "identitas"]);
+  const [plans, setPlans] = useState<string[]>(() => {
+    const rep = oppReport(g, teams[us], teams[1 - us]);
+    return rep ? [rep.attackPlan, rep.defensePlan, "identitas"] : ["identitas", "identitas", "identitas"];
+  });
   const [played, setPlayed] = useState<MapPlay[]>([]);
+  const [halftime, setHalftime] = useState<Record<string, string>>({});   // map -> talk summary
   const [, bump] = useState(0);
   const need = Math.floor(f.bestOf / 2) + 1;
   const series: [number, number] = [0, 0];
@@ -405,9 +414,13 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
     setPlans(np);
     if (sim) { const s = styled(np); sim.teamBias = s.tb; sim.teams[us].pp = s.pp; }
   };
+  const needTalk = !!sim && !sim.done && sim.rounds.length === 12 && !halftime[sim.mapId];
   const run = (n: number) => {
     if (!sim) return;
-    for (let i = 0; i < n && !sim.done; i++) sim.step(rng.current);
+    for (let i = 0; i < n && !sim.done; i++) {
+      sim.step(rng.current);
+      if (sim.rounds.length === 12 && !halftime[sim.mapId]) break;   // stop for the half-time talk
+    }
     bump((x) => x + 1);
   };
   const nextMap = () => {
@@ -444,14 +457,21 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
               <div className="sp" />
               <div className="row wrap">
                 {sim.done ? <button className="btn primary" onClick={nextMap}>{series[cur.score[0] > cur.score[1] ? 0 : 1] + 1 >= need ? "Akhiri seri ▶" : "Map berikutnya ▶"}</button> : <>
-                  <button className="btn primary" onClick={() => run(1)}>Round berikut</button>
-                  <button className="btn" onClick={() => run(3)}>3 round</button>
-                  <button className="btn" onClick={() => run(99)}>Sampai akhir map</button>
+                  <button className="btn primary" disabled={needTalk} onClick={() => run(1)}>Round berikut</button>
+                  <button className="btn" disabled={needTalk} onClick={() => run(3)}>3 round</button>
+                  <button className="btn" disabled={needTalk} onClick={() => run(99)}>Sampai akhir map</button>
                   <button className="btn" disabled={sim.timeouts[us] <= 0} onClick={() => { sim.timeout(us); bump((x) => x + 1); }}>Timeout ({sim.timeouts[us]})</button>
                 </>}
               </div>
               {tips.map((t, i) => <div key={i} className="note" style={{ marginTop: 8 }}>{t}</div>)}
+              {halftime[cur.map] && <div className="note" style={{ marginTop: 8 }}>{halftime[cur.map]}</div>}
             </Panel>
+            {needTalk && <HalftimeTalk g={g} lineup={lineups[us]} ctx={{ ...talkContext(g, teams[us], teams[opp]), losing: cur.score[us] < cur.score[opp] }}
+              onPick={(tone, edge, per) => {
+                sim.extra[us] = edge;
+                const good = Object.values(per).filter((x) => x > 0).length;
+                setHalftime((h) => ({ ...h, [cur.map]: `Team talk half: "${TONES.find((t) => t.key === tone)!.label}". ${good}/5 pemain merespons positif (${edge >= 0 ? "+" : ""}${(edge * 75).toFixed(1)}% round di half kedua).` }));
+              }} />}
             <Panel title="Rencana round">
               <div className="grid g3" style={{ gap: 10 }}>
                 {PLAN_GROUPS.map((gr, i) => (
@@ -488,5 +508,61 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
       )}
       {over && <Panel title="Seri selesai"><div className="muted">{teams[series[0] > series[1] ? 0 : 1].name} menang {Math.max(...series)}-{Math.min(...series)}. Tekan Selesai untuk melihat laporan.</div></Panel>}
     </>
+  );
+}
+
+// ------------------------------------------------------------------ analyst report & team talk
+
+function OppReportPanel({ g, me, opp }: { g: GameState; me: Team; opp: Team }) {
+  const r = useMemo(() => oppReport(g, me, opp), [g, me, opp]);
+  if (!r) return <Panel title="Laporan analis"><div className="muted">Tidak ada analis di staf. Rekrut analis untuk laporan lawan.</div></Panel>;
+  return (
+    <Panel title="Laporan analis" right={<span className="faint" style={{ fontSize: 12 }}>Akurasi {Math.round(r.quality * 100)}%</span>}>
+      <div className="kv">
+        <span>Form 5 match</span><span className="mono">{r.form}</span>
+        <span>Map kuat</span><span>{r.strongMaps.map((m) => MAP_NAMES[m]).join(", ")}</span>
+        <span>Map lemah</span><span>{r.weakMaps.map((m) => MAP_NAMES[m]).join(", ")}</span>
+        {r.threats.map((t) => <Fragment key={t.id}><span>Waspadai</span><span><b>{g.players[t.id].handle}</b> <span className="faint">({t.why})</span></span></Fragment>)}
+        <span>Saran rencana</span><span>Attack: {planLabel(r.attackPlan)} · Defense: {planLabel(r.defensePlan)}</span>
+      </div>
+      {r.notes.map((n, i) => <div key={i} className="faint" style={{ fontSize: 12, marginTop: 4 }}>• {n}</div>)}
+    </Panel>
+  );
+}
+
+function TalkPanel({ g, f, me, opp }: { g: GameState; f: Fixture; me: Team; opp: Team }) {
+  const act = useGame((s) => s.act);
+  const [res, setRes] = useState<Record<string, number> | null>(null);
+  const done = g.talkDone === f.id;
+  const ctx = talkContext(g, me, opp);
+  return (
+    <Panel title="Team talk sebelum match" right={<span className="faint" style={{ fontSize: 12 }}>{ctx.favourite ? "Kita favorit" : ctx.underdog ? "Kita underdog" : "Seimbang"}</span>}>
+      {!done ? (
+        <div className="col" style={{ gap: 6, alignItems: "stretch" }}>
+          {TONES.map((t) => (
+            <button key={t.key} className="btn" style={{ justifyContent: "space-between" }} onClick={() => {
+              let out: Record<string, number> = {};
+              act((dg) => { out = giveTalk(dg, dg.teams[me.id], dg.teams[opp.id], t.key); dg.talkDone = f.id; }, { save: true });
+              setRes(out);
+            }}><b>{t.label}</b><span className="faint" style={{ fontSize: 11.5 }}>{t.help}</span></button>
+          ))}
+        </div>
+      ) : res ? (
+        <div className="col" style={{ gap: 4 }}>
+          {Object.entries(res).map(([id, d]) => <div key={id} className="row between"><span>{g.players[id].handle}</span><span className={d > 0 ? "good" : d < 0 ? "bad" : "faint"}>{reactionLabel(d)} ({d > 0 ? "+" : ""}{d} morale)</span></div>)}
+        </div>
+      ) : <div className="muted">Team talk sudah diberikan.</div>}
+    </Panel>
+  );
+}
+
+function HalftimeTalk({ g, lineup, ctx, onPick }: { g: GameState; lineup: string[]; ctx: ReturnType<typeof talkContext>; onPick: (tone: Tone, edge: number, per: Record<string, number>) => void }) {
+  return (
+    <Panel title="Jeda half: team talk">
+      <div className="row wrap">
+        {TONES.map((t) => <button key={t.key} className="btn" onClick={() => { const r = halftimeEdge(g, lineup, t.key, ctx); onPick(t.key, r.edge, r.per); }}>{t.label}</button>)}
+      </div>
+      <div className="faint" style={{ fontSize: 12, marginTop: 6 }}>Reaksi pemain menentukan performa di half kedua. {ctx.losing ? "Kita tertinggal." : "Kita unggul atau imbang."}</div>
+    </Panel>
   );
 }
