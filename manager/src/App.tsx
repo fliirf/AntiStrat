@@ -1,3 +1,4 @@
+import { Compare } from "./screens/Compare";
 import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
@@ -46,6 +47,7 @@ export function App() {
           <Route path="/datahub" element={<DataHub />} />
           <Route path="/scouting" element={<Scouting />} />
           <Route path="/transfers" element={<Transfers />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/finances" element={<Finances />} />
           <Route path="/club" element={<Club />} />
           <Route path="/match/:id" element={<MatchDay />} />

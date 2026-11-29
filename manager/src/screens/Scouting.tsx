@@ -18,12 +18,21 @@ export function Scouting() {
   const [maxAge, setMaxAge] = useState(30);
   const [q, setQ] = useState("");
   const [localOnly, setLocalOnly] = useState(false);
+  const [region, setRegion] = useState<"all" | keyof typeof REGION_NAMES>("all");
+  const [role, setRole] = useState<string>("all");
+  const [maxVal, setMaxVal] = useState(0);
+  const [minPot, setMinPot] = useState(0);
+  const [special, setSpecial] = useState<"none" | "expiring" | "bench" | "listed">("none");
   const user = g.teams[g.userTeamId];
   const scouts = user.staffIds.map((id) => g.staff[id]).filter((s) => s.role === "scout");
   const base = Object.values(g.players).filter((p) => p.teamId !== user.id);
   const rows = (tab === "shortlist" ? base.filter((p) => g.shortlist.includes(p.id)) : base).filter((p) =>
     (tier === "all" || p.tier === tier) && (cls === "all" || p.cls === cls) && ageOn(p.birth, g.date) <= maxAge &&
-    (!localOnly || p.residency === g.region) && (!q || p.handle.toLowerCase().includes(q.toLowerCase())),
+    (!localOnly || p.residency === g.region) && (!q || p.handle.toLowerCase().includes(q.toLowerCase())) &&
+    (region === "all" || p.residency === region) && (role === "all" || p.primaryRole === role) &&
+    (!maxVal || marketValue(p, g.date) <= maxVal) && (!minPot || paEstimate(p, knowledgeOf(g, p) * 0.8)[1] >= minPot) &&
+    (special === "none" || (special === "expiring" ? !!p.contract && p.contract.end <= `${g.season}-11-30` && !!p.teamId :
+      special === "bench" ? !!p.teamId && !g.teams[p.teamId].starters.includes(p.id) && !p.loan : !!p.transferListed)),
   );
   const est = (p: Player) => { const k = knowledgeOf(g, p); return k >= 60 ? stars(computeCA(p)) : Math.round(stars(computeCA(p)) * 2 * (0.6 + k / 150)) / 2; };
   const { sorted, th } = useSort<Player>(rows, "know", {
@@ -40,6 +49,14 @@ export function Scouting() {
         <select value={cls} onChange={(e) => setCls(e.target.value as typeof cls)}><option value="all">Semua kelas</option>{Object.entries(CLASS_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
         <label className="row muted">Umur ≤ <input type="number" min={16} max={35} value={maxAge} onChange={(e) => setMaxAge(Number(e.target.value))} style={{ width: 64 }} /></label>
         <label className="row muted"><input type="checkbox" checked={localOnly} onChange={(e) => setLocalOnly(e.target.checked)} /> Hanya lokal</label>
+        <select value={region} onChange={(e) => setRegion(e.target.value as typeof region)} title="Residensi pemain"><option value="all">Semua region</option>{Object.entries(REGION_NAMES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+        <select value={role} onChange={(e) => setRole(e.target.value)}><option value="all">Semua peran</option>{Object.entries(ROLE_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+        <select value={maxVal} onChange={(e) => setMaxVal(Number(e.target.value))} title="Batas nilai pasar"><option value={0}>Nilai berapa pun</option>{[50000, 150000, 300000, 600000, 1000000].map((v) => <option key={v} value={v}>≤ {money(v)}</option>)}</select>
+        <select value={minPot} onChange={(e) => setMinPot(Number(e.target.value))} title="Perkiraan potensi tertinggi menurut scout"><option value={0}>Potensi berapa pun</option>{[3, 3.5, 4, 4.5].map((v) => <option key={v} value={v}>Potensi ≥ {v}★</option>)}</select>
+        <select value={special} onChange={(e) => setSpecial(e.target.value as typeof special)}>
+          <option value="none">Semua situasi</option><option value="expiring">Kontrak habis musim ini (pra-kontrak)</option>
+          <option value="bench">Cadangan klub lain (bisa dipinjam)</option><option value="listed">Didaftarkan jual</option>
+        </select>
         <span className="faint" style={{ marginLeft: "auto" }}>{rows.length} pemain</span>
       </div>
       <Panel tight>

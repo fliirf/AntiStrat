@@ -86,6 +86,30 @@ export const ATTR_LABEL: Record<AttrKey, string> = {
   komunikasi: "Komunikasi", leadership: "Leadership", stamina: "Stamina", pergelangan: "Ketahanan Pergelangan",
 };
 
+/** One-line explanations shown as tooltips wherever attributes appear. */
+export const ATTR_HELP: Record<AttrKey, string> = {
+  aim: "Ketepatan membidik di duel. Faktor terbesar menang duel.",
+  reaksi: "Kecepatan bereaksi saat lawan muncul.",
+  spray: "Kontrol recoil saat menembak beruntun.",
+  headshot: "Seberapa sering peluru mengenai kepala.",
+  movement: "Peek, strafe dan counter-strafe yang rapi.",
+  operator: "Kemampuan memakai Operator dan senjata sniper.",
+  gameSense: "Membaca situasi round dan keputusan yang tepat.",
+  positioning: "Memilih posisi yang sulit dihukum lawan.",
+  utility: "Memakai skill agent dengan efektif.",
+  trading: "Menukar kematian rekan dengan cepat.",
+  timing: "Kapan peek, rotasi dan eksekusi.",
+  mapAwareness: "Memahami posisi lawan dan rekan di map.",
+  composure: "Tetap tenang di tekanan, mengurangi tilt.",
+  clutch: "Menang situasi 1 lawan banyak.",
+  agresi: "Kecenderungan mengambil duel. Tinggi = sering entry, bukan selalu lebih baik.",
+  teamwork: "Main untuk tim, setup rekan dan disiplin rencana.",
+  komunikasi: "Callout jelas, membantu chemistry.",
+  leadership: "Memimpin dan menjaga moral tim (penting untuk IGL).",
+  stamina: "Tahan latihan dan jadwal padat tanpa cepat lelah.",
+  pergelangan: "Ketahanan pergelangan tangan terhadap cedera RSI.",
+};
+
 /** How well the user's org knows a player (0-100). Own players are fully known. */
 export function knowledgeOf(g: GameState, p: Player): number {
   if (p.teamId === g.userTeamId) return 100;

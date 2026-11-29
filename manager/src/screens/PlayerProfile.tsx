@@ -5,7 +5,7 @@ import { AGENTS, MAP_NAMES, MAP_POOL, PATCH } from "../game/data/agents";
 import { COUNTRIES, LANG_NAMES, REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
 import {
-  ATTR_LABEL, attrRange, CLASS_LABEL, computeCA, fullName, knowledgeOf, marketValue, paEstimate, personality, potentialKnowledge, ROLE_LABEL, stars, wageDemand,
+  ATTR_HELP, ATTR_LABEL, attrRange, CLASS_LABEL, computeCA, fullName, knowledgeOf, marketValue, paEstimate, personality, potentialKnowledge, ROLE_LABEL, stars, wageDemand,
 } from "../game/player";
 import { useG, useGame } from "../game/store";
 import { releasePlayer } from "../game/transfers";
@@ -49,6 +49,7 @@ export function PlayerProfile() {
         </span>}
         right={own ? (
           <>
+            <Link className="btn" to={`/compare?a=${p.id}`}>Bandingkan</Link>
             {!p.loan && <button className="btn" onClick={() => setModal(true)}>Perpanjang kontrak</button>}
             {!p.loan && <button className="btn" onClick={() => setLoan(true)} title="Pinjamkan ke klub lain sampai akhir musim supaya dapat menit bermain">Pinjamkan</button>}
             {!p.loan && <button className="btn" onClick={() => act((d) => { d.players[p.id].transferListed = !d.players[p.id].transferListed; }, { save: true })}>{p.transferListed ? "Batal jual" : "Daftar jual"}</button>}
@@ -56,6 +57,7 @@ export function PlayerProfile() {
           </>
         ) : (
           <>
+            <Link className="btn" to={`/compare?a=${p.id}`}>Bandingkan</Link>
             <button className="btn" onClick={() => act((d) => { d.shortlist = shortlisted ? d.shortlist.filter((x) => x !== p.id) : [...d.shortlist, p.id]; }, { save: true })}>{shortlisted ? "★ Di shortlist" : "☆ Shortlist"}</button>
             <button className="btn primary" onClick={() => setModal(true)}>{p.teamId ? "Ajukan tawaran" : "Tawarkan kontrak"}</button>
             {p.teamId && !p.loan && <button className="btn" onClick={() => setLoan(true)} title="Pinjam pemain cadangan klub lain sampai akhir musim">Pinjam</button>}
@@ -71,7 +73,7 @@ export function PlayerProfile() {
                   <h3>{gname}</h3>
                   {keys.map((key) => (
                     <div key={key} className="row between">
-                      <span className="muted" style={{ fontSize: 13 }}>{ATTR_LABEL[key]}</span>
+                      <span className="muted tip" style={{ fontSize: 13 }} title={ATTR_HELP[key]}>{ATTR_LABEL[key]}</span>
                       <Attr v={p.attrs[key]} range={own ? undefined : attrRange(p.attrs[key], k, p.id + key)} />
                     </div>
                   ))}

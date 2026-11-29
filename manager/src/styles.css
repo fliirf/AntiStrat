@@ -251,3 +251,11 @@ label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; colo
 @media (max-width: 900px) { .replay, .replay.compact { grid-template-columns: 1fr; } }
 .rd.click { cursor: pointer; }
 .rd.picked { outline: 2px solid var(--warn); outline-offset: 1px; }
+
+/* global search, compare pickers, tooltips */
+.gsearch { position: relative; flex: 0 1 300px; margin-left: 12px; }
+.gsearch input { width: 100%; }
+.gsearch-pop { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.35); padding: 4px; display: flex; flex-direction: column; max-height: 360px; overflow: auto; }
+.gsearch-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 0; background: none; color: inherit; text-align: left; border-radius: 6px; cursor: pointer; font: inherit; }
+.gsearch-item:hover { background: var(--accent-soft); }
+.tip { cursor: help; text-decoration: underline dotted var(--faint); text-underline-offset: 3px; }

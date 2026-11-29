@@ -1,3 +1,4 @@
+import { GlobalSearch } from "./GlobalSearch";
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { isRosterLocked } from "../game/calendar";
@@ -11,7 +12,7 @@ const NAV: [string, [string, string, string][]][] = [
   ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"]]],
   ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/academy", "✦", "Akademi"], ["/staff", "♟", "Staf"]]],
   ["Kompetisi", [["/schedule", "▦", "Jadwal"], ["/competitions", "🏆", "Kompetisi"], ["/datahub", "▤", "Data Hub"]]],
-  ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"]]],
+  ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/compare", "⇔", "Bandingkan"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"]]],
 ];
 
 export function Layout() {
@@ -32,6 +33,7 @@ export function Layout() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === " " && e.target === document.body) { e.preventDefault(); document.getElementById("continue-btn")?.click(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("global-search")?.focus(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -81,6 +83,7 @@ export function Layout() {
               <span className="muted" style={{ fontSize: 12 }}>{fmtLong(g.date)}</span>
             </div>
           </div>
+          <GlobalSearch />
           <div className="meta">
             {lock && <span className="badge warn hide-sm">Roster lock</span>}
             <div className="hide-sm"><div className="k">Saldo</div><div className={`v mono ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</div></div>
