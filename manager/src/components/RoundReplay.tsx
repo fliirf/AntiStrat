@@ -43,13 +43,13 @@ function plan(mapId: string, r: RoundLog, lineups: [string[], string[]]) {
     const h = hash(id + r.no);
     const lurk = i === 4 && siteKeys.length > 1;
     const stage = lurk ? jit(L.mid, h, 6) : jit(lerp(L.atk, target, 0.55), h, 6);
-    way[id] = [[0, jit(L.atk, h, 4)], [0.22, stage], [Math.max(0.3, firstKill - 0.02), lerp(stage, target, 0.6)], [0.85, jit(target, h, 6)]];
+    way[id] = [[0, jit(L.atk, h, 4)], [0.22, stage], [Math.max(0.3, firstKill - 0.02), lerp(stage, target, 0.6)], [0.85, jit(target, h, 10)]];
   });
   def.forEach((id, i) => {
     const h = hash(id + r.no);
     const home = i === 2 ? L.mid : L.sites[siteKeys[i % siteKeys.length]];
-    const hold = jit(home, h, 5);
-    const rotate = home === target ? hold : jit(target, h, 7);
+    const hold = jit(home, h, 9);
+    const rotate = home === target ? hold : jit(lerp(home, target, 0.75), h, 9);
     way[id] = [[0, jit(L.def, h, 4)], [0.2, hold], [firstKill + 0.04, hold], [Math.min(0.95, firstKill + 0.3), rotate]];
   });
   return { L, site, target, way, deathT, killT, plantT, feed, atk };
