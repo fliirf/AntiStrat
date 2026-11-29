@@ -108,7 +108,7 @@ export function seasonRetirements(g: GameState, rng: Rng): Record<RegionId, numb
       delete g.players[p.id];
       g.shortlist = g.shortlist.filter((x) => x !== p.id);
     }
-    if (wasOurs || (team?.region === g.region && ca >= 125)) addMsg(g, { from: wasOurs ? "Manajemen" : "Media", kind: wasOurs ? "player" : "news", important: wasOurs,
+    if (wasOurs || (team?.region === g.region && !team.tier && ca >= 145)) addMsg(g, { from: wasOurs ? "Manajemen" : "Media", kind: wasOurs ? "player" : "news", important: wasOurs,
       subject: `${p.handle} pensiun`, body: `${p.handle} (${ageOn(p.birth, g.date)} th${team ? `, ${team.name}` : ""}) mengakhiri karier profesionalnya. ${after}`.trim() });
   }
   g.idCounter = gen.n;
@@ -241,7 +241,7 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
     if (r !== g.region && !Object.values(g.teams).some((t) => t.region === r)) continue;
     // a steady yearly intake plus one for every pro who retired, so the world keeps its size
     const n = (r === g.region ? 34 : 24) + (retired[r] ?? 0);
-    const aiTeams = Object.values(g.teams).filter((t) => t.region === r && t.id !== g.userTeamId);
+    const aiTeams = Object.values(g.teams).filter((t) => !t.tier && t.region === r && t.id !== g.userTeamId);
     for (let i = 0; i < n; i++) {
       const src: Source = rng.weighted([["premier", 60], ["akademi", 15], ["gc", 10], ["convert", 15]] as [Source, number][]);
       const age = src === "convert" ? rng.int(19, 23) : rng.int(16, 18);

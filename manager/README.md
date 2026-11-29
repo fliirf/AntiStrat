@@ -44,8 +44,26 @@ simulator TypeScript.
 
 ### Save ke file
 
-Save tetap tersimpan di browser/aplikasi, dan bisa diekspor jadi file `.vm26.json` (tombol Ekspor di
+Save tersimpan di IndexedDB browser/aplikasi (dunia asli beberapa MB, melebihi batas localStorage;
+save lama dari localStorage tetap terbaca dan pindah otomatis), dan bisa diekspor jadi file `.vm26.json` (tombol Ekspor di
 sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup atau pindah perangkat.
+
+### Dunia asli (database 2027)
+
+Karier baru memakai database asli secara default: 333 tim dan 1.573 pemain dari pipeline
+`engine/antistrat/players` (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot VCT Global Contract Database),
+lengkap dengan CA/PA, atribut, peran, agent, kontrak, gaji, reputasi, fans, fasilitas, saldo, staf, dan
+statistik karier. Pilihan "Dunia fiktif" masih tersedia.
+
+- Liga VCT 12 tim per region: partner 2027 dulu, lalu organisasi terkuat lain (ditandai "mengisi slot").
+- Roster offseason yang belum lengkap diisi pemain tier 2 terbaik di regionnya (sampai 6 pemain).
+- Klub tier 2 dengan 3–4 pemain dilengkapi talenta Premier; klub dengan kurang dari 3 pemain bubar
+  dan pemainnya jadi tanpa tim.
+- Skala CA mengikuti database (tier 1 median ~153, tier 2 ~105); ekspektasi rating, nilai pasar,
+  tuntutan gaji, dan bintang sudah dikalibrasi ulang.
+- Perbarui data setelah pipeline dijalankan ulang (mis. tiap jendela transfer):
+  `python3 scripts/build_realdb.py [folder data]` menulis `src/game/data/realdb.json`. Save lama tidak
+  berubah; karier baru memakai data terbaru.
 
 ## Isi
 
@@ -152,4 +170,3 @@ sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup ata
 - Kickoff masih format grup (aslinya triple elimination); playoff Masters single elimination
   (aslinya double elimination).
 - Rencana round live di engine Python (mode manajer memakai simulator TS).
-- Database pemain asli dari pipeline Liquipedia (sekarang dunia fiktif hasil generator).

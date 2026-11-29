@@ -22,7 +22,8 @@ export function mapRating(b: BoxLine, rounds: number): number {
 }
 
 /** Rating a player of this CA is expected to post against tier-1 opposition. */
-export const expectedRating = (ca: number) => clamp(1 + (ca - 130) / 160, 0.7, 1.3);
+// calibrated on the real database: tier-1 median CA ~153 posts about 1.0
+export const expectedRating = (ca: number) => clamp(1 + (ca - 151) / 196, 0.7, 1.3);
 
 const week = (p: Player) => (p.devWeek ??= { xp: 0, maps: 0, perfW: 0, perfSum: 0, wins: 0, series: 0, big: 0, fk: 0, fd: 0, rounds: 0, kast: 0, clutch: 0, deaths: 0 });
 

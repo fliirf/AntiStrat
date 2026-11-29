@@ -160,7 +160,7 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   };
   p.contract = contract;
   p.teamId = to.id;
-  p.tier = "tier1";
+  p.tier = to.tier ? "challengers" : "tier1";
   p.club = undefined;
   p.transferListed = false;
   p.promisedStarter = o.starter;
@@ -189,7 +189,10 @@ export function releasePlayer(g: GameState, p: Player, compensate: boolean) {
   }
   t.playerIds = t.playerIds.filter((id) => id !== p.id);
   t.starters = t.starters.filter((id) => id !== p.id);
-  p.teamId = null; p.contract = null; p.tier = "free"; p.club = "Agen bebas"; p.transferListed = false;
+  p.teamId = null; p.contract = null; p.transferListed = false;
+  // young players released by a Challengers club go back to Premier and keep chasing a contract
+  if (t.tier && ageOn(p.birth, g.date) <= 23) { p.tier = "challengers"; p.club = `Tanpa tim (eks ${t.name})`; p.regenSeason = undefined; }
+  else { p.tier = "free"; p.club = "Agen bebas"; }
   refillStarters(g, t);
 }
 

@@ -14,13 +14,13 @@ describe("save files", () => {
     const { saveFileText, importSaveText, listSaves, readSaveRaw } = await import("./store");
     const g = newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: 1, seed: 9 });
     const text = saveFileText(g);
-    const a = importSaveText(text);
+    const a = await importSaveText(text);
     expect(a.error).toBeUndefined();
-    expect(readSaveRaw(a.id!)?.userTeamId).toBe(g.userTeamId);
-    const b = importSaveText(text);
+    expect((await readSaveRaw(a.id!))?.userTeamId).toBe(g.userTeamId);
+    const b = await importSaveText(text);
     expect(b.id).not.toBe(a.id);
     expect(listSaves()).toHaveLength(2);
-    expect(importSaveText("{\"hello\":1}").error).toBeTruthy();
-    expect(importSaveText("not json").error).toBeTruthy();
+    expect((await importSaveText("{\"hello\":1}")).error).toBeTruthy();
+    expect((await importSaveText("not json")).error).toBeTruthy();
   });
 });

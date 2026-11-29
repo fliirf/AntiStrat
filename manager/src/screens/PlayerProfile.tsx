@@ -184,6 +184,27 @@ export function PlayerProfile() {
               <div className="col" style={{ gap: 6 }}>{p.story.map((l, i) => <div key={i} className="muted">{l}</div>)}</div>
             </Panel>
           )}
+          {(p.career || p.honours?.length || p.traits?.length) && (
+            <Panel title="Data karier asli">
+              <div className="col" style={{ gap: 8 }}>
+                {p.career && (
+                  <div className="kv">
+                    <span className="tip" title="Rating gabungan VCT dan Challengers, disesuaikan level kompetisi (vlr.gg)">Rating</span><span className="mono">{p.career.rating?.toFixed(2) ?? "-"}</span>
+                    <span>ACS</span><span className="mono">{p.career.acs}</span>
+                    <span>KAST</span><span className="mono">{p.career.kast != null ? `${Math.round(p.career.kast * (p.career.kast <= 1 ? 100 : 1))}%` : "-"}</span>
+                    <span>KPR / DPR</span><span className="mono">{p.career.kpr?.toFixed(2) ?? "-"} / {p.career.dpr?.toFixed(2) ?? "-"}</span>
+                    <span>Map tercatat</span><span className="mono">{p.career.maps}</span>
+                  </div>
+                )}
+                {p.mapStats && Object.keys(p.mapStats).length > 0 && (
+                  <div className="muted" style={{ fontSize: 12 }}>Per map: {Object.entries(p.mapStats).sort((a, b) => b[1][0] - a[1][0]).map(([m, [rnd, r]]) => `${m} ${r?.toFixed(2) ?? "-"} (${rnd} ronde)`).join(" · ")}</div>
+                )}
+                {p.traits && p.traits.length > 0 && <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>{p.traits.map((t) => <span key={t.id} className="badge">{t.name}</span>)}</div>}
+                {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}
+                <div className="muted" style={{ fontSize: 11 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
+              </div>
+            </Panel>
+          )}
         </div>
       </div>
       {modal && <ContractModal p={p} onClose={() => setModal(false)} />}

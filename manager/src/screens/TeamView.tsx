@@ -22,7 +22,8 @@ export function TeamView() {
   const bestMaps = [...MAP_POOL].sort((a, b) => mapStrength(g, t, b) - mapStrength(g, t, a));
   return (
     <>
-      <PageHead title={<span className="row" style={{ gap: 12 }}><Crest team={t} size="lg" />{t.name}</span>} sub={`Reputasi ${t.reputation} · ${t.aiStyle === "agresif" ? "Agresif di bursa" : t.aiStyle === "hemat" ? "Hemat" : "Pengembang talenta"} · saldo ${money(t.balance)}`} />
+      <PageHead title={<span className="row" style={{ gap: 12 }}><Crest team={t} size="lg" />{t.name}</span>} sub={`${t.tier ? `Challengers${t.subregion ? ` ${t.subregion}` : ""}` : t.partner ? "Partner VCT" : "Liga VCT"}${t.city ? ` · ${t.city}` : ""} · Reputasi ${t.reputation} · ${t.aiStyle === "agresif" ? "Agresif di bursa" : t.aiStyle === "hemat" ? "Hemat" : "Pengembang talenta"} · saldo ${money(t.balance)}`} />
+      {t.history && t.history.length > 0 && <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>Hasil terakhir: {t.history.join(" · ")}</div>}
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Rekor musim ini" v={`${w}-${res.length - w}`} />
         <Stat k="Chemistry starter" v={own || known > 50 ? Math.round(teamChemistry(g, t.starters)) : "?"} />

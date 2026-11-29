@@ -8,6 +8,7 @@ import { computeCA } from "./player";
 import { Rng } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
 import { newGame } from "./world";
+import { compactJson } from "./savestore";
 
 describe("a full season", () => {
   it("plays from preseason through the next season's start without errors", () => {
@@ -37,7 +38,7 @@ describe("a full season", () => {
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
     // all three internationals were played as brackets with guests from other regions
     for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
-    expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(36);
+    expect(Object.values(g.teams).filter((t) => !t.tier && t.region !== g.region)).toHaveLength(36);
     // the other three leagues were played in full and fed the events
     const otherLeagues = lastComps.filter((c) => c.region);
     expect(otherLeagues).toHaveLength(9);
@@ -58,10 +59,10 @@ describe("a full season", () => {
     const gains = Object.values(g.players).filter((p) => startCA[p.id] !== undefined).map((p) => computeCA(p) - startCA[p.id]);
     expect(Math.max(...gains)).toBeLessThan(30);
     console.log("max gain", Math.max(...gains), "avg", (gains.reduce((s, x) => s + x, 0) / gains.length).toFixed(2), "balance", Math.round(g.teams[g.userTeamId].balance), "trust", g.owner.trust, "inbox", g.inbox.length);
-    const json = JSON.stringify(g);
+    const json = compactJson(g);
     console.log("save size KB", Math.round(json.length / 1024));
-    expect(json.length).toBeLessThan(3_000_000);
-  });
+    expect(json.length).toBeLessThan(8_000_000);
+  }, 60_000);
 
   it("standings rank by wins", () => {
     const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 7 });

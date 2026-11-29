@@ -81,7 +81,7 @@ export function Training() {
           <label className="f">Partner
             <select value={scrimSettings(g).partner} onChange={(e) => act((dg) => { scrimSettings(dg).partner = e.target.value; }, { save: true })}>
               <option value="auto">Otomatis (level setara, bukan lawan minggu ini)</option>
-              {Object.values(g.teams).filter((t) => t.id !== team.id && t.region === team.region).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              {Object.values(g.teams).filter((t) => !t.tier && t.id !== team.id && t.region === team.region).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           </label>
           <div className="sp" />

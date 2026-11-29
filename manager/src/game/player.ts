@@ -36,14 +36,14 @@ export function computeCA(p: Pick<Player, "attrs" | "cls" | "primaryRole">): num
 export const age = (p: Player, date: string) => ageOn(p.birth, date);
 
 /** Stars out of 5 in half steps, like a scout's star rating of CA/PA. */
-export const stars = (ca: number) => clamp(Math.round(((ca - 60) / 110) * 10) / 2, 0.5, 5);
+export const stars = (ca: number) => clamp(Math.round(((ca - 70) / 120) * 10) / 2, 0.5, 5);
 
 export function wageDemand(p: Player, date: string, teamRep = 5000): number {
   const ca = computeCA(p);
   const a = age(p, date);
   const youth = a <= 20 ? 1 + (p.pa - ca) / 400 : 1;
   const repDiscount = 1.1 - teamRep / 20000;          // big orgs pay a little less for prestige
-  const raw = 50000 * Math.exp((ca - 115) / 22) * youth * repDiscount * (0.9 + p.reputation / 250);
+  const raw = 50000 * Math.exp((ca - 125) / 28) * youth * repDiscount * (0.9 + p.reputation / 250);
   return Math.round(Math.max(p.tier === "tier1" ? 50000 : 12000, raw) / 1000) * 1000;
 }
 
@@ -54,7 +54,7 @@ export function marketValue(p: Player, date: string): number {
   const potF = 1 + Math.max(0, p.pa - ca) / (a <= 22 ? 120 : 400);
   const yearsLeft = p.contract ? Math.max(0.2, (new Date(p.contract.end).getTime() - new Date(date).getTime()) / 3.15e10) : 0;
   const contractF = p.contract ? 0.5 + Math.min(1, yearsLeft / 2) : 0.15;
-  const v = 120000 * Math.exp((ca - 120) / 16) * ageF * potF * contractF;
+  const v = 120000 * Math.exp((ca - 130) / 20) * ageF * potF * contractF;
   return Math.round(v / 5000) * 5000;
 }
 

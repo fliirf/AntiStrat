@@ -15,7 +15,7 @@ export const scrimLog = (g: GameState): ScrimLog[] => (g.scrimLog ??= []);
 
 function pickPartner(g: GameState, rng: Rng, us: Team): Team | null {
   const s = scrimSettings(g);
-  const pool = Object.values(g.teams).filter((t) => t.id !== us.id && t.region === us.region);
+  const pool = Object.values(g.teams).filter((t) => !t.tier && t.id !== us.id && t.region === us.region);
   if (s.partner !== "auto") return g.teams[s.partner] ?? null;
   // auto: a team of similar reputation that we do not play in the next week
   const soon = new Set(g.fixtures.filter((f) => !f.result && f.date <= addDays(g.date, 7)).flatMap((f) => [f.home, f.away]));

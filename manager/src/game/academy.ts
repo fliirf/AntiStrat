@@ -27,7 +27,7 @@ export const academyCandidates = (g: GameState) => Object.values(g.players).filt
 export function joinAcademy(g: GameState, p: Player): string {
   if (p.teamId || p.academyOf) return "Pemain ini tidak tersedia.";
   if (academyPlayers(g).length >= capacity(g)) return `Akademi penuh (${capacity(g)} pemain). Tingkatkan level untuk menambah kapasitas.`;
-  if (computeCA(p) >= 128) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
+  if (computeCA(p) >= 140) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
   p.academyOf = g.userTeamId;
   p.club = `${g.teams[g.userTeamId].short} Academy`;
   g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 25, 0, 95);

@@ -83,6 +83,10 @@ export interface Player {
   regenSeason?: number;         // season an unsigned prospect entered the world
   oqTeam?: string;              // open qualifier / Premier squad of an unsigned prospect
   inactiveUntil?: number;       // stepped away from competitive play (school/work) until this season
+  career?: { rating: number | null; acs: number; kast: number | null; kpr: number | null; dpr: number | null; maps: number }; // real pooled stats (vlr)
+  mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
+  honours?: string[];           // real Masters/Champions placings
+  traits?: { id: string; name: string }[];
   sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
   loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
   preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends
@@ -155,6 +159,10 @@ export interface Team {
   tactics: Tactics;
   aiStyle: "agresif" | "hemat" | "pengembang";
   champPoints: number;
+  tier?: 2;                     // Challengers / tier-2 club (absent = VCT league team)
+  subregion?: string;           // tier 2: Challengers league ("Indonesia", "North America", ...)
+  city?: string;
+  history?: string[];           // recent real results, newest first
 }
 
 export type CompKind = "league" | "event";
@@ -318,4 +326,5 @@ export interface GameState {
   pendingMatch?: string;
   gameOver?: string;
   idCounter: number;
+  world?: "asli" | "fiksi";     // real 2027 database or the fictional world
 }

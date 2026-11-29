@@ -56,7 +56,7 @@ export function Competitions() {
   const fx = compFixtures(g, comp.id);
   const po = fx.filter((f) => !f.group && !f.round.startsWith("Swiss"));
   const weeks = [...new Set(fx.filter((f) => f.group).map((f) => f.round.split("· ")[1]))];
-  const cpTable = (comp.region ? Object.values(g.teams).filter((t) => t.region === comp.region) : leagueTeams(g)).sort((a, b) => b.champPoints - a.champPoints);
+  const cpTable = (comp.region ? Object.values(g.teams).filter((t) => !t.tier && t.region === comp.region) : leagueTeams(g)).sort((a, b) => b.champPoints - a.champPoints);
   const swiss = fx.filter((f) => f.round.startsWith("Swiss"));
   const rec = comp.swiss ? swissRecord(g, comp) : {};
   const rounds = (["Babak 16 besar", "Perempat final", "Semifinal", "Final"] as const).filter((r) => r !== "Babak 16 besar" || po.some((f) => f.round.startsWith(r)));

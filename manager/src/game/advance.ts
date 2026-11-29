@@ -182,7 +182,8 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
     p.morale = clamp(p.morale + perfMorale(mf.perfAvg), 0, 100);
     const paDelta = paDrift(p);
     const r2 = (x: number) => Math.round(x * 100) / 100;
-    p.devNote = { date: g.date, train: r2(fTrain), xp: r2(fXp), perf: r2(fPerf), result: r2(fResult), dCA: r2(dCA), perfAvg: mf.perfAvg === null ? null : r2(mf.perfAvg), paDelta };
+    // the weekly breakdown is shown for your own squad and academy (kept off other players to keep saves small)
+    if (t?.id === g.userTeamId || p.academyOf || p.loan) p.devNote = { date: g.date, train: r2(fTrain), xp: r2(fXp), perf: r2(fPerf), result: r2(fResult), dCA: r2(dCA), perfAvg: mf.perfAvg === null ? null : r2(mf.perfAvg), paDelta };
   }
   p.devWeek = undefined;
   // ageing: mechanics fade from 26, slowed by professionalism
@@ -266,7 +267,7 @@ function weekly(g: GameState, rng: Rng) {
   ledger(g, "Gaji pemain", -Math.round(pw), "Mingguan");
   ledger(g, "Gaji staf", -Math.round(sw), "Mingguan");
   user.balance -= Math.round(pw + sw);
-  for (const t of Object.values(g.teams)) if (t.id !== g.userTeamId) {
+  for (const t of Object.values(g.teams)) if (t.id !== g.userTeamId && !t.tier) {
     const w = t.playerIds.reduce((s, id) => s + (g.players[id].contract?.wage ?? 0), 0) + teamStaff(g, t).reduce((s, x) => s + x.wage, 0);
     t.balance -= Math.round(w / 52);
   }
@@ -301,7 +302,7 @@ function aiBid(g: GameState, rng: Rng) {
   if (!cands.length) return;
   const p = rng.weighted(cands.map((x) => [x, Math.pow(computeCA(x) / 100, 4) * (x.transferListed ? 3 : 1)] as [Player, number]));
   const value = marketValue(p, g.date);
-  const bidders = Object.values(g.teams).filter((t) => t.id !== user.id && t.balance > value && t.reputation > user.reputation - 1500);
+  const bidders = Object.values(g.teams).filter((t) => t.id !== user.id && !t.tier && t.balance > value && t.reputation > user.reputation - 1500);
   if (!bidders.length) return;
   const b = rng.pick(bidders);
   const sellOn = ageOn(p.birth, g.date) <= 22 && rng.chance(0.4) ? rng.pick([10, 15, 20]) : 0;
@@ -355,14 +356,21 @@ function emergencyFill(g: GameState, rng: Rng) {
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   if (!windowOpen) return;
   if (t.playerIds.length >= 6) return;
-  const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && ageOn(p.birth, g.date) >= 18 && (p.residency === t.region || rng.chance(0.3)));
+  const age = (p: Player) => ageOn(p.birth, g.date);
+  // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
+  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (
+    !p.teamId ? age(p) >= (t.tier ? 17 : 18) && (p.residency === t.region || rng.chance(t.tier ? 0.05 : 0.3))
+      : !t.tier && g.teams[p.teamId]?.tier === 2 && g.teams[p.teamId].region === t.region && g.teams[p.teamId].playerIds.length > 3));
   pool.sort((a, b) => computeCA(b) - computeCA(a));
   for (const p of pool.slice(0, 6)) {
-    const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.25 / 1000) * 1000), years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
+    const mv = marketValue(p, g.date);
+    const offer = { wage: Math.max(t.tier ? 12000 : 50000, Math.round(mv * (t.tier ? 0.15 : 0.25) / 1000) * 1000), years: 2, signingBonus: 0, buyout: mv * 2, starter: false, streaming: false };
     if (playerDecision(g, p, t, offer).ok || rng.chance(0.5)) {
-      const fee = p.tier === "challengers" ? Math.round(marketValue(p, g.date) * 0.3 / 5000) * 5000 : 0;
+      const fee = p.teamId ? Math.round(mv * 0.6 / 5000) * 5000 : p.tier === "challengers" && !t.tier ? Math.round(mv * 0.3 / 5000) * 5000 : 0;
+      const from = p.teamId ? g.teams[p.teamId] : null;
       signPlayer(g, rng, p, t, fee, offer);
-      if (t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}.` });
+      if (!t.tier && t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}${from ? ` dari ${from.name}` : ""}.` });
+      else if (g.shortlist.includes(p.id)) addMsg(g, { from: "Scout", kind: "news", subject: `${p.handle} gabung ${t.name}`, body: `Pemain di shortlist-mu, ${p.handle}, dikontrak ${t.name}${t.tier ? " (Challengers)" : ""}.`, link: `/player/${p.id}` });
       return;
     }
   }
@@ -374,6 +382,7 @@ function monthly(g: GameState, rng: Rng) {
   openCircuitMonthly(g, rng);
   patchMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
+    if (t.tier) continue;
     const m = monthlyFlows(t, g);
     const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
     t.balance += net;
@@ -388,7 +397,7 @@ function monthly(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) {
     const ca = computeCA(p);
     p.caHistory.push({ date: g.date, ca });
-    if (p.caHistory.length > 36) p.caHistory.shift();
+    if (p.caHistory.length > 24) p.caHistory.shift();
     const a = ageOn(p.birth, g.date);
     if (a <= 21 && p.hidden.ambisi >= 14 && rng.chance(0.03) && ca < p.pa - 5) {
       const jump = rng.int(3, 6);
@@ -460,7 +469,7 @@ function placeStage(g: GameState, c: Competition) {
     // Masters: 3 per region (champion, runner-up, best semifinalist). Champions: Stage 2 finalists + top 2 by CP.
     let q = [champ, runner];
     if (next === "champions") {
-      const rest = Object.values(g.teams).filter((t) => t.region === region && !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
+      const rest = Object.values(g.teams).filter((t) => !t.tier && t.region === region && !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
       q = [...q, ...rest.slice(0, 2).map((t) => t.id)];
     } else q = [...q, semis.sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints)[0]];
     ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: q };
@@ -526,7 +535,7 @@ function eventField(g: GameState, rng: Rng, c: Competition, per: number): Record
   const out = {} as Record<RegionId, string[]>;
   for (const r of ALL_REGIONS) {
     const q = [...((r === g.region ? c.qualified : undefined) ?? c.qualifiedBy?.[r] ?? [])].slice(0, per);
-    const rest = Object.values(g.teams).filter((t) => t.region === r && !q.includes(t.id))
+    const rest = Object.values(g.teams).filter((t) => !t.tier && t.region === r && !q.includes(t.id))
       .map((t) => ({ id: t.id, s: starterStrength(g, t.id) + rng.gauss(0, 3) })).sort((a, b) => b.s - a.s);
     while (q.length < per && rest.length) q.push(rest.shift()!.id);
     out[r] = q;
