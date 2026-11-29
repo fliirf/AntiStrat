@@ -2,6 +2,7 @@
 // academy; they train with the first-team coaches at lower attention, play a monthly Challengers
 // block that gives them minutes, and can be promoted to the main roster from age 18. Each new season
 // brings an intake of regens whose quality depends on the academy level.
+import { addXp, LEVEL } from "./growth";
 import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger } from "./inbox";
@@ -76,7 +77,7 @@ export function academyMonthly(g: GameState, rng: Rng) {
   let w = 0;
   for (let i = 0; i < 4; i++) if (rng.chance(sigmoid((str - (106 + rng.gauss(0, 8))) / 7))) w++;
   a.season.w += w; a.season.l += 4 - w;
-  for (const p of top) { p.morale = clamp(p.morale + (w >= 3 ? 3 : w <= 1 ? -2 : 0), 0, 100); p.fatigue = clamp(p.fatigue + 4, 0, 100); }
+  for (const p of top) { p.morale = clamp(p.morale + (w >= 3 ? 3 : w <= 1 ? -2 : 0), 0, 100); p.fatigue = clamp(p.fatigue + 4, 0, 100); addXp(p, 8, LEVEL.challengers); }
   const star = rng.pick(top);
   a.lastMonth = `Challengers bulan ini: ${w}-${4 - w}. ${w >= 3 ? `${star.handle} menonjol.` : ""}`.trim();
   if (w === 4) addMsg(g, { from: "Akademi", kind: "staff", subject: `Akademi menyapu bersih Challengers bulan ini`, body: `${star.handle} jadi bintang. Pertimbangkan promosi ke tim utama.`, link: "/academy" });

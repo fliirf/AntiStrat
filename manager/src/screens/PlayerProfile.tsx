@@ -11,6 +11,7 @@ import { useG, useGame } from "../game/store";
 import { releasePlayer } from "../game/transfers";
 import { ATTR_GROUPS, type TeamRole, type TrainingFocus } from "../game/types";
 import { ContractModal } from "../components/ContractModal";
+import { formAvg } from "../game/growth";
 import { LoanModal } from "../components/LoanModal";
 import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
 
@@ -152,6 +153,15 @@ export function PlayerProfile() {
                 </label>
                 <div className="faint" style={{ fontSize: 12 }}>Fokus individu memakai 2 unit perhatian coach (umum 1). Kapasitas tiap coach 5 unit.</div>
                 <div className="row between"><span className="muted">Tren CA (bulanan)</span><Spark values={p.caHistory.map((h) => h.ca)} /></div>
+                {p.form && p.form.length > 0 && <div className="row between"><span className="muted tip" title="Rating per map resmi, 1.00 = rata-rata tier 1">Form (map terakhir)</span><span className="row" style={{ gap: 8 }}><Spark values={p.form} /><span className="mono">{formAvg(p)?.toFixed(2)}</span></span></div>}
+                {p.devNote && (
+                  <div className="col" style={{ gap: 3, fontSize: 12 }}>
+                    <span className="muted tip" title="Perkembangan mingguan = 50% latihan + 30% pengalaman match (Champions 2.0, Masters 1.6, liga 1.0, Challengers 0.35, scrim 0.2) + 20% performa dibanding ekspektasi dari kemampuannya">Perkembangan minggu lalu ({fmtDate(p.devNote.date)})</span>
+                    <span>Latihan ×{p.devNote.train.toFixed(2)} · Pengalaman match ×{p.devNote.xp.toFixed(2)} · Performa ×{p.devNote.perf.toFixed(2)}{p.devNote.result > 1 ? ` · Hasil ×${p.devNote.result.toFixed(2)}` : ""}</span>
+                    {p.devNote.perfAvg !== null && <span className={p.devNote.perfAvg >= 0.05 ? "good" : p.devNote.perfAvg <= -0.05 ? "bad" : "faint"}>{p.devNote.perfAvg >= 0.05 ? "Main di atas ekspektasi" : p.devNote.perfAvg <= -0.05 ? "Main di bawah ekspektasi" : "Main sesuai ekspektasi"} ({p.devNote.perfAvg > 0 ? "+" : ""}{p.devNote.perfAvg.toFixed(2)} rating)</span>}
+                    {p.devNote.paDelta !== 0 && <span className={p.devNote.paDelta > 0 ? "good" : "bad"}>Staf menilai plafon potensinya {p.devNote.paDelta > 0 ? "naik" : "turun"} karena performa konsisten.</span>}
+                  </div>
+                )}
               </div>
             </Panel>
           )}

@@ -73,8 +73,14 @@ sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup ata
 
 ## Sistem yang sudah jalan
 
-- Perkembangan mingguan memakai rumus GDD (umur, celah ke PA, profesionalisme, coach × perhatian,
-  lawan, menit main, beban, morale), penurunan mekanik mulai 26, breakthrough bulanan.
+- Perkembangan mingguan = umur × celah ke PA × (50% latihan + 30% pengalaman match + 20% performa)
+  × morale/hasil. Pengalaman dihitung per map dan diberi bobot level (Champions 2.0, Masters 1.6,
+  liga 1.0, Challengers 0.35, scrim 0.2). Performa = rating map dari box score dibanding ekspektasi
+  dari CA; main di atas ekspektasi mempercepat perkembangan dan menaikkan morale. Profil statistik
+  mengarahkan atribut yang tumbuh (first kill → aim/reaksi, KAST → teamwork/positioning, clutch →
+  composure). Menang final menaikkan big match; kalah telak di panggung besar menggoyang pemain
+  bertemperamen rendah. PA bisa bergeser maksimal ±5 seumur karier dari performa yang konsisten,
+  diperkecil dengan bobot n/(n+40) map. Penurunan mekanik mulai 26, breakthrough bulanan.
 - Atribut efektif per map = atribut + modifier morale, kemahiran map & agent, kekuatan patch,
   chemistry, fatigue, familiaritas playbook, dan head coach. Modifier ini yang dikirim ke engine.
 - Transfer & kontrak: respons klub (buyout, starter, gaya AI), keputusan pemain pakai skor GDD

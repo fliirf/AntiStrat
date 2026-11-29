@@ -2,6 +2,7 @@
 // practice map against a partner team with the real lineups. Results do not count anywhere, but
 // they raise familiarity on the practised map (more after a win), give scouting knowledge of the
 // partner, and nudge morale. Strong clubs may turn down a much weaker partner.
+import { LEVEL, recordMap } from "./growth";
 import { MAP_POOL } from "./data/agents";
 import { addDays } from "./dates";
 import { clamp, Rng } from "./rng";
@@ -38,6 +39,8 @@ export function weeklyScrims(g: GameState, rng: Rng, sessions: number) {
     const map = s.map !== "auto" ? s.map : us.tactics.mapPriority[i % 3] ?? rng.pick(MAP_POOL);
     const sim = new MapSim(rng, simTeam(g, us, lu[0], map), simTeam(g, partner, lu[1], map), map, 0, styleBias(g, us, partner, map));
     while (sim.step(rng)) { /* play */ }
+    const mp = sim.result();
+    for (const id of lu[0]) { const p = g.players[id]; if (p) recordMap(p, mp.box[id], mp.rounds.length, LEVEL.scrim); }
     const won = sim.score[0] > sim.score[1];
     us.tactics.familiarity[map] = clamp((us.tactics.familiarity[map] ?? 50) + (won ? 2 : 1.2), 0, 100);
     partner.tactics.familiarity[map] = clamp((partner.tactics.familiarity[map] ?? 50) + 1, 0, 100);

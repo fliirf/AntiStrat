@@ -12,6 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
+import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
@@ -40,6 +41,8 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   const winTeam = res.winner === 0 ? home : away;
   const loseTeam = res.winner === 0 ? away : home;
   f.result = { score: res.score, winner: winTeam.id, maps: res.maps.map((m) => ({ map: m.map, score: m.score })), engine: res.engine };
+  const comp = g.comps.find((c) => c.id === f.compId);
+  const level = comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
   res.maps.forEach((m) => {
     const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
     res.lineups.forEach((lu, side) => {
@@ -50,6 +53,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
         const s = p.stats;
         s.maps++; s.rounds += m.rounds.length; s.k += b.k; s.d += b.d; s.fk += b.fk; s.fd += b.fd; s.kast += b.kast; s.clutchWon += b.clutchWon;
         if (side === mapWinner) s.mapsWon++;
+        recordMap(p, b, m.rounds.length, level);
         p.maps[m.map] = clamp((p.maps[m.map] ?? 8) + 0.15, 1, 20);
       }
     });
@@ -61,6 +65,10 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
     for (const id of t.playerIds) {
       const p = g.players[id];
       const played = lu.includes(id);
+      if (played) {
+        recordSeries(p, won);
+        if (!f.group) bigStageAftermath(p, won, f.round === "Final", Math.max(...res.score) - Math.min(...res.score) >= 2);
+      }
       p.morale = clamp(p.morale + (won ? (played ? 5 : 2) : (played ? -5 : -2)), 0, 100);
       if (played) p.fatigue = clamp(p.fatigue + 6, 0, 100);
     }
@@ -136,12 +144,19 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const fProf = 0.6 + 0.04 * p.hidden.profesionalisme;
   const fCoach = coachFactor(g, t, p, focusKind, attention);
   const fLawan = t ? 1.0 : 0.82;
-  const fMain = t ? (t.starters.includes(p.id) ? 1 : 0.6) : 0.75;
+  // match experience and performance come from this week's maps (official, Challengers, scrims)
+  const mf = devFactors(p, !!t && t.starters.includes(p.id));
+  const fXp = t || p.academyOf ? mf.xpF : 0.6;
+  const fPerf = mf.perfF, fResult = mf.result;
+  const bias = statBias(p);
   const hours = plan ? plan.load * 1.4 : 40;
   const fBeban = (p.fatigue > 70 ? 0.7 : 1) * (hours > 50 ? 0.88 : 1) * (focus === "istirahat" ? 0.4 : 1);
   const fMorale = 0.8 + 0.3 * (p.morale / 100);
   const fFas = t ? 0.94 + 0.03 * t.facilities : 1;
-  let dCA = 0.25 * AGE_F(a) * gap * fProf * fCoach * fLawan * fMain * fBeban * fMorale * fFas;
+  const fTrain = fProf * fCoach * fBeban * fFas;
+  // training ~50%, match experience ~30%, performance vs expectation ~20%
+  const fDev = 0.5 * fTrain + 0.3 * fXp + 0.2 * fPerf;
+  let dCA = 0.25 * AGE_F(a) * gap * fDev * fLawan * fResult * fMorale;
   if (ca + dCA > p.pa) dCA = Math.max(0, p.pa - ca);
   // distribute to attributes: weights from role and training focus
   const w = roleWeights(p.cls, p.primaryRole === "igl");
@@ -152,12 +167,20 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
     if (TACT.includes(k)) x *= (focus === "utility" ? 3 : 1) * (plan ? 0.6 + plan.tact / 8 : 1) * (a >= 31 ? 0.3 : 1);
     if (MENT.includes(k)) x *= focus === "komunikasi" ? 3 : 1;
     if (focus === "peran" && w[k] > 1.3) x *= 2.5;
+    x *= bias[k] ?? 1;
     gw[k] = x;
   }
   const sw = ATTR_KEYS.reduce((s, k) => s + w[k], 0);
   const swg = ATTR_KEYS.reduce((s, k) => s + w[k] * gw[k], 0) || 1;
   const c = (dCA * sw) / (10 * swg);
   for (const k of ATTR_KEYS) p.attrs[k] = clamp(p.attrs[k] + c * gw[k] * rng.range(0.6, 1.4), 1, 20);
+  if (t || p.academyOf) {
+    p.morale = clamp(p.morale + perfMorale(mf.perfAvg), 0, 100);
+    const paDelta = paDrift(p);
+    const r2 = (x: number) => Math.round(x * 100) / 100;
+    p.devNote = { date: g.date, train: r2(fTrain), xp: r2(fXp), perf: r2(fPerf), result: r2(fResult), dCA: r2(dCA), perfAvg: mf.perfAvg === null ? null : r2(mf.perfAvg), paDelta };
+    p.devWeek = undefined;
+  }
   // ageing: mechanics fade from 26, slowed by professionalism
   if (a >= 26) {
     const dec = (0.3 * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
