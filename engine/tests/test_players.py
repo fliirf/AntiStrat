@@ -1,0 +1,198 @@
+"""Offline tests for the player-database pipeline (parsers, attributes, build)."""
+import json
+
+from antistrat.players import attributes, build, liquipedia, vlr
+
+VLR_TABLE = (
+    '<table class="st-table mod-agent-rows"><thead><tr><th></th><th>Use</th><th>Rnd</th><th>R</th><th>ACS</th>'
+    '<th>K:D</th><th>KAST</th><th>ADR</th><th>KPR</th><th>APR</th><th>FK:FD</th><th>K</th><th>D</th><th>A</th>'
+    '<th>FK</th><th>FD</th></tr></thead><tbody>'
+    '<tr><td class="mod-agent"><img src="/img/vlr/game/agents/raze.png" alt="raze"></td><td>(187) 27%</td>'
+    '<td>3875</td><td>1.07</td><td>252.0</td><td>1.08</td><td>73%</td><td>163.7</td><td>0.82</td><td>0.27</td>'
+    '<td>1.16</td><td>3196</td><td>2958</td><td>1033</td><td>700</td><td>603</td></tr>'
+    '<tr><td class="mod-agent"><img src="/img/vlr/game/agents/kayo.png" alt="kayo"></td><td>(10) 2%</td>'
+    '<td>210</td><td>0.98</td><td>200.0</td><td>0.95</td><td>70%</td><td>140.0</td><td>0.70</td><td>0.40</td>'
+    '<td>0.90</td><td>147</td><td>155</td><td>84</td><td>20</td><td>22</td></tr></tbody></table>'
+)
+
+TEAM_HTML = (
+    '<h2><span>Player Roster</span></h2><h3>Active</h3>'
+    '<div class="table2"><table class="table2__table"><thead>'
+    '<tr class="table2__row--head table2__row--head-title"><th>ID</th><th>Name</th><th></th><th>Join Date</th></tr>'
+    '</thead><tbody>'
+    '<tr class="table2__row--body"><td><b><span class="flag"><img alt="Morocco"></span>&nbsp;'
+    '<a href="/valorant/Johnqt" title="Johnqt">johnqt</a></b></td><td>Mohamed Amine Ouarid</td><td></td>'
+    '<td>2023-09-13 <sup class="reference"><a href="#c">[64]</a></sup></td></tr>'
+    '<tr class="table2__row--body"><td><span class="flag"><img alt="Canada"></span>'
+    '<a href="/valorant/Zellsis" title="Zellsis">Zellsis</a></td><td>Jordan Montemurro</td><td>Substitute</td>'
+    '<td>2026-11-07</td></tr></tbody></table></div>'
+    '<h2>Organization</h2><h3>Active</h3><div class="table2"><table class="table2__table"><thead>'
+    '<tr class="table2__row--head table2__row--head-title"><th>ID</th><th>Name</th><th></th><th>Join Date</th></tr>'
+    '</thead><tbody><tr class="table2__row--body"><td><span class="flag"><img alt="South Africa"></span>'
+    '<a href="/valorant/Ewok" title="Ewok">Ewok</a></td><td>Someone</td><td>Head Coach</td><td>2025-11-01</td></tr>'
+    '</tbody></table></div>'
+    '<h2>Former</h2><div class="table2"><table class="table2__table"><thead>'
+    '<tr class="table2__row--head table2__row--head-title"><th>ID</th><th>Name</th><th>Join Date</th>'
+    '<th>Leave Date</th></tr></thead><tbody><tr class="table2__row--body"><td>x</td><td>y</td><td>z</td><td>w</td>'
+    '</tr></tbody></table></div>'
+)
+
+PARTNER_WIKI = """===[[File:x.png|x30px]] Americas===
+{| class="sortable wikitable"
+|-
+! scope="row" style="text-align: left;" | {{Flag|us}} '''Los Angeles'''
+| {{Team|Sentinels}} <ref>{{cite web|url=x}}</ref>
+| Sentinels Corporation
+| Partner
+| 2023
+| -
+|}
+==={{Template:LeagueIconSmall/vct emea 2024}} EMEA===
+{| class="sortable wikitable"
+|-
+! scope="row" style="text-align: left;" | {{Flag|uk}} '''London'''
+| {{Team|Fnatic}}
+| Fnatic Ltd.
+| Partner
+| 2023
+| -
+|}"""
+
+INFOBOX = """{{Infobox player
+|id=johnqt
+|image=x.jpg
+|romanized_name=Mohamed Amine Ouarid
+|birth_date=1998-09-21
+|country=Morocco
+|roles=igl
+|vlr=1265
+|history={{TeamHistoryAuto}}
+}}
+Some text {{other}}"""
+
+
+TP_WIKI = """{{Infobox league
+|liquipediatier=B-Tier
+|edate=2026-07-12
+}}
+==Participants==
+{{TeamParticipants
+|{{Opponent|Shopify Rebellion Black|qualification={{Qualification|method=invite}}
+  |players={{Persons
+    |{{Person|zander|flag=us}}
+    |{{Person|NiSMO|status=sub}}
+    |{{Person|Zellsis}}
+    |{{Person|effys|role=Head Coach|type=staff}}
+  }}
+}}
+|{{Opponent|TBD}}
+}}"""
+
+
+def test_vlr_parser():
+    rows = vlr.parse_player_page(VLR_TABLE)
+    assert rows[0] == ["raze", 187, 3875, 1.07, 252.0, 73.0, 163.7, 3196, 2958, 1033, 700, 603]
+    assert rows[1][0] == "kayo"
+    s = vlr.summarize(rows)
+    assert s["total"][:2] == [197, 4085] and s["total"][6:] == [3343, 3113, 1117, 720, 625]
+    assert s["agents"] == [["raze", 187, 3875, 1.07], ["kayo", 10, 210, 0.98]]
+
+
+def test_partner_list():
+    teams = liquipedia.parse_partner_list(PARTNER_WIKI)
+    assert [(t["region"], t["team"], t["hq_country"]) for t in teams] == [
+        ("Americas", "Sentinels", "us"), ("EMEA", "Fnatic", "uk")]
+    merged = liquipedia.merge_partner_lists({2026: teams, 2027: teams[:1]})
+    by = {t["team"]: t for t in merged}
+    assert by["Sentinels"]["partner_2027"] and not by["Fnatic"]["partner_2027"]
+
+
+def test_roster_tables_skip_former():
+    tables = liquipedia.extract_roster_tables(TEAM_HTML)
+    assert [t["h2"] for t in tables] == ["Player Roster", "Organization"]
+    rows = tables[0]["rows"]
+    assert rows[0] == {"page": "Johnqt", "id": "johnqt", "flag": "Morocco",
+                       "cells": ["Mohamed Amine Ouarid", "", "2023-09-13"]}
+    players, staff = build.roster_entries({"tables": tables})
+    assert [build.roster_status(p) for p in players] == ["starter", "cadangan"]
+    assert staff[0]["position"] == "Head Coach"
+
+
+def test_infobox():
+    ib = liquipedia.parse_player_infobox(INFOBOX)
+    assert ib == {"id": "johnqt", "romanized_name": "Mohamed Amine Ouarid", "birth_date": "1998-09-21",
+                  "country": "Morocco", "roles": "igl", "vlr": "1265"}
+
+
+def _fake_players(n=30):
+    import random
+    rng = random.Random(1)
+    out = []
+    for i in range(n):
+        role_agent = ["jett", "omen", "sova", "killjoy"][i % 4]
+        rnd = rng.randint(300, 4000)
+        k = int(rnd * rng.uniform(0.6, 0.9))
+        rows = [[role_agent, rnd // 22, rnd, rng.uniform(0.9, 1.2), 200.0, rng.uniform(68, 78), rng.uniform(120, 160),
+                 k, int(rnd * rng.uniform(0.6, 0.75)), int(rnd * rng.uniform(0.2, 0.45)), int(rnd * 0.12), int(rnd * 0.11)]]
+        pooled = attributes.pool_agents(vlr.summarize(rows))
+        out.append({"id": f"p{i}", "umur": 17 + i % 12, "igl": i == 3, "_pooled": pooled,
+                    "peran_utama": attributes.primary_role(pooled["role_shares"]), "_tenure_years": 1.0})
+    out.append({"id": "nostats", "umur": 20, "igl": False, "_pooled": {"rnd": 0}, "peran_utama": "flex",
+                "_tenure_years": None})
+    return out
+
+
+def test_attributes_ranges_and_determinism():
+    a, b = _fake_players(), _fake_players()
+    attributes.build_attributes(a)
+    attributes.build_attributes(b)
+    for p, q in zip(a, b):
+        assert p["atribut"] == q["atribut"] and p["pa"] == q["pa"]
+        assert set(p["atribut"]) == set(attributes.VISIBLE)
+        assert set(p["tersembunyi"]) == set(attributes.HIDDEN)
+        assert all(1 <= v <= 20 for v in list(p["atribut"].values()) + list(p["tersembunyi"].values()))
+        assert 1 <= p["ca"] <= p["pa"] <= 200
+    assert "aim" in a[-1]["estimasi"]  # no stats -> stat attributes flagged as estimates
+
+
+def test_build_end_to_end(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    tables = liquipedia.extract_roster_tables(TEAM_HTML)
+    (raw / "teams.json").write_text(json.dumps({"fetched": "2026-11-29", "teams": [
+        {"team": "Sentinels", "region": "Americas", "hq_country": "us", "hq_city": "Los Angeles",
+         "partner_2026": True, "partner_2027": True, "tables": tables}],
+        "tier2": liquipedia.select_tier2({"VCL/2026/North America/Stage 3": TP_WIKI})}))
+    (raw / "players.json").write_text(json.dumps({"players": {
+        "Johnqt": liquipedia.parse_player_infobox(INFOBOX), "Zellsis": {"id": "Zellsis", "country": "United States"}}}))
+    (raw / "vlr.json").write_text(json.dumps({"fetched": "2026-11-29", "players": {
+        "1265": vlr.summarize(vlr.parse_player_page(VLR_TABLE))}}))
+    (raw / "gcd.tsv").write_text("#19/11/2026\nAMERICAS\tSEN\tSENTINELS\tjohnqt\tPLAYER\t2028\tNon-Resident\tActive\n")
+    meta = build.build(raw, tmp_path / "out", tmp_path / "csv")
+    assert meta["jumlah"] == {"tim": 2, "pemain": 4, "staf": 2, "tim_tier1": 1, "tim_tier2": 1}
+    players = json.loads((tmp_path / "out" / "players.json").read_text())["players"]
+    jq = next(p for p in players if p["nama"] == "johnqt")
+    assert jq["igl"] and jq["negara"] == "MA" and jq["umur"] == 28
+    assert jq["kontrak"]["habis"] == "2028-12" and jq["status_impor"] is True
+    assert jq["agent"] and "_pooled" not in jq
+    z = next(p for p in players if p["nama"] == "Zellsis")
+    assert z["status_roster"] == "cadangan" and z["kontrak"]["habis"] is None
+    assert (tmp_path / "csv" / "players.csv").exists()
+    t2 = next(p for p in players if p["nama"] == "zander")
+    assert t2["tier"] == 2 and t2["negara"] == "US" and t2["tim"] == "t_shopify_rebellion_black"
+    assert set(t2["estimasi"]) >= {"aim", "pa"}  # no vlr stats -> everything estimated
+    assert next(p for p in players if p["nama"] == "NiSMO")["status_roster"] == "cadangan"
+    # tier-1 player also listed on a tier-2 roster stays on the tier-1 team
+    assert sum(p["nama"] == "Zellsis" for p in players) == 1
+
+
+def test_tier2_selection():
+    old = TP_WIKI.replace("zander", "oldguy")
+    t2 = liquipedia.select_tier2({
+        "VCL/2026/North America/Stage 1": old.replace("2026-07-12", "2026-02-26"),
+        "VCL/2026/North America/Stage 3": TP_WIKI,
+        "VCL/2026/North America/Stage 3/Promotion Relegation": TP_WIKI,  # skipped page type
+    })
+    assert len(t2) == 1 and t2[0]["source"] == "VCL/2026/North America/Stage 3"
+    assert t2[0]["region"] == "Americas" and t2[0]["subregion"] == "North America"
+    assert [p["id"] for p in t2[0]["persons"]] == ["zander", "NiSMO", "Zellsis", "effys"]

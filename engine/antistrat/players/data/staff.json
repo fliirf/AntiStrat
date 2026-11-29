@@ -1,0 +1,5926 @@
+{
+ "meta": {
+  "schema_version": 1,
+  "dibuat": "2026-11-29",
+  "musim_mulai": "2027-01-01",
+  "snapshot": {
+   "liquipedia": "2026-11-29",
+   "vlr": "2026-11-29",
+   "gcd": [
+    "02/07/2026",
+    "16/11/2026",
+    "19/11/2026",
+    "27/11/2026"
+   ]
+  },
+  "atribusi": [
+   "Liquipedia VALORANT Wiki (https://liquipedia.net/valorant), CC-BY-SA 3.0",
+   "vlr.gg player pages (https://www.vlr.gg), aggregate per-agent stats",
+   "Riot Games VCT Global Contract Database (public sheet)"
+  ],
+  "lisensi": "Data from Liquipedia is CC-BY-SA 3.0; this derived file is shared under the same license.",
+  "jumlah": {
+   "tim": 333,
+   "pemain": 1573,
+   "staf": 421,
+   "tim_tier1": 34,
+   "tim_tier2": 299
+  }
+ },
+ "staff": [
+  {
+   "id": "s_nbs",
+   "nama": "Nbs",
+   "nama_lengkap": "Laurynas Kisielius",
+   "negara": "LT",
+   "negara_nama": "Lithuania",
+   "tim": "t_100_thieves",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-11-06",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Nbs"
+   }
+  },
+  {
+   "id": "s_d00mbr0s",
+   "nama": "d00mbr0s",
+   "nama_lengkap": "Carl Erik Victor William Sandgren",
+   "negara": "SE",
+   "negara_nama": "Sweden",
+   "tim": "t_100_thieves",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2025-11-06",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "D00mbr0s"
+   }
+  },
+  {
+   "id": "s_kaimera",
+   "nama": "Kaimera",
+   "nama_lengkap": "Nathan McAdams",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_100_thieves",
+   "jabatan": "Analyst",
+   "bergabung": "2022-10-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kaimera"
+   }
+  },
+  {
+   "id": "s_immi",
+   "nama": "Immi",
+   "nama_lengkap": "Ian Harding",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_cloud9",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-07-29",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Immi"
+   }
+  },
+  {
+   "id": "s_gaylen",
+   "nama": "Gaylen",
+   "nama_lengkap": "Gaylen Malone",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_cloud9",
+   "jabatan": "Senior General Manager",
+   "bergabung": "2017-09-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gaylen (page does not exist)"
+   }
+  },
+  {
+   "id": "s_johnny",
+   "nama": "Johnny",
+   "nama_lengkap": "Johnny Pulatie",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_cloud9",
+   "jabatan": "Assistant General Manager",
+   "bergabung": "2023-10-08",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Johnny (Johnny Pulatie) (page does not exist)"
+   }
+  },
+  {
+   "id": "s_zaz",
+   "nama": "zaz",
+   "nama_lengkap": "Júlia Medeiros",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_furia_esports",
+   "jabatan": "Head of Performance",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Zaz (page does not exist)"
+   }
+  },
+  {
+   "id": "s_torito",
+   "nama": "torito",
+   "nama_lengkap": "Cristobal Quintana",
+   "negara": "CL",
+   "negara_nama": "Chile",
+   "tim": "t_kru_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2025-11-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Torito (page does not exist)"
+   }
+  },
+  {
+   "id": "s_zonyk",
+   "nama": "ZONYK",
+   "nama_lengkap": "Nicolas Carboni",
+   "negara": "CL",
+   "negara_nama": "Chile",
+   "tim": "t_kru_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-11-26",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "ZONYK"
+   }
+  },
+  {
+   "id": "s_fadeout",
+   "nama": "Fadeout",
+   "nama_lengkap": "Alex Argüello",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_kru_esports",
+   "jabatan": "Analyst",
+   "bergabung": "2025-11-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fadeout"
+   }
+  },
+  {
+   "id": "s_flyoum",
+   "nama": "flyoum",
+   "nama_lengkap": "Mariel Lluch",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_kru_esports",
+   "jabatan": "General Manager",
+   "bergabung": "2020-10-15",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Flyoum (page does not exist)"
+   }
+  },
+  {
+   "id": "s_nyogen",
+   "nama": "Nyogen",
+   "nama_lengkap": "Tomás Castiglione",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_kru_esports",
+   "jabatan": "Sports Director",
+   "bergabung": "2022-01-24",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "counterstrike:Nyogen"
+   }
+  },
+  {
+   "id": "s_salva",
+   "nama": "salva",
+   "nama_lengkap": "Salvador Gonzalez",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_kru_esports",
+   "jabatan": "Sports Manager",
+   "bergabung": "2023-10-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Salva (page does not exist)"
+   }
+  },
+  {
+   "id": "s_atom",
+   "nama": "Atom",
+   "nama_lengkap": "Jorge Luis Siero Noriega",
+   "negara": "GT",
+   "negara_nama": "Guatemala",
+   "tim": "t_kru_esports",
+   "jabatan": "Sports Director",
+   "bergabung": "2026-08-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Atom"
+   }
+  },
+  {
+   "id": "s_boia",
+   "nama": "Boia",
+   "nama_lengkap": "Luis Fernando Fakih Armellei Furquim",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_leviatan",
+   "jabatan": "Manager",
+   "bergabung": "2025-01-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Boia (page does not exist)"
+   }
+  },
+  {
+   "id": "s_onur",
+   "nama": "Onur",
+   "nama_lengkap": "Rodrigo Milton Dalmagro",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_leviatan",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-11-21",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Onur"
+   }
+  },
+  {
+   "id": "s_jhein",
+   "nama": "Jhein",
+   "nama_lengkap": "Cristian Camaño",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_leviatan",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2025-11-21",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jhein"
+   }
+  },
+  {
+   "id": "s_c22azy",
+   "nama": "C22azy",
+   "nama_lengkap": "Guido Gernetti",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_leviatan",
+   "jabatan": "COO & Sports Director",
+   "bergabung": "2020-11-04",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "C22azy (page does not exist)"
+   }
+  },
+  {
+   "id": "s_candy",
+   "nama": "Candy",
+   "nama_lengkap": "Santiago Luján",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_leviatan",
+   "jabatan": "Social Media Manager",
+   "bergabung": "2020-11-04",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Candy (page does not exist)"
+   }
+  },
+  {
+   "id": "s_nachuss",
+   "nama": "Nachuss",
+   "nama_lengkap": "Ignacio Peleretegui",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_leviatan",
+   "jabatan": "CHRO & Psychologist",
+   "bergabung": "2022-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Nachuss (page does not exist)"
+   }
+  },
+  {
+   "id": "s_romanilly",
+   "nama": "Romanilly",
+   "nama_lengkap": "Gonzalo Andres Manzano",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_loud",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-12-06",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Romanilly"
+   }
+  },
+  {
+   "id": "s_bati",
+   "nama": "Bati",
+   "nama_lengkap": "Miguel De Campos Batista",
+   "negara": "PT",
+   "negara_nama": "Portugal",
+   "tim": "t_loud",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-04-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bati"
+   }
+  },
+  {
+   "id": "s_chivitz",
+   "nama": "Chivitz",
+   "nama_lengkap": "Felipe Chivitz",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_mibr",
+   "jabatan": "Manager",
+   "bergabung": "2022-11-14",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Chivitz (page does not exist)"
+   }
+  },
+  {
+   "id": "s_frod",
+   "nama": "fRoD",
+   "nama_lengkap": "Daniel Montaner",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_mibr",
+   "jabatan": "Coach",
+   "bergabung": "2023-10-15",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "FRoD"
+   }
+  },
+  {
+   "id": "s_happy",
+   "nama": "Happy",
+   "nama_lengkap": "Vincent Cervoni Schopenhauer",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_mibr",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2025-12-18",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Happy"
+   }
+  },
+  {
+   "id": "s_bonkar",
+   "nama": "bonkar",
+   "nama_lengkap": "Malkolm Rench",
+   "negara": "SE",
+   "negara_nama": "Sweden",
+   "tim": "t_nrg",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-05-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bonkar"
+   }
+  },
+  {
+   "id": "s_mitch",
+   "nama": "mitch",
+   "nama_lengkap": "Mitchell Semago",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_nrg",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-04-24",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mitch"
+   }
+  },
+  {
+   "id": "s_bikeage",
+   "nama": "bikeage",
+   "nama_lengkap": "Jaime Cohenca",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_nrg",
+   "jabatan": "General Manager",
+   "bergabung": "2017-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bikeage (page does not exist)"
+   }
+  },
+  {
+   "id": "s_ewok",
+   "nama": "Ewok",
+   "nama_lengkap": "Marthinus Jacobus van der Walt",
+   "negara": "ZA",
+   "negara_nama": "South Africa",
+   "tim": "t_sentinels",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-02-22",
+   "kontrak_habis": "2028-12",
+   "sumber": {
+    "liquipedia": "Ewok"
+   }
+  },
+  {
+   "id": "s_gunter",
+   "nama": "GUNTER",
+   "nama_lengkap": "Luke Clives",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_sentinels",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2024-10-18",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GUNTER"
+   }
+  },
+  {
+   "id": "s_charlie_lipsie",
+   "nama": "Charlie Lipsie",
+   "nama_lengkap": "Charlie Lipsie",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_sentinels",
+   "jabatan": "Director of Esports",
+   "bergabung": "2016-05-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Charlie Lipsie (page does not exist)"
+   }
+  },
+  {
+   "id": "s_ambrose",
+   "nama": "Ambrose",
+   "nama_lengkap": "Ambrose Lai",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_g2_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-04-02",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ambrose (page does not exist)"
+   }
+  },
+  {
+   "id": "s_joshrt",
+   "nama": "JoshRT",
+   "nama_lengkap": "Josh Lee",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_g2_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2023-09-22",
+   "kontrak_habis": "2028-12",
+   "sumber": {
+    "liquipedia": "JoshRT"
+   }
+  },
+  {
+   "id": "s_shhhack",
+   "nama": "shhhack",
+   "nama_lengkap": "Peter Belej",
+   "negara": "SK",
+   "negara_nama": "Slovakia",
+   "tim": "t_g2_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-16",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Shhhack"
+   }
+  },
+  {
+   "id": "s_robert_yip",
+   "nama": "Robert Yip",
+   "nama_lengkap": "Robert Yip",
+   "negara": "IE",
+   "negara_nama": "Ireland",
+   "tim": "t_g2_esports",
+   "jabatan": "Performance Coach",
+   "bergabung": "2026-01-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Robert Yip (page does not exist)"
+   }
+  },
+  {
+   "id": "s_stunner",
+   "nama": "Stunner",
+   "nama_lengkap": "Dakota MacLeod",
+   "negara": "CA",
+   "negara_nama": "Canada",
+   "tim": "t_envy",
+   "jabatan": "Coach",
+   "bergabung": "2025-03-08",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Stunner"
+   }
+  },
+  {
+   "id": "s_septem7",
+   "nama": "Septem7",
+   "nama_lengkap": "Liu Zhening",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_all_gamers",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Septem7"
+   }
+  },
+  {
+   "id": "s_jason",
+   "nama": "Jason",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_all_gamers",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-04-02",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jason (page does not exist)"
+   }
+  },
+  {
+   "id": "s_xu",
+   "nama": "Xu",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_all_gamers",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-07-08",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xu (page does not exist)"
+   }
+  },
+  {
+   "id": "s_anxios",
+   "nama": "ANXiOS",
+   "nama_lengkap": "Victor Troshkin",
+   "negara": "RU",
+   "negara_nama": "Russia",
+   "tim": "t_all_gamers",
+   "jabatan": "Analyst",
+   "bergabung": "2026-07-08",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ANXiOS"
+   }
+  },
+  {
+   "id": "s_master",
+   "nama": "Master",
+   "nama_lengkap": "Cheng Zihan",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_all_gamers",
+   "jabatan": "Training Director",
+   "bergabung": "2024-01-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Master (page does not exist)"
+   }
+  },
+  {
+   "id": "s_gandolf",
+   "nama": "Gandolf",
+   "nama_lengkap": "Jiang Hao",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_bilibili_gaming",
+   "jabatan": "Manager",
+   "bergabung": "2024-09-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gandolf (page does not exist)"
+   }
+  },
+  {
+   "id": "s_hibari",
+   "nama": "Hibari",
+   "nama_lengkap": "Jin Xingyu",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_edward_gaming",
+   "jabatan": "Manager",
+   "bergabung": "2025-10-29",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hibari (page does not exist)"
+   }
+  },
+  {
+   "id": "s_autumn",
+   "nama": "Autumn",
+   "nama_lengkap": "Yoon Eu-teum",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_edward_gaming",
+   "jabatan": "Coach",
+   "bergabung": "2025-11-26",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Autumn"
+   }
+  },
+  {
+   "id": "s_indigo",
+   "nama": "indigo",
+   "nama_lengkap": "Seol Do-hoon",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_edward_gaming",
+   "jabatan": "Coach",
+   "bergabung": "2026-03-28",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Indigo"
+   }
+  },
+  {
+   "id": "s_signed",
+   "nama": "signed",
+   "nama_lengkap": "Dale Tang",
+   "negara": "NZ",
+   "negara_nama": "New Zealand",
+   "tim": "t_edward_gaming",
+   "jabatan": "Coach",
+   "bergabung": "2026-05-29",
+   "kontrak_habis": "2029-12",
+   "sumber": {
+    "liquipedia": "Signed"
+   }
+  },
+  {
+   "id": "s_robot",
+   "nama": "Robot",
+   "nama_lengkap": "Hu Leiyu",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_edward_gaming",
+   "jabatan": "Manager",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ali"
+   }
+  },
+  {
+   "id": "s_9hr",
+   "nama": "9hr",
+   "nama_lengkap": "Guan Haoran",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_funplus_phoenix",
+   "jabatan": "Manager",
+   "bergabung": "2023-01-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "9hr (page does not exist)"
+   }
+  },
+  {
+   "id": "s_ann",
+   "nama": "Ann",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_funplus_phoenix",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-18",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ann (page does not exist)"
+   }
+  },
+  {
+   "id": "s_steven",
+   "nama": "Steven",
+   "nama_lengkap": "Zhao Fusheng",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_jd_gaming",
+   "jabatan": "Manager",
+   "bergabung": "2025-01-03",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Steven (page does not exist)"
+   }
+  },
+  {
+   "id": "s_bail",
+   "nama": "bail",
+   "nama_lengkap": "Lee Sung-jae",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_jd_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-11-07",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Bail"
+   }
+  },
+  {
+   "id": "s_desire",
+   "nama": "Desire",
+   "nama_lengkap": "Peng Siji",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_jd_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-01-10",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Desire (Chinese coach) (page does not exist)"
+   }
+  },
+  {
+   "id": "s_jexen",
+   "nama": "JeXeN",
+   "nama_lengkap": "Wang Linxiao",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_jd_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": "2025-12",
+   "sumber": {
+    "liquipedia": "JeXeN"
+   }
+  },
+  {
+   "id": "s_24k",
+   "nama": "24K",
+   "nama_lengkap": "Shao Yubo",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_nova_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-06-10",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "24K"
+   }
+  },
+  {
+   "id": "s_gazero",
+   "nama": "Gazero",
+   "nama_lengkap": "Li Zhe",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_titan_esports_club",
+   "jabatan": "Manager",
+   "bergabung": "2024-01-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gazero (page does not exist)"
+   }
+  },
+  {
+   "id": "s_anaks",
+   "nama": "Anaks",
+   "nama_lengkap": "Ye Sang-jun",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_titan_esports_club",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-11",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Anaks"
+   }
+  },
+  {
+   "id": "s_sora",
+   "nama": "sora",
+   "nama_lengkap": "Hao Jinmiao",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_titan_esports_club",
+   "jabatan": "Analyst",
+   "bergabung": "2025-07-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sora (Chinese analyst) (page does not exist)"
+   }
+  },
+  {
+   "id": "s_after",
+   "nama": "AfteR",
+   "nama_lengkap": "Lo Wen-hsin",
+   "negara": "TW",
+   "negara_nama": "Taiwan",
+   "tim": "t_trace_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-24",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "AfteR"
+   }
+  },
+  {
+   "id": "s_destroyer",
+   "nama": "destroyeR",
+   "nama_lengkap": "Gu Jiaming",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_trace_esports",
+   "jabatan": "Coach",
+   "bergabung": "2023-06-30",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "DestroyeR"
+   }
+  },
+  {
+   "id": "s_viva",
+   "nama": "Viva",
+   "nama_lengkap": "Ran Lifan",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_trace_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-06-27",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Viva"
+   }
+  },
+  {
+   "id": "s_3water",
+   "nama": "3water",
+   "nama_lengkap": "Liu Miao",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_trace_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-24",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "3water"
+   }
+  },
+  {
+   "id": "s_muggle",
+   "nama": "Muggle",
+   "nama_lengkap": "Tang Shijun",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_trace_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-24",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Muggle"
+   }
+  },
+  {
+   "id": "s_fc4t",
+   "nama": "fc4t",
+   "nama_lengkap": "Yang Jiawei",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_tyloo",
+   "jabatan": "Manager",
+   "bergabung": "2024-03-29",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fc4t (page does not exist)"
+   }
+  },
+  {
+   "id": "s_hypnotizing",
+   "nama": "hypnotizing",
+   "nama_lengkap": "Xie Haozhi",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_tyloo",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-06-30",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Hypnotizing"
+   }
+  },
+  {
+   "id": "s_billyo",
+   "nama": "Billyo",
+   "nama_lengkap": "Li Xinyu",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_tyloo",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2024-12-24",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Billyo"
+   }
+  },
+  {
+   "id": "s_sword9",
+   "nama": "sword9",
+   "nama_lengkap": "Li Wei",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_tyloo",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-06-30",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sword9"
+   }
+  },
+  {
+   "id": "s_ominous",
+   "nama": "Ominous",
+   "nama_lengkap": "Sushant Jha",
+   "negara": "NP",
+   "negara_nama": "Nepal",
+   "tim": "t_tyloo",
+   "jabatan": "Analyst",
+   "bergabung": "2026-05-14",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ominous"
+   }
+  },
+  {
+   "id": "s_simpler",
+   "nama": "Simpler",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_wolves_esports",
+   "jabatan": "Manager",
+   "bergabung": "2024-03-28",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Simpler (page does not exist)"
+   }
+  },
+  {
+   "id": "s_claire_teng",
+   "nama": "Claire Teng",
+   "nama_lengkap": "Claire Teng",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_wolves_esports",
+   "jabatan": "General Manager",
+   "bergabung": "2018-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Claire Teng (page does not exist)"
+   }
+  },
+  {
+   "id": "s_nathand",
+   "nama": "NaThanD",
+   "nama_lengkap": "Deng Senqiao",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_dragon_ranger_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-03-09",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "NaThanD"
+   }
+  },
+  {
+   "id": "s_jkh",
+   "nama": "JKH",
+   "nama_lengkap": "Han Fei",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_dragon_ranger_gaming",
+   "jabatan": "Coach",
+   "bergabung": "2024-06-13",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JKH"
+   }
+  },
+  {
+   "id": "s_lt",
+   "nama": "LT",
+   "nama_lengkap": "Huang Biaohong",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_dragon_ranger_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2025-03-10",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "LT"
+   }
+  },
+  {
+   "id": "s_melon",
+   "nama": "Melon",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_dragon_ranger_gaming",
+   "jabatan": "Analyst",
+   "bergabung": "2026-06-30",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Melon (page does not exist)"
+   }
+  },
+  {
+   "id": "s_aqua",
+   "nama": "Aqua",
+   "nama_lengkap": "Shou Wenjun",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_xlg_esports",
+   "jabatan": "Manager",
+   "bergabung": "2026-04-22",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Aqua (Chinese player) (page does not exist)"
+   }
+  },
+  {
+   "id": "s_steady",
+   "nama": "steady",
+   "nama_lengkap": "Dmitry Prutkov",
+   "negara": "RU",
+   "negara_nama": "Russia",
+   "tim": "t_xlg_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-01-15",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Steady"
+   }
+  },
+  {
+   "id": "s_lateu",
+   "nama": "Lateu",
+   "nama_lengkap": "Hilal Yaşar",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bbl_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-06-15",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Lateu"
+   }
+  },
+  {
+   "id": "s_key",
+   "nama": "KEY",
+   "nama_lengkap": "Mert Çelebi",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bbl_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-11-27",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "KEY"
+   }
+  },
+  {
+   "id": "s_tropik",
+   "nama": "Tropik",
+   "nama_lengkap": "Arda Bayram",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bbl_esports",
+   "jabatan": "Director of Esports",
+   "bergabung": "2025-11-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tropik (page does not exist)"
+   }
+  },
+  {
+   "id": "s_anne_mathews",
+   "nama": "Anne Mathews",
+   "nama_lengkap": "Anne Mathews",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_fnatic",
+   "jabatan": "Co-Founder & Director",
+   "bergabung": "2004-07-23",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Anne Mathews (page does not exist)"
+   }
+  },
+  {
+   "id": "s_cojo",
+   "nama": "CoJo",
+   "nama_lengkap": "Colin Johnson",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_fnatic",
+   "jabatan": "Senior Team Director",
+   "bergabung": "2017-01-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "CoJo (page does not exist)"
+   }
+  },
+  {
+   "id": "s_mighty",
+   "nama": "Mighty",
+   "nama_lengkap": "Berkalp Kaan Yılmazoğlu",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_fut_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2025-12-20",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mighty (page does not exist)"
+   }
+  },
+  {
+   "id": "s_mavera",
+   "nama": "Mavera",
+   "nama_lengkap": "Erim Sasal",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_fut_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mavera"
+   }
+  },
+  {
+   "id": "s_bambino",
+   "nama": "Bambino",
+   "nama_lengkap": "Tyler Jay",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_fut_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2025-11-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bambino"
+   }
+  },
+  {
+   "id": "s_baki_can_kadoglu",
+   "nama": "Baki Can Kadıoğlu",
+   "nama_lengkap": "Baki Can Kadıoğlu",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_fut_esports",
+   "jabatan": "General Manager",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Baki Can Kadıoğlu (page does not exist)"
+   }
+  },
+  {
+   "id": "s_ze1sh",
+   "nama": "ZE1SH",
+   "nama_lengkap": "Ahmed El Sheikh",
+   "negara": "EG",
+   "negara_nama": "Egypt",
+   "tim": "t_karmine_corp",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-05-01",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "ZE1SH"
+   }
+  },
+  {
+   "id": "s_simoz",
+   "nama": "simoz",
+   "nama_lengkap": "Simone Giovannini",
+   "negara": "IT",
+   "negara_nama": "Italy",
+   "tim": "t_karmine_corp",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-05-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Simoz"
+   }
+  },
+  {
+   "id": "s_youenn",
+   "nama": "Youenn",
+   "nama_lengkap": "Youenn Rocaboy",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_karmine_corp",
+   "jabatan": "Performance Coach",
+   "bergabung": "2024-01-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Youenn (page does not exist)"
+   }
+  },
+  {
+   "id": "s_p4tz",
+   "nama": "P4tz",
+   "nama_lengkap": "Louis Ebrard",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_karmine_corp",
+   "jabatan": "General Manager",
+   "bergabung": "2024-01-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "P4tz (page does not exist)"
+   }
+  },
+  {
+   "id": "s_m1ke",
+   "nama": "m1ke",
+   "nama_lengkap": "Mykhailo Palamar",
+   "negara": "UA",
+   "negara_nama": "Ukraine",
+   "tim": "t_natus_vincere",
+   "jabatan": "Manager",
+   "bergabung": "2023-02-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "M1ke (page does not exist)"
+   }
+  },
+  {
+   "id": "s_rin_hallward",
+   "nama": "Rin Hallward",
+   "nama_lengkap": "",
+   "negara": "UA",
+   "negara_nama": "Ukraine",
+   "tim": "t_natus_vincere",
+   "jabatan": "Manager",
+   "bergabung": "2024-03-20",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rin Hallward (page does not exist)"
+   }
+  },
+  {
+   "id": "s_qmis1k",
+   "nama": "qmis1k",
+   "nama_lengkap": "Romanikhin Kyryl",
+   "negara": "UA",
+   "negara_nama": "Ukraine",
+   "tim": "t_natus_vincere",
+   "jabatan": "Manager",
+   "bergabung": "2025-08-04",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Qmis1k (page does not exist)"
+   }
+  },
+  {
+   "id": "s_neilzinho",
+   "nama": "neilzinho",
+   "nama_lengkap": "Neil Finlay",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_team_heretics",
+   "jabatan": "Head Coach",
+   "bergabung": "2022-11-10",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Neilzinho"
+   }
+  },
+  {
+   "id": "s_weber",
+   "nama": "weber",
+   "nama_lengkap": "Brandon William Weber",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_team_heretics",
+   "jabatan": "Coach",
+   "bergabung": "2023-10-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Weber"
+   }
+  },
+  {
+   "id": "s_beni",
+   "nama": "Beni",
+   "nama_lengkap": "Benedikt Baumann",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_team_heretics",
+   "jabatan": "Analyst",
+   "bergabung": "2026-01-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Beni (page does not exist)"
+   }
+  },
+  {
+   "id": "s_niklas",
+   "nama": "Niklas",
+   "nama_lengkap": "Niklas Geiß",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_team_heretics",
+   "jabatan": "General Manager",
+   "bergabung": "2022-11-14",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Niklas (page does not exist)"
+   }
+  },
+  {
+   "id": "s_esportsryan",
+   "nama": "EsportsRyan",
+   "nama_lengkap": "Ryan Scollan",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_team_heretics",
+   "jabatan": "Perfomance Coach",
+   "bergabung": "2024-12-13",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "EsportsRyan (page does not exist)"
+   }
+  },
+  {
+   "id": "s_mol",
+   "nama": "Mol",
+   "nama_lengkap": "Berke Mol",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_team_liquid",
+   "jabatan": "Manager",
+   "bergabung": "2025-12-12",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mol (page does not exist)"
+   }
+  },
+  {
+   "id": "s_lohan",
+   "nama": "LohaN",
+   "nama_lengkap": "Ivo Renato Da Silva Santos Albino",
+   "negara": "PT",
+   "negara_nama": "Portugal",
+   "tim": "t_team_liquid",
+   "jabatan": "Head Coach",
+   "bergabung": "2024-10-15",
+   "kontrak_habis": "2028-12",
+   "sumber": {
+    "liquipedia": "LohaN"
+   }
+  },
+  {
+   "id": "s_yaotzin",
+   "nama": "yaotziN",
+   "nama_lengkap": "Daniel Roczniak",
+   "negara": "PL",
+   "negara_nama": "Poland",
+   "tim": "t_team_liquid",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2024-10-15",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "YaotziN"
+   }
+  },
+  {
+   "id": "s_7teen",
+   "nama": "7Teen",
+   "nama_lengkap": "Tanner Curtis",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_team_liquid",
+   "jabatan": "Performance Coach",
+   "bergabung": "2022-06-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "7Teen"
+   }
+  },
+  {
+   "id": "s_tephus",
+   "nama": "Tephus",
+   "nama_lengkap": "John Lewis",
+   "negara": "CA",
+   "negara_nama": "Canada",
+   "tim": "t_team_liquid",
+   "jabatan": "Director of Esports",
+   "bergabung": "2012-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tephus (page does not exist)"
+   }
+  },
+  {
+   "id": "s_junothecat",
+   "nama": "JunoTheCat",
+   "nama_lengkap": "Brittany Lattanzio",
+   "negara": "CA",
+   "negara_nama": "Canada",
+   "tim": "t_team_liquid",
+   "jabatan": "Associate Director of Athletics - EMEA",
+   "bergabung": "2014-12-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JunoTheCat (page does not exist)"
+   }
+  },
+  {
+   "id": "s_kili",
+   "nama": "Kili",
+   "nama_lengkap": "Kilian Meyer",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_team_vitality",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-03-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kili (page does not exist)"
+   }
+  },
+  {
+   "id": "s_scuttt",
+   "nama": "Scuttt",
+   "nama_lengkap": "Benjamin Hutchinson",
+   "negara": "IE",
+   "negara_nama": "Ireland",
+   "tim": "t_team_vitality",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Scuttt"
+   }
+  },
+  {
+   "id": "s_slk",
+   "nama": "slk",
+   "nama_lengkap": "Aleksey Lynksov",
+   "negara": "RU",
+   "negara_nama": "Russia",
+   "tim": "t_team_vitality",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Slk"
+   }
+  },
+  {
+   "id": "s_szed",
+   "nama": "Szed",
+   "nama_lengkap": "Philipp Schickor",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_team_vitality",
+   "jabatan": "Performance Coach",
+   "bergabung": "2026-11-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Szed (page does not exist)"
+   }
+  },
+  {
+   "id": "s_marcus_askildsen",
+   "nama": "marcus_askildsen",
+   "nama_lengkap": "Marcus Askildsen",
+   "negara": "DK",
+   "negara_nama": "Denmark",
+   "tim": "t_team_vitality",
+   "jabatan": "Performance Manager",
+   "bergabung": "2023-01-13",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Marcus askildsen (page does not exist)"
+   }
+  },
+  {
+   "id": "s_bangovic",
+   "nama": "Bangovic",
+   "nama_lengkap": "Andy Zajimovic",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_team_vitality",
+   "jabatan": "Esports Manager",
+   "bergabung": "2024-10-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bangovic (page does not exist)"
+   }
+  },
+  {
+   "id": "s_malek",
+   "nama": "maLeK",
+   "nama_lengkap": "Damien Marcel",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_team_vitality",
+   "jabatan": "Team Strategic Manager",
+   "bergabung": "2024-11-14",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MaLeK (page does not exist)"
+   }
+  },
+  {
+   "id": "s_aska",
+   "nama": "Aska",
+   "nama_lengkap": "Antonio Lozano",
+   "negara": "ES",
+   "negara_nama": "Spain",
+   "tim": "t_giantx",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Aska"
+   }
+  },
+  {
+   "id": "s_jtay",
+   "nama": "jtay",
+   "nama_lengkap": "Josh Taylor",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_giantx",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jtay"
+   }
+  },
+  {
+   "id": "s_noelia",
+   "nama": "Noelia",
+   "nama_lengkap": "",
+   "negara": "ES",
+   "negara_nama": "Spain",
+   "tim": "t_giantx",
+   "jabatan": "Talent Manager",
+   "bergabung": "2023-12-14",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Noelia (page does not exist)"
+   }
+  },
+  {
+   "id": "s_hehnal",
+   "nama": "Hehnal",
+   "nama_lengkap": "Alexandra Hehn",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_giantx",
+   "jabatan": "Senior Team Manager",
+   "bergabung": "2023-12-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hehnal (page does not exist)"
+   }
+  },
+  {
+   "id": "s_eternity",
+   "nama": "Eternity",
+   "nama_lengkap": "Irwin Chaumette",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_gentle_mates",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Eternity (French manager) (page does not exist)"
+   }
+  },
+  {
+   "id": "s_kaplan",
+   "nama": "kaplan",
+   "nama_lengkap": "Adam Kaplan",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_gentle_mates",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kaplan"
+   }
+  },
+  {
+   "id": "s_desmo",
+   "nama": "Desmo",
+   "nama_lengkap": "Casper Rasmussen",
+   "negara": "DK",
+   "negara_nama": "Denmark",
+   "tim": "t_gentle_mates",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Desmo"
+   }
+  },
+  {
+   "id": "s_shiji_mm",
+   "nama": "Shiji_mm",
+   "nama_lengkap": "Zuzanna Hejduk-Mostowy",
+   "negara": "PL",
+   "negara_nama": "Poland",
+   "tim": "t_gentle_mates",
+   "jabatan": "Performance Coach",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Shiji mm (page does not exist)"
+   }
+  },
+  {
+   "id": "s_placido",
+   "nama": "Placido",
+   "nama_lengkap": "Marceau Lambert",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_gentle_mates",
+   "jabatan": "Managing Director",
+   "bergabung": "2025-10-20",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Placido (page does not exist)"
+   }
+  },
+  {
+   "id": "s_manyfender",
+   "nama": "ManyFender",
+   "nama_lengkap": "Marc Kowolik",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_gentle_mates",
+   "jabatan": "Esports Operations Manager",
+   "bergabung": "2026-11-03",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ManyFender (page does not exist)"
+   }
+  },
+  {
+   "id": "s_luinwes",
+   "nama": "Luinwes",
+   "nama_lengkap": "Sinan Koyuncu",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_gentle_mates",
+   "jabatan": "General Manager",
+   "bergabung": "2026-11-25",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Luinwes (page does not exist)"
+   }
+  },
+  {
+   "id": "s_aron",
+   "nama": "aRon",
+   "nama_lengkap": "Efe Avkar",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_pcific_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2024-05-08",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ARon (page does not exist)"
+   }
+  },
+  {
+   "id": "s_hansek",
+   "nama": "Hansek",
+   "nama_lengkap": "Özgür Süllü",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_pcific_esports",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-02-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hansek (page does not exist)"
+   }
+  },
+  {
+   "id": "s_pedro7",
+   "nama": "pedro7",
+   "nama_lengkap": "Yusuf Akkuş",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_pcific_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-19",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pedro7 (page does not exist)"
+   }
+  },
+  {
+   "id": "s_berke_ozmen",
+   "nama": "Berke Özmen",
+   "nama_lengkap": "Berke Özmen",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_pcific_esports",
+   "jabatan": "Director of Operations",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Berke Özmen (page does not exist)"
+   }
+  },
+  {
+   "id": "s_tunay_baybure",
+   "nama": "Tunay Baybüre",
+   "nama_lengkap": "Tunay Baybüre",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_pcific_esports",
+   "jabatan": "Project Manager",
+   "bergabung": "2024-11-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tunay Baybüre (page does not exist)"
+   }
+  },
+  {
+   "id": "s_big_poppa",
+   "nama": "Big Poppa",
+   "nama_lengkap": "Berk Ata Yavuz",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_eternal_fire",
+   "jabatan": "Team Manager",
+   "bergabung": "2026-03-30",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Big Poppa (page does not exist)"
+   }
+  },
+  {
+   "id": "s_afr0nfire",
+   "nama": "Afr0nfire",
+   "nama_lengkap": "Hakan Pınarbaşı",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_eternal_fire",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-03-20",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Afr0nfire"
+   }
+  },
+  {
+   "id": "s_castell0",
+   "nama": "casteLL0",
+   "nama_lengkap": "Hazım Orhun Dalbeyler",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_eternal_fire",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-07-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "CasteLL0"
+   }
+  },
+  {
+   "id": "s_draen",
+   "nama": "Draen",
+   "nama_lengkap": "Kaan Özgen",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_ulf_esports",
+   "jabatan": "Assistant Manager",
+   "bergabung": "2025-03-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Draen (page does not exist)"
+   }
+  },
+  {
+   "id": "s_kecthie",
+   "nama": "Kecthie",
+   "nama_lengkap": "Gülce Yaman",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_ulf_esports",
+   "jabatan": "General Manager & Board Member",
+   "bergabung": "2025-08-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kecthie (page does not exist)"
+   }
+  },
+  {
+   "id": "s_h_tsukamoto",
+   "nama": "H Tsukamoto",
+   "nama_lengkap": "H Tsukamoto",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_detonation_focusme",
+   "jabatan": "Manager",
+   "bergabung": "20??-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "H Tsukamoto (page does not exist)"
+   }
+  },
+  {
+   "id": "s_yamauchi",
+   "nama": "Yamauchi",
+   "nama_lengkap": "Taro Yamauchi",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_detonation_focusme",
+   "jabatan": "Manager",
+   "bergabung": "2020-06-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Yamauchi"
+   }
+  },
+  {
+   "id": "s_simon_moon",
+   "nama": "Simon Moon",
+   "nama_lengkap": "Simon Moon",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_drx",
+   "jabatan": "Manager",
+   "bergabung": "2022-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Simon Moon (page does not exist)"
+   }
+  },
+  {
+   "id": "s_glow",
+   "nama": "glow",
+   "nama_lengkap": "Kim Min-soo",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_drx",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Glow"
+   }
+  },
+  {
+   "id": "s_xeta",
+   "nama": "xeta",
+   "nama_lengkap": "Son Seon-ho",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_drx",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xeta"
+   }
+  },
+  {
+   "id": "s_buddha",
+   "nama": "Buddha",
+   "nama_lengkap": "Tsuneaki Takeda",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_drx",
+   "jabatan": "Director of Business Development",
+   "bergabung": "2022-01-07",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Buddha (page does not exist)"
+   }
+  },
+  {
+   "id": "s_miryu",
+   "nama": "Miryu",
+   "nama_lengkap": "Ryu Dae Yeup",
+   "negara": "CA",
+   "negara_nama": "Canada",
+   "tim": "t_drx",
+   "jabatan": "Communications Manager",
+   "bergabung": "2022-01-07",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Miryu (page does not exist)"
+   }
+  },
+  {
+   "id": "s_zelgadiss",
+   "nama": "zelgadiss",
+   "nama_lengkap": "Lee Si-woo",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_drx",
+   "jabatan": "Scouter & Trainee Coach",
+   "bergabung": "2026-03-10",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "overwatch:zelgadiss"
+   }
+  },
+  {
+   "id": "s_solo",
+   "nama": "solo",
+   "nama_lengkap": "Kang Keun-chul",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_gen_g_esports",
+   "jabatan": "Head Coach",
+   "bergabung": "2025-10-23",
+   "kontrak_habis": "2027-12",
+   "sumber": {
+    "liquipedia": "Solo"
+   }
+  },
+  {
+   "id": "s_hsk",
+   "nama": "HSK",
+   "nama_lengkap": "Kim Hae-seong",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_gen_g_esports",
+   "jabatan": "Coach",
+   "bergabung": "2025-10-23",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "HSK"
+   }
+  },
+  {
+   "id": "s_fifahun",
+   "nama": "FIFAHUN",
+   "nama_lengkap": "Lee Ji-hun",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_gen_g_esports",
+   "jabatan": "General Manager",
+   "bergabung": "2018-01-03",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "leagueoflegends:FIFAHUN"
+   }
+  },
+  {
+   "id": "s_mioken",
+   "nama": "MiokeN",
+   "nama_lengkap": "Gary Chiu",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_global_esports",
+   "jabatan": "Director",
+   "bergabung": "2023-??-??",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MiokeN (page does not exist)"
+   }
+  },
+  {
+   "id": "s_tommy",
+   "nama": "Tommy",
+   "nama_lengkap": "Kumaresan Ramani",
+   "negara": "SG",
+   "negara_nama": "Singapore",
+   "tim": "t_paper_rex",
+   "jabatan": "Team Manager",
+   "bergabung": "2025-01-24",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tommy"
+   }
+  },
+  {
+   "id": "s_alecks",
+   "nama": "alecks",
+   "nama_lengkap": "Alexandre Sallé",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_paper_rex",
+   "jabatan": "Coach",
+   "bergabung": "2021-02-08",
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Alecks"
+   }
+  },
+  {
+   "id": "s_panda",
+   "nama": "Panda",
+   "nama_lengkap": "Laijhun Cheng",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_paper_rex",
+   "jabatan": "Performance Coach",
+   "bergabung": "2025-04-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Panda (page does not exist)"
+   }
+  },
+  {
+   "id": "s_sleepy",
+   "nama": "Sleepy",
+   "nama_lengkap": "Andi Andana Bangsawan",
+   "negara": "ID",
+   "negara_nama": "Indonesia",
+   "tim": "t_paper_rex",
+   "jabatan": "ID General Manager",
+   "bergabung": "2024-01-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sleepy (Indonesian coach)"
+   }
+  },
+  {
+   "id": "s_raddish",
+   "nama": "raddish",
+   "nama_lengkap": "Sattish Shewkani",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_paper_rex",
+   "jabatan": "Data Analyst",
+   "bergabung": "2025-05-07",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Raddish (page does not exist)"
+   }
+  },
+  {
+   "id": "s_seasonz",
+   "nama": "SeasoNz",
+   "nama_lengkap": "Joe Lai",
+   "negara": "MY",
+   "negara_nama": "Malaysia",
+   "tim": "t_rex_regum_qeon",
+   "jabatan": "Manager",
+   "bergabung": "2025-10-21",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "SeasoNz (page does not exist)"
+   }
+  },
+  {
+   "id": "s_sacy",
+   "nama": "Sacy",
+   "nama_lengkap": "Gustavo Henrique Rossi da Silva",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_t1",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-13",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sacy"
+   }
+  },
+  {
+   "id": "s_sungmin",
+   "nama": "sungmin",
+   "nama_lengkap": "So Seong-min",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_t1",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-04",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sungmin"
+   }
+  },
+  {
+   "id": "s_norman",
+   "nama": "Norman",
+   "nama_lengkap": "Junho Shin",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_t1",
+   "jabatan": "General Manager",
+   "bergabung": "2024-08-07",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Norman (page does not exist)"
+   }
+  },
+  {
+   "id": "s_yamyam_yui",
+   "nama": "Yamyam Yui",
+   "nama_lengkap": "Yamyam Villanueva Yui",
+   "negara": "PH",
+   "negara_nama": "Philippines",
+   "tim": "t_team_secret",
+   "jabatan": "Country Manager",
+   "bergabung": "2020-10-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Yamyam Yui (page does not exist)"
+   }
+  },
+  {
+   "id": "s_erika",
+   "nama": "ERIKA",
+   "nama_lengkap": "Erika Seki",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_zeta_division",
+   "jabatan": "Manager",
+   "bergabung": "2022-07-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ERIKA (page does not exist)"
+   }
+  },
+  {
+   "id": "s_astell",
+   "nama": "Astell",
+   "nama_lengkap": "Moon Ji-won",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_zeta_division",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Astell"
+   }
+  },
+  {
+   "id": "s_xqq",
+   "nama": "XQQ",
+   "nama_lengkap": "Hibiki Motoyama",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_zeta_division",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "XQQ"
+   }
+  },
+  {
+   "id": "s_junior",
+   "nama": "JUNiOR",
+   "nama_lengkap": "Yuya Sawada",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_zeta_division",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JUNiOR"
+   }
+  },
+  {
+   "id": "s_gya9",
+   "nama": "gya9",
+   "nama_lengkap": "Shuhei Takasaki",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_zeta_division",
+   "jabatan": "Head Analyst",
+   "bergabung": "2023-11-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gya9"
+   }
+  },
+  {
+   "id": "s_pangtong",
+   "nama": "PangTong",
+   "nama_lengkap": "Akihiro Fukaya",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_zeta_division",
+   "jabatan": "General Manager",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "overwatch:PangTong"
+   }
+  },
+  {
+   "id": "s_daniel_cao",
+   "nama": "Daniel Cao",
+   "nama_lengkap": "Yue Daniel Cao",
+   "negara": null,
+   "negara_nama": "",
+   "tim": "t_zeta_division",
+   "jabatan": "Chief Strategy Officer",
+   "bergabung": "2025-10-07",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Daniel Cao (page does not exist)"
+   }
+  },
+  {
+   "id": "s_crws",
+   "nama": "Crws",
+   "nama_lengkap": "Thanamethk Mahatthananuyut",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_full_sense",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-17",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Crws"
+   }
+  },
+  {
+   "id": "s_thee",
+   "nama": "THEE",
+   "nama_lengkap": "Thanaphat Limpaphan",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_full_sense",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-07-04",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "THEE"
+   }
+  },
+  {
+   "id": "s_pannys",
+   "nama": "Pannys",
+   "nama_lengkap": "Pasavit Svasti-Xuto",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_full_sense",
+   "jabatan": "General Manager",
+   "bergabung": "2021-01-01",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pannys (page does not exist)"
+   }
+  },
+  {
+   "id": "s_silkanon",
+   "nama": "SilKanoN",
+   "nama_lengkap": "Kim Gyeong-min",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_nongshim_redforce",
+   "jabatan": "Head Coach",
+   "bergabung": "2024-11-26",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "SilKanoN"
+   }
+  },
+  {
+   "id": "s_hype",
+   "nama": "Hype",
+   "nama_lengkap": "Park Min-su",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_nongshim_redforce",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-05",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hype (Korean player)"
+   }
+  },
+  {
+   "id": "s_persia",
+   "nama": "Persia",
+   "nama_lengkap": "Yang Zi-on",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_nongshim_redforce",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-05",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Persia"
+   }
+  },
+  {
+   "id": "s_cha_min_kyu",
+   "nama": "Cha Min-kyu",
+   "nama_lengkap": "Cha Min-kyu",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_nongshim_redforce",
+   "jabatan": "General Manager",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Cha Min-kyu (page does not exist)"
+   }
+  },
+  {
+   "id": "s_summerrain",
+   "nama": "SummerRain",
+   "nama_lengkap": "Kim In-yeong",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_varrel",
+   "jabatan": "Manager",
+   "bergabung": "2026-01-02",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "rainbowsix:SummerRain"
+   }
+  },
+  {
+   "id": "s_tk9",
+   "nama": "TK9",
+   "nama_lengkap": "Goo Tae-kyun",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_varrel",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "TK9 주"
+   }
+  },
+  {
+   "id": "s_jovi",
+   "nama": "Jovi",
+   "nama_lengkap": "Jovanni Vera",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_varrel",
+   "jabatan": "Coach",
+   "bergabung": "2026-11-27",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jovi"
+   }
+  },
+  {
+   "id": "s_yoichi_tomori",
+   "nama": "Yoichi Tomori",
+   "nama_lengkap": "Yoichi Tomori",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_varrel",
+   "jabatan": "Executive Officer & General Manager",
+   "bergabung": "2026-07-22",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Yoichi Tomori (page does not exist)"
+   }
+  },
+  {
+   "id": "s_axin",
+   "nama": "Axin",
+   "nama_lengkap": "Wu Yun",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_weibo_gaming",
+   "jabatan": "Manager",
+   "bergabung": "2023-06-29",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Axin (page does not exist)"
+   }
+  },
+  {
+   "id": "s_milan",
+   "nama": "Milan",
+   "nama_lengkap": "Milan de Meij",
+   "negara": "NL",
+   "negara_nama": "Netherlands",
+   "tim": "t_weibo_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": "2026-07-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Milan"
+   }
+  },
+  {
+   "id": "s_senny",
+   "nama": "Senny",
+   "nama_lengkap": "Scott Currie",
+   "negara": "IE",
+   "negara_nama": "Ireland",
+   "tim": "t_weibo_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": "2026-07-09",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Senny"
+   }
+  },
+  {
+   "id": "s_twinkl",
+   "nama": "Twinkl",
+   "nama_lengkap": "Im Yeong-bin",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_crazy_raccoon",
+   "jabatan": "General Manager",
+   "bergabung": "2022-07-18",
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Twinkl"
+   }
+  },
+  {
+   "id": "s_gaabxx",
+   "nama": "gaabxx",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_2game_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gaabxx"
+   }
+  },
+  {
+   "id": "s_valadao",
+   "nama": "Valadão",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_arashi",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Valadão"
+   }
+  },
+  {
+   "id": "s_luck",
+   "nama": "luck",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_arashi",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Luck"
+   }
+  },
+  {
+   "id": "s_faithz0r",
+   "nama": "faithz0r",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_brasil2002",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Faithz0r"
+   }
+  },
+  {
+   "id": "s_eternal",
+   "nama": "eternal",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_elevate",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Eternal"
+   }
+  },
+  {
+   "id": "s_bzly",
+   "nama": "bzly",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_elevate",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bzly"
+   }
+  },
+  {
+   "id": "s_stk",
+   "nama": "stk",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fluxo_w7m",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Stk"
+   }
+  },
+  {
+   "id": "s_gorilla",
+   "nama": "Gorilla",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_flyquest",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gorilla"
+   }
+  },
+  {
+   "id": "s_zelo",
+   "nama": "zelo",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_flyquest",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Zelo"
+   }
+  },
+  {
+   "id": "s_raafa",
+   "nama": "raafa",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_gangue",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Raafa"
+   }
+  },
+  {
+   "id": "s_negaral",
+   "nama": "NegaraL",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_mafiosos",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "NegaraL"
+   }
+  },
+  {
+   "id": "s_mce",
+   "nama": "mCe",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_maryville_university",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MCe"
+   }
+  },
+  {
+   "id": "s_fns",
+   "nama": "FNS",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_masterclass",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "FNS"
+   }
+  },
+  {
+   "id": "s_tanizhq",
+   "nama": "tanizhq",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_masterclass",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tanizhq"
+   }
+  },
+  {
+   "id": "s_veer",
+   "nama": "Veer",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_oafs",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Veer"
+   }
+  },
+  {
+   "id": "s_mikey",
+   "nama": "mikey",
+   "nama_lengkap": "",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_qor",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mikey"
+   }
+  },
+  {
+   "id": "s_scorezy",
+   "nama": "scorezy",
+   "nama_lengkap": "",
+   "negara": "BD",
+   "negara_nama": "Bangladesh",
+   "tim": "t_qor",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Scorezy"
+   }
+  },
+  {
+   "id": "s_style",
+   "nama": "style",
+   "nama_lengkap": "",
+   "negara": "CA",
+   "negara_nama": "Canada",
+   "tim": "t_sad_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Style"
+   }
+  },
+  {
+   "id": "s_effys",
+   "nama": "effys",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_shopify_rebellion_black",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Effys"
+   }
+  },
+  {
+   "id": "s_oderus",
+   "nama": "oderus",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_shopify_rebellion_black",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Oderus"
+   }
+  },
+  {
+   "id": "s_monsi",
+   "nama": "MonSi",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_shopify_rebellion_gold",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MonSi"
+   }
+  },
+  {
+   "id": "s_intlekt",
+   "nama": "InTLekt",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_so_tem_velho",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "InTLekt"
+   }
+  },
+  {
+   "id": "s_peu",
+   "nama": "peu",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_solid",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Peu"
+   }
+  },
+  {
+   "id": "s_vkzinn",
+   "nama": "vkzinn",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_solid",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Vkzinn"
+   }
+  },
+  {
+   "id": "s_elevated",
+   "nama": "Elevated",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_wildcard",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Elevated"
+   }
+  },
+  {
+   "id": "s_slow",
+   "nama": "slow",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_winthrop_university",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Slow"
+   }
+  },
+  {
+   "id": "s_wendler",
+   "nama": "Wendler",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_yellow_dragon_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Wendler"
+   }
+  },
+  {
+   "id": "s_ivansk1r",
+   "nama": "Ivansk1r",
+   "nama_lengkap": "",
+   "negara": "PL",
+   "negara_nama": "Poland",
+   "tim": "t_yfp",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ivansk1r"
+   }
+  },
+  {
+   "id": "s_hvoya",
+   "nama": "hvoya",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_aurora_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": "2026-12",
+   "sumber": {
+    "liquipedia": "Hvoya"
+   }
+  },
+  {
+   "id": "s_meison",
+   "nama": "meisoN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_barca_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MeisoN"
+   }
+  },
+  {
+   "id": "s_xikii",
+   "nama": "xikii",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_barca_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xikii"
+   }
+  },
+  {
+   "id": "s_gais",
+   "nama": "GAIS",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_besiktas_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GAIS"
+   }
+  },
+  {
+   "id": "s_kapio",
+   "nama": "Kapio",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_cgn_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kapio"
+   }
+  },
+  {
+   "id": "s_amcar",
+   "nama": "Amcar",
+   "nama_lengkap": "",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_eintracht_frankfurt",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Amcar"
+   }
+  },
+  {
+   "id": "s_tony",
+   "nama": "TonY",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_eintracht_frankfurt",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "TonY"
+   }
+  },
+  {
+   "id": "s_fields",
+   "nama": "Fields",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_eintracht_frankfurt",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fields"
+   }
+  },
+  {
+   "id": "s_thinkii",
+   "nama": "thinkii",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_enterprise_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Thinkii"
+   }
+  },
+  {
+   "id": "s_zaes",
+   "nama": "ZaeS",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_enterprise_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ZaeS"
+   }
+  },
+  {
+   "id": "s_finalmoment",
+   "nama": "FinalMoment",
+   "nama_lengkap": "",
+   "negara": "NL",
+   "negara_nama": "Netherlands",
+   "tim": "t_f9_eicar",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "FinalMoment"
+   }
+  },
+  {
+   "id": "s_eghe",
+   "nama": "Eghe",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_fire_flux_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Eghe"
+   }
+  },
+  {
+   "id": "s_jonsyp",
+   "nama": "Jonsyp",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fire_flux_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jonsyp"
+   }
+  },
+  {
+   "id": "s_viento",
+   "nama": "Viento",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_galatasaray_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Viento"
+   }
+  },
+  {
+   "id": "s_fleecs",
+   "nama": "fleecs",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_galatasaray_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fleecs"
+   }
+  },
+  {
+   "id": "s_baros",
+   "nama": "baroś",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_galatasaray_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Baroś"
+   }
+  },
+  {
+   "id": "s_kny",
+   "nama": "kny",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_gamax_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kny"
+   }
+  },
+  {
+   "id": "s_pakko",
+   "nama": "Pakko",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_joblife",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pakko"
+   }
+  },
+  {
+   "id": "s_nanochon",
+   "nama": "Nanochon",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_la_masia",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Nanochon"
+   }
+  },
+  {
+   "id": "s_cyvoph",
+   "nama": "CyvOph",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_mandatory",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "CyvOph"
+   }
+  },
+  {
+   "id": "s_hyp",
+   "nama": "HyP",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_mandatory",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "HyP"
+   }
+  },
+  {
+   "id": "s_larsson",
+   "nama": "Larsson",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_mandatory",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Larsson"
+   }
+  },
+  {
+   "id": "s_skazz",
+   "nama": "SKAZZ",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_mandatory",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "SKAZZ"
+   }
+  },
+  {
+   "id": "s_pops",
+   "nama": "pops",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_mir",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pops"
+   }
+  },
+  {
+   "id": "s_draken",
+   "nama": "Draken",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_misa_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Draken (Turkish coach)"
+   }
+  },
+  {
+   "id": "s_fistie",
+   "nama": "Fistie",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_mix_my_miks",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fistie"
+   }
+  },
+  {
+   "id": "s_n_joy",
+   "nama": "N-Joy",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_mix_my_miks",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "N-Joy"
+   }
+  },
+  {
+   "id": "s_madrix",
+   "nama": "Madrix",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_mix_my_miks",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Madrix"
+   }
+  },
+  {
+   "id": "s_warclown",
+   "nama": "Warclown",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_mix_my_miks",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Warclown"
+   }
+  },
+  {
+   "id": "s_johnta",
+   "nama": "Johnta",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_navi_junior",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Johnta"
+   }
+  },
+  {
+   "id": "s_bababeast",
+   "nama": "BABABEAST",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_no_org_no_problem",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "BABABEAST"
+   }
+  },
+  {
+   "id": "s_victorson",
+   "nama": "victorsoN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_pixel_lumina",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "VictorsoN"
+   }
+  },
+  {
+   "id": "s_andreas",
+   "nama": "Andreas",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_stallions_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Andreas"
+   }
+  },
+  {
+   "id": "s_uveys094",
+   "nama": "UVEYS094",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_apanthe",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "UVEYS094"
+   }
+  },
+  {
+   "id": "s_arde",
+   "nama": "ardE",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_team_apanthe",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ArdE"
+   }
+  },
+  {
+   "id": "s_blackswan",
+   "nama": "BlackSwan",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_trigon_titans",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "BlackSwan"
+   }
+  },
+  {
+   "id": "s_hershill",
+   "nama": "Hershill",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_trigon_titans",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hershill"
+   }
+  },
+  {
+   "id": "s_falperenty",
+   "nama": "Falperenty",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_trigon_titans",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Falperenty"
+   }
+  },
+  {
+   "id": "s_bromas",
+   "nama": "Bromas",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_ucam_esports_club",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bromas"
+   }
+  },
+  {
+   "id": "s_celo",
+   "nama": "Celo",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_wip_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Celo"
+   }
+  },
+  {
+   "id": "s_rober",
+   "nama": "Rober",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_wip_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rober"
+   }
+  },
+  {
+   "id": "s_lobat",
+   "nama": "Lobat",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_wip_esports",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Lobat"
+   }
+  },
+  {
+   "id": "s_hocky",
+   "nama": "Hocky",
+   "nama_lengkap": "",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_xxxmasterpromegateamxxx",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hocky"
+   }
+  },
+  {
+   "id": "s_peri",
+   "nama": "peri",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_dplus",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Peri"
+   }
+  },
+  {
+   "id": "s_euler",
+   "nama": "Euler",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_fennel",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Euler"
+   }
+  },
+  {
+   "id": "s_sieg",
+   "nama": "sieg",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_fennel",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sieg"
+   }
+  },
+  {
+   "id": "s_melofovia",
+   "nama": "Melofovia",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_lft_tennn_s_team",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Melofovia"
+   }
+  },
+  {
+   "id": "s_reita",
+   "nama": "Reita",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_murash_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Reita"
+   }
+  },
+  {
+   "id": "s_mltdwn",
+   "nama": "mltdwn",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_murash_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mltdwn"
+   }
+  },
+  {
+   "id": "s_lefiedot",
+   "nama": "Lefiedot",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_murash_gaming",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Lefiedot"
+   }
+  },
+  {
+   "id": "s_od",
+   "nama": "OD",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_not_outdone_anywhere",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "OD"
+   }
+  },
+  {
+   "id": "s_roler",
+   "nama": "Roler",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_not_outdone_anywhere",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Roler"
+   }
+  },
+  {
+   "id": "s_onbush",
+   "nama": "OnbusH",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_onside_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "OnbusH"
+   }
+  },
+  {
+   "id": "s_kleine",
+   "nama": "kleine",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_onside_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kleine"
+   }
+  },
+  {
+   "id": "s_relife",
+   "nama": "Relife",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_qt_dig",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Relife"
+   }
+  },
+  {
+   "id": "s_egi",
+   "nama": "Egi",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_reject",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Egi"
+   }
+  },
+  {
+   "id": "s_bullco",
+   "nama": "Bullco",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_reject",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bullco"
+   }
+  },
+  {
+   "id": "s_shu",
+   "nama": "shu",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_reject",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "shu (Japanese Coach)"
+   }
+  },
+  {
+   "id": "s_metasla",
+   "nama": "Metasla",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_reject",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Metasla"
+   }
+  },
+  {
+   "id": "s_art",
+   "nama": "Art",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_scarz",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Art"
+   }
+  },
+  {
+   "id": "s_hatty",
+   "nama": "hatty",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_scarz",
+   "jabatan": "Sub Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hatty"
+   }
+  },
+  {
+   "id": "s_norisen",
+   "nama": "NoriseN",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_scarz",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "NoriseN"
+   }
+  },
+  {
+   "id": "s_leaf",
+   "nama": "Leaf",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_sharper_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Leaf (Thai player)"
+   }
+  },
+  {
+   "id": "s_mym",
+   "nama": "MYM",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_sharper_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MYM"
+   }
+  },
+  {
+   "id": "s_malix",
+   "nama": "Malix",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_a_team",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Malix"
+   }
+  },
+  {
+   "id": "s_742",
+   "nama": "742",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_a_team",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "742"
+   }
+  },
+  {
+   "id": "s_sunshine",
+   "nama": "Sunshine",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_any_questions_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sunshine (Chinese coach)"
+   }
+  },
+  {
+   "id": "s_carry",
+   "nama": "Carry",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_any_questions_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Carry (Chinese coach)"
+   }
+  },
+  {
+   "id": "s_coldfish",
+   "nama": "COLDFISH",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_keepbest_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "COLDFISH"
+   }
+  },
+  {
+   "id": "s_xive",
+   "nama": "Xive",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_octagonal_disposition_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xive"
+   }
+  },
+  {
+   "id": "s_yorkmonster",
+   "nama": "YorkMonster",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_rare_atom",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "YorkMonster"
+   }
+  },
+  {
+   "id": "s_mikiya",
+   "nama": "Mikiya",
+   "nama_lengkap": "",
+   "negara": "CN",
+   "negara_nama": "China",
+   "tim": "t_rare_atom",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mikiya"
+   }
+  },
+  {
+   "id": "s_biank",
+   "nama": "Biank",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_unsettled_resentment",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Biank"
+   }
+  },
+  {
+   "id": "s_heav1n",
+   "nama": "heav1n",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_victory_no_limits_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Heav1n"
+   }
+  },
+  {
+   "id": "s_rin",
+   "nama": "rin",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_world_sports_invictus_gaming",
+   "jabatan": "Assisant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rin"
+   }
+  },
+  {
+   "id": "s_swish",
+   "nama": "Swish",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_contra",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Swish (Venezuelan coach)"
+   }
+  },
+  {
+   "id": "s_xpp",
+   "nama": "Xpp",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_gen_g_global_academy",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xpp"
+   }
+  },
+  {
+   "id": "s_unhappy",
+   "nama": "Unhappy",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_so_sweet",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Juhy"
+   }
+  },
+  {
+   "id": "s_inpa",
+   "nama": "INPA",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_x_cast",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "INPA"
+   }
+  },
+  {
+   "id": "s_puleule",
+   "nama": "Puleule",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_9z_team",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Puleule"
+   }
+  },
+  {
+   "id": "s_d1",
+   "nama": "D1",
+   "nama_lengkap": "",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_alliance_guardians",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "D1"
+   }
+  },
+  {
+   "id": "s_kimmy",
+   "nama": "kimmy",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_azure_dragon_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kimmy"
+   }
+  },
+  {
+   "id": "s_phonics",
+   "nama": "phonics",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_bestia",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Phonics"
+   }
+  },
+  {
+   "id": "s_meco1e",
+   "nama": "meco1e",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_dynamo_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Meco1e"
+   }
+  },
+  {
+   "id": "s_daeda",
+   "nama": "Daeda",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_evil_geniuses_academy",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Daeda"
+   }
+  },
+  {
+   "id": "s_carlao",
+   "nama": "Carlão",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_intz",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Carlão"
+   }
+  },
+  {
+   "id": "s_bonzitt",
+   "nama": "bonzitt",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_kru_blaze",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bonzitt"
+   }
+  },
+  {
+   "id": "s_mizu",
+   "nama": "mizu",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_kru_blaze",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Mizu"
+   }
+  },
+  {
+   "id": "s_joman",
+   "nama": "joman",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_kru_spark",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Joman"
+   }
+  },
+  {
+   "id": "s_bione",
+   "nama": "Bione",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_kru_spark",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bione"
+   }
+  },
+  {
+   "id": "s_lrojo",
+   "nama": "LRojo",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_leviatan_academy",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "LRojo"
+   }
+  },
+  {
+   "id": "s_soren",
+   "nama": "Soren",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_leviatan_academy",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Soren (Colombian coach)"
+   }
+  },
+  {
+   "id": "s_pr0ks",
+   "nama": "Pr0ks",
+   "nama_lengkap": "",
+   "negara": "CL",
+   "negara_nama": "Chile",
+   "tim": "t_oxen",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pr0ks"
+   }
+  },
+  {
+   "id": "s_deigara",
+   "nama": "deigara",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_oxen",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Deigara"
+   }
+  },
+  {
+   "id": "s_bidoof",
+   "nama": "Bidoof",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_oxen",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bidoof"
+   }
+  },
+  {
+   "id": "s_arubyz",
+   "nama": "aRubyz",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_pigeons",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ARubyz"
+   }
+  },
+  {
+   "id": "s_dragzikw",
+   "nama": "DRAGziKW",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_red_canids",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "DRAGziKW"
+   }
+  },
+  {
+   "id": "s_qip",
+   "nama": "qip",
+   "nama_lengkap": "",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_rise_of_the_scarlet_empire",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Qip"
+   }
+  },
+  {
+   "id": "s_godspeed",
+   "nama": "Godspeed",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_shinden",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Godspeed"
+   }
+  },
+  {
+   "id": "s_gtnzin",
+   "nama": "gtnziN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_tbk_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GtnziN"
+   }
+  },
+  {
+   "id": "s_napz",
+   "nama": "napz",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_team_liquid_brazil",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Napz"
+   }
+  },
+  {
+   "id": "s_nckzera",
+   "nama": "nckzera",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_tribe",
+   "jabatan": "Strategic Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Nckzera"
+   }
+  },
+  {
+   "id": "s_goodlike",
+   "nama": "goodlike",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_university_war",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Goodlike"
+   }
+  },
+  {
+   "id": "s_matts",
+   "nama": "Matts",
+   "nama_lengkap": "",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_university_war",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Matts"
+   }
+  },
+  {
+   "id": "s_tpape",
+   "nama": "TPape",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fokus",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "TPape"
+   }
+  },
+  {
+   "id": "s_kinnay",
+   "nama": "kinnay",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fokus",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kinnay"
+   }
+  },
+  {
+   "id": "s_r1ch",
+   "nama": "r1ch",
+   "nama_lengkap": "",
+   "negara": "DK",
+   "negara_nama": "Denmark",
+   "tim": "t_formulation_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "R1ch"
+   }
+  },
+  {
+   "id": "s_tsack",
+   "nama": "tsack",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_formulation_gaming",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tsack"
+   }
+  },
+  {
+   "id": "s_bacon9",
+   "nama": "Bacon9",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_liquid_academy",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bacon9"
+   }
+  },
+  {
+   "id": "s_getdeluxe",
+   "nama": "getdeluxe",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_team_liquid_academy",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Getdeluxe"
+   }
+  },
+  {
+   "id": "s_klj",
+   "nama": "kLj",
+   "nama_lengkap": "",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_twisted_saints_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "KLj"
+   }
+  },
+  {
+   "id": "s_reveur",
+   "nama": "rêveur",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_cilekler",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rêveur"
+   }
+  },
+  {
+   "id": "s_stepheen",
+   "nama": "StepheeN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_chivas_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "StepheeN"
+   }
+  },
+  {
+   "id": "s_fr1x",
+   "nama": "FR1X",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fuego",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "FR1X"
+   }
+  },
+  {
+   "id": "s_grizzly",
+   "nama": "grizzly",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fusion",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Grizzly"
+   }
+  },
+  {
+   "id": "s_xzulf",
+   "nama": "xzulf",
+   "nama_lengkap": "",
+   "negara": "MX",
+   "negara_nama": "Mexico",
+   "tim": "t_fusion",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Xzulf"
+   }
+  },
+  {
+   "id": "s_get0verit",
+   "nama": "GeT0veRiT",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_lazer",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GeT0veRiT"
+   }
+  },
+  {
+   "id": "s_kp0",
+   "nama": "Kp0",
+   "nama_lengkap": "",
+   "negara": "VE",
+   "negara_nama": "Venezuela",
+   "tim": "t_stray_kittens",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kp0"
+   }
+  },
+  {
+   "id": "s_zekenotgio",
+   "nama": "ZekeNotGio",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_stray_kittens",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ZekeNotGio"
+   }
+  },
+  {
+   "id": "s_juanma",
+   "nama": "Juanma",
+   "nama_lengkap": "",
+   "negara": "AR",
+   "negara_nama": "Argentina",
+   "tim": "t_streamer_arena",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Juanma"
+   }
+  },
+  {
+   "id": "s_asi",
+   "nama": "ASI",
+   "nama_lengkap": "",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_555",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ASI"
+   }
+  },
+  {
+   "id": "s_bnwgiggs",
+   "nama": "BnwGiggs",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_555",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "BnwGiggs"
+   }
+  },
+  {
+   "id": "s_kawa",
+   "nama": "Kawa",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fancy_united_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kawa"
+   }
+  },
+  {
+   "id": "s_antidote",
+   "nama": "antidote",
+   "nama_lengkap": "",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_no_salary_peek",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Antidote"
+   }
+  },
+  {
+   "id": "s_fadezis",
+   "nama": "Fadezis",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_yi_jing",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fadezis"
+   }
+  },
+  {
+   "id": "s_tisoyy",
+   "nama": "Tisoyy",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_yi_jing",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tisoyy"
+   }
+  },
+  {
+   "id": "s_lev",
+   "nama": "Lêv",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_reborn_turkish_team",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Lêv"
+   }
+  },
+  {
+   "id": "s_xovlov",
+   "nama": "XovLoV",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_reborn_turkish_team",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "XovLoV"
+   }
+  },
+  {
+   "id": "s_skeltzy",
+   "nama": "Skeltzy",
+   "nama_lengkap": "",
+   "negara": "AU",
+   "negara_nama": "Australia",
+   "tim": "t_alter_ego",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Skeltzy"
+   }
+  },
+  {
+   "id": "s_rabbet",
+   "nama": "Rabbet",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_jade_lions",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rabbet"
+   }
+  },
+  {
+   "id": "s_retrac",
+   "nama": "Retrac",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_oasis_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Retrac"
+   }
+  },
+  {
+   "id": "s_eraxx",
+   "nama": "Eraxx",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_oasis_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Eraxx"
+   }
+  },
+  {
+   "id": "s_sozi",
+   "nama": "Sozi",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_roy_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sozi"
+   }
+  },
+  {
+   "id": "s_zilu",
+   "nama": "Zilu",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_roy_esports",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Zilu"
+   }
+  },
+  {
+   "id": "s_psychopath",
+   "nama": "Psychopath",
+   "nama_lengkap": "",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_sharper_esport",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Psychopath"
+   }
+  },
+  {
+   "id": "s_jcl",
+   "nama": "JCL",
+   "nama_lengkap": "",
+   "negara": "PH",
+   "negara_nama": "Philippines",
+   "tim": "t_xipto_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JCL"
+   }
+  },
+  {
+   "id": "s_2766",
+   "nama": "2766",
+   "nama_lengkap": "",
+   "negara": "PH",
+   "negara_nama": "Philippines",
+   "tim": "t_xipto_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "2766"
+   }
+  },
+  {
+   "id": "s_pirateflag",
+   "nama": "PirateFlag",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_agelite",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "PirateFlag"
+   }
+  },
+  {
+   "id": "s_sovamellow",
+   "nama": "Sovamellow",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_agelite",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sovamellow"
+   }
+  },
+  {
+   "id": "s_fr0m",
+   "nama": "Fr0m",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_agelite",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Fr0m"
+   }
+  },
+  {
+   "id": "s_godspeedxd",
+   "nama": "GodspeedxD",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_revenant_xspark",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GodspeedxD"
+   }
+  },
+  {
+   "id": "s_hacker",
+   "nama": "hacker",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_s8ul_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hacker"
+   }
+  },
+  {
+   "id": "s_ragnarok",
+   "nama": "Ragnarok",
+   "nama_lengkap": "",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_sign_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ragnarok"
+   }
+  },
+  {
+   "id": "s_shoxx",
+   "nama": "Shoxx",
+   "nama_lengkap": "",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_sign_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Shoxx"
+   }
+  },
+  {
+   "id": "s_teacher_wood",
+   "nama": "Teacher Wood",
+   "nama_lengkap": "",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_1tap_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Teacher Wood"
+   }
+  },
+  {
+   "id": "s_dabizas",
+   "nama": "Dabizas",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_1tap_esports",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Dabizas"
+   }
+  },
+  {
+   "id": "s_qlove",
+   "nama": "Qlove",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_1tap_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Qlove"
+   }
+  },
+  {
+   "id": "s_tripciew",
+   "nama": "Tripciew",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_vnsport",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tripciew"
+   }
+  },
+  {
+   "id": "s_killian",
+   "nama": "killian",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_vnsport",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Killian"
+   }
+  },
+  {
+   "id": "s_b3ta",
+   "nama": "b3ta",
+   "nama_lengkap": "",
+   "negara": "TH",
+   "negara_nama": "Thailand",
+   "tim": "t_armory_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "B3ta"
+   }
+  },
+  {
+   "id": "s_ascend",
+   "nama": "Ascend",
+   "nama_lengkap": "",
+   "negara": "SG",
+   "negara_nama": "Singapore",
+   "tim": "t_aura_mongolian_team",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ascend"
+   }
+  },
+  {
+   "id": "s_stoddy",
+   "nama": "stoddy",
+   "nama_lengkap": "",
+   "negara": "AU",
+   "negara_nama": "Australia",
+   "tim": "t_heaven_sent",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Stoddy"
+   }
+  },
+  {
+   "id": "s_rrn",
+   "nama": "rrn",
+   "nama_lengkap": "",
+   "negara": "MY",
+   "negara_nama": "Malaysia",
+   "tim": "t_heaven_sent",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rrn"
+   }
+  },
+  {
+   "id": "s_vociment",
+   "nama": "vociment",
+   "nama_lengkap": "",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_heaven_sent",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Vociment"
+   }
+  },
+  {
+   "id": "s_tora",
+   "nama": "Tora",
+   "nama_lengkap": "",
+   "negara": "VN",
+   "negara_nama": "Vietnam",
+   "tim": "t_homeless_gang",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tora (Vietnamese coach)"
+   }
+  },
+  {
+   "id": "s_danze",
+   "nama": "DanZe",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bushido_wildcats",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "DanZe"
+   }
+  },
+  {
+   "id": "s_shanker",
+   "nama": "ShaNker",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bushido_wildcats",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ShaNker"
+   }
+  },
+  {
+   "id": "s_franvix",
+   "nama": "Franvix",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_bushido_wildcats",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Franvix"
+   }
+  },
+  {
+   "id": "s_genius",
+   "nama": "Genius",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_dark_passage",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Genius"
+   }
+  },
+  {
+   "id": "s_qun",
+   "nama": "QUN",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_dark_passage",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "QUN"
+   }
+  },
+  {
+   "id": "s_kekse",
+   "nama": "Kekse",
+   "nama_lengkap": "",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_evoplay",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Kekse"
+   }
+  },
+  {
+   "id": "s_pr0d1gy",
+   "nama": "pr0d1gy",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_evoplay",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Pr0d1gy"
+   }
+  },
+  {
+   "id": "s_naked",
+   "nama": "nAked",
+   "nama_lengkap": "",
+   "negara": "TR",
+   "negara_nama": "Turkey",
+   "tim": "t_ghosts",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "NAked"
+   }
+  },
+  {
+   "id": "s_bouncy",
+   "nama": "Bouncy",
+   "nama_lengkap": "",
+   "negara": "NL",
+   "negara_nama": "Netherlands",
+   "tim": "t_leo",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bouncy"
+   }
+  },
+  {
+   "id": "s_cookie",
+   "nama": "Cookie",
+   "nama_lengkap": "",
+   "negara": "IL",
+   "negara_nama": "Israel",
+   "tim": "t_leo",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Cookie"
+   }
+  },
+  {
+   "id": "s_porridge",
+   "nama": "porridge",
+   "nama_lengkap": "",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_lost_puppies",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Porridge"
+   }
+  },
+  {
+   "id": "s_hojjke",
+   "nama": "Hojjke",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_uniway",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Hojjke"
+   }
+  },
+  {
+   "id": "s_willow",
+   "nama": "Willow",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_uniway",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Willow"
+   }
+  },
+  {
+   "id": "s_blocbloc",
+   "nama": "Blocbloc",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_xtremedogs",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Blocbloc"
+   }
+  },
+  {
+   "id": "s_snoggy",
+   "nama": "Snoggy",
+   "nama_lengkap": "",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_xtremedogs",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Snoggy"
+   }
+  },
+  {
+   "id": "s_sn1ps",
+   "nama": "sn1ps",
+   "nama_lengkap": "",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_xtremedogs",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sn1ps"
+   }
+  },
+  {
+   "id": "s_giovi",
+   "nama": "Giovi",
+   "nama_lengkap": "",
+   "negara": "IT",
+   "negara_nama": "Italy",
+   "tim": "t_xtremedogs",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Giovi"
+   }
+  },
+  {
+   "id": "s_murata",
+   "nama": "murata",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_alestar",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Murata"
+   }
+  },
+  {
+   "id": "s_snow",
+   "nama": "snow",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_alestar",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "snow (Japanese Coach)"
+   }
+  },
+  {
+   "id": "s_gainpe",
+   "nama": "gainpe",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_igzist",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Gainpe"
+   }
+  },
+  {
+   "id": "s_sitimentyo",
+   "nama": "sitimentyo",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_igzist",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sitimentyo"
+   }
+  },
+  {
+   "id": "s_tinder",
+   "nama": "Tinder",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_king_guy",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tinder"
+   }
+  },
+  {
+   "id": "s_lapina",
+   "nama": "Lapina",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_kirihana_academy",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Lapina"
+   }
+  },
+  {
+   "id": "s_nino",
+   "nama": "nino",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_kirihana_academy",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Nino"
+   }
+  },
+  {
+   "id": "s_jinbay",
+   "nama": "Jinbay",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_wec_c",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Jinbay"
+   }
+  },
+  {
+   "id": "s_taki",
+   "nama": "TAKI",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_wec_c",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "TAKI"
+   }
+  },
+  {
+   "id": "s_tanguy",
+   "nama": "tanguy",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_caldya_esport",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Tanguy"
+   }
+  },
+  {
+   "id": "s_aphun",
+   "nama": "APHUN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_dnsty",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "APHUN"
+   }
+  },
+  {
+   "id": "s_noa",
+   "nama": "noa",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_esprit_shonen",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "noa (French coach)"
+   }
+  },
+  {
+   "id": "s_josusojo",
+   "nama": "JosuSojo",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_falke_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JosuSojo"
+   }
+  },
+  {
+   "id": "s_mo1onbo6",
+   "nama": "MO1ONBO6",
+   "nama_lengkap": "",
+   "negara": "ES",
+   "negara_nama": "Spain",
+   "tim": "t_falke_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "MO1ONBO6"
+   }
+  },
+  {
+   "id": "s_element",
+   "nama": "elemeNt",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_galions",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "ElemeNt"
+   }
+  },
+  {
+   "id": "s_cizza",
+   "nama": "Cizza",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_galions",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Cizza"
+   }
+  },
+  {
+   "id": "s_rau7e",
+   "nama": "rau7e",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_kpi_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Rau7e"
+   }
+  },
+  {
+   "id": "s_unfacted",
+   "nama": "Unfacted",
+   "nama_lengkap": "",
+   "negara": "FR",
+   "negara_nama": "France",
+   "tim": "t_nuxeria_esport",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Unfacted"
+   }
+  },
+  {
+   "id": "s_kronn",
+   "nama": "KronN",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_otakar_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "KronN"
+   }
+  },
+  {
+   "id": "s_anf",
+   "nama": "anf",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_ramboot_club",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Anf"
+   }
+  },
+  {
+   "id": "s_ruby4d",
+   "nama": "RUBY4D",
+   "nama_lengkap": "",
+   "negara": "KH",
+   "negara_nama": "Cambodia",
+   "tim": "t_galaxy_reign",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "RUBY4D"
+   }
+  },
+  {
+   "id": "s_margiela",
+   "nama": "margiela",
+   "nama_lengkap": "",
+   "negara": "ID",
+   "negara_nama": "Indonesia",
+   "tim": "t_kertanegara_e_sports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Margiela"
+   }
+  },
+  {
+   "id": "s_joegray123",
+   "nama": "JoeGray123",
+   "nama_lengkap": "",
+   "negara": "GB",
+   "negara_nama": "United Kingdom",
+   "tim": "t_rival_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JoeGray123"
+   }
+  },
+  {
+   "id": "s_gobby",
+   "nama": "GOBBY",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_rival_esports",
+   "jabatan": "Analyst",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "GOBBY"
+   }
+  },
+  {
+   "id": "s_salvisdead",
+   "nama": "salvisdead",
+   "nama_lengkap": "",
+   "negara": "AU",
+   "negara_nama": "Australia",
+   "tim": "t_unsigned5",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Salvisdead"
+   }
+  },
+  {
+   "id": "s_jdn",
+   "nama": "JDN",
+   "nama_lengkap": "",
+   "negara": "MY",
+   "negara_nama": "Malaysia",
+   "tim": "t_unsigned5",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "JDN"
+   }
+  },
+  {
+   "id": "s_bubu",
+   "nama": "bubu",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_alternate_attax",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Bubu"
+   }
+  },
+  {
+   "id": "s_benny",
+   "nama": "BennY",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_alternate_attax",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "BennY"
+   }
+  },
+  {
+   "id": "s_vinzenz",
+   "nama": "vinzenz",
+   "nama_lengkap": "",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_dortmund_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Vinzenz"
+   }
+  },
+  {
+   "id": "s_knivezzz",
+   "nama": "Knivezzz",
+   "nama_lengkap": "",
+   "negara": "DE",
+   "negara_nama": "Germany",
+   "tim": "t_dortmund_esports",
+   "jabatan": "Assistant Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Knivezzz"
+   }
+  },
+  {
+   "id": "s_98cho",
+   "nama": "98cho",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_fearx",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "98cho"
+   }
+  },
+  {
+   "id": "s_nameless",
+   "nama": "Nameless",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_fearx",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Nameless (Korean player)"
+   }
+  },
+  {
+   "id": "s_woo",
+   "nama": "woo",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_insomnia_japanese_team",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Woo"
+   }
+  },
+  {
+   "id": "s_ryoma",
+   "nama": "Ryoma",
+   "nama_lengkap": "",
+   "negara": "JP",
+   "negara_nama": "Japan",
+   "tim": "t_insomnia_japanese_team",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Ryoma"
+   }
+  },
+  {
+   "id": "s_luke",
+   "nama": "LUKE",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_mir_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "LUKE"
+   }
+  },
+  {
+   "id": "s_xank",
+   "nama": "xanK",
+   "nama_lengkap": "",
+   "negara": "KR",
+   "negara_nama": "South Korea",
+   "tim": "t_mir_gaming",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "XanK"
+   }
+  },
+  {
+   "id": "s_yngpierre",
+   "nama": "yngpierre",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_aura_chilean_team",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Yngpierre"
+   }
+  },
+  {
+   "id": "s_diasz",
+   "nama": "DiasZ",
+   "nama_lengkap": "",
+   "negara": "BR",
+   "negara_nama": "Brazil",
+   "tim": "t_remo_e_sports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "DiasZ"
+   }
+  },
+  {
+   "id": "s_spin",
+   "nama": "Spin",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_motiv_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Spin"
+   }
+  },
+  {
+   "id": "s_aimix",
+   "nama": "Aimix",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_naos_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Aimix"
+   }
+  },
+  {
+   "id": "s_crist0",
+   "nama": "crist0",
+   "nama_lengkap": "",
+   "negara": "IT",
+   "negara_nama": "Italy",
+   "tim": "t_coalesce",
+   "jabatan": "Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Crist0"
+   }
+  },
+  {
+   "id": "s_sharky",
+   "nama": "Sharky",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_bodax_gaming",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Sharky (Irish player)"
+   }
+  },
+  {
+   "id": "s_who",
+   "nama": "who",
+   "nama_lengkap": "",
+   "negara": "US",
+   "negara_nama": "United States",
+   "tim": "t_sleepers",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Who"
+   }
+  },
+  {
+   "id": "s_akg",
+   "nama": "AKG",
+   "nama_lengkap": "",
+   "negara": "IN",
+   "negara_nama": "India",
+   "tim": "t_brimstone_singaporean_team",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "AKG"
+   }
+  },
+  {
+   "id": "s_miki",
+   "nama": "Miki",
+   "nama_lengkap": "",
+   "negara": "MY",
+   "negara_nama": "Malaysia",
+   "tim": "t_moonwish_esports",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "Miki"
+   }
+  },
+  {
+   "id": "s_severine",
+   "nama": "SEVERiNE",
+   "nama_lengkap": "",
+   "negara": "ID",
+   "negara_nama": "Indonesia",
+   "tim": "t_zirca",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "SEVERiNE"
+   }
+  },
+  {
+   "id": "s_drazix",
+   "nama": "DraZix",
+   "nama_lengkap": "",
+   "negara": null,
+   "negara_nama": null,
+   "tim": "t_erah_esport",
+   "jabatan": "Head Coach",
+   "bergabung": null,
+   "kontrak_habis": null,
+   "sumber": {
+    "liquipedia": "DraZix"
+   }
+  }
+ ]
+}
