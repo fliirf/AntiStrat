@@ -53,7 +53,7 @@ export function Compare() {
                   <Link to={`/player/${p.id}`}><b style={{ fontSize: 16 }}>{p.handle}</b></Link>
                   <span className="muted" style={{ fontSize: 12 }}>{ageOn(p.birth, g.date)} th · {CLASS_LABEL[p.cls]} · {ROLE_LABEL[p.primaryRole]} · {p.teamId ? g.teams[p.teamId].name : p.club}</span>
                   <span className="row" style={{ gap: 12, fontSize: 12 }}>
-                    <span>Kemampuan <Stars n={stars(computeCA(p))} /></span>
+                    <span>Kemampuan {known(p) >= 60 ? <Stars n={stars(computeCA(p))} /> : <Stars n={0} range={[Math.max(0.5, stars(computeCA(p)) - 1), Math.min(5, stars(computeCA(p)) + 0.5)]} />}</span>
                     <span>Potensi <Stars n={0} range={paEstimate(p, known(p) * 0.8)} /></span>
                   </span>
                   <span className="faint" style={{ fontSize: 12 }}>Nilai {money(marketValue(p, g.date))} · gaji {money(p.contract?.wage ?? 0)}/thn{p.contract ? ` · kontrak s/d ${p.contract.end}` : ""}</span>

@@ -131,7 +131,7 @@ export function Tactics() {
                     <tr key={p.id}>
                       <td><b>{p.handle}</b><div className="faint" style={{ fontSize: 11 }}>Agresi {Math.round(p.attrs.agresi)} · Teamwork {Math.round(p.attrs.teamwork)} · Composure {Math.round(p.attrs.composure)}</div></td>
                       <td className="right">
-                        <select value={t.instructions?.[p.id] ?? "bebas"} title={INSTRUCTIONS.find((x) => x.key === (t.instructions?.[p.id] ?? "bebas"))?.help}
+                        <select style={{ maxWidth: 170 }} value={t.instructions?.[p.id] ?? "bebas"} title={INSTRUCTIONS.find((x) => x.key === (t.instructions?.[p.id] ?? "bebas"))?.help}
                           onChange={(e) => act((d) => { const tt = d.teams[d.userTeamId].tactics; tt.instructions ??= {}; tt.instructions[p.id] = e.target.value as Instruction; }, { save: true })}>
                           {INSTRUCTIONS.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
                         </select>

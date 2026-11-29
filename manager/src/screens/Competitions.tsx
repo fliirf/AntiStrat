@@ -133,7 +133,7 @@ export function Competitions() {
         <div className="col" style={{ gap: 14 }}>
           {comp.swiss && (
             <Panel title="Swiss stage" tight right={<span className="faint" style={{ fontSize: 12 }}>Bo3 · 2 menang lolos, 2 kalah gugur</span>}>
-              <div className="grid g2">
+              <div className="grid g-side" style={{ alignItems: "start" }}>
                 <table className="t"><thead><tr><th>Tim</th><th className="num">Rekor</th><th /></tr></thead><tbody>
                   {[...comp.swiss].sort((a, b) => (rec[b].w - rec[b].l) - (rec[a].w - rec[a].l)).map((id) => (
                     <tr key={id} className={id === g.userTeamId ? "me" : ""}><td><TeamLink team={g.teams[id]} /> <span className="faint" style={{ fontSize: 11 }}>{g.teams[id].region.toUpperCase()}</span></td>
@@ -141,9 +141,14 @@ export function Competitions() {
                       <td>{rec[id].w >= 2 ? <span className="badge accent">lolos</span> : rec[id].l >= 2 ? <span className="badge">gugur</span> : ""}</td></tr>
                   ))}
                 </tbody></table>
-                <table className="t"><tbody>
-                  {swiss.map((f) => <Fragment key={f.id}><tr><td colSpan={5} className="faint" style={{ fontSize: 12 }}>{f.round}</td></tr><FixtureRow f={f} /></Fragment>)}
-                </tbody></table>
+                <div className="col" style={{ gap: 10, padding: 10 }}>
+                  {[...new Set(swiss.map((f) => f.round.split(" · ")[0]))].map((r) => (
+                    <div key={r} className="col" style={{ gap: 6 }}>
+                      <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{r}</div>
+                      {swiss.filter((f) => f.round.startsWith(r + " ·")).map((f) => <BracketMatch key={f.id} f={f} />)}
+                    </div>
+                  ))}
+                </div>
               </div>
             </Panel>
           )}
