@@ -196,3 +196,17 @@ def test_tier2_selection():
     assert len(t2) == 1 and t2[0]["source"] == "VCL/2026/North America/Stage 3"
     assert t2[0]["region"] == "Americas" and t2[0]["subregion"] == "North America"
     assert [p["id"] for p in t2[0]["persons"]] == ["zander", "NiSMO", "Zellsis", "effys"]
+
+
+def test_pool_seasons_puts_lower_levels_on_vct_scale():
+    # name, team, maps, rnd, rating, acs, kast, adr, kpr, apr, fkpr%, fdpr%, hs%, clw, clp, kmax, agents, kd
+    vct = ["a", "T", 20, 400, 1.00, 200.0, 70.0, 130.0, 0.75, 0.25, 12.0, 11.0, 25.0, 5, 40, 25, [["sova", 80.0]], 1.0]
+    vcl = ["a", "T", 20, 400, 1.20, 230.0, 74.0, 150.0, 0.85, 0.25, 14.0, 10.0, 25.0, 8, 40, 28, [["sova", 80.0]], 1.3]
+    offsets = {"2026_vcl": {k: v for k, v in attributes.DEFAULT_OFFSET.items()}}
+    only_vcl = attributes.pool_seasons(None, {"2026_vcl": vcl}, offsets, 2)
+    assert abs(only_vcl["rating"] - (1.20 + attributes.DEFAULT_OFFSET["rating"])) < 1e-9
+    both = attributes.pool_seasons(None, {"2026_vct": vct, "2026_vcl": vcl}, offsets, 1)
+    # VCT rounds count fully, Challengers rounds only LEVEL_TRUST["vcl"]
+    assert both["rating"] < (1.00 + 1.06) / 2
+    assert both["rnd_vct"] == 400
+    assert both["role_shares"]["initiator"] > 0.9

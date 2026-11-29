@@ -1,0 +1,148 @@
+"""Team reputation, fans and finances from real results (GDD "Keuangan, sponsor, dan owner").
+
+Inputs: ``raw/results.json`` (Liquipedia prize-pool placements, 2024-2026) and the built teams/players.
+Outputs per team (same units as the manager's ``Team`` type):
+
+    reputasi   0..10000
+    fans       count
+    saldo      USD at season start
+    fasilitas  1..5
+    keuangan   yearly breakdown (partner stipend, sponsor, merch, wages) - all estimates
+
+Reputation = status base + results + market + legacy.
+  * status: VCT partner 2027 = 4200, ex-partner = 2800, tier 2 = 900.
+  * results: sum over events of ``EVENT_WEIGHT[kind] * place_factor * SEASON_DECAY[year]``, mapped through a
+    concave curve so one Champions title does not dwarf a career. Tier-1 events count fully; a tier-2 team's
+    Challengers results count inside its tier-2 band only.
+  * market: home-country size of the VALORANT audience (MARKET) - a Japanese or Brazilian team draws more
+    sponsors and fans than a team of the same strength from a small market.
+  * legacy: seasons as a partner.
+Everything here except prize money is an estimate and is flagged with ``estimasi``.
+"""
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter, defaultdict
+
+# Placement -> share of the event's value. Uses the top of a range ("5-6" -> 5).
+PLACE_FACTOR = [(1, 1.0), (2, 0.72), (3, 0.56), (4, 0.46), (6, 0.34), (8, 0.26), (12, 0.17), (16, 0.11)]
+EVENT_WEIGHT = {
+    "champions": 1000, "masters": 620, "league": 260, "kickoff": 220, "ascension": 170, "challengers": 60,
+}
+SEASON_DECAY = {2026: 1.0, 2025: 0.6, 2024: 0.35}
+
+# Relative audience/sponsor market per country (1.0 = average). Rough, from viewership and team-sponsor
+# activity; tune freely.
+MARKET = {
+    "JP": 1.35, "BR": 1.3, "KR": 1.15, "CN": 1.2, "US": 1.15, "ID": 1.15, "PH": 1.1, "TR": 1.15, "FR": 1.05,
+    "ES": 1.05, "VN": 1.05, "TH": 1.0, "DE": 1.0, "GB": 1.0, "SG": 0.95, "AR": 1.0, "MX": 1.0, "CL": 0.95,
+    "IN": 1.0, "SA": 1.05, "RU": 0.95, "UA": 0.9, "PL": 0.95, "IT": 0.95, "NL": 0.9, "HU": 0.85, "HK": 0.9,
+    "TW": 0.95, "MY": 0.95, "AU": 0.9, "CA": 1.0, "SE": 0.9, "FI": 0.85, "DK": 0.85,
+}
+SUBREGION_COUNTRY = {
+    "Japan": "JP", "Brazil": "BR", "Korea": "KR", "China": "CN", "North America": "US", "Indonesia": "ID",
+    "Philippines": "PH", "Türkiye": "TR", "Turkey": "TR", "France": "FR", "Spain": "ES", "Vietnam": "VN",
+    "Thailand": "TH", "DACH": "DE", "Oceania": "AU", "South Asia": "IN", "MENA": "SA", "Latin America": "MX",
+    "Latin America North": "MX", "Latin America South": "AR", "Italy": "IT", "Poland": "PL",
+}
+
+PARTNER_STIPEND = 900_000  # matches manager FIN.partnerBase
+SPONSOR_PER_REP = 60
+MERCH_PER_FAN = 0.45
+
+
+def event_kind(page: str) -> str:
+    if page.endswith("/Champions"):
+        return "champions"
+    if "/Masters" in page:
+        return "masters"
+    if "Ascension" in page:
+        return "ascension"
+    if page.startswith("VCL/"):
+        return "challengers"
+    if page.endswith("/Kickoff"):
+        return "kickoff"
+    return "league"
+
+
+def place_factor(place: str) -> float:
+    m = re.match(r"(\d+)", place or "")
+    if not m:
+        return 0.05
+    p = int(m.group(1))
+    for top, f in PLACE_FACTOR:
+        if p <= top:
+            return f
+    return 0.05
+
+
+def _key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def results_by_team(results: dict) -> dict[str, dict]:
+    """{team key: {"skor": float, "hadiah": usd, "riwayat": [...]}} from raw/results.json events."""
+    out: dict[str, dict] = defaultdict(lambda: {"skor": 0.0, "hadiah": 0, "riwayat": []})
+    for page, ev in results.items():
+        year = int(page.split("/")[1])
+        kind = event_kind(page)
+        w = EVENT_WEIGHT[kind] * SEASON_DECAY.get(year, 0.2)
+        last_usd = 0
+        for place, team, usd in ev:
+            usd = usd or last_usd  # prize cells span tied places
+            last_usd = usd
+            r = out[_key(team)]
+            r["skor"] += w * place_factor(place)
+            r["hadiah"] += usd
+            if kind != "challengers" or place_factor(place) >= 0.46:
+                r["riwayat"].append({"event": page, "tempat": place, "usd": usd})
+    return out
+
+
+def _home_country(team: dict, players: list[dict]) -> str | None:
+    if team["markas"].get("negara"):
+        return team["markas"]["negara"]
+    if team.get("subregion") in SUBREGION_COUNTRY:
+        return SUBREGION_COUNTRY[team["subregion"]]
+    c = Counter(p["negara"] for p in players if p.get("negara"))
+    return c.most_common(1)[0][0] if c else None
+
+
+def team_economy(teams: list[dict], players: list[dict], results: dict, rng_seed=None) -> dict[str, dict]:
+    res = results_by_team(results)
+    by_team = defaultdict(list)
+    for p in players:
+        by_team[p["tim"]].append(p)
+    out = {}
+    for t in teams:
+        r = res.get(_key(t["nama"])) or res.get(_key(t.get("halaman_liquipedia") or "")) or {"skor": 0.0, "hadiah": 0, "riwayat": []}
+        roster = by_team[t["id"]]
+        country = _home_country(t, roster)
+        market = MARKET.get(country or "", 0.9)
+        if t["tier"] == 1:
+            base = 4200
+            results_pts = 3300 * (1 - math.exp(-r["skor"] / 900))
+            legacy = 120 * min(4, max(0, 2027 - int(t["musim_pertama"] or 2027)))
+        else:
+            base = 2800 if t.get("partner_2026") else 900
+            results_pts = 1900 * (1 - math.exp(-r["skor"] / 260))
+            legacy = 0
+        talent = sum(sorted((p["ca"] for p in roster), reverse=True)[:5]) / 5 if roster else 0
+        rep = base + results_pts + legacy + 500 * (market - 1) * 2 + max(0, talent - 100) * 4
+        rep = int(max(300, min(9900, rep)))
+        fans = int(round(rep * 55 * market * (rep / 6000) ** 0.7, -3))
+        fac = 1 + (rep >= 2500) + (rep >= 4500) + (rep >= 6500) + (rep >= 8200)
+        partner = PARTNER_STIPEND if t["partner_2027"] else 0
+        sponsor = int(round(rep * SPONSOR_PER_REP * (0.6 + 0.4 * market), -4))
+        merch = int(round(fans * MERCH_PER_FAN, -3))
+        wages = sum(p["kontrak"]["gaji_tahunan"] for p in roster)
+        saldo = int(round((500_000 + rep * 150) if t["tier"] == 1 else (40_000 + rep * 45), -4))
+        out[t["id"]] = {
+            "reputasi": rep, "fans": fans, "fasilitas": fac, "saldo": saldo, "pasar": country, "faktor_pasar": market,
+            "hasil": {"skor": round(r["skor"], 1), "hadiah_2024_2026": r["hadiah"],
+                      "riwayat": sorted(r["riwayat"], key=lambda x: x["event"], reverse=True)[:12]},
+            "keuangan": {"stipend_riot": partner, "sponsor": sponsor, "merch_konten": merch,
+                         "gaji_pemain": wages, "estimasi": True},
+        }
+    return out
