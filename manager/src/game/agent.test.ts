@@ -7,7 +7,7 @@ describe("agent negotiation", () => {
   it("lowballs cost more patience, a fair offer is accepted, agents walk out", () => {
     const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 4 });
     const us = g.teams[g.userTeamId];
-    const p = Object.values(g.players).find((x) => x.tier === "free")!;
+    const p = Object.values(g.players).find((x) => x.tier === "free" && x.residency === "emea" && !x.career)!;
     const demand = wageDemand(p, g.date, us.reputation);
     const base = { years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false };
     const low = agentRespond(g, p, us, { ...base, wage: Math.round(demand * 0.5) }, 5);

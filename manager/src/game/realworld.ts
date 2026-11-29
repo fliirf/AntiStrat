@@ -12,19 +12,21 @@ import { computeCA, marketValue, wageDemand } from "./player";
 import { clamp, type Rng } from "./rng";
 import { randomSliders } from "./style";
 import { defaultTactics } from "./tactics";
-import type { AgentClass, AttrKey, HiddenKey, Player, RegionId, Staff, StaffRole, Team, TeamRole } from "./types";
+import type { AgentClass, AttrKey, HiddenKey, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole } from "./types";
 import { ATTR_KEYS, HIDDEN_KEYS } from "./types";
 import { type BuildCtx, makePlayer, makeStaff, pairKey } from "./world";
 
 interface DbTeam { id: string; n: string; r: string; sr: string | null; t: number; p26: boolean; p27: boolean; tipe: string | null;
-  rep: number; fans: number; fas: number; saldo: number; cc: string | null; city: string | null; fin: number[]; res: string[][]; pl: string[]; st: string[] }
+  rep: number; fans: number; fas: number; saldo: number; cc: string | null; city: string | null; fin: number[]; res: string[][]; pl: string[]; st: string[]; lg: Media }
 interface DbPlayer { id: string; h: string; fn: string | null; b: string | null; age: number | null; nat: string | null; natn: string | null;
   res: string | null; tm: string; st: string; cls: string; sh: string | null; igl: boolean; rf: number[]; a: number[]; hd: number[];
   ca: number; pa: number; par: number[] | null; ag: Record<string, number>; mp: Record<string, number>; mpe: string[];
   end: string | null; w: number | null; bo: number | null; s: (number | null)[] | null; pm: Record<string, (number | null)[]>;
-  pr: string[][]; tr: (string | null)[][] }
-interface DbStaff { id: string; n: string; fn: string | null; nat: string | null; natn: string | null; tm: string; j: string; end: string | null }
-interface Db { meta: { dibuat: string; atribusi: string[]; lisensi: string; snapshot: Record<string, unknown> }; teams: DbTeam[]; players: DbPlayer[]; staff: DbStaff[] }
+  pr: string[][]; tr: (string | null)[][]; ph: Media }
+type Media = [string, string | null] | null;
+interface DbStaff { id: string; n: string; fn: string | null; nat: string | null; natn: string | null; tm: string; j: string; end: string | null;
+  a: (number | null)[] | null; rep: number | null }
+interface Db { meta: { dibuat: string; atribusi: string[]; lisensi: string; gambar?: string; snapshot: Record<string, unknown> }; teams: DbTeam[]; players: DbPlayer[]; staff: DbStaff[]; free?: Record<string, string[]> }
 
 const db = DB as unknown as Db;
 export const REAL_META = db.meta;
@@ -137,6 +139,7 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
   for (const k of ATTR_KEYS) p.attrs[k] = Math.round(p.attrs[k] * 10) / 10;
   const ca = computeCA(p);
   p.pa = Math.max(ca, d.pa);
+  if (d.ph) p.photo = d.ph;
   if (d.s) p.career = { rating: d.s[0], acs: d.s[1] ?? 0, kast: d.s[2], kpr: d.s[3], dpr: d.s[4], maps: d.s[5] ?? 0 };
   if (Object.keys(d.pm).length) p.mapStats = Object.fromEntries(Object.entries(d.pm).map(([m, v]) => [m, [v[0] ?? 0, v[1] ?? null]]));
   p.honours = d.pr.map(([ev, team, place]) => `${place === "1" ? "Juara" : `Peringkat ${place}`} ${ev.replace(/\//g, " ").replace(/^VCT /, "VCT ")} (${team})`);
@@ -159,6 +162,8 @@ function contractFor(rng: Rng, p: Player, t: Team, d: DbPlayer | null, date: str
 }
 
 // ---------------------------------------------------------------- staff
+
+const STAFF_KEYS: StaffAttr[] = ["taktik", "latihMekanik", "latihTaktik", "latihMuda", "manManagement", "analisis", "motivasi"];
 
 function staffRole(j: string, i: number): StaffRole {
   const s = j.toLowerCase();
@@ -204,6 +209,7 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
       ...(d.sr ? { subregion: d.sr } : {}),
       ...(d.cc ? { country: d.cc } : {}),
       ...(d.city ? { city: d.city } : {}),
+      ...(d.lg ? { logo: d.lg } : {}),
       ...(d.res.length ? { history: d.res.map(([ev, pl]) => `${pl === "1" ? "Juara" : `#${pl}`} ${ev.replace(/\//g, " ")}`) } : {}),
     };
     teams[t.id] = t;
@@ -215,20 +221,39 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
       contractFor(rng, p, t, dp, date);
     }
   }
+  // unattached players (the database's "Bebas transfer" pools): on the market, no fee
+  const free = new Set<string>();
+  for (const [r, ids] of Object.entries(db.free ?? {})) {
+    if (!REGIONS.includes(r as RegionId)) continue;
+    for (const pid of ids) {
+      const dp = dbPlayers.get(pid);
+      if (!dp || players[pid]) continue;
+      const p = toPlayer(rng, dp, r as RegionId, null, false, date);
+      p.tier = "free"; p.club = "Bebas transfer";
+      players[p.id] = p;
+      free.add(p.id);
+    }
+  }
   const caMemo = new Map<string, number>();
   const ca = (id: string) => { let v = caMemo.get(id); if (v === undefined) { v = computeCA(players[id]); caMemo.set(id, v); } return v; };
   const sign = (p: Player, to: Team) => {
     const from = p.teamId ? teams[p.teamId] : null;
     if (from) { from.playerIds = from.playerIds.filter((x) => x !== p.id); from.starters = from.starters.filter((x) => x !== p.id); }
     contractFor(rng, p, to, null, date);
-    p.story = [...p.story.slice(0, 2), from ? `Pindah dari ${from.name} di offseason 2027.` : "Direkrut di offseason 2027."];
+    p.story = [...p.story.slice(0, 2), from ? `Pindah dari ${from.name} di offseason 2027.` : "Direkrut dari status bebas transfer di offseason 2027."];
+    if (!from) { free.delete(p.id); p.club = undefined; p.tier = "tier1"; }
   };
   // league rosters below six (five starters and a sub): sign the best tier-2 players of the region
   const t1Teams = Object.values(teams).filter((t) => !t.tier).sort((a, b) => b.reputation - a.reputation);
   for (const t of t1Teams) {
     while (t.playerIds.length < 6) {
       let best: Player | null = null;
-      for (const p of Object.values(players)) if (p.teamId && teams[p.teamId].tier && teams[p.teamId].region === t.region && (!best || ca(p.id) > ca(best.id))) best = p;
+      // free agents cost no fee, so a club takes one unless a tier-2 player is clearly better
+      const score = (p: Player) => ca(p.id) + (free.has(p.id) ? 4 : 0);
+      for (const p of Object.values(players)) {
+        const ok = p.teamId ? !!teams[p.teamId].tier && teams[p.teamId].region === t.region : free.has(p.id) && p.residency === t.region;
+        if (ok && (!best || score(p) > score(best))) best = p;
+      }
       if (!best) break;
       sign(best, t);
     }
@@ -275,6 +300,9 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
     s.name = d.fn ? `${d.fn.split(" ")[0]} "${d.n}" ${d.fn.split(" ").slice(1).join(" ")}`.trim() : d.n;
     if (d.nat && COUNTRIES[d.nat]) s.nationality = d.nat;
     if (d.end) s.contractEnd = `${clamp(Number(d.end.slice(0, 4)), 2027, 2030)}-11-30`;
+    // database ratings (estimates from the coach's record) replace the generated ones the role uses
+    if (d.a) STAFF_KEYS.forEach((k, j) => { const v = d.a![j]; if (v != null && (k in s.attrs || role === "headCoach")) s.attrs[k] = clamp(v, 1, 20); });
+    if (d.rep != null) s.reputation = clamp(Math.round(d.rep / 100), 1, 100);
     s.teamId = t.id;
     staff[s.id] = s;
     t.staffIds.push(s.id);

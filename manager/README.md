@@ -181,6 +181,13 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   Trait statistik (raja duel, pemburu kill, selalu berguna, clutch) dihitung ulang tiap akhir musim
   dari 12% teratas pemain VCT. Trait memengaruhi simulasi (agent/map andalan, ronde pistol dan eco,
   duel pembuka, retake, clutch, konsistensi, tilt).
+- Pemain bebas transfer dari database (pool "Bebas transfer" per region) masuk pasar tanpa biaya
+  transfer; tim liga yang rosternya kurang dari 6 merekrut mereka dulu sebelum membeli dari tim tier 2.
+  Atribut dan reputasi staf asli dipakai untuk kualitas latihan dan taktik.
+- Foto pemain dan logo tim: URL Liquipedia Commons dari database, tidak dibundel. Browser
+  mengunduhnya saat pertama tampil (thumbnail MediaWiki) lalu menyimpannya di cache; kalau gagal
+  atau dimatikan (centang "Foto & logo" di sidebar), kembali ke lambang warna dan inisial. Kredit
+  ditautkan ke halaman file Commons di profil pemain dan halaman tim.
 
 ## Belum ada (berikutnya)
 

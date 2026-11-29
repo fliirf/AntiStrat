@@ -31,13 +31,22 @@ meta = T["meta"]
 def r1(x):
     return None if x is None else round(x, 2)
 
-teams = []
+def media(m):
+    return [m["url"], m.get("halaman_file")] if m and m.get("url") else None
+
+teams, free = [], {}
 for t in T["teams"]:
+    if t.get("tipe") == "free_agent":
+        # pseudo-team of unattached players: not a club; its players go to the market
+        free[t["region"].lower()] = t["pemain"]
+        continue
     k = t.get("keuangan") or {}
+    lg = t.get("logo") or {}
     teams.append({
         "id": t["id"], "n": t["nama"], "r": t["region"].lower(), "sr": t.get("subregion"), "t": t["tier"],
         "p26": t.get("partner_2026", False), "p27": t.get("partner_2027", False), "tipe": t.get("tipe"),
-        "rep": t.get("reputasi", 1000), "fans": t.get("fans", 0), "fas": t.get("fasilitas", 1), "saldo": t.get("saldo", 0),
+        "rep": t.get("reputasi") or 1000, "fans": t.get("fans") or 0, "fas": t.get("fasilitas") or 1, "saldo": t.get("saldo") or 0,
+        "lg": media(lg.get("gelap") or lg.get("terang")),
         "cc": (t.get("markas") or {}).get("negara") or t.get("pasar"), "city": (t.get("markas") or {}).get("kota"),
         "fin": [k.get("stipend_riot", 0), k.get("sponsor", 0), k.get("merch_konten", 0)],
         "res": [[h["event"], h["tempat"]] for h in (t.get("hasil") or {}).get("riwayat", [])[:4]],
@@ -65,14 +74,17 @@ for p in P["players"]:
         "pm": {m.lower(): [v.get("rnd", 0), r1(v.get("rating"))] for m, v in pm.items()},
         "pr": [[x["event"], x["tim"], x["tempat"]] for x in p.get("prestasi", [])[:4]],
         "tr": [[x.get("id"), x.get("nama")] for x in p.get("trait", [])] if p.get("trait") else [],
+        "ph": media(p.get("foto")),
     })
 
+SATTR = ["taktik", "latih_mekanik", "latih_taktik", "latih_muda", "manajemen_pemain", "analisis", "motivasi"]
 staff = [{"id": s["id"], "n": s["nama"], "fn": s.get("nama_lengkap"), "nat": s.get("negara"), "natn": s.get("negara_nama"),
-          "tm": s["tim"], "j": s["jabatan"], "end": s.get("kontrak_habis")} for s in S["staff"]]
+          "tm": s["tim"], "j": s["jabatan"], "end": s.get("kontrak_habis"),
+          "a": [(s.get("atribut") or {}).get(k) for k in SATTR] if s.get("atribut") else None, "rep": s.get("reputasi")} for s in S["staff"]]
 
-out = {"meta": {"dibuat": meta.get("dibuat"), "snapshot": meta.get("snapshot"), "atribusi": meta.get("atribusi"), "lisensi": meta.get("lisensi"),
+out = {"meta": {"dibuat": meta.get("dibuat"), "snapshot": meta.get("snapshot"), "atribusi": meta.get("atribusi"), "lisensi": meta.get("lisensi"), "gambar": meta.get("gambar"),
                 "kekuatan_region": meta.get("kekuatan_region")},
-       "teams": teams, "players": players, "staff": staff}
+       "teams": teams, "players": players, "staff": staff, "free": free}
 with open(OUT, "w") as f:
     json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 print(f"wrote {OUT}: {len(teams)} teams, {len(players)} players, {len(staff)} staff, {os.path.getsize(OUT) // 1024} KB")

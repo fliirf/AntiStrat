@@ -15,7 +15,8 @@ import { formAvg } from "../game/growth";
 import { persuade } from "../game/lifecycle";
 import { LoanModal } from "../components/LoanModal";
 import { SkillTrainingPanel, TraitPanel } from "../components/SkillTraining";
-import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
+import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Portrait, Spark, Stars } from "../components/ui";
+import { Credit } from "../components/media";
 
 const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
 
@@ -40,7 +41,7 @@ export function PlayerProfile() {
   return (
     <>
       <PageHead
-        title={<span className="row" style={{ gap: 12 }}>{team && <Crest team={team} size="lg" />}<span>{p.handle}</span><span className="muted" style={{ fontSize: 15, fontWeight: 500 }}>{fullName(p)}</span></span>}
+        title={<span className="row" style={{ gap: 12 }}><Portrait p={p} size={56} />{team && <Crest team={team} size="lg" />}<span>{p.handle}</span><span className="muted" style={{ fontSize: 15, fontWeight: 500 }}>{fullName(p)}</span></span>}
         sub={<span className="row wrap" style={{ gap: 10 }}>
           <Flag code={p.nationality} name /> <span>· {age} tahun</span> <span>· {CLASS_LABEL[p.cls]}</span> <span>· {ROLE_LABEL[p.primaryRole]}</span>
           <span>· {team ? <Link to={`/team/${team.id}`}>{team.name}</Link> : p.club}</span>
@@ -187,7 +188,7 @@ export function PlayerProfile() {
               <div className="col" style={{ gap: 6 }}>{p.story.map((l, i) => <div key={i} className="muted">{l}</div>)}</div>
             </Panel>
           )}
-          {(p.career || p.honours?.length) && (
+          {(p.career || p.honours?.length || p.photo) && (
             <Panel title="Data karier asli">
               <div className="col" style={{ gap: 8 }}>
                 {p.career && (
@@ -204,6 +205,7 @@ export function PlayerProfile() {
                 )}
                 {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}
                 <div className="muted" style={{ fontSize: 11 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
+                <Credit page={p.photo?.[1]} what="Foto" />
               </div>
             </Panel>
           )}

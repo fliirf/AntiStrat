@@ -1,3 +1,4 @@
+import { setMediaOn, useMediaOn } from "./media";
 import { downloadSave } from "../game/store";
 import { GlobalSearch } from "./GlobalSearch";
 import { useEffect } from "react";
@@ -23,6 +24,7 @@ export function Layout() {
   const exit = useGame((s) => s.exit);
   const toast = useGame((s) => s.toast);
   const setToast = useGame((s) => s.setToast);
+  const media = useMediaOn();
   const nav = useNavigate();
 
   useEffect(() => { if (!g) nav("/"); }, [g, nav]);
@@ -70,6 +72,9 @@ export function Layout() {
             </div>
           ))}
         </nav>
+        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim diunduh dari Liquipedia Commons saat ditampilkan dan disimpan di cache browser. Matikan untuk hemat kuota.">
+          <input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto & logo (online)
+        </label>
         <div className="sidebar-foot">
           <button className="btn sm grow" onClick={save}>Simpan</button>
           <button className="btn sm ghost grow" title="Unduh save sebagai file (backup / pindah perangkat)" onClick={() => { save(); const cur = useGame.getState().game; if (cur) downloadSave(cur); }}>Ekspor</button>

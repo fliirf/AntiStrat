@@ -87,6 +87,7 @@ export interface Player {
   mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
   honours?: string[];           // real Masters/Champions placings
   traits?: { id: string; name: string }[];
+  photo?: [string, string | null];   // Liquipedia Commons image URL and its file page (credit); loaded at runtime
   skillFocus?: SkillFocus;      // individual agent / map / trait training (one at a time)
   agentSeen?: Record<string, number>; // agent -> month index (season*12+month) last played officially
   sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
@@ -152,6 +153,7 @@ export interface Team {
   short: string;
   region: RegionId;
   colors: [string, string];
+  logo?: [string, string | null];    // Liquipedia Commons logo URL and file page; loaded at runtime, crest as fallback
   reputation: number;           // 0-10000
   partner: boolean;
   balance: number;

@@ -125,6 +125,8 @@ table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-
 .crest { width: 28px; height: 28px; border-radius: 7px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
 .crest.sm { width: 20px; height: 20px; border-radius: 5px; font-size: 7.5px; }
 .crest.lg { width: 44px; height: 44px; border-radius: 10px; font-size: 13px; }
+img.crest.logo { object-fit: contain; background: transparent; box-shadow: none; border-radius: 0; }
+.portrait { display: inline-grid; place-items: center; flex: none; border-radius: 10px; object-fit: cover; object-position: 50% 20%; background: var(--panel-2); color: var(--muted); font-weight: 800; border: 1px solid var(--line); }
 .attr { display: inline-block; min-width: 26px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 12.5px; border-radius: 4px; padding: 1px 4px; }
 .attr.range { min-width: 44px; }
 .bar { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
