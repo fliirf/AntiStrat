@@ -1,12 +1,13 @@
 """Stats -> GDD player model (20 visible attributes 1-20, 8 hidden, CA/PA 1-200).
 
 Method (meant to be re-fitted by the calibration step in the GDD):
-1. Pool each player's recent tournament stats from vlr.gg (the same per-match numbers Riot shows on
-   broadcast: rating, ACS, KAST, ADR, K/D, first kills/deaths, HS%, clutches). Recent seasons weigh more:
-   2026 = 1.0, 2025 = 0.5, career = 0.15 (``SET_WEIGHT``).
-2. Put every sample on one scale (and trust lower-level rounds less, ``LEVEL_TRUST``): stats earned in Challengers or in the VCT 2027 qualifiers are lowered
-   by the measured gap between those events and VCT for players who played both (``level_offsets``),
-   so a 1.25 rating in Challengers does not look like a 1.25 rating in VCT.
+1. Pool each player's tournament stats from vlr.gg (the same per-match numbers Riot shows on broadcast:
+   rating, ACS, KAST, ADR, K/D, first kills/deaths, HS%, clutches), split by event level and season.
+   Weight = ``LEVEL_WEIGHT`` (Champions 2.0 > Masters 1.6 > VCT league 1.0 > Challengers 0.35 >
+   qualifiers 0.25) x ``SEASON_WEIGHT`` (2026 1.0, 2025 0.55, 2024 0.25); career is a capped minor sample.
+2. Put every sample on the VCT-league scale: Challengers and qualifier numbers are lowered by the
+   measured gap for players who played both (``level_offsets``), so a 1.25 in Challengers is not a 1.25
+   in VCT; Masters/Champions numbers are never lowered.
 3. Shrink every rate toward the mean of the player's tier and role, with a prior worth
    ``PRIOR_ROUNDS`` rounds, so a player with 300 rounds is not judged like one with 5,000.
 4. Turn the shrunk stats into percentiles within the same tier and role, and map them onto the tier's
@@ -14,9 +15,11 @@ Method (meant to be re-fitted by the calibration step in the GDD):
    the lobby, so cross-tier comparisons go through the band, not the raw numbers.
    Tier-1 players with under ``PROVEN_ROUNDS`` VCT rounds are pulled toward a lower-table level:
    a Challengers star who just signed is a prospect until VCT numbers back it up.
-5. CA blends the GDD role-weighted attribute mean with an impact score built from the stats casters use
+5. Achievements at Masters/Champions (placement with the player on the roster) add up to +12 CA and
+   lift Big Match.
+6. CA blends the GDD role-weighted attribute mean with an impact score built from the stats casters use
    (rating, ACS, KAST, ADR, opening duels).
-6. Attributes no public stat measures (Operator, Komunikasi, Leadership, physicals, most hidden ones) are
+7. Attributes no public stat measures (Operator, Komunikasi, Leadership, physicals, most hidden ones) are
    estimates and listed in ``estimasi`` so the UI can show them as scouting ranges.
 
 Everything is deterministic: same input -> same output (seeded by player id).
@@ -38,22 +41,42 @@ PRIOR_CLUTCHES = 40
 # players look like mid-table VCT pros.
 TIER_BAND = {1: (10.5, 19.0), 2: (6.5, 15.0)}
 TIER_FLOOR = {t: b[0] for t, b in TIER_BAND.items()}
-# Sample weights by vlr stats set; "career" is the all-time per-agent table.
-SET_WEIGHT = {"2026_vct": 1.0, "2026_vcl": 1.0, "2026_q": 0.8, "2025_vct": 0.5, "2025_vcl": 0.5, "career": 0.15}
-# How much a round at a lower level tells us about VCT level (translation is noisy): Challengers and
-# qualifier rounds count less in the pool and in the effective sample size used for shrinkage.
-LEVEL_TRUST = {"vct": 1.0, "vcl": 0.35, "q": 0.25, "career": 1.0}
+# Sample weight = event level x season. Bigger stages count more: performance at Champions says more
+# about a player than the same numbers in a regional league, and far more than Challengers or an open
+# qualifier. Lower levels are also moved onto the VCT-league scale by ``level_offsets``.
+LEVEL_WEIGHT = {"champions": 2.0, "masters": 1.6, "league": 1.0, "vcl": 0.35, "q": 0.25}
+SEASON_WEIGHT = {2026: 1.0, 2025: 0.55, 2024: 0.25}
+CAREER_WEIGHT = 0.15
+CAREER_CAP_ROUNDS = 2500  # career counts as at most 2500 * 0.15 = 375 effective rounds
+VCT_LEVELS = ("champions", "masters", "league")
+INTL_LEVELS = ("champions", "masters")
+# Achievements (club.player_prestige: Champions win this season = 1.0, Masters win = 0.6, older
+# seasons decay) add up to PRESTIGE_MAX_CA to CA.
+PRESTIGE_MAX_CA = 12.0
+PRESTIGE_SCALE = 0.9
 # Tier-1 players with little VCT play are pulled toward a lower-table percentile until proven.
 PROVEN_ROUNDS = 1500
 UNPROVEN_PCT = 0.35
 UNPROVEN_PULL = 0.45
-CAREER_CAP_ROUNDS = 2500  # career counts as at most 2500 * 0.15 = 375 effective rounds
-# Which sets are measured against which VCT set when estimating the level gap.
-LEVEL_PAIRS = {"2026_vcl": "2026_vct", "2026_q": "2026_vct", "2025_vcl": "2025_vct"}
-# Fallback gaps (VCT minus lower level, so mostly negative) if too few players played both,
-# from the 2025-2026 snapshot. Adding the gap puts a lower-level sample on the VCT scale.
-DEFAULT_OFFSET = {"rating": -0.14, "acs": -15.0, "kast": -4.0, "adr": -13.0, "kpr": -0.06, "dpr": 0.04,
-                  "apr": 0.0, "fkpr": -0.01, "fdpr": 0.005, "hs": 0.0}
+# Fallback gaps (VCT league minus other level, so negative for lower levels) if too few players played
+# both, from the 2025-2026 snapshot. Adding the gap puts a sample on the VCT-league scale.
+DEFAULT_OFFSET = {
+    "vcl": {"rating": -0.14, "acs": -15.0, "kast": -4.0, "adr": -13.0, "kpr": -0.06, "dpr": 0.04,
+            "apr": 0.0, "fkpr": -0.01, "fdpr": 0.005, "hs": 0.0},
+    "q": {"rating": -0.2, "acs": -14.0, "kast": -6.0, "adr": -15.0, "kpr": -0.065, "dpr": 0.05,
+          "apr": -0.04, "fkpr": -0.01, "fdpr": 0.01, "hs": -1.0},
+    "masters": {"rating": 0.02, "acs": 4.0, "kast": 1.0, "adr": 2.5, "kpr": 0.01, "dpr": -0.005,
+                "apr": 0.01, "fkpr": 0.0, "fdpr": 0.0, "hs": 0.0},
+    "champions": {"rating": 0.02, "acs": 4.0, "kast": 1.0, "adr": 2.5, "kpr": 0.01, "dpr": -0.005,
+                  "apr": 0.01, "fkpr": 0.0, "fdpr": 0.0, "hs": 0.0},
+}
+
+
+def split_set(name: str) -> tuple[int, str]:
+    year, level = name.split("_", 1)
+    return int(year), level
+
+
 RATE_KEYS = ("rating", "acs", "kast", "adr", "kpr", "dpr", "apr", "fkpr", "fdpr", "hs")
 ROLES = ("duelist", "initiator", "controller", "sentinel")
 
@@ -140,20 +163,29 @@ def season_row(row: list) -> dict:
 
 
 def level_offsets(sets: dict[str, dict[str, list]], min_overlap: int = 30) -> dict[str, dict[str, float]]:
-    """Median gap (VCT minus lower level) per stat, from players with 100+ rounds in both sets."""
+    """Median gap (same-season VCT league minus this set) per stat, from players with rounds in both."""
     out = {}
-    for low, ref in LEVEL_PAIRS.items():
-        a, b = sets.get(ref, {}), sets.get(low, {})
-        both = [i for i in a if i in b and a[i][3] >= 100 and b[i][3] >= 100]
+    for name in sets:
+        year, level = split_set(name)
+        if level == "league" or level not in DEFAULT_OFFSET:
+            continue
+        ref = sets.get(f"{year}_league", {})
+        if level == "q":
+            ref = sets.get("2026_league", {})
+        low = sets[name]
+        min_rnd = 40 if level in INTL_LEVELS else 100
+        both = [i for i in ref if i in low and ref[i][3] >= 100 and low[i][3] >= min_rnd]
         off = {}
-        for k, dv in DEFAULT_OFFSET.items():
+        for k, dv in DEFAULT_OFFSET[level].items():
             diffs = []
             for i in both:
-                x, y = season_row(a[i])[k], season_row(b[i])[k]
+                x, y = season_row(ref[i])[k], season_row(low[i])[k]
                 if x is not None and y is not None:
                     diffs.append(x - y)
             off[k] = median(diffs) if len(diffs) >= min_overlap else dv
-        out[low] = off
+        if level in INTL_LEVELS:  # never penalise the biggest stage
+            off = {k: max(0.0, v) if k not in ("dpr", "fdpr") else min(0.0, v) for k, v in off.items()}
+        out[name] = off
     return out
 
 
@@ -161,18 +193,20 @@ def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, t
     """Weighted, level-adjusted pool of career + season samples. ``seasons``: set name -> vlr /stats row."""
     samples = []
     for name, row in seasons.items():
-        if name not in SET_WEIGHT:
+        year, level = split_set(name)
+        if level not in LEVEL_WEIGHT or year not in SEASON_WEIGHT:
             continue
         r = season_row(row)
-        off = offsets.get(name, {})
-        trust = LEVEL_TRUST[name.split("_")[1]]
-        samples.append((name, SET_WEIGHT[name] * trust, r, off))
+        if r["rating"] is None or not r["rnd"]:
+            continue
+        off = offsets.get(name, DEFAULT_OFFSET.get(level, {}))
+        samples.append((name, LEVEL_WEIGHT[level] * SEASON_WEIGHT[year], r, off))
     c = pool_agents(career)
     if c.get("rnd"):
         # Career mixes every level; treat it like the player's current tier.
-        off = {} if tier == 1 else {k: v * 0.5 for k, v in DEFAULT_OFFSET.items()}
-        # Cap the career sample so a long-retired peak cannot outweigh the last two seasons.
-        w = SET_WEIGHT["career"] * min(1.0, CAREER_CAP_ROUNDS / c["rnd"])
+        off = {} if tier == 1 else {k: v * 0.5 for k, v in DEFAULT_OFFSET["vcl"].items()}
+        # Cap the career sample so a long-retired peak cannot outweigh the last seasons.
+        w = CAREER_WEIGHT * min(1.0, CAREER_CAP_ROUNDS / c["rnd"])
         samples.append(("career", w, c, off))
     if not samples:
         return {"rnd": 0}
@@ -209,7 +243,10 @@ def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, t
         "maps": int(sum(r.get("maps") or 0 for _n, _w, r, _o in samples if _n != "career") or c.get("maps") or 0),
         "maps_karier": c.get("maps") or 0,
         "cl_won": round(clw, 1), "cl_played": round(clp, 1),
-        "rnd_vct": int(sum(r["rnd"] for n, _w, r, _o in samples if n.endswith("_vct"))),
+        "rnd_vct": int(sum(r["rnd"] for n, _w, r, _o in samples
+                           if n != "career" and split_set(n)[1] in VCT_LEVELS)),
+        "rnd_intl": int(sum(r["rnd"] for n, _w, r, _o in samples
+                            if n != "career" and split_set(n)[1] in INTL_LEVELS)),
         "role_shares": {k: round(v, 3) for k, v in shares.items()},
         "sets": sorted(n for n, *_ in samples),
     }
@@ -365,6 +402,7 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
             h["big_match"] = 11 + 30 * delta + (overall - 0.5) * 3 + rng.uniform(-1, 1)
         else:
             h["big_match"] = rng.gauss(11, 3) + (overall - 0.5) * 4
+        h["big_match"] += 4 * (1 - math.exp(-(p.get("_prestige") or 0.0)))
         h["temperamen"] = rng.gauss(12, 3)
         h["loyalitas"] = rng.gauss(10, 3) + (min(tenure, 4) * 1.2 if tenure else 0)
         h["adaptabilitas"] = rng.gauss(11, 3) + 4 * (1 - max(sh.values()) if sh else 0)
@@ -381,6 +419,9 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
         attr_ca = 10 * sum(weights[k] * p["atribut"][k] for k in VISIBLE) / sum(weights[k] for k in VISIBLE)
         impact_ca = 10 * _to_attr(overall, tier)
         ca = 0.6 * attr_ca + 0.4 * impact_ca
+        # Proven on the biggest stage: Masters/Champions results with the player on the roster.
+        prestige = p.get("_prestige") or 0.0
+        ca += PRESTIGE_MAX_CA * (1 - math.exp(-prestige / PRESTIGE_SCALE))
         p["ca"] = int(max(1, min(200, round(ca))))
 
         # PA: hidden ceiling. Young + already good = more headroom; >=27 is ~at peak.

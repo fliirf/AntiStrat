@@ -210,3 +210,25 @@ def test_pool_seasons_puts_lower_levels_on_vct_scale():
     assert both["rating"] < (1.00 + 1.06) / 2
     assert both["rnd_vct"] == 400
     assert both["role_shares"]["initiator"] > 0.9
+
+
+def test_club_prestige_and_reputation_order():
+    from antistrat.players import club
+
+    events = {
+        "VCT/2026/Champions": {"placements": [["1", "Alpha", 1000000], ["2", "Beta", 400000], ["13-16", "Gamma", 20000]],
+                               "roster": {"Alpha": ["ace", "bob"], "Beta": ["cat"]}},
+        "VCL/2026/North America/Stage 1": {"placements": [["1", "Delta", 10000]]},
+    }
+    pr = club.player_prestige(events)
+    assert pr["ace"]["skor"] == 1.0 and pr["cat"]["skor"] < pr["ace"]["skor"]
+    teams = [
+        {"id": f"t_{n.lower()}", "nama": n, "halaman_liquipedia": n, "tier": tier, "partner_2026": tier == 1,
+         "partner_2027": tier == 1, "musim_pertama": "2023", "subregion": None, "markas": {"negara": "US"}}
+        for n, tier in (("Alpha", 1), ("Gamma", 1), ("Delta", 2))
+    ]
+    econ = club.team_economy(teams, [], events)
+    assert econ["t_alpha"]["reputasi"] > econ["t_gamma"]["reputasi"] > econ["t_delta"]["reputasi"]
+    assert econ["t_alpha"]["keuangan"]["stipend_riot"] == club.PARTNER_STIPEND
+    assert econ["t_delta"]["keuangan"]["stipend_riot"] == 0
+    assert 1 <= econ["t_delta"]["fasilitas"] <= econ["t_alpha"]["fasilitas"] <= 5

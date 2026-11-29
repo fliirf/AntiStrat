@@ -51,15 +51,30 @@ python -m pytest tests/test_players.py
 
 ## Dari statistik ke atribut
 
-Lihat docstring `attributes.py`. Ringkasnya: statistik vlr digabung per pemain, disusutkan
-ke rata-rata peran (prior 600 ronde), dijadikan persentil *di dalam tier dan peran yang sama*,
-lalu dipetakan ke pita tier: tier 1 = 11–19, tier 2 = 7–15 (2% teratas +1). Pita yang
-bertumpuk berarti bintang Challengers setara pemain tier 1 papan tengah.
-CA memakai rumus GDD (rata-rata tertimbang per peran ×10). PA = CA + ruang tumbuh menurut
-umur, menyempit saat CA mendekati 200.
+Lihat docstring `attributes.py`. Ringkasnya:
 
-Yang **bukan** hasil ukur dan ditandai di field `estimasi` tiap pemain: Headshot, Operator,
-Clutch, Komunikasi, Leadership, Stamina, Ketahanan Pergelangan, semua atribut tersembunyi,
+1. Statistik turnamen vlr.gg (angka yang sama dengan stat card broadcast Riot: rating, ACS, KAST, ADR,
+   K/D, first kill/death, HS%, clutch) dipisah per level event dan musim (`raw/vlr_season.json`).
+2. Bobot: **Champions 2,0 > Masters 1,6 > liga VCT 1,0 > Challengers 0,35 > kualifikasi/tier 3 0,25**,
+   dikali musim (2026 1,0; 2025 0,55; 2024 0,25). Karier hanya pelengkap kecil (dibatasi).
+3. Angka Challengers/kualifikasi diturunkan ke skala VCT dengan selisih nyata dari pemain yang main di
+   dua level; angka Masters/Champions tidak pernah diturunkan.
+4. Disusutkan ke rata-rata tier+peran (prior 500 ronde), persentil di dalam tier+peran, dipetakan ke
+   pita tier (tier 1 = 10,5–19, tier 2 = 6,5–15). Pemain tier 1 dengan < 1.500 ronde VCT ditarik ke
+   level papan bawah sampai terbukti.
+5. CA = 60% rata-rata atribut tertimbang peran (rumus GDD) + 40% skor impact (rating, ACS, KAST, ADR,
+   selisih duel pembuka) + bonus prestasi Masters/Champions (maks +12, `prestasi` di tiap pemain).
+   PA = CA + ruang tumbuh menurut umur.
+
+## Reputasi dan keuangan tim
+
+`club.py`, dari `raw/results.json` (penempatan prize pool Liquipedia 2024–2026 + roster Masters/Champions):
+reputasi 0–10000 = status (partner 3900, eks-partner 2800, tier 2 900) + hasil (Champions > Masters >
+liga > Kickoff > Ascension > Challengers, musim lama meluruh) + pasar (negara markas) + lama jadi partner
++ kualitas roster. Dari reputasi: `fans`, `fasilitas` (1–5), `saldo` awal, dan rincian `keuangan` per
+tahun (stipend Riot, sponsor, merch, gaji). Semua kecuali penempatan adalah estimasi.
+
+Yang **bukan** hasil ukur dan ditandai di field `estimasi` tiap pemain: Operator, Komunikasi, Leadership, Stamina, Ketahanan Pergelangan, semua atribut tersembunyi,
 PA, dan gaji (`kontrak.gaji_estimasi = true`). Pemain tanpa statistik vlr (banyak di tier 2)
 mendapat atribut perkiraan di bawah median tiernya dan semua atributnya masuk `estimasi`.
 UI sebaiknya menampilkan atribut berlabel estimasi sebagai rentang (pilar "informasi tidak

@@ -251,7 +251,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 vid_matched = False
             seasons = {k: rows[vid] for k, rows in season_sets.items() if vid and vid in rows}
             pooled = pool_seasons(vsum, seasons, offsets, t["tier"])
-            intl_rows = [r for r in (season_row(seasons[k]) for k in ("2026_intl", "2025_intl") if k in seasons)
+            intl_rows = [r for r in (season_row(seasons[k]) for k in sorted(seasons) if k.split("_", 1)[1] in ("champions", "masters"))
                          if r["rating"] is not None and r["rnd"]]
             intl = None
             if intl_rows:
@@ -320,17 +320,24 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             p["sumber"].update(vlr_id=None, vlr_cocok_nama=False)
             p["statistik"], p["_pooled"], p["_intl"] = None, {"rnd": 0}, None
 
+    results_path = raw_dir / "results.json"
+    results = json.loads(results_path.read_text(encoding="utf-8")) if results_path.exists() else None
+    prestige = club.player_prestige(results["events"]) if results else {}
+    for p in players:
+        pr = prestige.get(club._key(p["sumber"]["liquipedia"] or p["nama"])) or prestige.get(club._key(p["nama"]))
+        p["_prestige"] = pr["skor"] if pr else 0.0
+        p["prestasi"] = sorted(pr["prestasi"], key=lambda x: x["event"], reverse=True) if pr else []
+
     build_attributes(players)
     for p in players:
         team_region = next(t["region"] for t in teams if t["id"] == p["tim"])
         p["kontrak"]["gaji_tahunan"] = salary_estimate(p["ca"], team_region)
         p.pop("_pooled")
         p.pop("_intl", None)
+        p.pop("_prestige", None)
         p.pop("_tenure_years")
 
-    results_path = raw_dir / "results.json"
     if results_path.exists():
-        results = json.loads(results_path.read_text(encoding="utf-8"))
         econ = club.team_economy(teams, players, results["events"])
         for t in teams:
             t.update(econ[t["id"]])

@@ -30,6 +30,22 @@ export interface Team {
   markas: { kota: string | null; negara: string | null }; // ISO alpha-2
   pemain: string[]; // player ids
   staf: string[]; // staff ids
+  // Economy (estimates, same units as the manager Team type). Present when raw/results.json exists.
+  reputasi: number; // 0-10000, from status + 2024-2026 results + market + legacy + roster quality
+  fans: number;
+  fasilitas: 1 | 2 | 3 | 4 | 5;
+  saldo: number; // USD at season start
+  pasar: string | null; // home market, ISO alpha-2
+  faktor_pasar: number; // 1.0 = average VALORANT market
+  hasil: {
+    skor: number; // weighted results score
+    hadiah_2024_2026: number; // USD prize money from listed events (0 where unknown)
+    riwayat: { event: string; tempat: string; usd: number }[]; // latest first, max 12
+  };
+  keuangan: {
+    stipend_riot: number; sponsor: number; merch_konten: number; gaji_pemain: number; // per year, USD
+    estimasi: true;
+  };
 }
 
 export type VisibleAttr =
@@ -75,13 +91,21 @@ export interface Player {
     gaji_estimasi: true;
     buyout: number | null;
   };
+  // Pooled, level-adjusted (VCT-league scale) stats; weights: Champions > Masters > league > Challengers.
   statistik: null | {
     sumber: string;
-    rnd: number; maps: number; rating: number; acs: number; kast: number; adr: number;
-    kpr: number; dpr: number; apr: number; fkpr: number; fdpr: number;
+    rating: number; acs: number; kast: number; adr: number; kpr: number; dpr: number | null; apr: number;
+    fkpr: number; fdpr: number; hs: number | null;
+    rnd: number; rnd_efektif: number; rnd_vct: number; rnd_intl: number; maps: number; maps_karier: number;
+    cl_won: number; cl_played: number;
     role_shares: Record<"duelist" | "initiator" | "controller" | "sentinel", number>;
+    // raw per-set numbers, e.g. "2026_champions", "2026_masters", "2026_league", "2026_vcl", "2026_q"
+    musim: Record<string, { maps: number; rnd: number; rating: number; acs: number; kast: number; adr: number;
+      kpr: number; dpr: number | null; apr: number; fkpr: number; fdpr: number; hs: number | null;
+      cl_won: number; cl_played: number; kmax: number }>;
   };
-  sumber: { liquipedia: string | null; vlr_id: string | null }; // null = no Liquipedia page
+  prestasi: { event: string; tim: string; tempat: string }[]; // Masters/Champions 2024-2026, latest first
+  sumber: { liquipedia: string | null; vlr_id: string | null; vlr_cocok_nama: boolean }; // matched by handle
   estimasi: string[]; // attribute keys (plus "tersembunyi", "pa") that are estimates, not measured
 }
 

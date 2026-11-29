@@ -10,7 +10,7 @@ Outputs per team (same units as the manager's ``Team`` type):
     keuangan   yearly breakdown (partner stipend, sponsor, merch, wages) - all estimates
 
 Reputation = status base + results + market + legacy.
-  * status: VCT partner 2027 = 4200, ex-partner = 2800, tier 2 = 900.
+  * status: VCT partner 2027 = 3900, ex-partner = 2800, tier 2 = 900.
   * results: sum over events of ``EVENT_WEIGHT[kind] * place_factor * SEASON_DECAY[year]``, mapped through a
     concave curve so one Champions title does not dwarf a career. Tier-1 events count fully; a tier-2 team's
     Challengers results count inside its tier-2 band only.
@@ -89,7 +89,7 @@ def results_by_team(results: dict) -> dict[str, dict]:
         kind = event_kind(page)
         w = EVENT_WEIGHT[kind] * SEASON_DECAY.get(year, 0.2)
         last_usd = 0
-        for place, team, usd in ev:
+        for place, team, usd in ev["placements"]:
             usd = usd or last_usd  # prize cells span tied places
             last_usd = usd
             r = out[_key(team)]
@@ -121,9 +121,10 @@ def team_economy(teams: list[dict], players: list[dict], results: dict, rng_seed
         country = _home_country(t, roster)
         market = MARKET.get(country or "", 0.9)
         if t["tier"] == 1:
-            base = 4200
-            results_pts = 3300 * (1 - math.exp(-r["skor"] / 900))
-            legacy = 120 * min(4, max(0, 2027 - int(t["musim_pertama"] or 2027)))
+            base = 3900
+            results_pts = 4200 * (1 - math.exp(-r["skor"] / 2200))
+            first = re.match(r"\d{4}", t["musim_pertama"] or "")
+            legacy = 120 * min(4, max(0, 2027 - int(first.group(0)))) if first else 0
         else:
             base = 2800 if t.get("partner_2026") else 900
             results_pts = 1900 * (1 - math.exp(-r["skor"] / 260))
@@ -145,4 +146,29 @@ def team_economy(teams: list[dict], players: list[dict], results: dict, rng_seed
             "keuangan": {"stipend_riot": partner, "sponsor": sponsor, "merch_konten": merch,
                          "gaji_pemain": wages, "estimasi": True},
         }
+    return out
+
+
+# Player achievements: only the international stage counts (GDD "reputasi pemain").
+PRESTIGE_WEIGHT = {"champions": 1.0, "masters": 0.6}
+
+
+def player_prestige(results: dict) -> dict[str, dict]:
+    """{normalized player id: {"skor": float, "prestasi": [...]}} from Masters/Champions rosters + placements."""
+    out: dict[str, dict] = defaultdict(lambda: {"skor": 0.0, "prestasi": []})
+    for page, ev in results.items():
+        kind = event_kind(page)
+        if kind not in PRESTIGE_WEIGHT:
+            continue
+        year = int(page.split("/")[1])
+        place_of = {_key(team): place for place, team, _usd in ev["placements"]}
+        for team, roster in (ev.get("roster") or {}).items():
+            place = place_of.get(_key(team))
+            if place is None:
+                continue
+            pts = PRESTIGE_WEIGHT[kind] * place_factor(place) * SEASON_DECAY.get(year, 0.2)
+            for pid in roster:
+                r = out[_key(pid)]
+                r["skor"] += pts
+                r["prestasi"].append({"event": page, "tim": team, "tempat": place})
     return out
