@@ -223,6 +223,8 @@ export interface RoundLog {
   no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string;
   planted: boolean; firstBlood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[];
   kills: Record<string, number>;
+  feed?: [string, string][];      // [killer, victim] in order (for the 2D replay)
+  plantAfter?: number | null;     // kills before the plant
 }
 
 export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number }

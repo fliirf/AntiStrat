@@ -97,6 +97,8 @@ def map_payload(res: MapResult, ids: tuple[list[str], list[str]]) -> dict:
             "first_blood": fb_team,
             "clutches": clutch,
             "kills": kills,
+            "feed": [[ids[team_of[sd]][k], ids[team_of["def" if sd == ATK else ATK]][v]] for sd, k, v in rr.kill_log],
+            "plant_after": rr.plant_after,
         })
     return {"score": list(res.score), "overtime": res.overtime, "rounds": rounds,
             "n_rounds": n_rounds, "box": box}

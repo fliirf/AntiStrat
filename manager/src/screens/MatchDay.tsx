@@ -15,6 +15,7 @@ import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
 import { Crest, PageHead, Panel } from "../components/ui";
 import { StyleMatchup } from "../components/StyleMatchup";
+import { RoundReplay } from "../components/RoundReplay";
 
 const BUY: Record<string, string> = { pistol: "P", eco: "E", force: "F", bonus: "B", full: "" };
 const HOW: Record<string, string> = { elim: "eliminasi", detonate: "spike meledak", defuse: "defuse", time: "waktu habis" };
@@ -232,7 +233,8 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
 function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResult; onDone: () => void }) {
   const total = res.maps.reduce((s, m) => s + m.rounds.length, 0);
   const [shown, setShown] = useState(0);
-  const [speed, setSpeed] = useState(220);
+  const [view2d, setView2d] = useState(true);
+  const [speed, setSpeed] = useState(2600);
   const timer = useRef<number | null>(null);
   useEffect(() => {
     if (shown >= total) return;
@@ -257,13 +259,15 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
     <>
       <PageHead title="Live" sub={`${MAP_NAMES[cur.map] ?? cur.map} · map ${mi + 1}`} right={
         <>
-          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}><option value={500}>Lambat</option><option value={220}>Normal</option><option value={60}>Cepat</option></select>
+          <label className="row" style={{ fontSize: 12.5 }}><input type="checkbox" checked={view2d} onChange={(e) => { setView2d(e.target.checked); setSpeed(e.target.checked ? 2600 : 220); }} /> Tampilan 2D</label>
+          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>{(view2d ? [[4200, "Lambat"], [2600, "Normal"], [1100, "Cepat"]] : [[500, "Lambat"], [220, "Normal"], [60, "Cepat"]]).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
           {shown < total ? <button className="btn" onClick={() => setShown(total)}>Lewati ke hasil</button> : <button className="btn primary" onClick={onDone}>Selesai ▶</button>}
         </>
       } />
       <Header g={g} f={f} score={seriesScore} />
       <div className="grid g-side">
         <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{sc[0]} : {sc[1]}</span></span>}>
+          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} duration={speed * 0.9} /></div>}
           <Timeline m={cur} teams={teams} />
         </Panel>
         <Panel title="Jalannya round" tight>
@@ -284,7 +288,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
   );
 }
 
-function Timeline({ m, teams }: { m: MapPlay; teams: Team[] }) {
+function Timeline({ m, teams, onPick, picked }: { m: MapPlay; teams: Team[]; onPick?: (no: number) => void; picked?: number }) {
   return (
     <div className="col" style={{ gap: 6 }}>
       {[0, 1].map((t) => (
@@ -294,7 +298,7 @@ function Timeline({ m, teams }: { m: MapPlay; teams: Team[] }) {
             {m.rounds.map((r) => {
               const won = r.winner === t;
               return (
-                <div key={r.no} className={`rd ${r.no === 12 ? "half" : ""}`} title={`R${r.no}: ${HOW[r.how] ?? r.how}, ${r.buys[t]}`}
+                <div key={r.no} className={`rd ${r.no === 12 ? "half" : ""} ${onPick ? "click" : ""} ${picked === r.no ? "picked" : ""}`} title={`R${r.no}: ${HOW[r.how] ?? r.how}, ${r.buys[t]}`} onClick={() => onPick?.(r.no)}
                   style={{ background: won ? (r.attacker === t ? "rgba(240,97,109,0.75)" : "rgba(90,167,255,0.75)") : "var(--panel-2)", color: won ? "#fff" : "var(--faint)" }}>
                   {won ? (r.how === "defuse" ? "D" : r.how === "detonate" ? "✸" : "✕") : BUY[r.buys[t]] ?? ""}
                 </div>
@@ -308,10 +312,13 @@ function Timeline({ m, teams }: { m: MapPlay; teams: Team[] }) {
   );
 }
 
+const nameMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].map((id) => [id, g.players[id]?.handle ?? "?"]));
+
 // ------------------------------------------------------------------ result
 
 function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult }) {
   const [mi, setMi] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
   const teams = [g.teams[f.home], g.teams[f.away]];
   const m = res?.maps[mi];
   const rows = useMemo(() => {
@@ -326,8 +333,11 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
         <Panel title="Ringkasan">{f.result!.maps.map((x) => <div key={x.map} className="row between"><span>{MAP_NAMES[x.map]}</span><span className="mono">{x.score.join(" - ")}</span></div>)}</Panel>
       ) : (
         <>
-          <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => setMi(i)}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
-          <Panel title="Round demi round"><Timeline m={m} teams={teams} /></Panel>
+          <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
+          <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 12 }}>Klik round untuk replay 2D</span>}>
+            <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
+            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay mapId={m.map} round={m.rounds[pick - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} /></div>}
+          </Panel>
           <div className="sp" />
           <div className="grid g2">
             {rows.map((r, t) => (
@@ -429,6 +439,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
           <div className="col" style={{ gap: 14 }}>
             <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
               right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
+              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={lineups} teams={teams} names={nameMap(g, lineups)} duration={2200} /></div>}
               <Timeline m={cur} teams={teams} />
               <div className="sp" />
               <div className="row wrap">

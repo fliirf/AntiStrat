@@ -25,6 +25,9 @@ def test_series_bo3_box_score_adds_up():
         assert all(0 <= v["kast"] <= m["n_rounds"] for v in m["box"].values())
         first_bloods = sum(1 for r in m["rounds"] if r["first_blood"] is not None)
         assert sum(v["fk"] for v in m["box"].values()) == first_bloods == sum(v["fd"] for v in m["box"].values())
+        for r in m["rounds"]:
+            assert len(r["feed"]) == sum(r["kills"].values())
+            assert r["plant_after"] is None or (r["planted"] and 0 <= r["plant_after"] <= len(r["feed"]))
 
 
 def test_rejects_short_lineup():

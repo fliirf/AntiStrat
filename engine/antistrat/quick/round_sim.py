@@ -36,6 +36,8 @@ class RoundResult:
     kills: dict[tuple[str, int], int]
     deaths: dict[tuple[str, int], int]
     first_duel: tuple[int, int] | None = None   # (killer, victim) indices of the first kill
+    kill_log: list[tuple[str, int, int]] = field(default_factory=list)   # (killer side, killer, victim) in order
+    plant_after: int | None = None              # number of kills before the spike went down
 
 
 def _sigmoid(z: float) -> float:
@@ -49,6 +51,8 @@ class _Round:
         self.planted = False
         self.first_blood: str | None = None
         self.first_duel: tuple[int, int] | None = None
+        self.kill_log: list[tuple[str, int, int]] = []
+        self.plant_after: int | None = None
         self.lone_seen: dict[str, int] = {}
         self.kills: dict[tuple[str, int], int] = {}
         self.deaths: dict[tuple[str, int], int] = {}
@@ -85,6 +89,7 @@ class _Round:
         self.s[side].kits[killer].credits += KILL_CREDITS
         self.kills[(side, killer)] = self.kills.get((side, killer), 0) + 1
         self.deaths[(other, victim)] = self.deaths.get((other, victim), 0) + 1
+        self.kill_log.append((side, killer, victim))
         if self.first_blood is None:
             self.first_blood = side
             self.first_duel = (killer, victim)
@@ -124,6 +129,7 @@ class _Round:
             if not self.planted and not first:
                 if rng.random() < _sigmoid(p.plant_c + p.plant_k * (na - nd)):
                     self.planted = True
+                    self.plant_after = len(self.kill_log)
                     for k in a.kits:
                         k.credits += PLANT_CREDITS
                     continue
@@ -144,7 +150,7 @@ class _Round:
         clutches = [(sd, x, sd == winner) for sd, x in self.lone_seen.items()]
         return RoundResult(winner, how, self.planted, self.first_blood, clutches,
                            [i in a.alive for i in range(5)], [i in d.alive for i in range(5)],
-                           self.kills, self.deaths, self.first_duel)
+                           self.kills, self.deaths, self.first_duel, self.kill_log, self.plant_after)
 
 
 def play_round(atk: Side, dfn: Side, p: Params, rng: random.Random, side_bias: float = 0.0) -> RoundResult:

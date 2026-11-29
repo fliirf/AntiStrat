@@ -87,6 +87,8 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   const kills: Record<string, number> = {};
   let planted = false, fb: "a" | "d" | null = null, lastDeath: "a" | "d" | null = null;
   let fbPair: [string, string] | null = null;
+  const feed: [string, string][] = [];
+  let plantAfter: number | null = null;
   const lone: Partial<Record<"a" | "d", number>> = {};
   const S = (side: "a" | "d", i: number) => duelSkill((side === "a" ? att : def).attrs[i]) + (side === "a" ? formA : formD)[i];
   while (alive.a.length && alive.d.length) {
@@ -103,13 +105,14 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     const [kSide, kIdx, dSide, dIdx] = aWins ? (["a", ai, "d", di] as const) : (["d", di, "a", ai] as const);
     const kid = (kSide === "a" ? att : def).ids[kIdx];
     kills[kid] = (kills[kid] ?? 0) + 1;
+    feed.push([kid, (dSide === "a" ? att : def).ids[dIdx]]);
     alive[dSide] = alive[dSide].filter((x) => x !== dIdx);
     if (!fb) { fb = kSide; fbPair = [kid, (dSide === "a" ? att : def).ids[dIdx]]; }
     lastDeath = dSide;
     for (const s of ["a", "d"] as const) if (alive[s].length === 1 && lone[s] === undefined) lone[s] = alive[s === "a" ? "d" : "a"].length;
     if (!planted && alive.a.length) {
       const pPlant = alive.a.length >= alive.d.length ? K.PLANT_ADV : K.PLANT_DIS;
-      if (rng.next() < pPlant) planted = true;
+      if (rng.next() < pPlant) { planted = true; plantAfter = feed.length; }
     }
   }
   let winner: "a" | "d", how: string;
@@ -118,7 +121,7 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     if (rng.next() < K.DEFUSE) { winner = "d"; how = "defuse"; } else { winner = "a"; how = "detonate"; }
   } else { winner = "d"; how = "elim"; }
   const clutches = (Object.entries(lone) as ["a" | "d", number][]).filter(([, vs]) => vs >= 1).map(([s, vs]) => ({ side: s, vs, won: s === winner }));
-  return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches };
+  return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches, feed, plantAfter };
 }
 
 /** Round-by-round map simulation. `simulateMap` runs it to the end; the interactive match screen
@@ -216,7 +219,7 @@ export class MapSim {
       const id = t.ids[surv[0]];
       if (id) box[id].clutchWon++;
     }
-    const log: RoundLog = { no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills };
+    const log: RoundLog = { no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills, feed: r.feed, plantAfter: r.plantAfter };
     this.rounds.push(log);
     if ((n <= 24 && Math.max(...score) >= 13) || (n > 24 && Math.abs(score[0] - score[1]) >= 2) || n >= 64) this.done = true;
     return log;
@@ -327,8 +330,9 @@ export async function simulateSeriesRemote(g: GameState, home: Team, away: Team,
       if (!res.ok) return null;
       const body = await res.json();
       const mp = body.maps[0];
-      const rounds: RoundLog[] = mp.rounds.map((r: { no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string; planted: boolean; first_blood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[]; kills: Record<string, number> }) => ({
+      const rounds: RoundLog[] = mp.rounds.map((r: { no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string; planted: boolean; first_blood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[]; kills: Record<string, number>; feed?: [string, string][]; plant_after?: number | null }) => ({
         no: r.no, attacker: r.attacker, buys: r.buys, winner: r.winner, how: r.how, planted: r.planted, firstBlood: r.first_blood, clutches: r.clutches, kills: r.kills,
+        feed: r.feed, plantAfter: r.plant_after,
       }));
       const box: Record<string, BoxLine> = {};
       for (const [id, b] of Object.entries(mp.box as Record<string, { k: number; d: number; fk: number; fd: number; kast: number; clutch_won: number }>)) {

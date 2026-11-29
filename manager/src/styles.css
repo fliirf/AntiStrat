@@ -228,3 +228,26 @@ label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; colo
 .bm { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
 .bm.me { border-color: var(--accent); }
 .bm.click { cursor: pointer; }
+
+/* 2D round replay */
+.replay { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; align-items: start; }
+.replay.compact { grid-template-columns: minmax(0, 1fr) 180px; }
+.replay-map { width: 100%; max-height: 420px; aspect-ratio: 1; }
+.rp-bg { fill: var(--panel-2); stroke: var(--line); stroke-width: 0.4; }
+.rp-lane { fill: none; stroke: var(--line-2); stroke-width: 5; stroke-linecap: round; opacity: 0.45; }
+.rp-wall { fill: var(--bg, #0d1219); stroke: var(--line-2); stroke-width: 0.3; }
+.rp-site { fill: none; stroke: var(--line-2); stroke-width: 0.6; stroke-dasharray: 1.5 1; }
+.rp-site.on { stroke: var(--warn); stroke-dasharray: none; }
+.rp-label { font-size: 5px; fill: var(--muted); font-weight: 700; }
+.rp-small { font-size: 2.6px; fill: var(--muted); }
+.rp-name { font-size: 2.4px; fill: var(--text, #e8edf3); font-weight: 600; }
+.rp-dot { stroke: #0b0f14; stroke-width: 0.5; }
+.rp-dot.atk { stroke: #fff; }
+.rp-shot { stroke-width: 0.5; opacity: 0.9; }
+.rp-spike { fill: var(--bad); }
+.rp-spike.off { fill: var(--good); }
+.rp-boom { fill: var(--bad); opacity: 0.35; }
+.killrow { display: flex; gap: 6px; align-items: center; font-size: 12.5px; }
+@media (max-width: 900px) { .replay, .replay.compact { grid-template-columns: 1fr; } }
+.rd.click { cursor: pointer; }
+.rd.picked { outline: 2px solid var(--warn); outline-offset: 1px; }
