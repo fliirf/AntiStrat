@@ -1,0 +1,98 @@
+import { useEffect } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { isRosterLocked } from "../game/calendar";
+import { nextUserFixture } from "../game/competition";
+import { fmtLong, fmtShort } from "../game/dates";
+import { money } from "../game/format";
+import { useGame } from "../game/store";
+import { Crest } from "./ui";
+
+const NAV: [string, [string, string, string][]][] = [
+  ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"]]],
+  ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/staff", "♟", "Staf"]]],
+  ["Kompetisi", [["/schedule", "▦", "Jadwal"], ["/competitions", "🏆", "Kompetisi"], ["/datahub", "▤", "Data Hub"]]],
+  ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"]]],
+];
+
+export function Layout() {
+  const g = useGame((s) => s.game);
+  const advance = useGame((s) => s.advance);
+  const save = useGame((s) => s.save);
+  const exit = useGame((s) => s.exit);
+  const toast = useGame((s) => s.toast);
+  const setToast = useGame((s) => s.setToast);
+  const nav = useNavigate();
+
+  useEffect(() => { if (!g) nav("/"); }, [g, nav]);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(t);
+  }, [toast, setToast]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === " " && e.target === document.body) { e.preventDefault(); document.getElementById("continue-btn")?.click(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  if (!g) return null;
+  const team = g.teams[g.userTeamId];
+  const unread = g.inbox.filter((m) => !m.read).length;
+  const nf = nextUserFixture(g);
+  const lock = isRosterLocked(g.comps, g.date);
+
+  const onContinue = () => {
+    if (g.gameOver) return;
+    if (g.pendingMatch) { nav(`/match/${g.pendingMatch}`); return; }
+    const stop = advance();
+    if (stop === "match") nav(`/match/${useGame.getState().game!.pendingMatch}`);
+    else if (stop === "inbox") nav("/inbox");
+  };
+
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand"><div className="brand-mark">VM</div><div><b>VM26 Manager</b><small>Musim {g.season} · {g.manager.name}</small></div></div>
+        <nav className="nav">
+          {NAV.map(([sec, items]) => (
+            <div key={sec || "main"} className="col" style={{ gap: 1 }}>
+              {sec && <div className="nav-sec">{sec}</div>}
+              {items.map(([to, ico, label]) => (
+                <NavLink key={to} to={to}>
+                  <span className="ico">{ico}</span>{label}
+                  {to === "/inbox" && unread > 0 && <span className="count">{unread}</span>}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="sidebar-foot">
+          <button className="btn sm grow" onClick={save}>Simpan</button>
+          <button className="btn sm ghost grow" onClick={() => { save(); exit(); nav("/"); }}>Menu utama</button>
+        </div>
+      </aside>
+      <div className="main">
+        <header className="topbar">
+          <div className="club">
+            <Crest team={team} />
+            <div className="col" style={{ gap: 0 }}>
+              <b className="ellipsis">{team.name}</b>
+              <span className="muted" style={{ fontSize: 12 }}>{fmtLong(g.date)}</span>
+            </div>
+          </div>
+          <div className="meta">
+            {lock && <span className="badge warn hide-sm">Roster lock</span>}
+            <div className="hide-sm"><div className="k">Saldo</div><div className={`v mono ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</div></div>
+            <div className="hide-sm"><div className="k">Match berikutnya</div><div className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : "–"}</div></div>
+            <button id="continue-btn" className={`btn primary continue`} onClick={onContinue} disabled={!!g.gameOver} title="Spasi">
+              {g.pendingMatch ? "Ke hari pertandingan ▶" : "Lanjut ▶"}
+            </button>
+          </div>
+        </header>
+        <main className="content"><Outlet /></main>
+      </div>
+      {toast && <div className="toast">{toast}<button className="btn ghost sm" onClick={() => setToast(null)}>✕</button></div>}
+    </div>
+  );
+}

@@ -1,0 +1,114 @@
+import { Fragment } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { compFixtures, currentComp, standings } from "../game/competition";
+import { fmtDate, fmtShort } from "../game/dates";
+import { money } from "../game/format";
+import { useG } from "../game/store";
+import type { Fixture } from "../game/types";
+import { Crest, PageHead, Panel, TeamLink } from "../components/ui";
+
+function FixtureRow({ f }: { f: Fixture }) {
+  const g = useG();
+  const nav = useNavigate();
+  const h = g.teams[f.home], a = g.teams[f.away];
+  const mine = f.home === g.userTeamId || f.away === g.userTeamId;
+  return (
+    <tr className={`${mine ? "me" : ""} ${mine ? "click" : ""}`} onClick={() => mine && nav(`/match/${f.id}`)}>
+      <td className="faint" style={{ fontSize: 12 }}>{fmtShort(f.date)}</td>
+      <td className="right"><span className={f.result?.winner === h.id ? "" : f.result ? "muted" : ""}>{h.name}</span> <Crest team={h} size="sm" /></td>
+      <td className="center mono" style={{ width: 60 }}>{f.result ? `${f.result.score[0]} - ${f.result.score[1]}` : `Bo${f.bestOf}`}</td>
+      <td><Crest team={a} size="sm" /> <span className={f.result?.winner === a.id ? "" : f.result ? "muted" : ""}>{a.name}</span></td>
+      <td className="faint" style={{ fontSize: 12 }}>{f.result?.maps.map((m) => `${m.map} ${m.score.join("-")}`).join(" · ")}</td>
+    </tr>
+  );
+}
+
+export function Competitions() {
+  const g = useG();
+  const nav = useNavigate();
+  const { id } = useParams();
+  const comp = g.comps.find((c) => c.id === id) ?? currentComp(g) ?? g.comps[0];
+  const fx = compFixtures(g, comp.id);
+  const po = fx.filter((f) => !f.group);
+  const weeks = [...new Set(fx.filter((f) => f.group).map((f) => f.round.split("· ")[1]))];
+  const cpTable = Object.values(g.teams).sort((a, b) => b.champPoints - a.champPoints);
+  return (
+    <>
+      <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
+        <select value={comp.id} onChange={(e) => nav(`/competitions/${e.target.value}`)}>
+          {g.comps.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+        </select>
+      } />
+      {comp.kind === "league" ? (
+        <div className="col" style={{ gap: 14 }}>
+          <div className="grid g2">
+            {(["A", "B"] as const).map((grp) => (
+              <Panel key={grp} title={`Grup ${grp}`} tight>
+                <table className="t">
+                  <thead><tr><th>#</th><th>Tim</th><th className="num">M</th><th className="num">K</th><th className="num">Map ±</th><th className="num">Round ±</th></tr></thead>
+                  <tbody>
+                    {standings(g, comp, grp).map((r, i) => (
+                      <tr key={r.teamId} className={r.teamId === g.userTeamId ? "me" : ""}>
+                        <td className={i < 2 ? "accent" : "faint"}>{i + 1}</td>
+                        <td><TeamLink team={g.teams[r.teamId]} /></td>
+                        <td className="num">{r.w}</td><td className="num">{r.l}</td>
+                        <td className="num mono">{r.mw - r.ml > 0 ? "+" : ""}{r.mw - r.ml}</td>
+                        <td className="num mono">{r.rw - r.rl > 0 ? "+" : ""}{r.rw - r.rl}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Panel>
+            ))}
+          </div>
+          <div className="grid g-side">
+            <Panel title="Jadwal & hasil" tight>
+              <table className="t"><tbody>
+                {weeks.map((w) => (
+                  <Fragment key={w}>
+                    <tr><td colSpan={5} style={{ background: "var(--panel-2)", fontWeight: 600 }}>{w}</td></tr>
+                    {fx.filter((f) => f.round.endsWith(w)).map((f) => <FixtureRow key={f.id} f={f} />)}
+                  </Fragment>
+                ))}
+              </tbody></table>
+            </Panel>
+            <div className="col" style={{ gap: 14 }}>
+              <Panel title="Playoff" tight>
+                {po.length === 0 ? <div className="empty">Dua teratas tiap grup lolos. Semifinal {fmtDate(comp.playoff!.sf)}, final {fmtDate(comp.playoff!.final)} (Bo5).</div> : (
+                  <table className="t"><tbody>
+                    {po.map((f) => <Fragment key={f.id}><tr><td colSpan={5} className="faint" style={{ fontSize: 12 }}>{f.round}</td></tr><FixtureRow f={f} /></Fragment>)}
+                  </tbody></table>
+                )}
+                {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+              </Panel>
+              <Panel title="Hadiah & poin" tight>
+                <table className="t"><tbody>
+                  {["Juara", "Runner-up", "Semifinal", "Semifinal"].map((l, i) => <tr key={i}><td>{l}</td><td className="num mono">{money(comp.prize?.[i] ?? 0)}</td><td className="num mono">{comp.champPoints?.[i] ?? 0} CP</td></tr>)}
+                </tbody></table>
+              </Panel>
+              <Panel title="Championship Points" tight>
+                <table className="t"><tbody>
+                  {cpTable.map((t, i) => <tr key={t.id} className={t.id === g.userTeamId ? "me" : ""}><td className="faint">{i + 1}</td><td><TeamLink team={t} short /></td><td className="num mono">{t.champPoints}</td></tr>)}
+                </tbody></table>
+              </Panel>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="grid g2">
+          <Panel title="Wakil liga kamu" tight>
+            {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
+            {(comp.qualified ?? []).map((tid) => (
+              <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
+            ))}
+          </Panel>
+          <Panel title="Format">
+            <div className="muted">Event internasional 12 tim dari empat liga. Di prototipe ini event disimulasikan otomatis berdasarkan kekuatan starter; hasilnya memberi hadiah, Championship Points, reputasi, dan fans.</div>
+            <div className="sp" />
+            <table className="t"><tbody>{(comp.prize ?? []).slice(0, 4).map((p, i) => <tr key={i}><td>Peringkat {i + 1}</td><td className="num mono">{money(p)}</td></tr>)}</tbody></table>
+          </Panel>
+        </div>
+      )}
+    </>
+  );
+}

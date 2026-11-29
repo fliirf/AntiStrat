@@ -1,0 +1,169 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ageOn, fmtDate } from "../game/dates";
+import { AGENTS, MAP_NAMES, MAP_POOL, PATCH } from "../game/data/agents";
+import { COUNTRIES, LANG_NAMES, REGION_NAMES } from "../game/data/countries";
+import { money } from "../game/format";
+import {
+  ATTR_LABEL, attrRange, CLASS_LABEL, computeCA, fullName, knowledgeOf, marketValue, paEstimate, personality, potentialKnowledge, ROLE_LABEL, stars, wageDemand,
+} from "../game/player";
+import { useG, useGame } from "../game/store";
+import { releasePlayer } from "../game/transfers";
+import { ATTR_GROUPS, type TeamRole, type TrainingFocus } from "../game/types";
+import { ContractModal } from "../components/ContractModal";
+import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
+
+const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
+
+export function PlayerProfile() {
+  const { id } = useParams();
+  const g = useG();
+  const act = useGame((s) => s.act);
+  const [modal, setModal] = useState(false);
+  const p = g.players[id ?? ""];
+  if (!p) return <div className="empty">Pemain tidak ditemukan.</div>;
+  const team = p.teamId ? g.teams[p.teamId] : null;
+  const own = p.teamId === g.userTeamId;
+  const k = knowledgeOf(g, p);
+  const ca = computeCA(p);
+  const age = ageOn(p.birth, g.date);
+  const caStars = k >= 60 ? [stars(ca), stars(ca)] as [number, number] : [Math.max(0.5, stars(ca) - 1), Math.min(5, stars(ca) + 0.5)] as [number, number];
+  const pa = paEstimate(p, own ? potentialKnowledge(g) : k * 0.8);
+  const s = p.stats;
+  const shortlisted = g.shortlist.includes(p.id);
+  const kpr = s.rounds ? s.k / s.rounds : 0;
+  return (
+    <>
+      <PageHead
+        title={<span className="row" style={{ gap: 12 }}>{team && <Crest team={team} size="lg" />}<span>{p.handle}</span><span className="muted" style={{ fontSize: 15, fontWeight: 500 }}>{fullName(p)}</span></span>}
+        sub={<span className="row wrap" style={{ gap: 10 }}>
+          <Flag code={p.nationality} name /> <span>· {age} tahun</span> <span>· {CLASS_LABEL[p.cls]}</span> <span>· {ROLE_LABEL[p.primaryRole]}</span>
+          <span>· {team ? <Link to={`/team/${team.id}`}>{team.name}</Link> : p.club}</span>
+          {p.residency !== g.region && <span className="badge warn">Impor ({REGION_NAMES[p.residency]})</span>}
+          {!own && <span className="badge info">Pengetahuan scout {Math.round(k)}%</span>}
+        </span>}
+        right={own ? (
+          <>
+            <button className="btn" onClick={() => setModal(true)}>Perpanjang kontrak</button>
+            <button className="btn" onClick={() => act((d) => { d.players[p.id].transferListed = !d.players[p.id].transferListed; }, { save: true })}>{p.transferListed ? "Batal jual" : "Daftar jual"}</button>
+            <button className="btn danger" onClick={() => { if (window.confirm(`Putus kontrak ${p.handle}? Klub membayar pesangon 50% sisa gaji.`)) act((d) => releasePlayer(d, d.players[p.id], true), { save: true }); }}>Putus kontrak</button>
+          </>
+        ) : (
+          <>
+            <button className="btn" onClick={() => act((d) => { d.shortlist = shortlisted ? d.shortlist.filter((x) => x !== p.id) : [...d.shortlist, p.id]; }, { save: true })}>{shortlisted ? "★ Di shortlist" : "☆ Shortlist"}</button>
+            <button className="btn primary" onClick={() => setModal(true)}>{p.teamId ? "Ajukan tawaran" : "Tawarkan kontrak"}</button>
+          </>
+        )}
+      />
+      <div className="grid g-side">
+        <div className="col" style={{ gap: 14 }}>
+          <Panel title="Atribut" right={!own && k < 95 ? <span className="muted" style={{ fontSize: 12 }}>Rentang menyempit seiring laporan scout</span> : null}>
+            <div className="grid g4">
+              {Object.entries(ATTR_GROUPS).map(([gname, keys]) => (
+                <div key={gname} className="col" style={{ gap: 5 }}>
+                  <h3>{gname}</h3>
+                  {keys.map((key) => (
+                    <div key={key} className="row between">
+                      <span className="muted" style={{ fontSize: 13 }}>{ATTR_LABEL[key]}</span>
+                      <Attr v={p.attrs[key]} range={own ? undefined : attrRange(p.attrs[key], k, p.id + key)} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="sp" />
+            <h3>Peran</h3>
+            <div className="row wrap" style={{ gap: 12, marginTop: 6 }}>
+              {(Object.keys(p.roles) as TeamRole[]).map((r) => (
+                <span key={r} className="row" style={{ gap: 6 }}><span className="muted">{ROLE_LABEL[r]}</span><Attr v={p.roles[r]} range={own ? undefined : attrRange(p.roles[r], k, p.id + r)} /></span>
+              ))}
+            </div>
+          </Panel>
+          <div className="grid g2">
+            <Panel title="Agent pool">
+              <div className="col" style={{ gap: 6 }}>
+                {Object.entries(p.agents).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([ag, v]) => (
+                  <div key={ag} className="row">
+                    <span style={{ width: 90 }}>{ag}</span>
+                    <span className="faint" style={{ width: 70, fontSize: 11 }}>{(AGENTS[p.cls] as string[]).includes(ag) ? CLASS_LABEL[p.cls] : "lintas kelas"}</span>
+                    <div className="grow"><Bar v={k >= 40 || own ? v : 10} max={20} color={v < 12 ? "var(--warn)" : undefined} /></div>
+                    <span className="mono faint" style={{ width: 34, textAlign: "right", fontSize: 12 }}>{own || k >= 40 ? Math.round(v) : "?"}{(PATCH.strength[ag] ?? 1) >= 1.03 ? "↑" : (PATCH.strength[ag] ?? 1) <= 0.96 ? "↓" : ""}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Di bawah 12 = penalti kinerja. ↑/↓ = kuat/lemah di {PATCH.name}.</div>
+            </Panel>
+            <Panel title="Kemahiran map">
+              <div className="col" style={{ gap: 6 }}>
+                {MAP_POOL.map((m) => (
+                  <div key={m} className="row"><span style={{ width: 80 }}>{MAP_NAMES[m]}</span><div className="grow"><Bar v={own || k >= 40 ? p.maps[m] : 10} max={20} /></div><span className="mono faint" style={{ width: 26, textAlign: "right", fontSize: 12 }}>{own || k >= 40 ? Math.round(p.maps[m]) : "?"}</span></div>
+                ))}
+              </div>
+            </Panel>
+          </div>
+          <Panel title={`Statistik musim ${g.season}`}>
+            {s.maps === 0 ? <div className="muted">Belum main musim ini.</div> : (
+              <div className="grid g4">
+                <div><h3>Map</h3><div className="mono" style={{ fontSize: 18 }}>{s.maps} <span className="faint" style={{ fontSize: 13 }}>({s.mapsWon} menang)</span></div></div>
+                <div><h3>K / D</h3><div className="mono" style={{ fontSize: 18 }}>{s.k} / {s.d} <span className="faint" style={{ fontSize: 13 }}>{(s.k / Math.max(1, s.d)).toFixed(2)}</span></div></div>
+                <div><h3>ACS (perk.)</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round(70 + 175 * kpr)}</div></div>
+                <div><h3>KAST (K/S)</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round((s.kast / Math.max(1, s.rounds)) * 100)}%</div></div>
+                <div><h3>FK / FD</h3><div className="mono" style={{ fontSize: 18 }}>{s.fk} / {s.fd}</div></div>
+                <div><h3>Clutch menang</h3><div className="mono" style={{ fontSize: 18 }}>{s.clutchWon}</div></div>
+                <div><h3>KPR</h3><div className="mono" style={{ fontSize: 18 }}>{kpr.toFixed(2)}</div></div>
+                <div><h3>Round</h3><div className="mono" style={{ fontSize: 18 }}>{s.rounds}</div></div>
+              </div>
+            )}
+          </Panel>
+        </div>
+        <div className="col" style={{ gap: 14 }}>
+          <Panel title="Ringkasan">
+            <div className="kv">
+              <span>Kemampuan</span><span><Stars n={caStars[0]} range={caStars} /></span>
+              <span>Potensi</span><span><Stars n={pa[0]} range={pa} /></span>
+              <span>Kepribadian</span><span>{own || k >= 50 ? personality(p) : "Belum diketahui"}</span>
+              <span>Bahasa</span><span>{p.languages.map((l) => LANG_NAMES[l] ?? l).join(", ")}</span>
+              <span>Residensi</span><span>{REGION_NAMES[p.residency]} <span className="faint">(warga {COUNTRIES[p.nationality]?.name})</span></span>
+              <span>Lahir</span><span>{fmtDate(p.birth)}</span>
+              <span>Reputasi</span><span>{p.reputation}/100</span>
+              <span>Nilai pasar</span><span className="mono">{money(marketValue(p, g.date))}</span>
+            </div>
+          </Panel>
+          {own && (
+            <Panel title="Kondisi & latihan">
+              <div className="col" style={{ gap: 8 }}>
+                <div className="row between"><span className="muted">Morale</span><Meter v={p.morale} width={140} /></div>
+                <div className="row between"><span className="muted">Kebugaran</span><Meter v={100 - p.fatigue} width={140} /></div>
+                {p.injuryUntil && p.injuryUntil > g.date && <div className="note bad">{p.injuryNote} · kembali {fmtDate(p.injuryUntil)}</div>}
+                {p.visaUntil && p.visaUntil > g.date && <div className="note warn">Visa diproses sampai {fmtDate(p.visaUntil)}</div>}
+                <label className="f">Fokus latihan individu
+                  <select value={p.focus ?? "umum"} onChange={(e) => act((d) => { d.players[p.id].focus = e.target.value as TrainingFocus; }, { save: true })}>
+                    {FOCUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </label>
+                <div className="faint" style={{ fontSize: 12 }}>Fokus individu memakai 2 unit perhatian coach (umum 1). Kapasitas tiap coach 5 unit.</div>
+                <div className="row between"><span className="muted">Tren CA (bulanan)</span><Spark values={p.caHistory.map((h) => h.ca)} /></div>
+              </div>
+            </Panel>
+          )}
+          <Panel title="Kontrak">
+            {p.contract ? (
+              <div className="kv">
+                <span>Gaji</span><span className="mono">{own || k >= 30 ? `${money(p.contract.wage)}/thn` : "?"}</span>
+                <span>Habis</span><span>{fmtDate(p.contract.end)}</span>
+                <span>Buyout</span><span className="mono">{money(p.contract.buyout)}</span>
+                {p.promisedStarter && <><span>Janji</span><span>Posisi starter</span></>}
+              </div>
+            ) : <div className="muted">Tanpa kontrak · minta sekitar {money(wageDemand(p, g.date))}/thn</div>}
+          </Panel>
+          {p.story.length > 0 && (
+            <Panel title="Asal-usul">
+              <div className="col" style={{ gap: 6 }}>{p.story.map((l, i) => <div key={i} className="muted">{l}</div>)}</div>
+            </Panel>
+          )}
+        </div>
+      </div>
+      {modal && <ContractModal p={p} onClose={() => setModal(false)} />}
+    </>
+  );
+}

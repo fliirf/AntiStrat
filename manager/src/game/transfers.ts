@@ -1,0 +1,163 @@
+// Transfers, contracts and staff hiring (GDD "Transfer, kontrak, agen, dan visa", "Staf").
+import { isRosterLocked } from "./calendar";
+import { addDays } from "./dates";
+import { REGION_NAMES } from "./data/countries";
+import { computeCA, marketValue, wageDemand } from "./player";
+import { Rng, clamp } from "./rng";
+import { repairComps } from "./tactics";
+import type { Contract, GameState, Player, Staff, StaffRole, Team } from "./types";
+import { pairKey, STAFF_ROLE_LABEL } from "./world";
+import { addMsg, ledger } from "./inbox";
+
+export interface ContractOffer {
+  wage: number; years: number; signingBonus: number; buyout: number; starter: boolean; streaming: boolean;
+}
+
+export interface Decision { ok: boolean; score: number; reasons: string[]; counterWage?: number }
+
+export const MAX_ROSTER = 10;
+export const MIN_WAGE = 50000;
+
+export function transferWindowOpen(g: GameState): { open: boolean; reason?: string } {
+  const lock = isRosterLocked(g.comps, g.date);
+  if (lock) return { open: false, reason: `Roster lock ${lock.short} sampai ${lock.rosterLock![1]}` };
+  return { open: true };
+}
+
+function squadRankIfJoins(g: GameState, team: Team, p: Player): number {
+  const cas = team.playerIds.filter((id) => id !== p.id).map((id) => computeCA(g.players[id])).sort((a, b) => b - a);
+  const mine = computeCA(p);
+  return cas.filter((c) => c > mine).length;
+}
+
+/** Player's view of an offer: Skor = 0.35 Uang + 0.25 Ambisi x Reputasi + 0.15 MenitMain + 0.15 Lokasi + 0.10 Loyalitas. */
+export function playerDecision(g: GameState, p: Player, team: Team, o: ContractOffer): Decision {
+  const demand = wageDemand(p, g.date, team.reputation);
+  const reasons: string[] = [];
+  const pay = o.wage + o.signingBonus / Math.max(1, o.years);
+  const uang = clamp((pay / demand - 0.7) / 0.5, 0, 1.2);
+  const maxRep = Math.max(...Object.values(g.teams).map((t) => t.reputation));
+  const repRatio = team.reputation / maxRep;
+  const amb = p.hidden.ambisi / 20;
+  const ambisi = clamp(1 - amb + amb * repRatio * 1.1, 0, 1);
+  const rank = squadRankIfJoins(g, team, p);
+  const menit = o.starter ? 1 : rank < 5 ? 0.8 : 0.35;
+  const lokasi = p.residency === team.region ? 1 : 0.65 + p.hidden.adaptabilitas / 60;
+  const leavingClub = p.teamId && p.teamId !== team.id;
+  const loyal = leavingClub ? 1 - p.hidden.loyalitas / 25 : p.teamId === team.id ? 0.6 + p.hidden.loyalitas / 50 : 0.8;
+  const years = o.years;
+  const ageNow = Number(g.date.slice(0, 4)) - Number(p.birth.slice(0, 4));
+  const yearsFit = ageNow <= 22 && years >= 3 && p.hidden.ambisi >= 14 ? -0.05 : 0;
+  const buyoutFit = o.buyout < marketValue(p, g.date) * 1.2 ? 0.03 : 0;
+  const score = 0.35 * uang + 0.25 * ambisi + 0.15 * menit + 0.15 * lokasi + 0.1 * loyal + yearsFit + buyoutFit + (o.streaming ? 0.02 : 0);
+  if (uang < 0.6) reasons.push(`Gaji di bawah harapan (minta sekitar $${Math.round(demand / 1000)}rb/tahun)`);
+  if (ambisi < 0.6) reasons.push("Ingin bergabung dengan organisasi yang lebih besar");
+  if (menit < 0.5) reasons.push("Khawatir jarang jadi starter");
+  if (lokasi < 0.8) reasons.push(`Ragu pindah ke region ${REGION_NAMES[team.region]}`);
+  if (yearsFit < 0) reasons.push("Tidak mau terikat kontrak panjang");
+  const ok = score >= 0.68 && o.wage >= MIN_WAGE;
+  if (o.wage < MIN_WAGE) reasons.push("Di bawah gaji minimum liga partner ($50rb)");
+  return { ok, score, reasons, counterWage: ok ? undefined : Math.round((demand * (uang < 0.6 ? 1.05 : 1.15)) / 1000) * 1000 };
+}
+
+export type ClubAnswer = { ok: true } | { ok: false; counter?: number; reason: string };
+
+export function clubResponse(g: GameState, p: Player, fee: number): ClubAnswer {
+  if (!p.teamId) return { ok: true };
+  const t = g.teams[p.teamId];
+  const value = marketValue(p, g.date);
+  if (p.contract && fee >= p.contract.buyout) return { ok: true };
+  const starter = t.starters.includes(p.id);
+  const need = (starter ? 1.35 : 0.9) * (t.aiStyle === "hemat" ? 0.9 : t.aiStyle === "agresif" ? 1.15 : 1) * (p.transferListed ? 0.75 : 1);
+  if (fee >= value * need) return { ok: true };
+  const counter = Math.round((value * need * 1.05) / 5000) * 5000;
+  if (fee < value * 0.5) return { ok: false, reason: `${t.name} menganggap tawaran itu menghina.`, counter };
+  return { ok: false, reason: `${t.name} meminta lebih.`, counter };
+}
+
+export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: number, o: ContractOffer) {
+  const from = p.teamId ? g.teams[p.teamId] : null;
+  if (from) {
+    from.playerIds = from.playerIds.filter((id) => id !== p.id);
+    from.starters = from.starters.filter((id) => id !== p.id);
+    from.balance += fee;
+    if (from.id === g.userTeamId) ledger(g, "Penjualan pemain", fee, `${p.handle} ke ${to.name}`);
+    refillStarters(g, from);
+  }
+  to.balance -= fee + o.signingBonus;
+  if (to.id === g.userTeamId) {
+    if (fee) ledger(g, "Pembelian pemain", -fee, `${p.handle}${from ? ` dari ${from.name}` : ""}`);
+    if (o.signingBonus) ledger(g, "Bonus tanda tangan", -o.signingBonus, p.handle);
+  }
+  const contract: Contract = {
+    teamId: to.id, wage: o.wage, start: g.date, end: `${Number(g.date.slice(0, 4)) + o.years - (g.date.slice(5) < "11-30" ? 1 : 0)}-11-30`,
+    buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming,
+  };
+  p.contract = contract;
+  p.teamId = to.id;
+  p.tier = "tier1";
+  p.club = undefined;
+  p.transferListed = false;
+  p.promisedStarter = o.starter;
+  p.morale = clamp(p.morale + 10, 0, 100);
+  to.playerIds.push(p.id);
+  for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] = 30;
+  if (p.residency !== to.region) p.visaUntil = addDays(g.date, rng.int(14, 56));
+  if (to.starters.length < 5) to.starters.push(p.id);
+  repairComps(to.tactics, to.starters.map((id) => g.players[id]));
+  g.knowledge[p.id] = Math.max(g.knowledge[p.id] ?? 0, to.id === g.userTeamId ? 100 : 0);
+}
+
+export function refillStarters(g: GameState, t: Team) {
+  for (const id of t.playerIds) if (t.starters.length < 5 && !t.starters.includes(id)) t.starters.push(id);
+  repairComps(t.tactics, t.starters.map((id) => g.players[id]).filter(Boolean));
+}
+
+export function releasePlayer(g: GameState, p: Player, compensate: boolean) {
+  const t = p.teamId ? g.teams[p.teamId] : null;
+  if (!t) return;
+  if (compensate && p.contract) {
+    const yearsLeft = Math.max(0, (new Date(p.contract.end).getTime() - new Date(g.date).getTime()) / 3.15e10);
+    const pay = Math.round(p.contract.wage * yearsLeft * 0.5);
+    t.balance -= pay;
+    if (t.id === g.userTeamId) ledger(g, "Pesangon", -pay, `Pemutusan kontrak ${p.handle}`);
+  }
+  t.playerIds = t.playerIds.filter((id) => id !== p.id);
+  t.starters = t.starters.filter((id) => id !== p.id);
+  p.teamId = null; p.contract = null; p.tier = "free"; p.club = "Agen bebas"; p.transferListed = false;
+  refillStarters(g, t);
+}
+
+// ---------- staff ----------
+
+export const STAFF_LIMITS: Partial<Record<StaffRole, number>> = { headCoach: 1, gm: 1, analyst: 2, scout: 3, performanceCoach: 1, psychologist: 1 };
+const COACH_ROLES: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach"];
+
+export function canHire(g: GameState, s: Staff): string | null {
+  const t = g.teams[g.userTeamId];
+  const mine = t.staffIds.map((id) => g.staff[id]);
+  const lim = STAFF_LIMITS[s.role];
+  if (lim && mine.filter((x) => x.role === s.role).length >= lim) return `Batas ${STAFF_ROLE_LABEL[s.role]} sudah penuh (${lim}).`;
+  if (COACH_ROLES.includes(s.role) && mine.filter((x) => COACH_ROLES.includes(x.role)).length >= 3) return "Aturan liga: maksimal 3 coach resmi.";
+  if (s.reputation > t.reputation / 70 + 25) return `${s.name} merasa reputasi tim belum cukup besar.`;
+  return null;
+}
+
+export function hireStaff(g: GameState, s: Staff, wage: number) {
+  const t = g.teams[g.userTeamId];
+  s.teamId = t.id; s.wage = wage; s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`;
+  if (s.role === "scout") s.scoutFocus = g.region;
+  t.staffIds.push(s.id);
+  addMsg(g, { from: "Manajemen", kind: "staff", subject: `${s.name} bergabung sebagai ${STAFF_ROLE_LABEL[s.role]}`, body: `Kontrak sampai ${s.contractEnd}, gaji $${Math.round(wage / 1000)}rb per tahun.` });
+}
+
+export function fireStaff(g: GameState, s: Staff) {
+  const t = g.teams[g.userTeamId];
+  const pay = Math.round(s.wage / 4);
+  ledger(g, "Pesangon", -pay, `Pemutusan kontrak ${s.name}`);
+  t.balance -= pay;
+  t.staffIds = t.staffIds.filter((id) => id !== s.id);
+  s.teamId = null;
+}
+
+export const staffDemand = (s: Staff) => Math.round(s.wage * 1.1 / 1000) * 1000;

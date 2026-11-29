@@ -35,6 +35,7 @@ class RoundResult:
     survived_def: list[bool]
     kills: dict[tuple[str, int], int]
     deaths: dict[tuple[str, int], int]
+    first_duel: tuple[int, int] | None = None   # (killer, victim) indices of the first kill
 
 
 def _sigmoid(z: float) -> float:
@@ -47,6 +48,7 @@ class _Round:
         self.p, self.rng, self.bias = p, rng, side_bias
         self.planted = False
         self.first_blood: str | None = None
+        self.first_duel: tuple[int, int] | None = None
         self.lone_seen: dict[str, int] = {}
         self.kills: dict[tuple[str, int], int] = {}
         self.deaths: dict[tuple[str, int], int] = {}
@@ -85,6 +87,7 @@ class _Round:
         self.deaths[(other, victim)] = self.deaths.get((other, victim), 0) + 1
         if self.first_blood is None:
             self.first_blood = side
+            self.first_duel = (killer, victim)
         for sd in (ATK, DEF):
             if len(self.s[sd].alive) == 1 and sd not in self.lone_seen and self.s[self._other(sd)].alive:
                 self.lone_seen[sd] = len(self.s[self._other(sd)].alive)
@@ -141,7 +144,7 @@ class _Round:
         clutches = [(sd, x, sd == winner) for sd, x in self.lone_seen.items()]
         return RoundResult(winner, how, self.planted, self.first_blood, clutches,
                            [i in a.alive for i in range(5)], [i in d.alive for i in range(5)],
-                           self.kills, self.deaths)
+                           self.kills, self.deaths, self.first_duel)
 
 
 def play_round(atk: Side, dfn: Side, p: Params, rng: random.Random, side_bias: float = 0.0) -> RoundResult:

@@ -1,0 +1,29 @@
+// Ruleset checks used by the roster screen and match day (GDD "Aturan roster yang dipakai engine").
+import { ageOn } from "./dates";
+import type { GameState, Team } from "./types";
+
+export const RULES = { minLocals: 4, minAge: 18, rosterMin: 6, rosterMax: 10 };
+
+export function lineupIssues(g: GameState, team: Team, ids: string[]): string[] {
+  const out: string[] = [];
+  if (ids.length !== 5) out.push(`Starting lineup harus 5 pemain (sekarang ${ids.length}).`);
+  const ps = ids.map((id) => g.players[id]).filter(Boolean);
+  const locals = ps.filter((p) => p.residency === team.region).length;
+  if (ps.length === 5 && locals < RULES.minLocals) out.push(`Minimal ${RULES.minLocals} pemain lokal di starter (sekarang ${locals}).`);
+  for (const p of ps) {
+    if (ageOn(p.birth, g.date) < RULES.minAge) out.push(`${p.handle} belum ${RULES.minAge} tahun; tidak boleh main di liga internasional.`);
+    if (p.injuryUntil && p.injuryUntil > g.date) out.push(`${p.handle} cedera.`);
+    if (p.visaUntil && p.visaUntil > g.date) out.push(`${p.handle} masih menunggu visa.`);
+  }
+  return out;
+}
+
+export function rosterIssues(g: GameState, team: Team): string[] {
+  const out: string[] = [];
+  if (team.playerIds.length < RULES.rosterMin) out.push(`Roster minimal ${RULES.rosterMin} pemain termasuk cadangan (sekarang ${team.playerIds.length}).`);
+  if (team.playerIds.length > RULES.rosterMax) out.push(`Roster maksimal ${RULES.rosterMax} pemain.`);
+  const staff = team.staffIds.map((id) => g.staff[id]);
+  if (!staff.some((s) => s.role === "headCoach")) out.push("Aturan liga: wajib punya head coach.");
+  if (!staff.some((s) => s.role === "gm")) out.push("Aturan liga: wajib punya general manager.");
+  return out;
+}

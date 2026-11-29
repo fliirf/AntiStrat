@@ -1,0 +1,295 @@
+// Match simulation. User matches go to the Python quick-mode engine through /api when it is
+// running; AI-vs-AI matches (and user matches when the engine is offline) use this TypeScript
+// version of the same idea: rounds as chains of logistic duels with economy, trades, plant,
+// post-plant and clutches. Both return the same MapPlay shape.
+import { MAP_POOL, PATCH } from "./data/agents";
+import { Rng, clamp, sigmoid } from "./rng";
+import { pairKey } from "./world";
+import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
+
+export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
+export type EngineAttrs = Record<(typeof ENGINE_ATTRS)[number] | "agresi", number>;
+
+export interface SimTeam { id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[] }
+
+// Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
+export const K = {
+  SKILL: 0.07, SKILL_MULT: 1.8, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1,
+  PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.1, BONUS_ARMOR: 0.5,
+};
+const EDGE = (a: number, d: number) => {
+  if (a === d) return 0;
+  const hi = Math.max(a, d), lo = Math.min(a, d);
+  const e = hi === 3 && lo === 1 ? K.EDGE_3V1 : hi === 3 ? 0.6 : 0.7;
+  return a > d ? e : -e;
+};
+
+// ---------- effective attributes (management layer -> engine) ----------
+
+export function teamChemistry(g: GameState, ids: string[]): number {
+  let s = 0, n = 0;
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { s += g.chemistry[pairKey(ids[i], ids[j])] ?? 30; n++; }
+  return n ? s / n : 30;
+}
+
+export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; total: number }
+
+export function modifiers(g: GameState, team: Team, p: Player, mapId: string, agent: string, chem: number): Modifiers {
+  const morale = ((p.morale - 60) / 40) * 0.5;
+  const map = (((p.maps[mapId] ?? 8) - 12) / 8) * 0.6;
+  const prof = p.agents[agent] ?? 3;
+  const agent_ = (prof < 12 ? -(12 - prof) * 0.12 : (prof - 12) * 0.04) + ((PATCH.strength[agent] ?? 1) - 1) * 5;
+  const chemistry = ((chem - 55) / 30) * 0.5;
+  const fatigue = -(p.fatigue / 100) * 0.8;
+  const familiarity = (((team.tactics.familiarity[mapId] ?? 50) - 50) / 50) * 0.4;
+  const hc = team.staffIds.map((id) => g.staff[id]).find((s) => s?.role === "headCoach");
+  const coach = hc ? ((hc.attrs.taktik ?? 10) - 10) * 0.03 : -0.2;
+  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach, -2.5, 1.5);
+  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, total };
+}
+
+export function simTeam(g: GameState, team: Team, lineup: string[], mapId: string): SimTeam {
+  const chem = teamChemistry(g, lineup);
+  const comp = team.tactics.comps[mapId] ?? {};
+  const attrs = lineup.map((id) => {
+    const p = g.players[id];
+    const d = modifiers(g, team, p, mapId, comp[id] ?? "", chem).total;
+    const a = p.attrs;
+    const v = (x: number) => clamp(x + d, 1, 20);
+    return {
+      aim: v(a.aim), reaksi: v(a.reaksi), headshot: v(a.headshot), spray: v(a.spray), movement: v(a.movement),
+      positioning: v(a.positioning), trading: v(a.trading), teamwork: v(a.teamwork), clutch: v(a.clutch),
+      composure: v(a.composure), konsistensi: p.hidden.konsistensi, agresi: a.agresi,
+    };
+  });
+  return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs };
+}
+
+// ---------- TS quick engine ----------
+
+const duelSkill = (a: EngineAttrs) => 0.35 * a.aim + 0.2 * a.reaksi + 0.15 * a.headshot + 0.1 * a.spray + 0.1 * a.movement + 0.1 * a.positioning;
+
+interface Eco { credits: number; streak: number; wonLast: boolean }
+
+function buy(e: Eco, pistol: boolean, ot: boolean, must: boolean): [string, number] {
+  if (ot) return ["full", 3];
+  if (pistol) { e.credits -= 500; return ["pistol", 1]; }
+  if (e.credits >= 3900) { e.credits -= 3900; return ["full", 3]; }
+  if (e.wonLast) { e.credits -= Math.min(e.credits, 1500); return ["bonus", 2]; }
+  if (e.credits >= 2300 && (e.streak >= 2 || must)) { e.credits -= 2300; return ["force", 2]; }
+  e.credits -= Math.min(e.credits, 300);
+  return ["eco", 1];
+}
+
+function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: number, formA: number[], formD: number[], bias: number) {
+  const alive = { a: [0, 1, 2, 3, 4], d: [0, 1, 2, 3, 4] };
+  const kills: Record<string, number> = {};
+  let planted = false, fb: "a" | "d" | null = null, lastDeath: "a" | "d" | null = null;
+  let fbPair: [string, string] | null = null;
+  const lone: Partial<Record<"a" | "d", number>> = {};
+  const S = (side: "a" | "d", i: number) => duelSkill((side === "a" ? att : def).attrs[i]) + (side === "a" ? formA : formD)[i];
+  while (alive.a.length && alive.d.length) {
+    const ai = rng.weighted(alive.a.map((i) => [i, 4 + att.attrs[i].agresi] as [number, number]));
+    const di = rng.pick(alive.d);
+    let z = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
+    z += planted ? K.HOLD_POST : -K.HOLD_PRE;
+    if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20);
+    if (lastDeath === "d") z -= K.TRADE * (def.attrs[di].trading / 20);
+    if (alive.a.length === 1) z += K.CLUTCH * ((att.attrs[ai].clutch + att.attrs[ai].composure) / 2 - 10);
+    if (alive.d.length === 1) z -= K.CLUTCH * ((def.attrs[di].clutch + def.attrs[di].composure) / 2 - 10);
+    const aWins = rng.next() < sigmoid(z);
+    const [kSide, kIdx, dSide, dIdx] = aWins ? (["a", ai, "d", di] as const) : (["d", di, "a", ai] as const);
+    const kid = (kSide === "a" ? att : def).ids[kIdx];
+    kills[kid] = (kills[kid] ?? 0) + 1;
+    alive[dSide] = alive[dSide].filter((x) => x !== dIdx);
+    if (!fb) { fb = kSide; fbPair = [kid, (dSide === "a" ? att : def).ids[dIdx]]; }
+    lastDeath = dSide;
+    for (const s of ["a", "d"] as const) if (alive[s].length === 1 && lone[s] === undefined) lone[s] = alive[s === "a" ? "d" : "a"].length;
+    if (!planted && alive.a.length) {
+      const pPlant = alive.a.length >= alive.d.length ? K.PLANT_ADV : K.PLANT_DIS;
+      if (rng.next() < pPlant) planted = true;
+    }
+  }
+  let winner: "a" | "d", how: string;
+  if (!alive.d.length) { winner = "a"; how = planted ? "detonate" : "elim"; }
+  else if (planted) {
+    if (rng.next() < K.DEFUSE) { winner = "d"; how = "defuse"; } else { winner = "a"; how = "detonate"; }
+  } else { winner = "d"; how = "elim"; }
+  const clutches = (Object.entries(lone) as ["a" | "d", number][]).filter(([, vs]) => vs >= 1).map(([s, vs]) => ({ side: s, vs, won: s === winner }));
+  return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches };
+}
+
+export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bias = 0): MapPlay {
+  const teams = [A, B];
+  const form = teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
+  const eco: Eco[] = [{ credits: 800, streak: 0, wonLast: false }, { credits: 800, streak: 0, wonLast: false }];
+  const aFirst = rng.chance(0.5);
+  const score: [number, number] = [0, 0];
+  const rounds: RoundLog[] = [];
+  const box: Record<string, BoxLine> = {};
+  for (const t of teams) for (const id of t.ids) box[id] = { k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0 };
+  let n = 0;
+  while (true) {
+    n++;
+    const reg = n <= 24;
+    if (reg && Math.max(...score) >= 13) break;
+    if (!reg && Math.abs(score[0] - score[1]) >= 2) break;
+    if (n > 64) break;
+    const attacker: 0 | 1 = reg ? ((n <= 12) === aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === aFirst ? 0 : 1);
+    const pistol = n === 1 || n === 13;
+    if (pistol) for (const e of eco) { e.credits = 800; e.streak = 0; e.wonLast = false; }
+    const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12)));
+    const def = (1 - attacker) as 0 | 1;
+    const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
+    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], form[attacker], form[def], bias + armor);
+    const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
+    const loser = (1 - winner) as 0 | 1;
+    score[winner]++;
+    eco[winner].streak = 0; eco[winner].wonLast = true; eco[winner].credits = Math.min(9000, eco[winner].credits + 3000);
+    eco[loser].wonLast = false; eco[loser].streak = Math.min(eco[loser].streak + 1, 3);
+    eco[loser].credits = Math.min(9000, eco[loser].credits + [1900, 1900, 2400, 2900][eco[loser].streak]);
+    if (r.planted) eco[attacker].credits += 300;
+    for (const [id, k] of Object.entries(r.kills)) { box[id].k += k; }
+    const sides = { a: teams[attacker], d: teams[def] };
+    for (const s of ["a", "d"] as const) {
+      const surv = s === "a" ? r.survA : r.survD;
+      sides[s].ids.forEach((id, i) => {
+        const alive = surv.includes(i);
+        if (!alive) box[id].d++;
+        if (alive || (r.kills[id] ?? 0) > 0) box[id].kast++;
+      });
+    }
+    let fbTeam: 0 | 1 | null = null;
+    if (r.fb && r.fbPair) {
+      fbTeam = (r.fb === "a" ? attacker : def) as 0 | 1;
+      box[r.fbPair[0]].fk++;
+      box[r.fbPair[1]].fd++;
+    }
+    const clutches = r.clutches.map((c) => ({ team: (c.side === "a" ? attacker : def) as 0 | 1, vs: c.vs, won: c.won }));
+    for (const c of clutches) if (c.won) {
+      const t = teams[c.team];
+      const surv = c.team === attacker ? r.survA : r.survD;
+      const id = t.ids[surv[0]];
+      if (id) box[id].clutchWon++;
+    }
+    rounds.push({ no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills });
+  }
+  return { map: mapId, score, overtime: rounds.length > 24, rounds, box, agents: {} };
+}
+
+// ---------- veto ----------
+
+export function mapStrength(g: GameState, team: Team, mapId: string): number {
+  const ps = team.starters.map((id) => g.players[id]).filter(Boolean);
+  const prof = ps.reduce((s, p) => s + (p.maps[mapId] ?? 8), 0) / Math.max(1, ps.length);
+  return prof + ((team.tactics.familiarity[mapId] ?? 50) - 50) / 10;
+}
+
+/** Bo3 veto: A ban, B ban, A pick, B pick, A ban, B ban, decider. Bo5: 2 bans then picks. */
+export const VETO_ORDER: Record<number, ("ban" | "pick")[]> = {
+  3: ["ban", "ban", "pick", "pick", "ban", "ban"],
+  5: ["ban", "ban", "pick", "pick", "pick", "pick"],
+  1: ["ban", "ban", "ban", "ban", "ban", "ban"],
+};
+
+export function aiVetoChoice(g: GameState, me: Team, opp: Team, remaining: string[], action: "ban" | "pick"): string {
+  const score = (m: string) => mapStrength(g, me, m) - mapStrength(g, opp, m);
+  const sorted = [...remaining].sort((a, b) => score(b) - score(a));
+  return action === "pick" ? sorted[0] : sorted[sorted.length - 1];
+}
+
+export function autoVeto(g: GameState, a: Team, b: Team, bestOf: number): VetoStep[] {
+  let remaining = [...MAP_POOL];
+  const steps: VetoStep[] = [];
+  VETO_ORDER[bestOf].forEach((action, i) => {
+    const t = (i % 2) as 0 | 1;
+    const m = aiVetoChoice(g, t === 0 ? a : b, t === 0 ? b : a, remaining, action);
+    steps.push({ team: t, action, map: m });
+    remaining = remaining.filter((x) => x !== m);
+  });
+  steps.push({ team: null, action: "decider", map: remaining[0] });
+  return steps;
+}
+
+export const vetoMaps = (steps: VetoStep[]) => steps.filter((s) => s.action !== "ban").map((s) => s.map);
+
+// ---------- series ----------
+
+export function lineupFor(g: GameState, team: Team): string[] {
+  const avail = (id: string) => {
+    const p = g.players[id];
+    return p && !(p.injuryUntil && p.injuryUntil > g.date) && !(p.visaUntil && p.visaUntil > g.date);
+  };
+  const out = team.starters.filter(avail);
+  for (const id of team.playerIds) if (out.length < 5 && !out.includes(id) && avail(id)) out.push(id);
+  for (const id of team.playerIds) if (out.length < 5 && !out.includes(id)) out.push(id);
+  return out.slice(0, 5);
+}
+
+export function simulateSeriesLocal(g: GameState, rng: Rng, home: Team, away: Team, bestOf: number, veto: VetoStep[], lineups: [string[], string[]]): SeriesResult {
+  const maps = vetoMaps(veto);
+  const need = Math.floor(bestOf / 2) + 1;
+  const score: [number, number] = [0, 0];
+  const played: MapPlay[] = [];
+  for (const m of maps) {
+    if (Math.max(...score) >= need) break;
+    const A = simTeam(g, home, lineups[0], m), B = simTeam(g, away, lineups[1], m);
+    const mp = simulateMap(rng, A, B, m);
+    mp.agents = { ...pickAgents(home, m, lineups[0]), ...pickAgents(away, m, lineups[1]) };
+    played.push(mp);
+    score[mp.score[0] > mp.score[1] ? 0 : 1]++;
+  }
+  return { engine: "ts-quick", teams: [home.id, away.id], lineups, maps: played, score, winner: score[0] > score[1] ? 0 : 1, veto };
+}
+
+export function pickAgents(team: Team, mapId: string, lineup: string[]): Record<string, string> {
+  const comp = team.tactics.comps[mapId] ?? {};
+  const out: Record<string, string> = {};
+  for (const id of lineup) out[id] = comp[id] ?? "?";
+  return out;
+}
+
+/** Ask the Python quick engine to play the series. Returns null if it is not reachable. */
+export async function simulateSeriesRemote(g: GameState, home: Team, away: Team, bestOf: number, veto: VetoStep[], lineups: [string[], string[]], seed: number): Promise<SeriesResult | null> {
+  const maps = vetoMaps(veto);
+  const toTeam = (t: Team, lineup: string[], m: string) => {
+    const st = simTeam(g, t, lineup, m);
+    return { id: t.id, name: t.name, players: st.ids.map((id, i) => ({ id, name: st.names[i], attrs: st.attrs[i] })) };
+  };
+  // Effective attributes depend on the map, so the engine is called once per map.
+  try {
+    const need = Math.floor(bestOf / 2) + 1;
+    const score: [number, number] = [0, 0];
+    const played: MapPlay[] = [];
+    for (const [i, m] of maps.entries()) {
+      if (Math.max(...score) >= need) break;
+      const res = await fetch("/api/quick/series", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) return null;
+      const body = await res.json();
+      const mp = body.maps[0];
+      const rounds: RoundLog[] = mp.rounds.map((r: { no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string; planted: boolean; first_blood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[]; kills: Record<string, number> }) => ({
+        no: r.no, attacker: r.attacker, buys: r.buys, winner: r.winner, how: r.how, planted: r.planted, firstBlood: r.first_blood, clutches: r.clutches, kills: r.kills,
+      }));
+      const box: Record<string, BoxLine> = {};
+      for (const [id, b] of Object.entries(mp.box as Record<string, { k: number; d: number; fk: number; fd: number; kast: number; clutch_won: number }>)) {
+        box[id] = { k: b.k, d: b.d, fk: b.fk, fd: b.fd, kast: b.kast, clutchWon: b.clutch_won };
+      }
+      played.push({ map: m, score: mp.score, overtime: mp.overtime, rounds, box, agents: { ...pickAgents(home, m, lineups[0]), ...pickAgents(away, m, lineups[1]) } });
+      score[mp.score[0] > mp.score[1] ? 0 : 1]++;
+    }
+    return { engine: "python-quick", teams: [home.id, away.id], lineups, maps: played, score, winner: score[0] > score[1] ? 0 : 1, veto };
+  } catch {
+    return null;
+  }
+}
+
+export async function engineOnline(): Promise<boolean> {
+  try {
+    const r = await fetch("/api/health", { signal: AbortSignal.timeout(1500) });
+    return r.ok;
+  } catch { return false; }
+}

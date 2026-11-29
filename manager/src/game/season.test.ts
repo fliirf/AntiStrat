@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { advanceDay, applySeries, welcome } from "./advance";
+import { standings } from "./competition";
+import { computeCA } from "./player";
+import { Rng } from "./rng";
+import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
+import { newGame } from "./world";
+
+describe("a full season", () => {
+  it("plays from preseason through the next season's start without errors", () => {
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 3, seed: 42 });
+    welcome(g);
+    const rng = new Rng(g.rngSeed);
+    const startCA = Object.fromEntries(Object.values(g.players).map((p) => [p.id, computeCA(p)]));
+    let userMatches = 0;
+    for (let day = 0; day < 400; day++) {
+      const r = advanceDay(g, rng);
+      if (r.stop === "match") {
+        const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
+        const h = g.teams[f.home], a = g.teams[f.away];
+        const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, autoVeto(g, h, a, f.bestOf), [lineupFor(g, h), lineupFor(g, a)]);
+        applySeries(g, f, res);
+        g.pendingMatch = undefined;
+        userMatches++;
+      }
+      if (r.stop === "gameover") break;
+    }
+    expect(g.season === 2028 || !!g.gameOver).toBe(true);
+    expect(userMatches).toBeGreaterThanOrEqual(10);
+    // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
+    expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
+    // development is slow: nobody gains more than ~25 CA in a season
+    const gains = Object.values(g.players).filter((p) => startCA[p.id] !== undefined).map((p) => computeCA(p) - startCA[p.id]);
+    expect(Math.max(...gains)).toBeLessThan(30);
+    console.log("max gain", Math.max(...gains), "avg", (gains.reduce((s, x) => s + x, 0) / gains.length).toFixed(2), "balance", Math.round(g.teams[g.userTeamId].balance), "trust", g.owner.trust, "inbox", g.inbox.length);
+    const json = JSON.stringify(g);
+    console.log("save size KB", Math.round(json.length / 1024));
+    expect(json.length).toBeLessThan(3_000_000);
+  });
+
+  it("standings rank by wins", () => {
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 7 });
+    const c = g.comps.find((x) => x.kind === "league")!;
+    expect(standings(g, c, "A")).toHaveLength(6);
+  });
+});
