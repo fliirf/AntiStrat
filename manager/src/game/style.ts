@@ -59,3 +59,27 @@ export function randomSliders(rng: Rng, style: Team["aiStyle"]): Team["tactics"]
   const agg = style === "agresif" ? 65 : style === "hemat" ? 40 : 50;
   return { tempo: v(agg), agresiDefense: v(agg - 5), utilityUse: v(50), info: v(55), rotasi: v(50), jarakTrade: v(40), lurk: v(35), ekonomi: v(style === "hemat" ? 65 : 50), operator: v(50) };
 }
+
+/** In-match round plans: temporary slider overrides the manager can call between rounds. */
+export const ROUND_PLANS: { key: string; label: string; help: string; over: Partial<Record<SliderKey, number>> }[] = [
+  { key: "identitas", label: "Ikuti identitas tim", help: "Pakai slider dari layar Strategi.", over: {} },
+  { key: "rush", label: "Eksekusi cepat", help: "Attack cepat dengan utility di awal. Kuat lawan defense pasif, lemah lawan defense agresif.", over: { tempo: 95, utilityUse: 85, lurk: 10 } },
+  { key: "default", label: "Default lambat, cari info", help: "Attack sabar. Aman lawan defense yang suka ambil duel awal.", over: { tempo: 15, info: 90, utilityUse: 30 } },
+  { key: "lurk", label: "Lurk & split", help: "Hukum rotasi cepat lawan, tapi eksekusi lebih tipis.", over: { lurk: 95, tempo: 40 } },
+  { key: "stack", label: "Defense sabar (stack)", help: "Rotasi pelan dan pasif. Bagus lawan lurk, rawan eksekusi cepat.", over: { rotasi: 15, agresiDefense: 20 } },
+  { key: "aggro", label: "Defense agresif", help: "Ambil info dan duel awal. Bagus lawan rush, rawan default lambat.", over: { agresiDefense: 90, rotasi: 70 } },
+  { key: "force", label: "Force buy", help: "Beli walau kredit tipis setelah kalah.", over: { ekonomi: 0 } },
+  { key: "save", label: "Save disiplin", help: "Simpan uang untuk full buy.", over: { ekonomi: 100 } },
+];
+
+export const PLAN_GROUPS: { label: string; keys: string[] }[] = [
+  { label: "Attack", keys: ["identitas", "rush", "default", "lurk"] },
+  { label: "Defense", keys: ["identitas", "stack", "aggro"] },
+  { label: "Ekonomi", keys: ["identitas", "force", "save"] },
+];
+
+export function withPlan(t: Team, planKeys: string[]): Team {
+  const over = Object.assign({}, ...planKeys.map((k) => ROUND_PLANS.find((x) => x.key === k)?.over ?? {}));
+  if (!Object.keys(over).length) return t;
+  return { ...t, tactics: { ...t.tactics, sliders: { ...t.tactics.sliders, ...over } } };
+}

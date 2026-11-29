@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Rng } from "./rng";
-import { simulateMap, type EngineAttrs, type SimTeam } from "./sim";
+import { MapSim, simulateMap, type EngineAttrs, type SimTeam } from "./sim";
 
 function team(id: string, rng: Rng, shift = 0): SimTeam {
   const attrs: EngineAttrs[] = [];
@@ -49,5 +49,19 @@ describe("TS quick engine calibration", () => {
     console.log("shift+1", s.bMapWin);
     expect(s.bMapWin).toBeGreaterThan(0.56);
     expect(s.bMapWin).toBeLessThan(0.75);
+  });
+  it("manager mode: timeouts are limited, clear tilt and the map still completes", () => {
+    const rng = new Rng(9);
+    let tilted = 0;
+    for (let i = 0; i < 40; i++) {
+      const sim = new MapSim(rng, team("a", rng), team("b", rng), "haven", 0, [0, 0], [false, true]);
+      while (sim.step(rng)) {
+        if (sim.lossRun[0] >= 3) { tilted++; expect(sim.tilt(0)).toBeLessThan(0); if (sim.timeout(0)) expect(sim.tilt(0)).toBe(0); }
+      }
+      expect(sim.timeouts[0]).toBeGreaterThanOrEqual(0);
+      expect(sim.timeout(0)).toBe(false);
+      expect(Math.max(...sim.score)).toBeGreaterThanOrEqual(13);
+    }
+    expect(tilted).toBeGreaterThan(10);
   });
 });

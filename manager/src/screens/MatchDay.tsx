@@ -7,8 +7,9 @@ import { computeCA } from "../game/player";
 import { Rng } from "../game/rng";
 import { lineupIssues } from "../game/rules";
 import {
-  aiVetoChoice, engineOnline, lineupFor, mapStrength, modifiers, simulateSeriesLocal, simulateSeriesRemote, teamChemistry, VETO_ORDER,
+  aiVetoChoice, engineOnline, lineupFor, MapSim, mapStrength, modifiers, pickAgents, simTeam, simulateSeriesLocal, simulateSeriesRemote, teamChemistry, VETO_ORDER,
 } from "../game/sim";
+import { PLAN_GROUPS, playParams, ROUND_PLANS, styleBias, withPlan } from "../game/style";
 import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
@@ -71,6 +72,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
   const [res, setRes] = useState<SeriesResult | null>(null);
   const [online, setOnline] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
+  const [manager, setManager] = useState(false);
   const order = VETO_ORDER[f.bestOf];
   const remaining = MAP_POOL.filter((m) => !veto.some((v) => v.map === m));
   const vetoDone = veto.length > order.length;
@@ -103,6 +105,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
     setBusy(false);
   };
 
+  if (manager) return <ManagerLive g={g} f={f} veto={veto} onDone={(r) => { finishMatch(f.id, r); nav(`/match/${f.id}`); }} />;
   if (res) return <Live g={g} f={f} res={res} onDone={() => { finishMatch(f.id, res); nav(`/match/${f.id}`); }} />;
 
   const vetoMaps = veto.filter((v) => v.action !== "ban").map((v) => v.map);
@@ -210,10 +213,12 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
           <div className="col" style={{ gap: 10 }}>
             <div className="muted">Map: {vetoMaps.map((m) => MAP_NAMES[m]).join(" → ")}</div>
             <div className="row">
-              <button className="btn primary lg" disabled={busy} onClick={play}>{busy ? "Menyimulasikan…" : "Mainkan ▶"}</button>
+              <button className="btn primary lg" onClick={() => setManager(true)}>Pimpin dari bangku ▶</button>
+              <button className="btn lg" disabled={busy} onClick={play}>{busy ? "Menyimulasikan…" : "Tonton saja"}</button>
             </div>
             <div className="faint" style={{ fontSize: 12 }}>
-              {online ? "Round dimainkan oleh engine Python mode Cepat dengan atribut efektif dari layar manajemen." : "Engine Python tidak terdeteksi di /api, jadi match dimainkan simulator TypeScript (logika sama, koefisien terkalibrasi). Jalankan `uvicorn antistrat.quick.service:app` untuk memakai engine Python."}
+              "Pimpin dari bangku": main round per round, ganti rencana attack/defense/ekonomi, dan panggil timeout (2 per map). Memakai simulator TS supaya bisa dihentikan di tiap round.{" "}
+              "Tonton saja": {online ? "round dimainkan oleh engine Python mode Cepat dengan atribut efektif dari layar manajemen." : "Engine Python tidak terdeteksi di /api, jadi match dimainkan simulator TypeScript (logika sama, koefisien terkalibrasi). Jalankan `uvicorn antistrat.quick.service:app` untuk memakai engine Python."}
             </div>
           </div>
         </Panel>
@@ -351,6 +356,126 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
           </Panel>
         </>
       )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ interactive (manager mode)
+
+function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: VetoStep[]; onDone: (r: SeriesResult) => void }) {
+  const us: 0 | 1 = f.home === g.userTeamId ? 0 : 1;
+  const teams: [Team, Team] = [g.teams[f.home], g.teams[f.away]];
+  const maps = useMemo(() => veto.filter((v) => v.action !== "ban").map((v) => v.map), [veto]);
+  const lineups = useMemo<[string[], string[]]>(() => [lineupFor(g, teams[0]), lineupFor(g, teams[1])], [g, teams]);
+  const rng = useRef(new Rng(g.rngSeed ^ 0x2c1b3c6d));
+  const [plans, setPlans] = useState<string[]>(["identitas", "identitas", "identitas"]);
+  const [played, setPlayed] = useState<MapPlay[]>([]);
+  const [, bump] = useState(0);
+  const need = Math.floor(f.bestOf / 2) + 1;
+  const series: [number, number] = [0, 0];
+  for (const m of played) series[m.score[0] > m.score[1] ? 0 : 1]++;
+  const over = Math.max(...series) >= need;
+  const mapId = maps[played.length];
+  const styled = (pk: string[]) => {
+    const mine = withPlan(teams[us], pk);
+    const pair: [Team, Team] = us === 0 ? [mine, teams[1]] : [teams[0], mine];
+    return { tb: styleBias(g, pair[0], pair[1], mapId), pp: playParams(mine) };
+  };
+  const simRef = useRef<{ map: string; sim: MapSim } | null>(null);
+  if (!over && mapId && simRef.current?.map !== mapId) {
+    const A = simTeam(g, teams[0], lineups[0], mapId), B = simTeam(g, teams[1], lineups[1], mapId);
+    const auto: [boolean, boolean] = us === 0 ? [false, true] : [true, false];
+    const sim = new MapSim(rng.current, A, B, mapId, 0, styleBias(g, teams[0], teams[1], mapId), auto);
+    simRef.current = { map: mapId, sim };
+    const s = styled(plans); sim.teamBias = s.tb; sim.teams[us].pp = s.pp;
+  }
+  const sim = simRef.current?.sim;
+  const setPlan = (i: number, k: string) => {
+    const np = plans.map((x, j) => (j === i ? k : x));
+    setPlans(np);
+    if (sim) { const s = styled(np); sim.teamBias = s.tb; sim.teams[us].pp = s.pp; }
+  };
+  const run = (n: number) => {
+    if (!sim) return;
+    for (let i = 0; i < n && !sim.done; i++) sim.step(rng.current);
+    bump((x) => x + 1);
+  };
+  const nextMap = () => {
+    if (!sim) return;
+    const mp = sim.result();
+    mp.agents = { ...pickAgents(teams[0], mp.map, lineups[0]), ...pickAgents(teams[1], mp.map, lineups[1]) };
+    setPlayed((p) => [...p, mp]);
+  };
+  const finish = () => onDone({ engine: "ts-interaktif", teams: [teams[0].id, teams[1].id], lineups, maps: played, score: series, winner: series[0] > series[1] ? 0 : 1, veto });
+  const cur = sim?.result();
+  const att = sim && !sim.done ? sim.nextAttacker() : null;
+  const opp = (1 - us) as 0 | 1;
+  const edge = sim ? sim.teamBias[us] * 75 : 0, edgeOpp = sim ? sim.teamBias[opp] * 75 : 0;
+  const feed = (cur?.rounds ?? []).slice(-8).reverse();
+  const tips: string[] = [];
+  if (sim && !sim.done) {
+    if (sim.lossRun[us] >= 3) tips.push(`Kalah ${sim.lossRun[us]} round beruntun: tim mulai goyah. Timeout akan menenangkan mereka.`);
+    if (edge < -1 && att === us) tips.push("Rencana attack kita sedang dibaca lawan. Coba ganti gaya attack.");
+    if (edgeOpp > 1 && att === opp) tips.push("Attack lawan unggul melawan setup defense kita. Coba ganti rencana defense.");
+  }
+  return (
+    <>
+      <PageHead title="Live · mode manajer" sub={mapId ? `${MAP_NAMES[mapId]} · map ${played.length + 1}` : "Seri selesai"} right={over
+        ? <button className="btn primary" onClick={finish}>Selesai ▶</button>
+        : <span className="badge">Simulator TS round per round</span>} />
+      <Header g={g} f={f} score={series} />
+      {!over && sim && cur && (
+        <div className="grid g-side">
+          <div className="col" style={{ gap: 14 }}>
+            <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
+              right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
+              <Timeline m={cur} teams={teams} />
+              <div className="sp" />
+              <div className="row wrap">
+                {sim.done ? <button className="btn primary" onClick={nextMap}>{series[cur.score[0] > cur.score[1] ? 0 : 1] + 1 >= need ? "Akhiri seri ▶" : "Map berikutnya ▶"}</button> : <>
+                  <button className="btn primary" onClick={() => run(1)}>Round berikut</button>
+                  <button className="btn" onClick={() => run(3)}>3 round</button>
+                  <button className="btn" onClick={() => run(99)}>Sampai akhir map</button>
+                  <button className="btn" disabled={sim.timeouts[us] <= 0} onClick={() => { sim.timeout(us); bump((x) => x + 1); }}>Timeout ({sim.timeouts[us]})</button>
+                </>}
+              </div>
+              {tips.map((t, i) => <div key={i} className="note" style={{ marginTop: 8 }}>{t}</div>)}
+            </Panel>
+            <Panel title="Rencana round">
+              <div className="grid g3" style={{ gap: 10 }}>
+                {PLAN_GROUPS.map((gr, i) => (
+                  <label key={gr.label} className="f">{gr.label}
+                    <select value={plans[i]} onChange={(e) => setPlan(i, e.target.value)}>
+                      {gr.keys.map((k) => <option key={k} value={k}>{ROUND_PLANS.find((p) => p.key === k)!.label}</option>)}
+                    </select>
+                  </label>
+                ))}
+              </div>
+              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
+              <div className="kv" style={{ marginTop: 8 }}>
+                <span>Keunggulan gaya saat kita attack</span><span className={`mono ${edge >= 0 ? "good" : "bad"}`}>{edge >= 0 ? "+" : ""}{edge.toFixed(1)}% round</span>
+                <span>Keunggulan gaya saat lawan attack</span><span className={`mono ${edgeOpp <= 0 ? "good" : "bad"}`}>{edgeOpp >= 0 ? "+" : ""}{edgeOpp.toFixed(1)}% round</span>
+                <span>Timeout lawan tersisa</span><span className="mono">{sim.timeouts[opp]}</span>
+              </div>
+            </Panel>
+          </div>
+          <Panel title="Jalannya round" tight>
+            {feed.map((r) => (
+              <div key={r.no} className="list-item" style={{ fontSize: 13 }}>
+                <span className="mono faint" style={{ width: 28 }}>R{r.no}</span>
+                <span className="grow">
+                  <b>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
+                  {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
+                  {sim.timeoutLog.filter((t) => t.round === r.no).map((t, i) => <span key={i} className="faint"> · timeout {teams[t.team].short}</span>)}
+                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}</div>
+                </span>
+              </div>
+            ))}
+            {!feed.length && <div className="empty">Pistol round menunggu. Atur rencana lalu mainkan.</div>}
+          </Panel>
+        </div>
+      )}
+      {over && <Panel title="Seri selesai"><div className="muted">{teams[series[0] > series[1] ? 0 : 1].name} menang {Math.max(...series)}-{Math.min(...series)}. Tekan Selesai untuk melihat laporan.</div></Panel>}
     </>
   );
 }

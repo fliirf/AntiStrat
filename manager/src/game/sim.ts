@@ -121,42 +121,83 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches };
 }
 
-/** teamBias[t]: style edge (duel logit) for team t while it attacks; see style.ts. */
-export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bias = 0, teamBias: [number, number] = [0, 0]): MapPlay {
-  const teams = [A, B];
-  const form = teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
-  const eco: Eco[] = [{ credits: 800, streak: 0, wonLast: false }, { credits: 800, streak: 0, wonLast: false }];
-  const aFirst = rng.chance(0.5);
-  const score: [number, number] = [0, 0];
-  const rounds: RoundLog[] = [];
-  const box: Record<string, BoxLine> = {};
-  for (const t of teams) for (const id of t.ids) box[id] = { k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0 };
-  let n = 0;
-  while (true) {
-    n++;
+/** Round-by-round map simulation. `simulateMap` runs it to the end; the interactive match screen
+ * steps it and changes plans or calls timeouts between rounds.
+ * Momentum: a team that has lost 3+ rounds in a row tilts (less with high composure) until it wins
+ * a round or calls a timeout. A timeout also gives a short boost. */
+export class MapSim {
+  readonly teams: [SimTeam, SimTeam];
+  readonly mapId: string;
+  private form: number[][];
+  private eco: Eco[] = [{ credits: 800, streak: 0, wonLast: false }, { credits: 800, streak: 0, wonLast: false }];
+  private aFirst: boolean;
+  score: [number, number] = [0, 0];
+  rounds: RoundLog[] = [];
+  box: Record<string, BoxLine> = {};
+  lossRun: [number, number] = [0, 0];
+  timeouts: [number, number] = [2, 2];
+  boost: [number, number] = [0, 0];          // rounds of timeout boost left
+  timeoutLog: { round: number; team: 0 | 1 }[] = [];
+  done = false;
+  private n = 0;
+  constructor(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, private bias = 0, public teamBias: [number, number] = [0, 0], public autoTimeouts: [boolean, boolean] = [true, true]) {
+    this.teams = [A, B];
+    this.mapId = mapId;
+    this.form = this.teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
+    this.aFirst = rng.chance(0.5);
+    for (const t of this.teams) for (const id of t.ids) this.box[id] = { k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0 };
+  }
+  /** Which team attacks next round (0/1). */
+  nextAttacker(): 0 | 1 {
+    const n = this.n + 1, reg = n <= 24;
+    return reg ? ((n <= 12) === this.aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === this.aFirst ? 0 : 1);
+  }
+  timeout(t: 0 | 1): boolean {
+    if (this.done || this.timeouts[t] <= 0) return false;
+    this.timeouts[t]--;
+    this.lossRun[t] = 0;
+    this.boost[t] = 3;
+    this.timeoutLog.push({ round: this.n + 1, team: t });
+    return true;
+  }
+  /** Tilt penalty (logit) for team t from its current losing run. */
+  tilt(t: 0 | 1): number {
+    const run = this.lossRun[t];
+    if (run < 3) return 0;
+    const comp = this.teams[t].attrs.reduce((s, a) => s + a.composure, 0) / 5;
+    return -Math.min(0.12, 0.04 * (run - 2)) * (1.3 - comp / 20);
+  }
+  step(rng: Rng): RoundLog | null {
+    if (this.done) return null;
+    const n = this.n + 1;
     const reg = n <= 24;
-    if (reg && Math.max(...score) >= 13) break;
-    if (!reg && Math.abs(score[0] - score[1]) >= 2) break;
-    if (n > 64) break;
-    const attacker: 0 | 1 = reg ? ((n <= 12) === aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === aFirst ? 0 : 1);
+    if ((reg && Math.max(...this.score) >= 13) || (!reg && Math.abs(this.score[0] - this.score[1]) >= 2) || n > 64) { this.done = true; return null; }
+    for (const t of [0, 1] as const) if (this.autoTimeouts[t] && this.lossRun[t] >= 3 && rng.chance(0.6)) this.timeout(t);
+    const attacker = this.nextAttacker();
+    this.n = n;
+    const { teams, eco, score, box } = this;
     const pistol = n === 1 || n === 13;
     if (pistol) for (const e of eco) { e.credits = 800; e.streak = 0; e.wonLast = false; }
     const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].pp?.forceStreak));
     const def = (1 - attacker) as 0 | 1;
     const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
-    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], form[attacker], form[def], bias + armor + teamBias[attacker]);
+    const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0);
+    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], this.form[attacker], this.form[def],
+      this.bias + armor + this.teamBias[attacker] + mom(attacker) - mom(def));
+    for (const t of [0, 1] as const) if (this.boost[t] > 0) this.boost[t]--;
     const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
     const loser = (1 - winner) as 0 | 1;
     score[winner]++;
+    this.lossRun[winner] = 0; this.lossRun[loser]++;
     eco[winner].streak = 0; eco[winner].wonLast = true; eco[winner].credits = Math.min(9000, eco[winner].credits + 3000);
     eco[loser].wonLast = false; eco[loser].streak = Math.min(eco[loser].streak + 1, 3);
     eco[loser].credits = Math.min(9000, eco[loser].credits + [1900, 1900, 2400, 2900][eco[loser].streak]);
     if (r.planted) eco[attacker].credits += 300;
     for (const [id, k] of Object.entries(r.kills)) { box[id].k += k; }
     const sides = { a: teams[attacker], d: teams[def] };
-    for (const s of ["a", "d"] as const) {
-      const surv = s === "a" ? r.survA : r.survD;
-      sides[s].ids.forEach((id, i) => {
+    for (const sd of ["a", "d"] as const) {
+      const surv = sd === "a" ? r.survA : r.survD;
+      sides[sd].ids.forEach((id, i) => {
         const alive = surv.includes(i);
         if (!alive) box[id].d++;
         if (alive || (r.kills[id] ?? 0) > 0) box[id].kast++;
@@ -175,9 +216,21 @@ export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bia
       const id = t.ids[surv[0]];
       if (id) box[id].clutchWon++;
     }
-    rounds.push({ no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills });
+    const log: RoundLog = { no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills };
+    this.rounds.push(log);
+    if ((n <= 24 && Math.max(...score) >= 13) || (n > 24 && Math.abs(score[0] - score[1]) >= 2) || n >= 64) this.done = true;
+    return log;
   }
-  return { map: mapId, score, overtime: rounds.length > 24, rounds, box, agents: {} };
+  result(): MapPlay {
+    return { map: this.mapId, score: [...this.score] as [number, number], overtime: this.rounds.length > 24, rounds: this.rounds, box: this.box, agents: {} };
+  }
+}
+
+/** teamBias[t]: style edge (duel logit) for team t while it attacks; see style.ts. */
+export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bias = 0, teamBias: [number, number] = [0, 0]): MapPlay {
+  const sim = new MapSim(rng, A, B, mapId, bias, teamBias);
+  while (sim.step(rng)) { /* play on */ }
+  return sim.result();
 }
 
 // ---------- veto ----------
