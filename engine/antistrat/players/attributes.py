@@ -1,18 +1,21 @@
 """Stats -> GDD player model (20 visible attributes 1-20, 8 hidden, CA/PA 1-200).
 
-Method (first pass, meant to be re-fitted by the calibration step in the GDD):
-1. Pool each player's vlr.gg per-agent stats into one line weighted by rounds.
-2. Shrink every rate toward the mean of the player's role, with a prior worth
-   ``PRIOR_ROUNDS`` rounds, so a player with 300 rounds is not judged like one
-   with 5,000.
-3. Turn the shrunk stats into percentiles *within the same tier and role*
-   (tier-1 duelists vs tier-1 duelists, ...). Stats are not comparable across
-   tiers because the opposition differs.
-4. Each attribute is a weighted blend of stat percentiles, mapped onto the
-   tier's band (``TIER_BAND``: tier 1 = 11..19, tier 2 = 7..15; top ~2% +1).
-5. Attributes we cannot see in public stats (Headshot, Operator, Clutch,
-   Leadership, physicals, all hidden ones) are estimates and listed in
-   ``estimasi`` so the game and the UI can show them with wider scouting ranges.
+Method (meant to be re-fitted by the calibration step in the GDD):
+1. Pool each player's recent tournament stats from vlr.gg (the same per-match numbers Riot shows on
+   broadcast: rating, ACS, KAST, ADR, K/D, first kills/deaths, HS%, clutches). Recent seasons weigh more:
+   2026 = 1.0, 2025 = 0.5, career = 0.15 (``SET_WEIGHT``).
+2. Put every sample on one scale: stats earned in Challengers or in the VCT 2027 qualifiers are lowered
+   by the measured gap between those events and VCT for players who played both (``level_offsets``),
+   so a 1.25 rating in Challengers does not look like a 1.25 rating in VCT.
+3. Shrink every rate toward the mean of the player's tier and role, with a prior worth
+   ``PRIOR_ROUNDS`` rounds, so a player with 300 rounds is not judged like one with 5,000.
+4. Turn the shrunk stats into percentiles within the same tier and role, and map them onto the tier's
+   band (``TIER_BAND``: tier 1 = 10.5..19, tier 2 = 6.5..15, top 2% +1). Rating and ACS are relative to
+   the lobby, so cross-tier comparisons go through the band, not the raw numbers.
+5. CA blends the GDD role-weighted attribute mean with an impact score built from the stats casters use
+   (rating, ACS, KAST, ADR, opening duels).
+6. Attributes no public stat measures (Operator, Komunikasi, Leadership, physicals, most hidden ones) are
+   estimates and listed in ``estimasi`` so the UI can show them as scouting ranges.
 
 Everything is deterministic: same input -> same output (seeded by player id).
 """
@@ -21,14 +24,28 @@ from __future__ import annotations
 import hashlib
 import math
 import random
-from statistics import mean
+from statistics import mean, median
 
 from .reference import AGENT_CLASS
 
-PRIOR_ROUNDS = 600
+PRIOR_ROUNDS = 500
+PRIOR_CLUTCHES = 40
 # Attribute band per competitive tier (percentile 0..98% maps onto [lo, hi], top 2% gets +1).
-# Tier 2 overlaps the lower half of tier 1: the best Challengers players look like mid tier-1 pros.
-TIER_BAND = {1: (11.0, 19.0), 2: (7.0, 15.0)}
+# Percentiles are taken inside the tier because Rating/ACS are relative to the lobby: a 1.40 in an open
+# qualifier is not a 1.40 in VCT. Tier 2 overlaps the lower half of tier 1, so the best Challengers
+# players look like mid-table VCT pros.
+TIER_BAND = {1: (10.5, 19.0), 2: (6.5, 15.0)}
+TIER_FLOOR = {t: b[0] for t, b in TIER_BAND.items()}
+# Sample weights by vlr stats set; "career" is the all-time per-agent table.
+SET_WEIGHT = {"2026_vct": 1.0, "2026_vcl": 1.0, "2026_q": 0.8, "2025_vct": 0.5, "2025_vcl": 0.5, "career": 0.15}
+CAREER_CAP_ROUNDS = 2500  # career counts as at most 2500 * 0.15 = 375 effective rounds
+# Which sets are measured against which VCT set when estimating the level gap.
+LEVEL_PAIRS = {"2026_vcl": "2026_vct", "2026_q": "2026_vct", "2025_vcl": "2025_vct"}
+# Fallback gaps (VCT minus lower level, so mostly negative) if too few players played both,
+# from the 2025-2026 snapshot. Adding the gap puts a lower-level sample on the VCT scale.
+DEFAULT_OFFSET = {"rating": -0.14, "acs": -15.0, "kast": -4.0, "adr": -13.0, "kpr": -0.06, "dpr": 0.04,
+                  "apr": 0.0, "fkpr": -0.01, "fdpr": 0.005, "hs": 0.0}
+RATE_KEYS = ("rating", "acs", "kast", "adr", "kpr", "dpr", "apr", "fkpr", "fdpr", "hs")
 ROLES = ("duelist", "initiator", "controller", "sentinel")
 
 VISIBLE = (
@@ -41,24 +58,28 @@ HIDDEN = (
     "profesionalisme", "ambisi", "konsistensi", "big_match", "temperamen", "loyalitas",
     "adaptabilitas", "rawan_cedera",
 )
-ESTIMATED = ("headshot", "operator", "clutch", "komunikasi", "leadership", "stamina", "ketahanan_pergelangan")
+ESTIMATED = ("operator", "komunikasi", "leadership", "stamina", "ketahanan_pergelangan")
 
 # Stat -> attribute blend. Keys are derived stats (higher = better, see derive_stats).
 BLEND = {
-    "aim": {"adr": 0.4, "kpr": 0.3, "kd": 0.3},
+    "aim": {"adr": 0.3, "acs": 0.25, "kpr": 0.2, "kd": 0.25},
     "reaksi": {"fk_win": 0.5, "fkpr": 0.5},
-    "spray_control": {"adr": 0.6, "kd": 0.4},
+    "spray_control": {"adr": 0.5, "kd": 0.3, "acs": 0.2},
+    "headshot": {"hs": 1.0},
     "movement": {"fkpr": 0.4, "survival": 0.3, "fk_win": 0.3},
-    "game_sense": {"kast": 0.5, "rating": 0.5},
+    "game_sense": {"kast": 0.4, "rating": 0.4, "acs": 0.2},
     "positioning": {"survival": 0.6, "kast": 0.4},
     "utility": {"apr": 0.7, "kast": 0.3},
     "trading": {"kast": 0.5, "apr": 0.25, "kpr": 0.25},
     "timing": {"fk_win": 0.6, "kast": 0.4},
     "map_awareness": {"kast": 0.5, "survival": 0.5},
-    "composure": {"rating": 0.6, "survival": 0.4},
+    "composure": {"clutch": 0.4, "rating": 0.35, "survival": 0.25},
+    "clutch": {"clutch": 0.8, "rating": 0.2},
     "agresi": {"opening": 1.0},
     "teamwork": {"apr": 0.5, "kast": 0.5},
 }
+# Impact score for CA: the numbers on the broadcast stat card.
+IMPACT = {"rating": 0.3, "acs": 0.25, "kast": 0.15, "adr": 0.15, "fk_diff": 0.15}
 
 # GDD: CA = 10 * weighted mean of attributes, weights by role (+ IGL bonus).
 _BASE_W = {a: 1.0 for a in VISIBLE}
@@ -78,7 +99,7 @@ def _seed(*parts) -> random.Random:
 
 
 def pool_agents(summary: dict | None) -> dict:
-    """vlr.summarize() output -> pooled rates + role shares (by rounds on listed agents)."""
+    """vlr.summarize() output (career, per agent) -> pooled rates + role shares (by rounds on listed agents)."""
     tot = (summary or {}).get("total")
     if not tot or not tot[1]:
         return {"rnd": 0}
@@ -97,6 +118,92 @@ def pool_agents(summary: dict | None) -> dict:
     }
 
 
+def season_row(row: list) -> dict:
+    """One vlr /stats row (raw/vlr_season.json column order) -> rates on the career scale."""
+    (_name, _team, maps, rnd, rating, acs, kast, adr, kpr, apr, fkpr, fdpr, hs, clw, clp, kmax, agents, *rest) = row
+    kd = rest[0] if rest else None
+    return {
+        "maps": maps, "rnd": rnd, "rating": rating, "acs": acs, "kast": kast, "adr": adr, "kpr": kpr,
+        "dpr": (kpr / kd) if kpr and kd else None, "apr": apr,
+        "fkpr": fkpr / 100 if fkpr is not None else None, "fdpr": fdpr / 100 if fdpr is not None else None,
+        "hs": hs, "cl_won": clw, "cl_played": clp, "kmax": kmax, "agents": agents,
+    }
+
+
+def level_offsets(sets: dict[str, dict[str, list]], min_overlap: int = 30) -> dict[str, dict[str, float]]:
+    """Median gap (VCT minus lower level) per stat, from players with 100+ rounds in both sets."""
+    out = {}
+    for low, ref in LEVEL_PAIRS.items():
+        a, b = sets.get(ref, {}), sets.get(low, {})
+        both = [i for i in a if i in b and a[i][3] >= 100 and b[i][3] >= 100]
+        off = {}
+        for k, dv in DEFAULT_OFFSET.items():
+            diffs = []
+            for i in both:
+                x, y = season_row(a[i])[k], season_row(b[i])[k]
+                if x is not None and y is not None:
+                    diffs.append(x - y)
+            off[k] = median(diffs) if len(diffs) >= min_overlap else dv
+        out[low] = off
+    return out
+
+
+def pool_seasons(career: dict | None, seasons: dict[str, list], offsets: dict, tier: int) -> dict:
+    """Weighted, level-adjusted pool of career + season samples. ``seasons``: set name -> vlr /stats row."""
+    samples = []
+    for name, row in seasons.items():
+        if name not in SET_WEIGHT:
+            continue
+        r = season_row(row)
+        off = offsets.get(name, {})
+        samples.append((name, SET_WEIGHT[name], r, off))
+    c = pool_agents(career)
+    if c.get("rnd"):
+        # Career mixes every level; treat it like the player's current tier.
+        off = {} if tier == 1 else {k: v * 0.5 for k, v in DEFAULT_OFFSET.items()}
+        # Cap the career sample so a long-retired peak cannot outweigh the last two seasons.
+        w = SET_WEIGHT["career"] * min(1.0, CAREER_CAP_ROUNDS / c["rnd"])
+        samples.append(("career", w, c, off))
+    if not samples:
+        return {"rnd": 0}
+    out = {}
+    for k in RATE_KEYS:
+        num = den = 0.0
+        for _n, w, r, off in samples:
+            v = r.get(k)
+            if v is None or not r.get("rnd"):
+                continue
+            num += w * r["rnd"] * (v + off.get(k, 0.0))
+            den += w * r["rnd"]
+        out[k] = num / den if den else None
+    eff = sum(w * r["rnd"] for _n, w, r, _o in samples if r.get("rnd"))
+    clw = sum(w * (r.get("cl_won") or 0) for _n, w, r, _o in samples if _n != "career")
+    clp = sum(w * (r.get("cl_played") or 0) for _n, w, r, _o in samples if _n != "career")
+    shares = dict(c.get("role_shares") or {})
+    recent = [(w * r["rnd"], r["agents"]) for _n, w, r, _o in samples if _n != "career" and r.get("agents")]
+    if recent:  # recent agent picks (top-3 share per set) outweigh the career pool
+        rs = {k: 0.0 for k in ROLES}
+        tot = 0.0
+        for wt, ags in recent:
+            for ag, pct in ags:
+                cls = AGENT_CLASS.get(ag)
+                if cls and pct:
+                    rs[cls] += wt * pct
+                    tot += wt * pct
+        if tot:
+            rs = {k: v / tot for k, v in rs.items()}
+            shares = {k: 0.7 * rs[k] + 0.3 * shares.get(k, rs[k]) for k in ROLES}
+    return {
+        **out,
+        "rnd": int(sum(r["rnd"] for _n, _w, r, _o in samples)), "rnd_efektif": round(eff),
+        "maps": int(sum(r.get("maps") or 0 for _n, _w, r, _o in samples if _n != "career") or c.get("maps") or 0),
+        "maps_karier": c.get("maps") or 0,
+        "cl_won": round(clw, 1), "cl_played": round(clp, 1),
+        "role_shares": {k: round(v, 3) for k, v in shares.items()},
+        "sets": sorted(n for n, *_ in samples),
+    }
+
+
 def primary_role(shares: dict[str, float]) -> str:
     if not shares:
         return "flex"
@@ -105,11 +212,12 @@ def primary_role(shares: dict[str, float]) -> str:
 
 
 def derive_stats(p: dict) -> dict:
-    fk, fd = p["fkpr"], p["fdpr"]
+    fk, fd = p["fkpr"] or 0.0, p["fdpr"] or 0.0
+    dpr = p.get("dpr") or 0.7
     return {
-        "rating": p["rating"], "adr": p["adr"], "kpr": p["kpr"], "apr": p["apr"], "kast": p["kast"],
-        "kd": p["kpr"] / p["dpr"] if p["dpr"] else 1.0, "survival": 1 - p["dpr"], "fkpr": fk,
-        "fk_win": fk / (fk + fd) if fk + fd else 0.5, "opening": fk + fd,
+        "rating": p["rating"], "acs": p["acs"], "adr": p["adr"], "kpr": p["kpr"], "apr": p["apr"],
+        "kast": p["kast"], "kd": p["kpr"] / dpr if dpr else 1.0, "survival": 1 - dpr, "fkpr": fk,
+        "fk_win": fk / (fk + fd) if fk + fd else 0.5, "opening": fk + fd, "fk_diff": fk - fd,
     }
 
 
@@ -135,61 +243,74 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
     """Fill ``atribut``, ``tersembunyi``, ``ca``, ``pa``, ``estimasi`` in-place.
 
     Each player dict needs: id, umur (or None), igl (bool), peran_utama, tier (1/2, default 1),
-    _pooled (pool_agents output or {"rnd": 0}), _tenure_years (float or None).
+    _pooled (pool_seasons/pool_agents output or {"rnd": 0}), _tenure_years (float or None),
+    optionally _intl (vlr /stats rows from Masters/Champions, for Big Match).
     """
-    tiers = sorted({p.get("tier", 1) for p in players})
-    for tier in tiers:
-        _build_tier([p for p in players if p.get("tier", 1) == tier], tier)
-
-
-def _build_tier(players: list[dict], tier: int) -> None:
-    with_stats = [p for p in players if p["_pooled"].get("rnd", 0) > 0]
-    # Role priors (means of raw derived stats) and pools of shrunk stats.
+    with_stats = [p for p in players if p["_pooled"].get("rnd", 0) > 0 and p["_pooled"].get("rating") is not None]
     derived = {p["id"]: derive_stats(p["_pooled"]) for p in with_stats}
-    by_role: dict[str, list[dict]] = {}
+    keys = list(next(iter(derived.values()))) if derived else []
+    groups: dict[tuple, list[dict]] = {}
     for p in with_stats:
-        by_role.setdefault(p["peran_utama"], []).append(p)
-    all_mean = {k: mean(d[k] for d in derived.values()) for k in next(iter(derived.values()))} if derived else {}
-    role_mean = {
-        r: {k: mean(derived[p["id"]][k] for p in ps) for k in all_mean} if len(ps) >= 5 else all_mean
-        for r, ps in by_role.items()
-    }
+        groups.setdefault((p.get("tier", 1), p["peran_utama"]), []).append(p)
+    tier_mean = {}
+    for t in {p.get("tier", 1) for p in with_stats}:
+        ps = [q for q in with_stats if q.get("tier", 1) == t]
+        tier_mean[t] = {k: mean(derived[q["id"]][k] for q in ps) for k in keys}
+    prior = {g: ({k: mean(derived[q["id"]][k] for q in ps) for k in keys} if len(ps) >= 8 else tier_mean[g[0]])
+             for g, ps in groups.items()}
+    # Clutch: share of clutches won, shrunk toward the pool rate.
+    cl_rate = (sum(p["_pooled"].get("cl_won", 0) for p in with_stats)
+               / max(1.0, sum(p["_pooled"].get("cl_played", 0) for p in with_stats)))
+    hs_vals = [p["_pooled"]["hs"] for p in with_stats if p["_pooled"].get("hs") is not None]
+    hs_mean = mean(hs_vals) if hs_vals else 25.0
     shrunk = {}
     for p in with_stats:
-        n = p["_pooled"]["rnd"]
-        prior = role_mean.get(p["peran_utama"], all_mean)
-        shrunk[p["id"]] = {k: (n * v + PRIOR_ROUNDS * prior[k]) / (n + PRIOR_ROUNDS) for k, v in derived[p["id"]].items()}
+        n = p["_pooled"].get("rnd_efektif", p["_pooled"]["rnd"])
+        pr = prior[(p.get("tier", 1), p["peran_utama"])]
+        s = {k: (n * v + PRIOR_ROUNDS * pr[k]) / (n + PRIOR_ROUNDS) for k, v in derived[p["id"]].items()}
+        clp, clw = p["_pooled"].get("cl_played", 0), p["_pooled"].get("cl_won", 0)
+        s["clutch"] = (clw + PRIOR_CLUTCHES * cl_rate) / (clp + PRIOR_CLUTCHES)
+        hs = p["_pooled"].get("hs")
+        s["hs"] = hs_mean if hs is None else (n * hs + PRIOR_ROUNDS * hs_mean) / (n + PRIOR_ROUNDS)
+        shrunk[p["id"]] = s
     pools = {}
-    for r, ps in by_role.items():
-        src = ps if len(ps) >= 5 else with_stats
-        pools[r] = {k: [shrunk[q["id"]][k] for q in src] for k in all_mean}
+    for (t, r), ps in groups.items():
+        src = ps if len(ps) >= 10 else [q for q in with_stats if q.get("tier", 1) == t]
+        pools[(t, r)] = {k: [shrunk[q["id"]][k] for q in src] for k in shrunk[ps[0]["id"]]}
+    measured_hs = {p["id"] for p in with_stats if p["_pooled"].get("hs") is not None}
+    measured_cl = {p["id"] for p in with_stats if p["_pooled"].get("cl_played", 0) >= 10}
 
     for p in players:
         rng = _seed("attr", p["id"])
         role = p["peran_utama"]
+        tier = p.get("tier", 1)
+        floor = TIER_FLOOR.get(tier, TIER_FLOOR[2])
         age = p.get("umur")
-        exp_maps = p["_pooled"].get("maps", 0) or 0
+        exp_maps = p["_pooled"].get("maps_karier") or p["_pooled"].get("maps", 0) or 0
         experience = min(1.0, math.log10(1 + exp_maps) / math.log10(1 + 600))  # 0..1, 600 maps = veteran
         attrs: dict[str, float] = {}
+        estimated = set(ESTIMATED)
         if p["id"] in shrunk:
             s = shrunk[p["id"]]
-            pct = {k: _percentile(v, pools[role][k]) for k, v in s.items()}
+            pool = pools[(tier, role)]
+            pct = {k: _percentile(v, pool[k]) for k, v in s.items()}
             for attr, blend in BLEND.items():
                 attrs[attr] = _to_attr(sum(wt * pct[k] for k, wt in blend.items()), tier)
-            overall = _percentile(s["rating"], pools[role]["rating"])
+            overall = sum(w * pct[k] for k, w in IMPACT.items())
+            if p["id"] not in measured_hs:
+                estimated.add("headshot")
+            if p["id"] not in measured_cl:
+                estimated.add("clutch")
         else:
-            overall = 0.35  # no public stats: assume a lower-end tier-1 player
+            # No public stats: a little under the typical player of this tier.
+            overall = 0.55 if tier == 1 else 0.2
             for attr in BLEND:
                 attrs[attr] = _to_attr(overall, tier) + rng.uniform(-1, 1)
+            estimated |= set(BLEND)
 
-        # Estimated attributes (no public stat measures them directly).
-        lo = TIER_BAND.get(tier, TIER_BAND[2])[0]
-        attrs["headshot"] = 0.6 * attrs["aim"] + 0.4 * _to_attr(overall, tier) + rng.uniform(-1.5, 1.5)
-        op_bias = 2.5 if role in ("duelist", "sentinel") else -1.5
-        attrs["operator"] = 0.5 * attrs["aim"] + 0.5 * lo + op_bias + rng.uniform(-2.5, 2.5)
-        attrs["clutch"] = 0.5 * attrs["composure"] + 0.5 * _to_attr(overall, tier) + rng.uniform(-2, 2)
-        attrs["komunikasi"] = lo + 1 + 4 * experience + (3 if p.get("igl") else 0) + rng.uniform(-1.5, 1.5)
-        attrs["leadership"] = (lo + 4 + 3 * experience if p.get("igl") else lo - 3 + 5 * experience) + rng.uniform(-1.5, 1.5)
+        attrs["operator"] = 0.5 * attrs["aim"] + 0.5 * floor + (2.5 if role in ("duelist", "sentinel") else -1.5) + rng.uniform(-2.5, 2.5)
+        attrs["komunikasi"] = floor + 1 + 4 * experience + (3 if p.get("igl") else 0) + rng.uniform(-1.5, 1.5)
+        attrs["leadership"] = (floor + 4 + 3 * experience if p.get("igl") else floor - 3 + 5 * experience) + rng.uniform(-1.5, 1.5)
         attrs["game_sense"] += 1.5 * experience + (1.0 if p.get("igl") else 0)
         if age:
             # GDD: mechanics peak by ~25, tactics keep growing to ~30.
@@ -216,30 +337,38 @@ def _build_tier(players: list[dict], tier: int) -> None:
             "flex": _clamp(8 + 12 * (1 - max(sh.values()) if sh else 0.4)),
         }
 
-        # Hidden attributes: unobservable, so seeded around plausible pro means.
+        # Hidden attributes: mostly unobservable, seeded around plausible pro means.
         h = {}
         tenure = p.get("_tenure_years")
         h["profesionalisme"] = rng.gauss(13, 3) + (1.5 if exp_maps > 400 else 0)
         h["ambisi"] = rng.gauss(14, 3) - (0.15 * max(0, (age or 23) - 25))
         h["konsistensi"] = rng.gauss(10, 2.5) + 6 * (experience - 0.5) + (overall - 0.5) * 3
-        h["big_match"] = rng.gauss(11, 3) + (overall - 0.5) * 4
+        intl = p.get("_intl")
+        if intl and intl["rnd"] >= 80 and p["_pooled"].get("rating"):
+            # Big Match measured: Masters/Champions rating vs the player's own level-adjusted rating.
+            delta = (intl["rating"] - p["_pooled"]["rating"]) * min(1.0, intl["rnd"] / 400)
+            h["big_match"] = 11 + 30 * delta + (overall - 0.5) * 3 + rng.uniform(-1, 1)
+        else:
+            h["big_match"] = rng.gauss(11, 3) + (overall - 0.5) * 4
         h["temperamen"] = rng.gauss(12, 3)
         h["loyalitas"] = rng.gauss(10, 3) + (min(tenure, 4) * 1.2 if tenure else 0)
         h["adaptabilitas"] = rng.gauss(11, 3) + 4 * (1 - max(sh.values()) if sh else 0)
         h["rawan_cedera"] = rng.gauss(7, 2.5) + max(0, (age or 23) - 26) * 0.4
         p["tersembunyi"] = {k: _clamp(v) for k, v in h.items()}
 
-        # CA from the role-weighted mean (GDD formula).
+        # CA: GDD role-weighted attribute mean, blended with the broadcast-stat impact score.
         weights = dict(_BASE_W)
         for k, v in ROLE_WEIGHTS.get(role, ROLE_WEIGHTS["flex"]).items():
             weights[k] = v
         if p.get("igl"):
             weights["leadership"] = weights.get("leadership", 1) + 1
             weights["game_sense"] = weights.get("game_sense", 1) + 1
-        ca = 10 * sum(weights[k] * p["atribut"][k] for k in VISIBLE) / sum(weights[k] for k in VISIBLE)
+        attr_ca = 10 * sum(weights[k] * p["atribut"][k] for k in VISIBLE) / sum(weights[k] for k in VISIBLE)
+        impact_ca = 10 * _to_attr(overall, tier)
+        ca = 0.6 * attr_ca + 0.4 * impact_ca
         p["ca"] = int(max(1, min(200, round(ca))))
 
-        # PA: hidden ceiling. Young + already good = more headroom; >=26 is ~at peak.
+        # PA: hidden ceiling. Young + already good = more headroom; >=27 is ~at peak.
         # Headroom shrinks as CA nears 200 so only a handful of real players get PA 190+.
         a_ = age or 23
         headroom = max(0.0, 24 - a_) * (2 + 3 * overall) + rng.uniform(0, 5)
@@ -247,7 +376,7 @@ def _build_tier(players: list[dict], tier: int) -> None:
             headroom = rng.uniform(0, 3)
         headroom *= (200 - p["ca"]) / 60
         p["pa"] = int(max(p["ca"], min(200, round(p["ca"] + headroom))))
-        p["estimasi"] = list(ESTIMATED) + ["tersembunyi", "pa"] + ([] if p["id"] in shrunk else list(BLEND))
+        p["estimasi"] = [k for k in VISIBLE if k in estimated] + ["tersembunyi", "pa"]
 
 
 def agent_proficiency(summary: dict | None, player_rating: float | None) -> dict[str, int]:

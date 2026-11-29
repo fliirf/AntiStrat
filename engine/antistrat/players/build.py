@@ -19,8 +19,8 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
-from . import liquipedia, vlr
-from .attributes import agent_proficiency, build_attributes, pool_agents, primary_role
+from . import club, liquipedia, vlr
+from .attributes import agent_proficiency, build_attributes, level_offsets, pool_seasons, primary_role, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
 ISO_TO_COUNTRY = {}
@@ -173,6 +173,15 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     infobox = json.loads((raw_dir / "players.json").read_text(encoding="utf-8"))["players"]
     vlr_raw = json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8"))["players"]
     gcd = load_gcd(raw_dir / "gcd.tsv")
+    season_path = raw_dir / "vlr_season.json"
+    season_raw = json.loads(season_path.read_text(encoding="utf-8")) if season_path.exists() else {"data": {}}
+    season_sets = season_raw["data"]
+    offsets = level_offsets(season_sets)
+    # Players without a vlr id on Liquipedia: match a stats row by handle when exactly one vlr id has it.
+    by_name: dict[str, set[str]] = {}
+    for rows in season_sets.values():
+        for vid, row in rows.items():
+            by_name.setdefault(norm_handle(row[0]), set()).add(vid)
     gcd_by_handle: dict[str, list[dict]] = {}
     for g in gcd:
         gcd_by_handle.setdefault(norm_handle(g["handle"]), []).append(g)
@@ -234,7 +243,20 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             vsum = vlr_raw.get(vid) if vid else None
             roles_lp = (ib.get("roles") or "") + "," + (ib.get("role") or "") + "," + (ib.get("role2") or "")
             igl = "igl" in roles_lp.lower() or "in-game leader" in roles_lp.lower()
-            pooled = pool_agents(vsum)
+            if not vid:
+                cand = by_name.get(norm_handle(ib.get("id") or e["handle"]), set())
+                vid = next(iter(cand)) if len(cand) == 1 else None
+                vid_matched = bool(vid)
+            else:
+                vid_matched = False
+            seasons = {k: rows[vid] for k, rows in season_sets.items() if vid and vid in rows}
+            pooled = pool_seasons(vsum, seasons, offsets, t["tier"])
+            intl_rows = [r for r in (season_row(seasons[k]) for k in ("2026_intl", "2025_intl") if k in seasons)
+                         if r["rating"] is not None and r["rnd"]]
+            intl = None
+            if intl_rows:
+                n = sum(r["rnd"] for r in intl_rows)
+                intl = {"rnd": n, "rating": sum(r["rnd"] * r["rating"] for r in intl_rows) / n}
             prole = primary_role(pooled.get("role_shares") or {})
             if prole == "flex" and not pooled.get("rnd"):
                 lp_role = next((r for r in ("duelist", "initiator", "controller", "sentinel") if r in roles_lp.lower()), None)
@@ -257,11 +279,14 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                     "gaji_tahunan": None, "gaji_estimasi": True, "buyout": None,
                 },
                 "statistik": None if not pooled.get("rnd") else {
-                    "sumber": "vlr.gg, karier (timespan=all)",
-                    **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in pooled.items()},
+                    "sumber": "vlr.gg: " + ", ".join(pooled["sets"]) + " (disesuaikan ke level VCT)",
+                    **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in pooled.items() if k != "sets"},
+                    "musim": {k: {c: (round(v, 3) if isinstance(v, float) else v)
+                                  for c, v in season_row(row).items() if c != "agents"}
+                              for k, row in sorted(seasons.items())},
                 },
-                "sumber": {"liquipedia": page if ib else None, "vlr_id": vid},
-                "_pooled": pooled, "_tenure_years": _years_since(e["joined"], SEASON_START),
+                "sumber": {"liquipedia": page if ib else None, "vlr_id": vid, "vlr_cocok_nama": vid_matched},
+                "_pooled": pooled, "_intl": intl, "_tenure_years": _years_since(e["joined"], SEASON_START),
             }
             seen_pages[page] = p
             players.append(p)
@@ -285,12 +310,30 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         else:  # every player already belongs to another team: drop the empty shell and its staff
             staff = [s for s in staff if s["tim"] != tid]
 
+    # A vlr id matched by handle only counts if no other player claims the same id.
+    vid_count: dict[str, int] = {}
+    for p in players:
+        if p["sumber"]["vlr_id"]:
+            vid_count[p["sumber"]["vlr_id"]] = vid_count.get(p["sumber"]["vlr_id"], 0) + 1
+    for p in players:
+        if p["sumber"]["vlr_cocok_nama"] and vid_count[p["sumber"]["vlr_id"]] > 1:
+            p["sumber"].update(vlr_id=None, vlr_cocok_nama=False)
+            p["statistik"], p["_pooled"], p["_intl"] = None, {"rnd": 0}, None
+
     build_attributes(players)
     for p in players:
         team_region = next(t["region"] for t in teams if t["id"] == p["tim"])
         p["kontrak"]["gaji_tahunan"] = salary_estimate(p["ca"], team_region)
         p.pop("_pooled")
+        p.pop("_intl", None)
         p.pop("_tenure_years")
+
+    results_path = raw_dir / "results.json"
+    if results_path.exists():
+        results = json.loads(results_path.read_text(encoding="utf-8"))
+        econ = club.team_economy(teams, players, results["events"])
+        for t in teams:
+            t.update(econ[t["id"]])
 
     meta = {
         "schema_version": SCHEMA_VERSION,
@@ -300,6 +343,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             "liquipedia": teams_raw.get("fetched"), "vlr": json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8")).get("fetched"),
             "gcd": sorted({g["updated"] for g in gcd if g["updated"]}),
         },
+        "results_snapshot": json.loads(results_path.read_text(encoding="utf-8")).get("fetched") if results_path.exists() else None,
         "atribusi": [liquipedia.ATTRIBUTION, vlr.ATTRIBUTION,
                      "Riot Games VCT Global Contract Database (public sheet)"],
         "lisensi": "Data from Liquipedia is CC-BY-SA 3.0; this derived file is shared under the same license.",
