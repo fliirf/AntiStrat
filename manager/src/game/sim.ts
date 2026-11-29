@@ -165,7 +165,7 @@ export class MapSim {
     const run = this.lossRun[t];
     if (run < 3) return 0;
     const comp = this.teams[t].attrs.reduce((s, a) => s + a.composure, 0) / 5;
-    return -Math.min(0.12, 0.04 * (run - 2)) * (1.3 - comp / 20);
+    return -Math.min(0.08, 0.025 * (run - 2)) * (1.3 - comp / 20);
   }
   step(rng: Rng): RoundLog | null {
     if (this.done) return null;

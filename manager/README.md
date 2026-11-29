@@ -46,9 +46,10 @@ npm run build
 | Jadwal | Kalender bulanan VCT dengan match, event, dan roster lock |
 | Kompetisi | Grup, jadwal & hasil, playoff, hadiah, Championship Points, event internasional |
 | Data Hub | Statistik tim kita dari laporan match, tabel pemain liga, tabel tim |
-| Keuangan | Arus kas bulanan, pemasukan/pengeluaran per kategori, buku besar |
+| Keuangan | Arus kas bulanan, pemasukan/pengeluaran per kategori, proyeksi setahun, sponsor, buku besar |
+| Akademi | Skuad akademi, kandidat remaja, Challengers bulanan, promosi ke tim utama, upgrade level |
 | Organisasi & Owner | Target owner berlapis, kepercayaan owner, reputasi liga |
-| Hari pertandingan | Lineup + cek aturan → pick-ban interaktif → live round per round → box score |
+| Hari pertandingan | Lineup + cek aturan → pick-ban interaktif → "Pimpin dari bangku" (round per round, rencana round, timeout) atau "Tonton saja" → box score |
 
 ## Sistem yang sudah jalan
 
@@ -71,12 +72,26 @@ npm run build
   fasilitas, perjalanan), gaji mingguan, bonus performa per Championship Point, proyeksi setahun.
   Tim rata-rata kira-kira impas hanya dengan hadiah dan bonus.
 - Owner vision dengan kepercayaan dan pemecatan di bawah 20.
+- Sponsor: tawaran lewat Inbox dengan nilai, target prestasi + bonus, dan jam kewajiban per minggu
+  (mengurangi fokus latihan, menambah fatigue). Kepuasan sponsor naik-turun dari hasil; di bawah 25
+  kontrak diputus, di atas 55 ada perpanjangan. Pemain bintang bisa dapat sponsor personal.
+- Mode manajer di match: main round per round dengan simulator TS, rencana attack/defense/ekonomi
+  (override slider sementara), 2 timeout per map, dan tilt saat kalah beruntun (AI juga timeout).
+- Negosiasi agen: tiap pemain punya agen dengan gaya dan kesabaran; agen membalas dengan gaji,
+  release clause, bonus tanda tangan, bonus per seri menang; tawaran rendah menghabiskan kesabaran,
+  agen bisa walk out 30 hari; fee agen dibayar saat tanda tangan.
+- Media: konferensi pers lewat Inbox (jelang playoff/event, kalah beruntun, bintang match, rumor
+  pemain cadangan) dengan pilihan jawaban yang memengaruhi morale, kepercayaan owner, dan fans.
+- Scrim: tiap sesi scrim di jadwal dimainkan sebagai satu map latihan melawan partner (otomatis atau
+  pilihan), menaikkan familiaritas map dan info scouting, dengan log di layar Training.
+- Akademi: remaja ≤20 tanpa tim bisa direkrut, berlatih dengan staf tim utama, main blok Challengers
+  bulanan, dipromosikan mulai 18 tahun; intake regen tiap musim, level 1–3 menentukan kapasitas & mutu.
 
 ## Belum ada (berikutnya)
 
-- Rencana round, instruksi pemain, dan timeout belum memengaruhi engine.
+- Instruksi per pemain belum memengaruhi engine.
 - Scrim belum dimainkan sebagai match; Kickoff masih format grup; Masters belum punya fase Swiss.
-- Negosiasi agen, klausul bonus prestasi, pinjaman, akademi, Content & Fans, media.
+- Pinjaman pemain, Content & Fans lebih dalam, rencana round di engine Python (mode manajer pakai TS).
 - Database pemain asli dari pipeline Liquipedia (sekarang dunia fiktif hasil generator).
 - Liga lain disimulasikan penuh (sekarang hanya liga yang dipilih), tilt/burnout dalam match.
 - Bungkus desktop (Tauri/Electron) dan save ke file.
