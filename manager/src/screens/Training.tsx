@@ -4,6 +4,8 @@ import { ageOn, dayName, fmtShort } from "../game/dates";
 import { computeCA } from "../game/player";
 import { useG, useGame } from "../game/store";
 import { SESSION_LABEL } from "../game/tactics";
+import { scrimLog, scrimSettings } from "../game/scrims";
+import { MAP_NAMES, MAP_POOL } from "../game/data/agents";
 import type { SessionKind, TrainingFocus } from "../game/types";
 import { Meter, PageHead, Panel, Spark } from "../components/ui";
 
@@ -63,6 +65,33 @@ export function Training() {
           <div className="sp" />
           {hours > 50 && <div className="note warn">Di atas 50 jam/minggu perkembangan melambat dan risiko cedera RSI naik.</div>}
           {units > cap && <div className="note warn" style={{ marginTop: 8 }}>Kapasitas coach terlampaui: efek latihan individu turun. Tambah coach atau kurangi fokus individu.</div>}
+        </Panel>
+      </div>
+      <div className="sp" />
+      <div className="grid g-side">
+        <Panel title="Log scrim" tight>
+          <table className="t"><tbody>
+            {scrimLog(g).slice(0, 10).map((s, i) => { const t = g.teams[s.partner]; return (
+              <tr key={i}><td className="faint" style={{ fontSize: 12 }}>{fmtShort(s.date)}</td><td>vs {t?.name ?? "?"}</td><td>{MAP_NAMES[s.map] ?? "-"}</td>
+                <td className={`mono ${s.score[0] > s.score[1] ? "good" : s.map === "-" ? "" : "bad"}`}>{s.map === "-" ? "" : s.score.join(" - ")}</td><td className="faint" style={{ fontSize: 12 }}>{s.note}</td></tr>); })}
+          </tbody></table>
+          {!scrimLog(g).length && <div className="empty">Belum ada scrim. Setiap sesi Scrim di jadwal dimainkan sebagai satu map latihan tiap Senin.</div>}
+        </Panel>
+        <Panel title="Pengaturan scrim">
+          <label className="f">Partner
+            <select value={scrimSettings(g).partner} onChange={(e) => act((dg) => { scrimSettings(dg).partner = e.target.value; }, { save: true })}>
+              <option value="auto">Otomatis (level setara, bukan lawan minggu ini)</option>
+              {Object.values(g.teams).filter((t) => t.id !== team.id && t.region === team.region).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+          </label>
+          <div className="sp" />
+          <label className="f">Map latihan
+            <select value={scrimSettings(g).map} onChange={(e) => act((dg) => { scrimSettings(dg).map = e.target.value; }, { save: true })}>
+              <option value="auto">Otomatis (3 map prioritas)</option>
+              {MAP_POOL.map((m) => <option key={m} value={m}>{MAP_NAMES[m]}</option>)}
+            </select>
+          </label>
+          <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Menang scrim menaikkan familiaritas map lebih banyak. Partner ikut mendapat familiaritas di map itu, jadi scrim melawan lawan resmi ada untung-ruginya. Tim yang jauh lebih kuat bisa menolak.</div>
         </Panel>
       </div>
       <div className="sp" />

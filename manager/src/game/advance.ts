@@ -7,6 +7,7 @@ import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN, monthlyFlows } from "./finance";
+import { weeklyScrims } from "./scrims";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
@@ -180,6 +181,7 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
     const f = t.tactics.familiarity[m] ?? 50;
     t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 + plan.scrims * 0.4) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
   }
+  if (t.id === g.userTeamId) weeklyScrims(g, rng, plan.scrims);
   for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
     const a = players[i], b = players[j];
     const share = a.languages.some((l) => b.languages.includes(l));

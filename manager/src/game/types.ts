@@ -189,6 +189,9 @@ export interface SponsorDeal {
   status: "aktif" | "selesai" | "diputus";
 }
 
+export interface ScrimLog { date: string; partner: string; map: string; score: [number, number]; note: string }
+export interface ScrimSettings { partner: string; map: string }   // team id / map id, or "auto"
+
 export interface InboxAction {
   type: "transferBid" | "contractRequest" | "sponsorOffer" | "press" | "none";
   sponsor?: SponsorDeal;
@@ -278,6 +281,8 @@ export interface GameState {
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
   sponsors?: SponsorDeal[];
+  scrimSettings?: ScrimSettings;
+  scrimLog?: ScrimLog[];
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
   owner: { trust: number; targets: OwnerTarget[]; personality: string };
   rngSeed: number;
