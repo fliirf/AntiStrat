@@ -87,8 +87,16 @@ sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup ata
   tim besar atau baru juara. Juli ada peringatan di Inbox; bujuk atau kontrak baru menurunkan
   peluangnya. Mantan IGL/pemimpin bisa masuk pasar staf, pemain populer jadi streamer, sebagian rehat
   dan bisa comeback.
-- Regen di keempat region, jumlahnya menambal yang pensiun, dari Premier, akademi klub (termasuk AI),
-  Game Changers, dan pindahan FPS lain (aim jadi, taktik mentah); sekitar 1 dari 14 berpotensi bintang.
+- Regen di keempat region tiap musim (34 di region kamu, 24 di region lain, ditambah satu per pemain
+  pro yang pensiun) dari Premier, akademi klub (termasuk AI), Game Changers, dan pindahan FPS lain
+  (aim jadi, taktik mentah); sekitar 1 dari 14 berpotensi bintang.
+- Sirkuit open qualifier: prospek tanpa kontrak membentuk squad (maks 5) yang terbentuk, terisi, dan
+  bubar tiap bulan; anggota squad dapat map kompetitif tiap minggu sehingga berkembang lebih cepat.
+  Juara open qualifier bulanan di region kamu masuk berita dan lebih dikenal scout.
+- Tidak semua prospek tembus pro. Akhir musim, yang stagnan, makin tua tanpa kontrak, atau kalah
+  bersaing di region yang terlalu ramai bisa pensiun dini, atau rehat 1–2 musim (kuliah/kerja) lalu
+  mungkin comeback. Ukuran dunia stabil di sekitar 650 pemain.
+- Tim yang tinggal kurang dari 5 pemain otomatis mengontrak pemain darurat satu tahun.
 - Atribut efektif per map = atribut + modifier morale, kemahiran map & agent, kekuatan patch,
   chemistry, fatigue, familiaritas playbook, dan head coach. Modifier ini yang dikirim ke engine.
 - Transfer & kontrak: respons klub (buyout, starter, gaya AI), keputusan pemain pakai skor GDD

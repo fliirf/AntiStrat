@@ -7,6 +7,7 @@
 // sources (ranked/Premier, club academies incl. AI teams, Game Changers, converts from other FPS).
 import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
+import { addXp, LEVEL } from "./growth";
 import { addMsg } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
@@ -15,6 +16,9 @@ import type { GameState, Player, RegionId, StaffRole } from "./types";
 import { IdGen, makePlayer, makeStaff } from "./world";
 
 const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
+
+/** An unsigned prospect still chasing a pro contract (not a released pro, not in an academy, not on a break). */
+export const isProspect = (p: Player) => !p.teamId && !p.academyOf && p.tier === "challengers" && !p.inactiveUntil;
 
 /** Base yearly retirement chance by age. */
 export function retireBase(age: number): number {
@@ -108,7 +112,118 @@ export function seasonRetirements(g: GameState, rng: Rng): Record<RegionId, numb
       subject: `${p.handle} pensiun`, body: `${p.handle} (${ageOn(p.birth, g.date)} th${team ? `, ${team.name}` : ""}) mengakhiri karier profesionalnya. ${after}`.trim() });
   }
   g.idCounter = gen.n;
+  prospectDropouts(g, rng);
   return out;
+}
+
+/**
+ * Not every prospect makes it. At season end unsigned prospects who stopped improving, or who are
+ * getting old for a first contract, quit (school, work, content) or step away for a season or two.
+ * Inactive prospects can return; most who return come back a little rusty.
+ */
+export function prospectDropouts(g: GameState, rng: Rng) {
+  let quit = 0, paused = 0;
+  // the scene only supports so many hopefuls: a crowded region pushes more of them out
+  const crowd = {} as Record<RegionId, number>;
+  for (const r of REGIONS) {
+    const n = Object.values(g.players).filter((p) => p.residency === r && isProspect(p)).length;
+    const cap = r === g.region ? 100 : 55;
+    crowd[r] = n > cap ? (n - cap) / n : 0;
+  }
+  for (const p of Object.values(g.players)) {
+    if (p.teamId || p.academyOf || p.tier !== "challengers") continue;
+    if (p.inactiveUntil) {
+      if (p.inactiveUntil > g.season) continue;
+      if (rng.chance(0.5)) {
+        p.inactiveUntil = undefined; p.regenSeason = g.season + 1; p.club = "Tanpa tim (comeback ke Premier)";
+        for (const k of ["aim", "reaksi", "timing"] as const) p.attrs[k] = clamp(p.attrs[k] - rng.range(0.3, 1.2), 1, 20);
+        p.story = [...(p.story ?? []), "Kembali ke ranked dan Premier setelah rehat."];
+      } else drop(g, p, "berhenti total");
+      continue;
+    }
+    p.regenSeason ??= g.season - 1;
+    const age = ageOn(p.birth, g.date);
+    const ca = computeCA(p);
+    const seasons = g.season - p.regenSeason;
+    const h = p.caHistory;
+    const gain = h.length >= 10 ? ca - h[Math.max(0, h.length - 12)].ca : 99;
+    let c = age >= 23 ? 0.35 : age >= 21 ? 0.22 : age >= 19 ? 0.12 : 0.04;
+    if (seasons >= 1 && gain < 4) c += 0.2 + 0.15 * (seasons - 1);
+    if (seasons >= 3) c += 0.1;
+    if (age >= 24 && ca < 115) c += 0.35;
+    if (age >= 26) c += 0.3;
+    if (p.pa - ca < 5 && ca < 110) c += 0.15;
+    if (!p.oqTeam) c += 0.05;
+    c += (crowd[p.residency] ?? 0) * (age >= 19 ? 1.2 : 0.6);
+    c *= 1.25 - p.hidden.ambisi / 40;
+    if (!rng.chance(clamp(c, 0, 0.9))) continue;
+    if (age <= 22 && rng.chance(0.3)) {
+      p.inactiveUntil = g.season + rng.int(1, 2); p.oqTeam = undefined; p.club = "Nonaktif (kuliah/kerja)";
+      paused++;
+      if (g.shortlist.includes(p.id)) addMsg(g, { from: "Scout", kind: "news", subject: `${p.handle} rehat dari kompetitif`, body: `${p.handle} memilih fokus kuliah/kerja dulu. Mungkin kembali dalam satu-dua musim.`, link: `/player/${p.id}` });
+    } else { drop(g, p, age >= 23 ? "pensiun dini" : "berhenti mengejar karier pro"); quit++; }
+  }
+  return { quit, paused };
+}
+
+function drop(g: GameState, p: Player, why: string) {
+  if (g.shortlist.includes(p.id)) addMsg(g, { from: "Scout", kind: "news", subject: `${p.handle} ${why}`, body: `${p.handle} (${ageOn(p.birth, g.date)} th) tidak dapat kontrak pro dan memutuskan ${why}.` });
+  delete g.players[p.id];
+  delete g.knowledge[p.id];
+  g.shortlist = g.shortlist.filter((x) => x !== p.id);
+}
+
+const SQ_A = ["Nusa", "Garuda", "Neon", "Midnight", "Rogue", "Static", "Crimson", "Kilat", "Phantom", "Vortex", "Lunar", "Iron", "Echo", "Zenith", "Ember", "Rift", "Nova", "Hollow", "Tempest", "Onyx", "Sakura", "Jade", "Aurora", "Frost"];
+const SQ_B = ["Five", "Esports", "Gaming", "Squad", "Collective", "Wolves", "Ronin", "Raiders", "Club", "Union", "Pulse", "Unit", "Kings", "Syndicate"];
+
+function squadsOf(players: Player[]) {
+  const m = new Map<string, Player[]>();
+  for (const p of players) if (p.oqTeam) { const a = m.get(p.oqTeam) ?? []; a.push(p); m.set(p.oqTeam, a); }
+  return m;
+}
+
+/**
+ * Monthly: unsigned prospects in every region team up for open qualifiers and Premier. Squads form,
+ * fill, and break up; a squad's players get competitive maps each week. In the user's region the
+ * month's open qualifier is reported, and its winners get noticed by scouts.
+ */
+export function openCircuitMonthly(g: GameState, rng: Rng) {
+  for (const p of Object.values(g.players)) if (p.oqTeam && !isProspect(p)) p.oqTeam = undefined;
+  for (const r of REGIONS) {
+    const pool = Object.values(g.players).filter((p) => p.residency === r && isProspect(p) && ageOn(p.birth, g.date) <= 25);
+    const squads = squadsOf(pool);
+    for (const [, ms] of squads) if (ms.length < 3 || rng.chance(0.07)) for (const p of ms) { p.oqTeam = undefined; p.club = "Tanpa tim (Premier)"; }
+    const live = squadsOf(pool);
+    const looking = rng.shuffle(pool.filter((p) => !p.oqTeam && rng.chance(0.7)));
+    const join = (p: Player, name: string) => { p.oqTeam = name; p.club = `${name} (open qualifier)`; };
+    for (const [name, ms] of live) while (ms.length < 5 && looking.length) { const p = looking.pop()!; join(p, name); ms.push(p); }
+    const taken = new Set([...live.keys(), ...Object.values(g.teams).map((t) => t.name)]);
+    while (looking.length >= 3) {
+      let name = "";
+      for (let k = 0; k < 20 && (!name || taken.has(name)); k++) name = `${rng.pick(SQ_A)} ${rng.pick(SQ_B)}`;
+      if (taken.has(name)) name = `${name} ${rng.int(2, 99)}`;
+      taken.add(name);
+      for (const p of looking.splice(0, 5)) join(p, name);
+    }
+    if (r !== g.region) continue;
+    // this month's open qualifier in the user's region
+    const field = [...squadsOf(pool)].filter(([, ms]) => ms.length >= 5);
+    if (field.length < 4) continue;
+    const score = (ms: Player[]) => ms.reduce((s, p) => s + computeCA(p), 0) / ms.length + rng.gauss(0, 6);
+    const [win, ms] = field.map(([n, m]) => [n, m, score(m)] as const).sort((a, b) => b[2] - a[2])[0];
+    for (const p of ms) {
+      addXp(p, 4, LEVEL.challengers);
+      g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 8, 0, 95);
+      p.story = [...(p.story ?? []).slice(-3), `Juara open qualifier ${g.date.slice(0, 7)} bersama ${win}.`];
+    }
+    const best = [...ms].sort((a, b) => computeCA(b) - computeCA(a))[0];
+    addMsg(g, { from: "Media", kind: "news", subject: `${win} juara open qualifier`, body: `${win} menang open qualifier bulan ini dari ${field.length} tim. Sorotan: ${best.handle}. Semua pemainnya belum punya kontrak pro.`, link: `/player/${best.id}` });
+  }
+}
+
+/** Weekly: prospects on an open qualifier squad play some competitive maps. */
+export function openCircuitWeekly(g: GameState) {
+  for (const p of Object.values(g.players)) if (p.oqTeam && isProspect(p)) addXp(p, 2, LEVEL.challengers);
 }
 
 type Source = "premier" | "akademi" | "gc" | "convert";
@@ -124,14 +239,15 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
   let made = 0;
   for (const r of REGIONS) {
     if (r !== g.region && !Object.values(g.teams).some((t) => t.region === r)) continue;
-    const n = Math.max(r === g.region ? 16 : 6, (retired[r] ?? 0) + 2);
+    // a steady yearly intake plus one for every pro who retired, so the world keeps its size
+    const n = (r === g.region ? 34 : 24) + (retired[r] ?? 0);
     const aiTeams = Object.values(g.teams).filter((t) => t.region === r && t.id !== g.userTeamId);
     for (let i = 0; i < n; i++) {
       const src: Source = rng.weighted([["premier", 60], ["akademi", 15], ["gc", 10], ["convert", 15]] as [Source, number][]);
       const age = src === "convert" ? rng.int(19, 23) : rng.int(16, 18);
-      const ca = Math.round(clamp(rng.gauss(src === "convert" ? 104 : 100, 12), 70, 135));
+      const ca = Math.round(clamp(rng.gauss(src === "convert" ? 100 : 94, 13), 68, 135));
       const star = rng.chance(1 / 14);
-      const pa = Math.round(clamp(star ? rng.gauss(162, 10) : rng.gauss(127, 13), ca + 6, 195));
+      const pa = Math.round(clamp(star ? rng.gauss(162, 10) : rng.gauss(123, 15), ca + 4, 195));
       const p = makePlayer(rng, gen, used, { region: r, ca, age, tier: "challengers", pa, date: g.date });
       const c = COUNTRIES[p.nationality]?.name ?? "";
       if (src === "convert") {
@@ -150,6 +266,7 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
         p.story = [`Muncul dari ranked dan Premier ${c} musim lalu.`, "Belum pernah main di LAN besar."];
         p.club = "Tanpa tim (Premier)";
       }
+      p.regenSeason = g.season;
       g.players[p.id] = p;
       g.knowledge[p.id] = 0;
       made++;

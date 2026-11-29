@@ -80,6 +80,9 @@ export interface Player {
   paSample?: { n: number; sum: number; base: number };   // official maps vs CA-expected rating, for PA drift
   retireThinking?: boolean;     // told the user in July he may retire
   retireTalk?: "bujuk" | "kontrak" | "gagal"; // the manager's response this season
+  regenSeason?: number;         // season an unsigned prospect entered the world
+  oqTeam?: string;              // open qualifier / Premier squad of an unsigned prospect
+  inactiveUntil?: number;       // stepped away from competitive play (school/work) until this season
   sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
   loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
   preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends

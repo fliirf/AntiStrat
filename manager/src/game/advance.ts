@@ -12,7 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
-import { retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
+import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
@@ -150,7 +150,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const fLawan = t ? 1.0 : 0.82;
   // match experience and performance come from this week's maps (official, Challengers, scrims)
   const mf = devFactors(p, !!t && t.starters.includes(p.id));
-  const fXp = t || p.academyOf ? mf.xpF : 0.6;
+  const fXp = t || p.academyOf || p.oqTeam ? mf.xpF : 0.5;
   const fPerf = mf.perfF, fResult = mf.result;
   const bias = statBias(p);
   const hours = plan ? plan.load * 1.4 : 40;
@@ -183,8 +183,8 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
     const paDelta = paDrift(p);
     const r2 = (x: number) => Math.round(x * 100) / 100;
     p.devNote = { date: g.date, train: r2(fTrain), xp: r2(fXp), perf: r2(fPerf), result: r2(fResult), dCA: r2(dCA), perfAvg: mf.perfAvg === null ? null : r2(mf.perfAvg), paDelta };
-    p.devWeek = undefined;
   }
+  p.devWeek = undefined;
   // ageing: mechanics fade from 26, slowed by professionalism
   if (a >= 26) {
     const dec = (0.3 * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
@@ -243,8 +243,10 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
 
 function weekly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
+  emergencyFill(g, rng);
   for (const t of Object.values(g.teams)) weeklyTraining(g, rng, t);
-  for (const p of Object.values(g.players)) if (!p.teamId && !p.academyOf && p.tier !== "free") developPlayer(g, rng, p, null, null, 0.6);
+  openCircuitWeekly(g);
+  for (const p of Object.values(g.players)) if (isProspect(p)) developPlayer(g, rng, p, null, null, 0.6);
   for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
   const userPlan = planSummary(user);
   for (const p of academyPlayers(g)) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
@@ -335,10 +337,25 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
   addMsg(g, { from: "Media", kind: "news", subject: `${p.handle} resmi ke ${b.name}`, body: `Nilai transfer $${m.action.fee!.toLocaleString("id-ID")}.` });
 }
 
+/** Any team left with fewer than five players (retirements, releases) signs a stand-in so it can play. */
+function emergencyFill(g: GameState, rng: Rng) {
+  for (const t of Object.values(g.teams)) {
+    while (t.playerIds.length < 5) {
+      const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && ageOn(p.birth, g.date) >= 17);
+      const local = pool.filter((p) => p.residency === t.region);
+      const p = (local.length ? local : pool).sort((a, b) => computeCA(b) - computeCA(a))[0];
+      if (!p) return;
+      const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.2 / 1000) * 1000), years: 1, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
+      signPlayer(g, rng, p, t, 0, offer);
+      if (t.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Pemain darurat: ${p.handle}`, body: `Tim tinggal kurang dari lima pemain, jadi manajemen mengontrak ${p.handle} selama satu tahun agar tetap bisa bertanding. Cari pengganti yang lebih cocok di bursa transfer.`, link: `/player/${p.id}` });
+    }
+  }
+}
+
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   if (!windowOpen) return;
   if (t.playerIds.length >= 6) return;
-  const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) >= 18 && (p.residency === t.region || rng.chance(0.3)));
+  const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && ageOn(p.birth, g.date) >= 18 && (p.residency === t.region || rng.chance(0.3)));
   pool.sort((a, b) => computeCA(b) - computeCA(a));
   for (const p of pool.slice(0, 6)) {
     const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.25 / 1000) * 1000), years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
@@ -354,6 +371,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
+  openCircuitMonthly(g, rng);
   patchMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     const m = monthlyFlows(t, g);
@@ -703,6 +721,7 @@ function newSeason(g: GameState, rng: Rng) {
   ensureWorldLeagues(g, rng);
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
   seasonRegens(g, rng, retired);
+  emergencyFill(g, rng);
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = ownerTargets(Math.max(0, rank - 1));
@@ -765,7 +784,7 @@ export function welcome(g: GameState) {
 export function seedRngFrom(g: GameState) { return new Rng(g.rngSeed); }
 
 export function idleMarketPlayers(g: GameState) {
-  return Object.values(g.players).filter((p) => !p.teamId && !p.academyOf);
+  return Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil);
 }
 
 export { clubResponse };

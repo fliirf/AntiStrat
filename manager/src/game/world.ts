@@ -245,6 +245,17 @@ export function newGame(o: NewGameOpts): GameState {
     p.club = rng.chance(0.75) ? `Tim Challengers ${COUNTRIES[p.nationality].name}` : "Tanpa tim (Premier)";
     players[p.id] = p;
   }
+  // smaller prospect pools in the other regions, so every region has its own open qualifier scene
+  for (const r of (["americas", "emea", "pacific", "china"] as RegionId[]).filter((x) => x !== o.region)) {
+    for (let i = 0; i < 35; i++) {
+      const age = clamp(Math.round(rng.gauss(19, 2)), 16, 25);
+      const ca = Math.round(clamp(rng.gauss(102, 12), 72, 135));
+      const p = makePlayer(rng, ids, used, { region: r, ca, age, tier: "challengers", pa: Math.round(clamp(rng.gauss(125, 16), ca + 4, 192)), date });
+      p.story = originStory(rng, p, age);
+      p.club = "Tanpa tim (Premier)";
+      players[p.id] = p;
+    }
+  }
   for (let i = 0; i < 14; i++) {
     const otherRegion = i < 8 ? o.region : rng.pick((["americas", "emea", "pacific", "china"] as RegionId[]).filter((r) => r !== o.region));
     const p = makePlayer(rng, ids, used, { region: otherRegion, ca: Math.round(rng.gauss(122, 9)), age: rng.int(21, 29), tier: "free", date });
