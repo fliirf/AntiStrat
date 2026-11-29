@@ -59,14 +59,23 @@ npm run build
 - Transfer & kontrak: respons klub (buyout, starter, gaya AI), keputusan pemain pakai skor GDD
   (uang, ambisi × reputasi, menit main, lokasi, loyalitas), gaji minimum, visa 2–8 minggu untuk impor,
   roster lock, bid AI untuk pemainmu, AI mengisi roster dari agen bebas.
-- Kalender Ruleset A: Kickoff, Stage 1, Stage 2 (grup Bo3 + playoff Bo3/Bo5), Masters ×2 dan
-  Champions (disimulasikan otomatis), Championship Points, pergantian musim dengan regen 16–18 tahun.
-- Keuangan mingguan/bulanan, owner vision dengan kepercayaan dan pemecatan di bawah 20.
+- Kalender Ruleset A: Kickoff, Stage 1, Stage 2 (grup Bo3 + playoff Bo3/Bo5), Championship Points,
+  pergantian musim dengan regen 16–18 tahun.
+- Masters ×2 dan Champions dimainkan: bracket gugur 8 tim (perempat final & semifinal Bo3, final Bo5)
+  berisi wakil liga kita dan tim terkuat dari tiga liga lain (dibuat sekali saat event pertama).
+- Slider identitas tim masuk ke kedua engine sebagai keunggulan duel per sisi yang saling melawan
+  (tempo vs agresi defense, lurk vs rotasi, utility selaras tempo), plus ambang force buy, jarak trade
+  dan operator. Gaya ekstrem dibaca analis lawan dan butuh familiaritas playbook. Tim AI punya gaya
+  sendiri; layar Strategi dan hari pertandingan menampilkan matchup gaya.
+- Keuangan: arus bulanan yang sama untuk semua tim (partner, sponsor per reputasi, merch per fans,
+  fasilitas, perjalanan), gaji mingguan, bonus performa per Championship Point, proyeksi setahun.
+  Tim rata-rata kira-kira impas hanya dengan hadiah dan bonus.
+- Owner vision dengan kepercayaan dan pemecatan di bawah 20.
 
 ## Belum ada (berikutnya)
 
-- Slider identitas tim, rencana round, instruksi pemain, dan timeout belum memengaruhi engine.
-- Event internasional dan scrim belum dimainkan sebagai match; Kickoff masih format grup.
+- Rencana round, instruksi pemain, dan timeout belum memengaruhi engine.
+- Scrim belum dimainkan sebagai match; Kickoff masih format grup; Masters belum punya fase Swiss.
 - Negosiasi agen, klausul bonus prestasi, pinjaman, akademi, Content & Fans, media.
 - Database pemain asli dari pipeline Liquipedia (sekarang dunia fiktif hasil generator).
 - Liga lain disimulasikan penuh (sekarang hanya liga yang dipilih), tilt/burnout dalam match.

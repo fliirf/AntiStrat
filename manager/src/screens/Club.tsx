@@ -1,3 +1,4 @@
+import { leagueTeams } from "../game/world";
 import { fmtDate } from "../game/dates";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
@@ -7,7 +8,7 @@ import { Bar, Crest, PageHead, Panel, Stat } from "../components/ui";
 export function Club() {
   const g = useG();
   const team = g.teams[g.userTeamId];
-  const ranked = Object.values(g.teams).sort((a, b) => b.reputation - a.reputation);
+  const ranked = leagueTeams(g).sort((a, b) => b.reputation - a.reputation);
   const titles = g.comps.filter((c) => c.champion === team.id);
   return (
     <>

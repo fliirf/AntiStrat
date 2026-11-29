@@ -1,3 +1,4 @@
+import { leagueTeams } from "../game/world";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MAP_NAMES } from "../game/data/agents";
@@ -14,14 +15,14 @@ export function DataHub() {
   const [tab, setTab] = useState<"players" | "teams" | "us">("us");
   const [scope, setScope] = useState<"league" | "us">("league");
   const team = g.teams[g.userTeamId];
-  const players = Object.values(g.players).filter((p) => p.stats.maps > 0 && (scope === "league" || p.teamId === team.id));
+  const players = Object.values(g.players).filter((p) => p.stats.maps > 0 && (scope === "league" ? !p.teamId || g.teams[p.teamId]?.region === g.region : p.teamId === team.id));
   const { sorted, th } = useSort<Player>(players, "acs", {
     name: (p) => p.handle.toLowerCase(), maps: (p) => p.stats.maps, acs, kd: (p) => p.stats.k / Math.max(1, p.stats.d),
     kpr: (p) => p.stats.k / Math.max(1, p.stats.rounds), kast: (p) => p.stats.kast / Math.max(1, p.stats.rounds),
     fk: (p) => p.stats.fk - p.stats.fd, cl: (p) => p.stats.clutchWon,
   });
   // team table from fixtures
-  const tstats = Object.values(g.teams).map((t) => {
+  const tstats = leagueTeams(g).map((t) => {
     let mw = 0, ml = 0, rw = 0, rl = 0;
     for (const f of g.fixtures) {
       if (!f.result || (f.home !== t.id && f.away !== t.id)) continue;

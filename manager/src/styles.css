@@ -222,3 +222,9 @@ label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; colo
   .inbox { grid-template-columns: 1fr; height: auto; }
   .topbar .meta .hide-sm { display: none; }
 }
+
+/* event bracket */
+.bracket { display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: 18px; padding: 14px; overflow-x: auto; }
+.bm { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+.bm.me { border-color: var(--accent); }
+.bm.click { cursor: pointer; }

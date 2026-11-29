@@ -26,6 +26,9 @@ describe("a full season", () => {
       if (r.stop === "gameover") break;
     }
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
+    // all three internationals were played as brackets with guests from other regions
+    for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(12);
     expect(userMatches).toBeGreaterThanOrEqual(10);
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);

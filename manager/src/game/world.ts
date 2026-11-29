@@ -172,6 +172,55 @@ export function listTeams(region: RegionId) {
   return TEAM_NAMES[region].map(([name, short, c1, c2], i) => ({ name, short, colors: [c1, c2] as [string, string], index: i, rep: Math.round(7600 - i * 420) }));
 }
 
+interface BuildCtx { rng: Rng; ids: IdGen; used: Set<string>; players: Record<string, Player>; teams: Record<string, Team>;
+  staff: Record<string, Staff>; chemistry: Record<string, number>; date: string }
+
+/** One tier-1 team with roster, tactics and staff. rank 0 is the strongest. */
+function buildTeam(c: BuildCtx, d: { name: string; short: string; colors: [string, string] }, rank: number, region: RegionId): Team {
+  const { rng, ids, used, players, teams, staff, chemistry, date } = c;
+  const rep = Math.round(7800 - rank * 430 + rng.gauss(0, 150));
+  const teamCA = 143 - rank * 2.3;
+  const t: Team = {
+    id: ids.next("t"), name: d.name, short: d.short, region: region, colors: d.colors, reputation: rep, partner: true,
+    balance: Math.round((5e5 + rep * 150 + rng.gauss(0, 1e5)) / 1000) * 1000, fans: Math.round(rep * 55 + rng.gauss(0, 20000)),
+    facilities: clamp(Math.round(rep / 1800), 1, 5), playerIds: [], starters: [], staffIds: [],
+    tactics: undefined as unknown as Team["tactics"], aiStyle: rng.pick(["agresif", "hemat", "pengembang"] as const), champPoints: 0,
+  };
+  teams[t.id] = t;
+  const classes: AgentClass[] = ["duelist", "initiator", "controller", "sentinel", rng.pick(["duelist", "initiator", "sentinel"] as AgentClass[])];
+  const iglSlot = rng.pick([1, 2, 3]);
+  const roster: Player[] = [];
+  classes.forEach((cls, si) => {
+    const ageP = clamp(Math.round(rng.gauss(22.5, 2.6)), 18, 30);
+    const foreign = si === 4 && rng.chance(0.35);
+    const nat = foreign ? rng.pick(Object.values(COUNTRIES).filter((c) => c.region !== region)).code : undefined;
+    const role = si === iglSlot ? "igl" : rng.weighted(ROLE_BY_CLASS[cls].filter(([r]) => r !== "igl"));
+    const p = makePlayer(rng, ids, used, { region: region, ca: Math.round(teamCA + rng.gauss(0, 6)), age: ageP, tier: "tier1", cls,
+      role, nationality: nat, date });
+    if (foreign) p.residency = COUNTRIES[p.nationality].region;
+    roster.push(p);
+  });
+  // one sub (sixth player)
+  const subCls = rng.pick(["duelist", "initiator", "controller", "sentinel"] as AgentClass[]);
+  roster.push(makePlayer(rng, ids, used, { region: region, ca: Math.round(teamCA - 12 + rng.gauss(0, 6)), age: rng.int(18, 23), tier: "tier1", cls: subCls,
+    role: rng.weighted(ROLE_BY_CLASS[subCls].filter(([r]) => r !== "igl")), date }));
+  for (const p of roster) { players[p.id] = p; signTo(p, t, rng, date); }
+  t.starters = roster.slice(0, 5).map((p) => p.id);
+  t.tactics = defaultTactics(roster.slice(0, 5));
+  t.tactics.sliders = randomSliders(rng, t.aiStyle);
+  for (let a = 0; a < roster.length; a++) for (let b = a + 1; b < roster.length; b++) {
+    chemistry[pairKey(roster[a].id, roster[b].id)] = clamp(Math.round(rng.gauss(58, 12)), 30, 90);
+  }
+  const lvl = 9 + (11 - rank) * 0.6;
+  const roles: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach", "analyst", "performanceCoach", "scout", "gm"];
+  if (rng.chance(0.5 + (11 - rank) * 0.04)) roles.push("psychologist");
+  for (const r of roles) {
+    const s = makeStaff(rng, ids, r, lvl, region, date);
+    s.teamId = t.id; staff[s.id] = s; t.staffIds.push(s.id);
+  }
+  return t;
+}
+
 export function newGame(o: NewGameOpts): GameState {
   const rng = new Rng(o.seed ?? Math.floor(Math.random() * 2 ** 31));
   const ids = new IdGen();
@@ -182,51 +231,10 @@ export function newGame(o: NewGameOpts): GameState {
   const staff: Record<string, Staff> = {};
   const chemistry: Record<string, number> = {};
   const defs = listTeams(o.region);
+  const ctx: BuildCtx = { rng, ids, used, players, teams, staff, chemistry, date };
   // shuffle team strength a little so the order is not just the list order
   const strengthOrder = rng.shuffle(defs.map((d) => d.index));
-  defs.forEach((d, i) => {
-    const rank = strengthOrder.indexOf(i);
-    const rep = Math.round(7800 - rank * 430 + rng.gauss(0, 150));
-    const teamCA = 143 - rank * 2.3;
-    const t: Team = {
-      id: ids.next("t"), name: d.name, short: d.short, region: o.region, colors: d.colors, reputation: rep, partner: true,
-      balance: Math.round((5e5 + rep * 150 + rng.gauss(0, 1e5)) / 1000) * 1000, fans: Math.round(rep * 55 + rng.gauss(0, 20000)),
-      facilities: clamp(Math.round(rep / 1800), 1, 5), playerIds: [], starters: [], staffIds: [],
-      tactics: undefined as unknown as Team["tactics"], aiStyle: rng.pick(["agresif", "hemat", "pengembang"] as const), champPoints: 0,
-    };
-    teams[t.id] = t;
-    const classes: AgentClass[] = ["duelist", "initiator", "controller", "sentinel", rng.pick(["duelist", "initiator", "sentinel"] as AgentClass[])];
-    const iglSlot = rng.pick([1, 2, 3]);
-    const roster: Player[] = [];
-    classes.forEach((cls, si) => {
-      const ageP = clamp(Math.round(rng.gauss(22.5, 2.6)), 18, 30);
-      const foreign = si === 4 && rng.chance(0.35);
-      const nat = foreign ? rng.pick(Object.values(COUNTRIES).filter((c) => c.region !== o.region)).code : undefined;
-      const role = si === iglSlot ? "igl" : rng.weighted(ROLE_BY_CLASS[cls].filter(([r]) => r !== "igl"));
-      const p = makePlayer(rng, ids, used, { region: o.region, ca: Math.round(teamCA + rng.gauss(0, 6)), age: ageP, tier: "tier1", cls,
-        role, nationality: nat, date });
-      if (foreign) p.residency = COUNTRIES[p.nationality].region;
-      roster.push(p);
-    });
-    // one sub (sixth player)
-    const subCls = rng.pick(["duelist", "initiator", "controller", "sentinel"] as AgentClass[]);
-    roster.push(makePlayer(rng, ids, used, { region: o.region, ca: Math.round(teamCA - 12 + rng.gauss(0, 6)), age: rng.int(18, 23), tier: "tier1", cls: subCls,
-      role: rng.weighted(ROLE_BY_CLASS[subCls].filter(([r]) => r !== "igl")), date }));
-    for (const p of roster) { players[p.id] = p; signTo(p, t, rng, date); }
-    t.starters = roster.slice(0, 5).map((p) => p.id);
-    t.tactics = defaultTactics(roster.slice(0, 5));
-    t.tactics.sliders = randomSliders(rng, t.aiStyle);
-    for (let a = 0; a < roster.length; a++) for (let b = a + 1; b < roster.length; b++) {
-      chemistry[pairKey(roster[a].id, roster[b].id)] = clamp(Math.round(rng.gauss(58, 12)), 30, 90);
-    }
-    const lvl = 9 + (11 - rank) * 0.6;
-    const roles: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach", "analyst", "performanceCoach", "scout", "gm"];
-    if (rng.chance(0.5 + (11 - rank) * 0.04)) roles.push("psychologist");
-    for (const r of roles) {
-      const s = makeStaff(rng, ids, r, lvl, o.region, date);
-      s.teamId = t.id; staff[s.id] = s; t.staffIds.push(s.id);
-    }
-  });
+  defs.forEach((d, i) => buildTeam(ctx, d, strengthOrder.indexOf(i), o.region));
   // Challengers / Premier talent pool and free agents (unsigned; signable)
   for (let i = 0; i < 70; i++) {
     const age = clamp(Math.round(rng.gauss(19.5, 2.4)), 16, 26);
@@ -270,6 +278,24 @@ export function newGame(o: NewGameOpts): GameState {
   };
   return g;
 }
+
+/** Teams from the other three regions for Masters and Champions, created once on first need. */
+export function ensureInternationalTeams(g: GameState, rng: Rng) {
+  if (Object.values(g.teams).some((t) => t.region !== g.region)) return;
+  const ids = new IdGen(g.idCounter);
+  const used = new Set(Object.values(g.players).map((p) => p.handle));
+  const ctx: BuildCtx = { rng, ids, used, players: g.players, teams: g.teams, staff: g.staff, chemistry: g.chemistry, date: g.date };
+  for (const r of (["americas", "emea", "pacific", "china"] as RegionId[]).filter((x) => x !== g.region)) {
+    listTeams(r).slice(0, 4).forEach((d, i) => {
+      const t = buildTeam(ctx, d, i, r);
+      for (const id of t.playerIds) g.knowledge[id] = 15;
+    });
+  }
+  g.idCounter = ids.n;
+}
+
+/** Teams in the user's league (international guests excluded). */
+export const leagueTeams = (g: GameState) => Object.values(g.teams).filter((t) => t.region === g.region);
 
 export function ownerTargets(rank: number): OwnerTarget[] {
   if (rank <= 2) return [

@@ -151,7 +151,8 @@ export interface Competition {
   champion?: string;
   prize?: number[];             // prize by placing index
   rosterLock?: [string, string];
-  playoff?: { sf: string; final: string };
+  playoff?: { qf?: string; sf: string; final: string };
+  field?: string[];             // events: the 8 teams in seed order
   champPoints?: number[];       // points by placing index
   status: "upcoming" | "running" | "done";
 }

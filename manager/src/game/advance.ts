@@ -14,7 +14,7 @@ import { SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
 import type { AttrKey, Competition, Fixture, GameState, Player, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
-import { makePlayer, IdGen, pairKey, ownerTargets } from "./world";
+import { ensureInternationalTeams, leagueTeams, makePlayer, IdGen, pairKey, ownerTargets } from "./world";
 
 const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "operator"];
 const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
@@ -374,7 +374,7 @@ function placeStage(g: GameState, c: Competition) {
   if (ev) {
     let q = [champ, runner];
     if (next === "champions") {
-      const rest = Object.values(g.teams).filter((t) => !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
+      const rest = leagueTeams(g).filter((t) => !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
       q = [...q, ...rest.slice(0, 2).map((t) => t.id)];
     }
     ev.qualified = q;
@@ -418,38 +418,70 @@ function makePlayoffs(g: GameState, c: Competition) {
   placeStage(g, c);
 }
 
-function simulateEvent(g: GameState, rng: Rng, c: Competition) {
-  c.status = "done";
-  const q = c.qualified ?? [];
-  if (!q.length) return;
-  // our league's qualifiers against an abstract international field
-  const strength = (id: string) => {
-    const t = g.teams[id];
-    return t.starters.reduce((s, pid) => s + computeCA(g.players[pid]), 0) / 5;
-  };
-  const field = Array.from({ length: c.prize!.length + 4 - q.length }, () => 136 + rng.gauss(0, 6));
-  const entries = [...q.map((id) => ({ id, s: strength(id) + rng.gauss(0, 7) })), ...field.map((s) => ({ id: "", s: s + rng.gauss(0, 7) }))];
-  entries.sort((a, b) => b.s - a.s);
-  const labels = ["Juara", "Runner-up", "Peringkat 3", "Peringkat 4", "5-6", "5-6", "7-8", "7-8", "9-12", "9-12", "9-12", "9-12"];
+const EVENT_LABELS = ["Juara", "Runner-up", "3-4", "3-4", "5-8", "5-8", "5-8", "5-8"];
+
+const starterStrength = (g: GameState, id: string) => {
+  const t = g.teams[id];
+  return lineupFor(g, t).reduce((s, pid) => s + computeCA(g.players[pid]), 0) / 5;
+};
+
+/** Masters/Champions: our qualifiers plus guests from the other regions in an 8-team single-elimination bracket. */
+function startEvent(g: GameState, rng: Rng, c: Competition) {
+  ensureInternationalTeams(g, rng);
+  const q = (c.qualified ?? []).slice(0, 4);
+  const guests = Object.values(g.teams).filter((t) => t.region !== g.region)
+    .map((t) => ({ id: t.id, s: starterStrength(g, t.id) + rng.gauss(0, 4) })).sort((a, b) => b.s - a.s)
+    .slice(0, 8 - q.length).map((x) => x.id);
+  const seeds = [...q, ...guests].sort((a, b) => starterStrength(g, b) - starterStrength(g, a));
+  c.field = seeds;
+  const qfDate = addDays(c.start, 5);
+  c.playoff = { qf: qfDate, sf: addDays(c.start, 10), final: addDays(c.end, -1) };
+  [[0, 7], [3, 4], [1, 6], [2, 5]].forEach(([h, a], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Perempat final ${i + 1}`,
+    date: addDays(qfDate, i < 2 ? 0 : 1), home: seeds[h], away: seeds[a], bestOf: 3 }));
+  const user = g.userTeamId;
+  if (q.includes(user)) {
+    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && c.id.startsWith("champions"))) tg.status = "tercapai";
+    const opp = g.fixtures.find((f) => f.compId === c.id && (f.home === user || f.away === user))!;
+    const o = g.teams[opp.home === user ? opp.away : opp.home];
+    addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Tim kamu tampil di ${c.name}`,
+      body: `Delapan tim, sistem gugur. Perempat final (Bo3) ${opp.date} melawan ${o.name} (${o.region.toUpperCase()}). Final Bo5.`, link: `/competitions/${c.id}` });
+  }
+}
+
+function progressEvent(g: GameState, c: Competition) {
+  const fx = (r: string) => g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith(r));
+  const qf = fx("Perempat"), sf = fx("Semifinal"), fin = fx("Final");
+  if (!qf.length || qf.some((f) => !f.result)) return;
+  if (!sf.length) {
+    [[0, 1], [2, 3]].forEach(([x, y], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Semifinal ${i + 1}`,
+      date: c.playoff!.sf, home: qf[x].result!.winner, away: qf[y].result!.winner, bestOf: 3 }));
+    return;
+  }
+  if (sf.some((f) => !f.result)) return;
+  if (!fin.length) {
+    g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: "Final", date: c.playoff!.final, home: sf[0].result!.winner, away: sf[1].result!.winner, bestOf: 5 });
+    return;
+  }
+  if (!fin[0].result) return;
+  const loser = (f: Fixture) => (f.result!.winner === f.home ? f.away : f.home);
+  const order = [fin[0].result.winner, loser(fin[0]), ...sf.map(loser), ...qf.map(loser)];
   c.placings = {};
-  entries.forEach((e, i) => {
-    if (!e.id) return;
-    const t = g.teams[e.id];
-    c.placings![e.id] = labels[i] ?? "9-12";
-    const prize = c.prize?.[i] ?? 15000;
+  c.champion = order[0];
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    c.placings![id] = EVENT_LABELS[i];
+    const prize = c.prize?.[i] ?? 0;
     t.balance += prize;
     t.champPoints += c.champPoints?.[i] ?? 0;
-    t.reputation = clamp(t.reputation + Math.max(50, 600 - i * 60), 500, 10000);
-    t.fans += Math.max(5000, 80000 - i * 7000);
-    if (e.id === g.userTeamId) {
-      ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![e.id]}`);
-      for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && c.id.startsWith("champions"))) tg.status = "tercapai";
-    }
-    if (i === 0) c.champion = e.id;
+    t.reputation = clamp(t.reputation + [600, 400, 250, 250, 120, 120, 120, 120][i], 500, 10000);
+    t.fans += [90000, 60000, 35000, 35000, 15000, 15000, 15000, 15000][i];
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
   });
-  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${c.name} selesai`,
-    body: `Hasil tim dari liga kamu: ${q.map((id) => `${g.teams[id].name} (${c.placings![id]})`).join(", ")}.` +
-      (q.includes(g.userTeamId) ? "\nCatatan: di versi ini event internasional disimulasikan otomatis." : ""), link: `/competitions/${c.id}` });
+  c.status = "done";
+  const ours = (c.qualified ?? []).filter((id) => c.placings![id]);
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[order[0]].name} juara ${c.name}`,
+    body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${fin[0].result.score.join("-")} di final.\n` +
+      `Wakil liga kamu: ${ours.map((id) => `${g.teams[id].name} (${c.placings![id]})`).join(", ") || "-"}.`, link: `/competitions/${c.id}` });
 }
 
 function progressComps(g: GameState, rng: Rng) {
@@ -458,10 +490,10 @@ function progressComps(g: GameState, rng: Rng) {
       c.status = "running";
       if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
         body: `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
-      else if (c.qualified?.includes(g.userTeamId)) addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Tim kamu tampil di ${c.name}`, body: "Event internasional berjalan. Hasil keluar di akhir event." });
+      else startEvent(g, rng, c);
     }
     if (c.kind === "league" && c.status === "running") makePlayoffs(g, c);
-    if (c.kind === "event" && c.status === "running" && g.date >= c.end) simulateEvent(g, rng, c);
+    if (c.kind === "event" && c.status === "running") progressEvent(g, c);
   }
 }
 
@@ -514,7 +546,7 @@ function newSeason(g: GameState, rng: Rng) {
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
   g.season++;
-  const ids = Object.keys(g.teams);
+  const ids = leagueTeams(g).map((t) => t.id);
   const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
   for (const t of Object.values(g.teams)) t.champPoints = 0;
   const { comps, fixtures } = buildSeason(g.season, ids, rng, seedOrder);

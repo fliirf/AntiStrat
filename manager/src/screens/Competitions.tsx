@@ -5,6 +5,7 @@ import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
 import type { Fixture } from "../game/types";
+import { leagueTeams } from "../game/world";
 import { Crest, PageHead, Panel, TeamLink } from "../components/ui";
 
 function FixtureRow({ f }: { f: Fixture }) {
@@ -23,6 +24,28 @@ function FixtureRow({ f }: { f: Fixture }) {
   );
 }
 
+function BracketMatch({ f }: { f: Fixture }) {
+  const g = useG();
+  const nav = useNavigate();
+  const mine = f.home === g.userTeamId || f.away === g.userTeamId;
+  return (
+    <div className={`bm ${mine ? "me click" : ""}`} onClick={() => mine && nav(`/match/${f.id}`)}>
+      {[f.home, f.away].map((id, i) => {
+        const t = g.teams[id];
+        const lost = f.result && f.result.winner !== id;
+        return (
+          <div key={id} className={`row ${lost ? "muted" : ""}`} style={{ gap: 8 }}>
+            <Crest team={t} size="sm" /><span className="grow">{t.name}</span>
+            <span className="faint" style={{ fontSize: 11 }}>{t.region !== g.region ? t.region.toUpperCase() : ""}</span>
+            <span className="mono">{f.result ? f.result.score[i] : ""}</span>
+          </div>
+        );
+      })}
+      <div className="faint" style={{ fontSize: 11 }}>{fmtShort(f.date)}</div>
+    </div>
+  );
+}
+
 export function Competitions() {
   const g = useG();
   const nav = useNavigate();
@@ -31,7 +54,7 @@ export function Competitions() {
   const fx = compFixtures(g, comp.id);
   const po = fx.filter((f) => !f.group);
   const weeks = [...new Set(fx.filter((f) => f.group).map((f) => f.round.split("· ")[1]))];
-  const cpTable = Object.values(g.teams).sort((a, b) => b.champPoints - a.champPoints);
+  const cpTable = leagueTeams(g).sort((a, b) => b.champPoints - a.champPoints);
   return (
     <>
       <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
@@ -95,18 +118,34 @@ export function Competitions() {
           </div>
         </div>
       ) : (
-        <div className="grid g2">
-          <Panel title="Wakil liga kamu" tight>
-            {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
-            {(comp.qualified ?? []).map((tid) => (
-              <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
-            ))}
+        <div className="col" style={{ gap: 14 }}>
+          <Panel title="Bracket" tight>
+            {po.length === 0 ? <div className="empty">Bracket dibuat saat event dimulai ({fmtDate(comp.start)}): wakil liga kamu ditambah tim terkuat dari tiga liga lain, diunggulkan menurut kekuatan starter.</div> : (
+              <div className="bracket">
+                {(["Perempat final", "Semifinal", "Final"] as const).map((r) => (
+                  <div key={r} className="col" style={{ gap: 10, justifyContent: "space-around" }}>
+                    <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{r}{r === "Final" ? " (Bo5)" : " (Bo3)"}</div>
+                    {po.filter((f) => f.round.startsWith(r)).map((f) => <BracketMatch key={f.id} f={f} />)}
+                    {po.filter((f) => f.round.startsWith(r)).length === 0 && <div className="faint" style={{ fontSize: 12 }}>Menunggu babak sebelumnya</div>}
+                  </div>
+                ))}
+              </div>
+            )}
+            {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
           </Panel>
-          <Panel title="Format">
-            <div className="muted">Event internasional 12 tim dari empat liga. Di prototipe ini event disimulasikan otomatis berdasarkan kekuatan starter; hasilnya memberi hadiah, Championship Points, reputasi, dan fans.</div>
-            <div className="sp" />
-            <table className="t"><tbody>{(comp.prize ?? []).slice(0, 4).map((p, i) => <tr key={i}><td>Peringkat {i + 1}</td><td className="num mono">{money(p)}</td></tr>)}</tbody></table>
-          </Panel>
+          <div className="grid g2">
+            <Panel title="Wakil liga kamu" tight>
+              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
+              {(comp.qualified ?? []).map((tid) => (
+                <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
+              ))}
+            </Panel>
+            <Panel title="Hadiah & poin" tight>
+              <table className="t"><tbody>
+                {["Juara", "Runner-up", "3-4", "5-8"].map((l, i) => { const k = [0, 1, 2, 4][i]; return <tr key={l}><td>{l}</td><td className="num mono">{money(comp.prize?.[k] ?? 0)}</td><td className="num mono">{comp.champPoints?.[k] ?? 0} CP</td></tr>; })}
+              </tbody></table>
+            </Panel>
+          </div>
         </div>
       )}
     </>
