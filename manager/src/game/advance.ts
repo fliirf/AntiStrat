@@ -12,6 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
+import { retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
@@ -23,7 +24,7 @@ import { SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
 import type { AttrKey, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
-import { ensureInternationalTeams, ensureWorldLeagues, leagueTeams, makePlayer, IdGen, pairKey, ownerTargets } from "./world";
+import { ensureInternationalTeams, ensureWorldLeagues, leagueTeams, pairKey, ownerTargets } from "./world";
 
 const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "operator"];
 const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
@@ -120,7 +121,10 @@ function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" 
   return 0.8 + 0.02 * attr * attention;
 }
 
-const AGE_F = (a: number) => (a <= 17 ? 1.3 : a <= 20 ? 1.15 : a <= 23 ? 1 : a <= 25 ? 0.6 : a <= 27 ? 0.3 : 0.1);
+// Age curve from the real DB (rating gain per season relative to age 21: 17 3.7, 18 2.7, 19 1.9, 20 1.4,
+// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean.
+const AGE_REL: Record<number, number> = { 16: 4.2, 17: 3.7, 18: 2.7, 19: 1.9, 20: 1.4, 21: 1, 22: 0.7, 23: 0.5, 24: 0.35, 25: 0.25, 26: 0.18, 27: 0.13, 28: 0.09 };
+const AGE_F = (a: number) => Math.sqrt(AGE_REL[clamp(a, 16, 28)] ?? 0.06);
 
 interface WeekPlan { mech: number; tact: number; ment: number; load: number; rest: number; scrims: number; playbook: number }
 
@@ -349,7 +353,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); }
+  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
   patchMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     const m = monthlyFlows(t, g);
@@ -688,6 +692,7 @@ function newSeason(g: GameState, rng: Rng) {
     t.balance += bonus;
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
+  const retired = seasonRetirements(g, rng);
   g.season++;
   const ids = leagueTeams(g).map((t) => t.id);
   const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
@@ -697,26 +702,7 @@ function newSeason(g: GameState, rng: Rng) {
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
   ensureWorldLeagues(g, rng);
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
-  // retirements and new regens
-  for (const p of Object.values(g.players)) {
-    const a = ageOn(p.birth, g.date);
-    if (a >= 30 && rng.chance(0.15 + (a - 30) * 0.1) && computeCA(p) < 135) {
-      if (p.teamId) releasePlayer(g, p, false);
-      if (p.teamId === null && !p.academyOf) delete g.players[p.id];
-    }
-  }
-  const gen = new IdGen(g.idCounter);
-  const used = new Set(Object.values(g.players).map((p) => p.handle));
-  for (let i = 0; i < 24; i++) {
-    const age = rng.int(16, 18);
-    const ca = Math.round(clamp(rng.gauss(92, 10), 65, 120));
-    const p = makePlayer(rng, gen, used, { region: g.region, ca, age, tier: "challengers", pa: Math.round(clamp(rng.gauss(118, 24), ca + 5, 195)), date: g.date });
-    p.story = [`Muncul dari ranked dan Premier ${COUNTRIES[p.nationality].name} musim lalu.`, "Belum pernah main di LAN besar."];
-    p.club = "Tanpa tim (Premier)";
-    g.players[p.id] = p;
-    g.knowledge[p.id] = 0;
-  }
-  g.idCounter = gen.n;
+  seasonRegens(g, rng, retired);
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = ownerTargets(Math.max(0, rank - 1));

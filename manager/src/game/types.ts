@@ -78,6 +78,8 @@ export interface Player {
   devWeek?: import("./growth").DevWeek;     // this week's official matches, reset after development
   devNote?: { date: string; train: number; xp: number; perf: number; result: number; dCA: number; perfAvg: number | null; paDelta: number };
   paSample?: { n: number; sum: number; base: number };   // official maps vs CA-expected rating, for PA drift
+  retireThinking?: boolean;     // told the user in July he may retire
+  retireTalk?: "bujuk" | "kontrak" | "gagal"; // the manager's response this season
   sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
   loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
   preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends

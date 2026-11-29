@@ -12,6 +12,7 @@ import { releasePlayer } from "../game/transfers";
 import { ATTR_GROUPS, type TeamRole, type TrainingFocus } from "../game/types";
 import { ContractModal } from "../components/ContractModal";
 import { formAvg } from "../game/growth";
+import { persuade } from "../game/lifecycle";
 import { LoanModal } from "../components/LoanModal";
 import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
 
@@ -46,11 +47,13 @@ export function PlayerProfile() {
           {!own && <span className="badge info">Pengetahuan scout {Math.round(k)}%</span>}
           {p.loan && <span className="badge warn" title={`Kontrak tetap di klub induk`}>Pinjaman dari {g.teams[p.loan.from]?.short} sampai {p.loan.until}</span>}
           {p.preContract && <span className="badge accent">Pra-kontrak dengan {g.teams[p.preContract.teamId]?.short}</span>}
+          {own && p.retireThinking && <span className="badge bad" title="Ajak bicara atau tawarkan kontrak baru untuk menurunkan peluang ia pensiun">Mempertimbangkan pensiun{p.retireTalk === "bujuk" ? " (sudah dibujuk)" : p.retireTalk === "kontrak" ? " (kontrak baru)" : ""}</span>}
           {p.sellOn && <span className="badge" title="Klub ini dapat persentase dari penjualan berikutnya">Sell-on {p.sellOn.pct}% untuk {g.teams[p.sellOn.teamId]?.short}</span>}
         </span>}
         right={own ? (
           <>
             <Link className="btn" to={`/compare?a=${p.id}`}>Bandingkan</Link>
+            {p.retireThinking && !p.retireTalk && <button className="btn" onClick={() => { let msg = ""; act((d, rng) => { msg = persuade(d, rng, d.players[p.id]); }, { save: true }); useGame.getState().setToast(msg); }}>Bujuk tetap main</button>}
             {!p.loan && <button className="btn" onClick={() => setModal(true)}>Perpanjang kontrak</button>}
             {!p.loan && <button className="btn" onClick={() => setLoan(true)} title="Pinjamkan ke klub lain sampai akhir musim supaya dapat menit bermain">Pinjamkan</button>}
             {!p.loan && <button className="btn" onClick={() => act((d) => { d.players[p.id].transferListed = !d.players[p.id].transferListed; }, { save: true })}>{p.transferListed ? "Batal jual" : "Daftar jual"}</button>}

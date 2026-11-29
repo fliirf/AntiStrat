@@ -74,6 +74,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
         tt.balance -= o.signingBonus;
         pp.promisedStarter = o.starter;
         pp.morale = Math.min(100, pp.morale + 8);
+        if (pp.retireThinking) pp.retireTalk = "kontrak";
         addMsg(dg, { from: "Manajemen", kind: "player", subject: `${pp.handle} memperpanjang kontrak`, body: `Sampai ${pp.contract.end}, gaji ${money(o.wage)}/tahun.` });
       } else {
         signPlayer(dg, rng, pp, tt, fee, o, sellOn);

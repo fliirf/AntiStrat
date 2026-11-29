@@ -81,6 +81,14 @@ sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup ata
   composure). Menang final menaikkan big match; kalah telak di panggung besar menggoyang pemain
   bertemperamen rendah. PA bisa bergeser maksimal ±5 seumur karier dari performa yang konsisten,
   diperkecil dengan bobot n/(n+40) map. Penurunan mekanik mulai 26, breakthrough bulanan.
+  Kurva umur dari data asli (akar dari kenaikan rating per musim relatif umur 21).
+- Pensiun tiap akhir musim: peluang dasar per umur dari data asli (24: 2%, 26: 10%, 28: 25%, 31+:
+  50%), naik kalau tanpa tim, kemampuan turun, ambisi rendah, sering cedera; turun kalau starter di
+  tim besar atau baru juara. Juli ada peringatan di Inbox; bujuk atau kontrak baru menurunkan
+  peluangnya. Mantan IGL/pemimpin bisa masuk pasar staf, pemain populer jadi streamer, sebagian rehat
+  dan bisa comeback.
+- Regen di keempat region, jumlahnya menambal yang pensiun, dari Premier, akademi klub (termasuk AI),
+  Game Changers, dan pindahan FPS lain (aim jadi, taktik mentah); sekitar 1 dari 14 berpotensi bintang.
 - Atribut efektif per map = atribut + modifier morale, kemahiran map & agent, kekuatan patch,
   chemistry, fatigue, familiaritas playbook, dan head coach. Modifier ini yang dikirim ke engine.
 - Transfer & kontrak: respons klub (buyout, starter, gaya AI), keputusan pemain pakai skor GDD
