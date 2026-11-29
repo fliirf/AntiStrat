@@ -8,6 +8,7 @@ import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN, monthlyFlows } from "./finance";
 import { weeklyScrims } from "./scrims";
+import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
@@ -210,7 +211,9 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
 function weekly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   for (const t of Object.values(g.teams)) weeklyTraining(g, rng, t);
-  for (const p of Object.values(g.players)) if (!p.teamId && p.tier !== "free") developPlayer(g, rng, p, null, null, 0.6);
+  for (const p of Object.values(g.players)) if (!p.teamId && !p.academyOf && p.tier !== "free") developPlayer(g, rng, p, null, null, 0.6);
+  const userPlan = planSummary(user);
+  for (const p of academyPlayers(g)) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
   // morale drift
   for (const t of Object.values(g.teams)) for (const id of t.playerIds) {
     const p = g.players[id];
@@ -299,7 +302,7 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   if (!windowOpen) return;
   if (t.playerIds.length >= 6) return;
-  const pool = Object.values(g.players).filter((p) => !p.teamId && ageOn(p.birth, g.date) >= 18 && (p.residency === t.region || rng.chance(0.3)));
+  const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) >= 18 && (p.residency === t.region || rng.chance(0.3)));
   pool.sort((a, b) => computeCA(b) - computeCA(a));
   for (const p of pool.slice(0, 6)) {
     const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.25 / 1000) * 1000), years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
@@ -315,6 +318,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   sponsorsMonthly(g, rng);
+  academyMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     const m = monthlyFlows(t, g);
     const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
@@ -583,7 +587,7 @@ function newSeason(g: GameState, rng: Rng) {
     const a = ageOn(p.birth, g.date);
     if (a >= 30 && rng.chance(0.15 + (a - 30) * 0.1) && computeCA(p) < 135) {
       if (p.teamId) releasePlayer(g, p, false);
-      if (p.teamId === null) delete g.players[p.id];
+      if (p.teamId === null && !p.academyOf) delete g.players[p.id];
     }
   }
   const gen = new IdGen(g.idCounter);
@@ -598,6 +602,7 @@ function newSeason(g: GameState, rng: Rng) {
     g.knowledge[p.id] = 0;
   }
   g.idCounter = gen.n;
+  academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = ownerTargets(Math.max(0, rank - 1));
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: `Target musim ${g.season}`,
@@ -656,7 +661,7 @@ export function welcome(g: GameState) {
 export function seedRngFrom(g: GameState) { return new Rng(g.rngSeed); }
 
 export function idleMarketPlayers(g: GameState) {
-  return Object.values(g.players).filter((p) => !p.teamId);
+  return Object.values(g.players).filter((p) => !p.teamId && !p.academyOf);
 }
 
 export { clubResponse };

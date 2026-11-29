@@ -281,6 +281,7 @@ export interface GameState {
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
   sponsors?: SponsorDeal[];
+  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string };
   scrimSettings?: ScrimSettings;
   scrimLog?: ScrimLog[];
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };

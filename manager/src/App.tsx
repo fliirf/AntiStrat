@@ -1,3 +1,4 @@
+import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { useGame } from "./game/store";
@@ -37,6 +38,7 @@ export function App() {
           <Route path="/dynamics" element={<Dynamics />} />
           <Route path="/tactics" element={<Tactics />} />
           <Route path="/training" element={<Training />} />
+          <Route path="/academy" element={<Academy />} />
           <Route path="/staff" element={<StaffScreen />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/competitions" element={<Competitions />} />

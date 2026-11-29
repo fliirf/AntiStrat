@@ -13,7 +13,7 @@ export function Transfers() {
   const win = transferWindowOpen(g);
   const bids = g.inbox.filter((m) => m.action?.type === "transferBid" && !m.resolved);
   const listed = team.playerIds.map((id) => g.players[id]).filter((p) => p.transferListed);
-  const free = Object.values(g.players).filter((p) => !p.teamId && ageOn(p.birth, g.date) >= 18 && knowledgeOf(g, p) >= 25)
+  const free = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) >= 18 && knowledgeOf(g, p) >= 25)
     .sort((a, b) => computeCA(b) - computeCA(a)).slice(0, 12);
   const news = g.inbox.filter((m) => m.kind === "news" || (m.kind === "transfer" && !m.action)).slice(0, 10);
   const wageBill = team.playerIds.reduce((s, id) => s + (g.players[id].contract?.wage ?? 0), 0);

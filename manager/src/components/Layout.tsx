@@ -9,7 +9,7 @@ import { Crest } from "./ui";
 
 const NAV: [string, [string, string, string][]][] = [
   ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"]]],
-  ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/staff", "♟", "Staf"]]],
+  ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/academy", "✦", "Akademi"], ["/staff", "♟", "Staf"]]],
   ["Kompetisi", [["/schedule", "▦", "Jadwal"], ["/competitions", "🏆", "Kompetisi"], ["/datahub", "▤", "Data Hub"]]],
   ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"]]],
 ];

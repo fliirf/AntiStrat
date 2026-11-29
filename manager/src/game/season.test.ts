@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
+import { academyCandidates, academyPlayers, joinAcademy } from "./academy";
+import { scrimLog } from "./scrims";
 import { standings } from "./competition";
 import { computeCA } from "./player";
 import { Rng } from "./rng";
@@ -14,6 +16,8 @@ describe("a full season", () => {
     const rng = new Rng(g.rngSeed);
     const startCA = Object.fromEntries(Object.values(g.players).map((p) => [p.id, computeCA(p)]));
     let userMatches = 0;
+    for (const p of academyCandidates(g).slice(0, 3)) joinAcademy(g, p);
+    const joined = academyPlayers(g).length;
     for (let day = 0; day < 400; day++) {
       const r = advanceDay(g, rng);
       // a manager who signs every sponsor and answers every press question with the first option
@@ -34,6 +38,8 @@ describe("a full season", () => {
     expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(12);
     expect(userMatches).toBeGreaterThanOrEqual(10);
     expect(deals(g).length).toBeGreaterThanOrEqual(2);
+    expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake
+    expect(scrimLog(g).length).toBeGreaterThan(5);
     expect(g.inbox.some((m) => m.action?.type === "press" && m.resolved)).toBe(true);
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
