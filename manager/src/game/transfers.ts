@@ -8,6 +8,7 @@ import { repairComps } from "./tactics";
 import type { Contract, GameState, Player, Staff, StaffRole, Team } from "./types";
 import { pairKey, STAFF_ROLE_LABEL } from "./world";
 import { addMsg, ledger } from "./inbox";
+import { fansEvent } from "./board";
 
 export interface ContractOffer {
   wage: number; years: number; signingBonus: number; buyout: number; starter: boolean; streaming: boolean;
@@ -134,6 +135,13 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   }
   p.sellOn = from && sellOnPct > 0 ? { teamId: from.id, pct: sellOnPct } : from ? undefined : p.sellOn;
   p.loan = undefined; p.preContract = undefined;
+  if (!g.unemployed && (from?.id === g.userTeamId || to.id === g.userTeamId)) {
+    const user = g.teams[g.userTeamId];
+    const top = [...user.playerIds].map((id) => computeCA(g.players[id])).sort((a, b) => b - a);
+    const ca = computeCA(p);
+    if (from?.id === g.userTeamId && ca >= (top[1] ?? 0)) fansEvent(g, -8, `${p.handle}, salah satu bintang tim, dijual ke ${to.name}.`);
+    if (to.id === g.userTeamId && ca >= (top[0] ?? 999) - 2) fansEvent(g, 6, `${p.handle} resmi bergabung.`);
+  }
   if (from) {
     from.playerIds = from.playerIds.filter((id) => id !== p.id);
     from.starters = from.starters.filter((id) => id !== p.id);

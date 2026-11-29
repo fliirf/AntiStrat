@@ -2,12 +2,16 @@ import { leagueTeams } from "../game/world";
 import { fmtDate } from "../game/dates";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
-import { useG } from "../game/store";
+import { useG, useGame } from "../game/store";
+import { askBoard, BOARD_ASKS, boardCooldown, fanLabel, fanMerchMul, fanMood } from "../game/board";
 import { Bar, Crest, PageHead, Panel, Stat } from "../components/ui";
 
 export function Club() {
   const g = useG();
+  const act = useGame((s) => s.act);
+  const toast = useGame((s) => s.setToast);
   const team = g.teams[g.userTeamId];
+  const mood = g.board?.fanMood ?? 60;
   const ranked = leagueTeams(g).sort((a, b) => b.reputation - a.reputation);
   const titles = g.comps.filter((c) => c.champion === team.id);
   return (
@@ -15,7 +19,7 @@ export function Club() {
       <PageHead title={<span className="row" style={{ gap: 12 }}><Crest team={team} size="lg" />{team.name}</span>} sub={`Tim partner VCT ${REGION_NAMES[team.region]} · manajer ${g.manager.name} (${COUNTRIES[g.manager.nationality]?.name}) sejak ${fmtDate(g.manager.joined)}`} />
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Reputasi" v={team.reputation.toLocaleString("id-ID")} d={`Peringkat ${ranked.indexOf(team) + 1} dari ${ranked.length} di liga`} />
-        <Stat k="Fans" v={team.fans.toLocaleString("id-ID")} />
+        <Stat k="Fans" v={team.fans.toLocaleString("id-ID")} d={`Mood: ${fanLabel(mood)} (${Math.round(mood)}) · merch ×${fanMerchMul(mood).toFixed(2)}`} />
         <Stat k="Fasilitas" v={`${"■".repeat(team.facilities)}${"□".repeat(5 - team.facilities)}`} d="Gaming house, PC, bootcamp" />
         <Stat k="Gelar musim ini" v={titles.length} d={titles.map((c) => c.short).join(", ") || "–"} />
       </div>
@@ -32,6 +36,24 @@ export function Club() {
               </div>
             ))}
             <div className="faint" style={{ fontSize: 12 }}>Sukses menaikkan ekspektasi: setelah musim bagus, target musim depan naik.</div>
+          </div>
+        </Panel>
+        <Panel title="Permintaan ke owner" right={<span className="faint" style={{ fontSize: 12 }}>Peluang tergantung kepercayaan, hasil terakhir, mood fans dan watak owner</span>}>
+          <div className="col" style={{ gap: 10 }}>
+            {BOARD_ASKS.map((b) => {
+              const cd = boardCooldown(g, b.key);
+              const maxed = b.key === "facilities" && team.facilities >= 5;
+              return (
+                <div key={b.key} className="row between" style={{ gap: 12 }}>
+                  <div><b>{b.label}</b><div className="muted" style={{ fontSize: 12 }}>{b.help}</div></div>
+                  <button className="btn sm" disabled={!!cd || maxed || !!g.unemployed} title={cd ? `Bisa diminta lagi ${fmtDate(cd)}` : undefined}
+                    onClick={() => { let msg = ""; act((d, rng) => { msg = askBoard(d, rng, b.key).text; }, { save: true }); toast(msg); }}>
+                    {cd ? `Lagi ${fmtDate(cd)}` : maxed ? "Maksimal" : "Minta"}
+                  </button>
+                </div>
+              );
+            })}
+            <div className="faint" style={{ fontSize: 12 }}>Setiap permintaan yang ditolak menurunkan kepercayaan owner sedikit. Mood fans sekarang {fanLabel(fanMood(g))}.</div>
           </div>
         </Panel>
         <Panel title="Reputasi liga" tight>

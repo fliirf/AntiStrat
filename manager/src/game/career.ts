@@ -50,6 +50,7 @@ export function acceptJob(g: GameState, msgId: string, accept: boolean) {
   g.unemployed = undefined;
   g.manager.joined = g.date;
   g.shortlist = [];
+  g.board = { asked: {}, fanMood: 55 };
   const rank = leagueTeams(g).sort((a, b) => b.reputation - a.reputation).findIndex((x) => x.id === t.id);
   g.owner = { trust: 55, targets: ownerTargets(rank), personality: g.owner.personality };
   for (const x of g.inbox) if (x.action?.type === "jobOffer" && !x.resolved && x.id !== m.id) x.resolved = "Kamu sudah menerima pekerjaan lain.";

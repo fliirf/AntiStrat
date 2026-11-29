@@ -300,6 +300,7 @@ export interface GameState {
   scrimSettings?: ScrimSettings;
   talkDone?: string;
   unemployed?: { since: string; from: string };
+  board?: { asked: Record<string, string | undefined>; fanMood: number };
   patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };

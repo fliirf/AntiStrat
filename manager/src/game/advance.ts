@@ -12,6 +12,7 @@ import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
+import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
@@ -85,6 +86,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
       if (wb) { g.teams[user].balance -= wb; ledger(g, "Bonus kemenangan", -wb, `${lu.length} pemain`); }
     }
     mediaAfterMatch(g, f.id, won);
+    fansAfterMatch(g, won, !f.group);
     g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
     const opp = won ? loseTeam : winTeam;
     const sc = won ? `${Math.max(...res.score)}-${Math.min(...res.score)}` : `${Math.min(...res.score)}-${Math.max(...res.score)}`;
@@ -138,7 +140,8 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const hours = plan ? plan.load * 1.4 : 40;
   const fBeban = (p.fatigue > 70 ? 0.7 : 1) * (hours > 50 ? 0.88 : 1) * (focus === "istirahat" ? 0.4 : 1);
   const fMorale = 0.8 + 0.3 * (p.morale / 100);
-  let dCA = 0.25 * AGE_F(a) * gap * fProf * fCoach * fLawan * fMain * fBeban * fMorale;
+  const fFas = t ? 0.94 + 0.03 * t.facilities : 1;
+  let dCA = 0.25 * AGE_F(a) * gap * fProf * fCoach * fLawan * fMain * fBeban * fMorale * fFas;
   if (ca + dCA > p.pa) dCA = Math.max(0, p.pa - ca);
   // distribute to attributes: weights from role and training focus
   const w = roleWeights(p.cls, p.primaryRole === "igl");
@@ -323,7 +326,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); }
+  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); }
   patchMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     const m = monthlyFlows(t, g);
@@ -392,7 +395,7 @@ function placeStage(g: GameState, c: Competition) {
   const semis = sfs.map((f) => (f.result!.winner === f.home ? f.away : f.home));
   c.champion = champ;
   const mine = !c.region || c.region === g.region;
-  if (mine && !g.unemployed && champ === g.userTeamId) managerRep(g, 8);
+  if (mine && !g.unemployed && champ === g.userTeamId) { managerRep(g, 8); fansEvent(g, 12, `${g.teams[champ].name} juara ${c.name}!`); }
   c.placings = { [champ]: "Juara", [runner]: "Runner-up", ...Object.fromEntries(semis.map((s) => [s, "Semifinal"])) };
   const order = [champ, runner, ...semis];
   order.forEach((id, i) => {
@@ -583,7 +586,7 @@ function progressEvent(g: GameState, c: Competition) {
   const order = [fin[0].result.winner, loserOf(fin[0]), ...sf.map(loserOf), ...qf.map(loserOf), ...r16.map(loserOf), ...swissOut];
   c.placings = {};
   c.champion = order[0];
-  if (!g.unemployed && order[0] === g.userTeamId) managerRep(g, 12);
+  if (!g.unemployed && order[0] === g.userTeamId) { managerRep(g, 12); fansEvent(g, 18, `Juara ${c.name}!`); }
   else if (!g.unemployed && order.slice(0, 4).includes(g.userTeamId)) managerRep(g, 4);
   order.forEach((id, i) => {
     const t = g.teams[id];
@@ -708,7 +711,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   const before = g.inbox.filter((m) => m.important && !m.read).length;
   g.date = addDays(g.date, 1);
   // daily fatigue recovery
-  for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - 1.2, 0, 100);
+  for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
   // AI matches today
   for (const f of g.fixtures) {
     if (f.date !== g.date || f.result) continue;

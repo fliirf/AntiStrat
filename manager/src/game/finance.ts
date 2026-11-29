@@ -2,6 +2,7 @@
 // breaks even only with some prize money and performance bonus; wages are the main brake.
 import type { GameState, Team } from "./types";
 import { userSponsorYearly } from "./sponsors";
+import { fanMerchMul } from "./board";
 
 export const FIN = {
   partnerBase: 900000,          // Riot partner payment per year (base)
@@ -19,7 +20,7 @@ export function monthlyFlows(t: Team, g?: GameState) {
   return {
     partner: Math.round(FIN.partnerBase / 12),
     sponsor: Math.round(sponsorYear / 12),
-    merch: Math.round((t.fans * FIN.merchPerFan) / 12),
+    merch: Math.round((t.fans * FIN.merchPerFan * (g && t.id === g.userTeamId ? fanMerchMul(g.board?.fanMood ?? 60) : 1)) / 12),
     facilities: -t.facilities * FIN.facilityMonthly,
     travel: -(FIN.travelMonthly + t.facilities * FIN.travelPerFacility),
   };
