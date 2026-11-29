@@ -210,7 +210,9 @@ def test_pool_seasons_puts_lower_levels_on_vct_scale():
     # VCT rounds count fully, Challengers rounds only LEVEL_WEIGHT["vcl"]
     assert both["rating"] < (1.00 + 1.20 + off["rating"]) / 2
     champs = attributes.pool_seasons(None, {"2026_champions": vct, "2026_vcl": vcl}, offsets, 1)
-    assert champs["rating"] < both["rating"]  # the bigger stage outweighs Challengers even more
+    # the bigger stage outweighs Challengers even more (Champions numbers get a small credit, never a cut)
+    champ_off = attributes.DEFAULT_OFFSET["champions"]["rating"]
+    assert abs(champs["rating"] - (1.00 + champ_off)) < abs(both["rating"] - 1.00)
     assert champs["rnd_intl"] == 400
     assert both["rnd_vct"] == 400
     assert both["role_shares"]["initiator"] > 0.9
