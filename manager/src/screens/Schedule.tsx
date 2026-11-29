@@ -25,7 +25,7 @@ export function Schedule() {
           {days.map((d) => {
             const out = toDate(d).getUTCMonth() !== ym[1];
             const fx = mine.filter((f) => f.date === d);
-            const comps = g.comps.filter((c) => c.start === d || c.end === d);
+            const comps = g.comps.filter((c) => (!c.region || c.region === g.region) && (c.start === d || c.end === d));
             const lock = g.comps.find((c) => c.rosterLock && c.rosterLock[0] === d);
             return (
               <div key={d} className={`d ${out ? "out" : ""} ${d === g.date ? "today" : ""}`}>

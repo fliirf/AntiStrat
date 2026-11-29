@@ -18,9 +18,9 @@ import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
 import { SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
-import type { AttrKey, Competition, Fixture, GameState, Player, SeriesResult, Staff, Team } from "./types";
+import type { AttrKey, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
-import { ensureInternationalTeams, leagueTeams, makePlayer, IdGen, pairKey, ownerTargets } from "./world";
+import { ensureInternationalTeams, ensureWorldLeagues, leagueTeams, makePlayer, IdGen, pairKey, ownerTargets } from "./world";
 
 const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "operator"];
 const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
@@ -312,7 +312,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
     if (playerDecision(g, p, t, offer).ok || rng.chance(0.5)) {
       const fee = p.tier === "challengers" ? Math.round(marketValue(p, g.date) * 0.3 / 5000) * 5000 : 0;
       signPlayer(g, rng, p, t, fee, offer);
-      addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}.` });
+      if (t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}.` });
       return;
     }
   }
@@ -388,7 +388,8 @@ function placeStage(g: GameState, c: Competition) {
   const champ = fin.result.winner, runner = fin.result.winner === fin.home ? fin.away : fin.home;
   const semis = sfs.map((f) => (f.result!.winner === f.home ? f.away : f.home));
   c.champion = champ;
-  if (!g.unemployed && champ === g.userTeamId) managerRep(g, 8);
+  const mine = !c.region || c.region === g.region;
+  if (mine && !g.unemployed && champ === g.userTeamId) managerRep(g, 8);
   c.placings = { [champ]: "Juara", [runner]: "Runner-up", ...Object.fromEntries(semis.map((s) => [s, "Semifinal"])) };
   const order = [champ, runner, ...semis];
   order.forEach((id, i) => {
@@ -403,14 +404,18 @@ function placeStage(g: GameState, c: Competition) {
   c.status = "done";
   const next = c.short === "Kickoff" ? "masters1" : c.short === "Stage 1" ? "masters2" : "champions";
   const ev = g.comps.find((x) => x.id === `${next}-${g.season}`);
+  const region = c.region ?? g.region;
   if (ev) {
+    // Masters: 3 per region (champion, runner-up, best semifinalist). Champions: Stage 2 finalists + top 2 by CP.
     let q = [champ, runner];
     if (next === "champions") {
-      const rest = leagueTeams(g).filter((t) => !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
+      const rest = Object.values(g.teams).filter((t) => t.region === region && !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
       q = [...q, ...rest.slice(0, 2).map((t) => t.id)];
-    }
-    ev.qualified = q;
+    } else q = [...q, semis.sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints)[0]];
+    ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: q };
+    if (mine) ev.qualified = q;
   }
+  if (!mine) return;
   const userIn = order.includes(g.userTeamId);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[champ].name} juara ${c.name}`,
     body: `${g.teams[champ].name} mengalahkan ${g.teams[runner].name} ${fin.result.score.join("-")} di final.` +
@@ -427,6 +432,7 @@ function makePlayoffs(g: GameState, c: Competition) {
     const A = standings(g, c, "A"), B = standings(g, c, "B");
     const pairs: [string, string][] = [[A[0].teamId, B[1].teamId], [B[0].teamId, A[1].teamId]];
     pairs.forEach(([h, a], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Semifinal ${i + 1}`, date: c.playoff!.sf, home: h, away: a, bestOf: 3 }));
+    if (c.region && c.region !== g.region) return;
     const user = g.userTeamId;
     const inPO = pairs.flat().includes(user);
     for (const tg of g.owner.targets) {
@@ -451,68 +457,143 @@ function makePlayoffs(g: GameState, c: Competition) {
 }
 
 const EVENT_LABELS = ["Juara", "Runner-up", "3-4", "3-4", "5-8", "5-8", "5-8", "5-8"];
+const placeLabel = (i: number, n: number) => EVENT_LABELS[i] ?? (n > 12 ? "9-16" : "9-12");
 
 const starterStrength = (g: GameState, id: string) => {
   const t = g.teams[id];
   return lineupFor(g, t).reduce((s, pid) => s + computeCA(g.players[pid]), 0) / 5;
 };
 
-/** Masters/Champions: our qualifiers plus guests from the other regions in an 8-team single-elimination bracket. */
+const ALL_REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
+const fxOf = (g: GameState, c: Competition, r: string) => g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith(r));
+const loserOf = (f: Fixture) => (f.result!.winner === f.home ? f.away : f.home);
+const pushFx = (g: GameState, c: Competition, round: string, date: string, home: string, away: string, bestOf = 3) =>
+  g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round, date, home, away, bestOf });
+
+/** Qualifiers per region, topped up by strength when a league did not record them (older saves). */
+function eventField(g: GameState, rng: Rng, c: Competition, per: number): Record<RegionId, string[]> {
+  const out = {} as Record<RegionId, string[]>;
+  for (const r of ALL_REGIONS) {
+    const q = [...((r === g.region ? c.qualified : undefined) ?? c.qualifiedBy?.[r] ?? [])].slice(0, per);
+    const rest = Object.values(g.teams).filter((t) => t.region === r && !q.includes(t.id))
+      .map((t) => ({ id: t.id, s: starterStrength(g, t.id) + rng.gauss(0, 3) })).sort((a, b) => b.s - a.s);
+    while (q.length < per && rest.length) q.push(rest.shift()!.id);
+    out[r] = q;
+  }
+  return out;
+}
+
+/**
+ * Masters (12 teams): the four Stage champions go straight to the playoffs, the other eight play a
+ * Swiss stage (Bo3, two wins advance, two losses out). Champions (16 teams): a 16-team knockout.
+ * Playoffs are single elimination with a Bo5 final.
+ */
 function startEvent(g: GameState, rng: Rng, c: Competition) {
   ensureInternationalTeams(g, rng);
-  const q = (c.qualified ?? []).slice(0, 4);
-  const guests = Object.values(g.teams).filter((t) => t.region !== g.region)
-    .map((t) => ({ id: t.id, s: starterStrength(g, t.id) + rng.gauss(0, 4) })).sort((a, b) => b.s - a.s)
-    .slice(0, 8 - q.length).map((x) => x.id);
-  const seeds = [...q, ...guests].sort((a, b) => starterStrength(g, b) - starterStrength(g, a));
-  c.field = seeds;
-  const qfDate = addDays(c.start, 5);
-  c.playoff = { qf: qfDate, sf: addDays(c.start, 10), final: addDays(c.end, -1) };
-  [[0, 7], [3, 4], [1, 6], [2, 5]].forEach(([h, a], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Perempat final ${i + 1}`,
-    date: addDays(qfDate, i < 2 ? 0 : 1), home: seeds[h], away: seeds[a], bestOf: 3 }));
+  const champs = c.id.startsWith("champions");
+  const by = eventField(g, rng, c, champs ? 4 : 3);
+  const all = ALL_REGIONS.flatMap((r) => by[r]);
+  const str = (id: string) => starterStrength(g, id);
+  if (champs) {
+    const seeds = [...all].sort((a, b) => str(b) - str(a));
+    c.field = seeds;
+    c.playoff = { r16: addDays(c.start, 3), qf: addDays(c.start, 9), sf: addDays(c.start, 16), final: addDays(c.end, -1) };
+    [[0, 15], [7, 8], [3, 12], [4, 11], [1, 14], [6, 9], [2, 13], [5, 10]].forEach(([h, a], i) =>
+      pushFx(g, c, `Babak 16 besar ${i + 1}`, addDays(c.playoff!.r16!, i < 4 ? 0 : 1), seeds[h], seeds[a]));
+  } else {
+    const direct = ALL_REGIONS.map((r) => by[r][0]).sort((a, b) => str(b) - str(a));
+    const swiss = all.filter((id) => !direct.includes(id)).sort((a, b) => str(b) - str(a));
+    c.field = direct; c.swiss = swiss;
+    c.playoff = { qf: addDays(c.start, 8), sf: addDays(c.start, 12), final: addDays(c.end, -1) };
+    [[0, 7], [1, 6], [2, 5], [3, 4]].forEach(([h, a], i) => pushFx(g, c, `Swiss R1 · ${i + 1}`, addDays(c.start, 1), swiss[h], swiss[a]));
+  }
   const user = g.userTeamId;
-  if (q.includes(user)) {
-    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && c.id.startsWith("champions"))) tg.status = "tercapai";
-    const opp = g.fixtures.find((f) => f.compId === c.id && (f.home === user || f.away === user))!;
-    const o = g.teams[opp.home === user ? opp.away : opp.home];
+  if (all.includes(user)) {
+    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && champs)) tg.status = "tercapai";
+    const opp = g.fixtures.find((f) => f.compId === c.id && (f.home === user || f.away === user));
+    const o = opp && g.teams[opp.home === user ? opp.away : opp.home];
     addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Tim kamu tampil di ${c.name}`,
-      body: `Delapan tim, sistem gugur. Perempat final (Bo3) ${opp.date} melawan ${o.name} (${o.region.toUpperCase()}). Final Bo5.`, link: `/competitions/${c.id}` });
+      body: (champs ? "16 tim, sistem gugur. Final Bo5." : "12 tim. Juara tiap liga langsung ke playoff, delapan lainnya main Swiss stage (2 menang lolos, 2 kalah gugur).") +
+        (o ? `\nLawan pertama (Bo3) ${opp!.date}: ${o.name} (${o.region.toUpperCase()}).` : `\nKamu juara liga, langsung ke playoff ${c.playoff!.qf}.`), link: `/competitions/${c.id}` });
   }
 }
 
+/** Swiss records from the fixtures played so far. */
+export function swissRecord(g: GameState, c: Competition) {
+  const rec: Record<string, { w: number; l: number }> = {};
+  for (const id of c.swiss ?? []) rec[id] = { w: 0, l: 0 };
+  for (const f of fxOf(g, c, "Swiss")) if (f.result) { rec[f.result.winner].w++; rec[loserOf(f)].l++; }
+  return rec;
+}
+
+/** Advances the Swiss stage; returns the four qualifiers once it is finished. */
+function progressSwiss(g: GameState, c: Competition): string[] | null {
+  const sw = fxOf(g, c, "Swiss");
+  if (sw.some((f) => !f.result)) return null;
+  const rec = swissRecord(g, c);
+  const at = (w: number, l: number) => (c.swiss ?? []).filter((id) => rec[id].w === w && rec[id].l === l);
+  const r2 = fxOf(g, c, "Swiss R2"), r3 = fxOf(g, c, "Swiss R3");
+  if (!r2.length) {
+    const hi = at(1, 0), lo = at(0, 1);
+    [[hi[0], hi[3]], [hi[1], hi[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R2 (1-0) · ${i + 1}`, addDays(c.start, 3), h, a));
+    [[lo[0], lo[3]], [lo[1], lo[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R2 (0-1) · ${i + 1}`, addDays(c.start, 3), h, a));
+    return null;
+  }
+  if (!r3.length) {
+    const mid = at(1, 1);
+    [[mid[0], mid[3]], [mid[1], mid[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R3 (1-1) · ${i + 1}`, addDays(c.start, 5), h, a));
+    return null;
+  }
+  return [...at(2, 0), ...r3.map((f) => f.result!.winner)];
+}
+
 function progressEvent(g: GameState, c: Competition) {
-  const fx = (r: string) => g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith(r));
-  const qf = fx("Perempat"), sf = fx("Semifinal"), fin = fx("Final");
+  let qf = fxOf(g, c, "Perempat");
+  if (c.swiss && !qf.length) {
+    const q = progressSwiss(g, c);
+    if (!q) return;
+    const d = c.field ?? [];
+    [[d[0], q[3]], [d[3], q[0]], [d[1], q[2]], [d[2], q[1]]].forEach(([h, a], i) =>
+      pushFx(g, c, `Perempat final ${i + 1}`, addDays(c.playoff!.qf!, i < 2 ? 0 : 1), h, a));
+    if ((c.swiss ?? []).includes(g.userTeamId) || d.includes(g.userTeamId)) addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: Swiss stage selesai`,
+      body: `Lolos ke playoff: ${q.map((id) => g.teams[id].short).join(", ")}. ${[...q, ...d].includes(g.userTeamId) ? "Tim kamu masih bertahan." : "Tim kamu tersingkir di Swiss stage."}`, important: true, link: `/competitions/${c.id}` });
+    return;
+  }
+  const r16 = fxOf(g, c, "Babak 16");
+  if (r16.length && r16.some((f) => !f.result)) return;
+  if (r16.length && !qf.length) {
+    for (let i = 0; i < 4; i++) pushFx(g, c, `Perempat final ${i + 1}`, addDays(c.playoff!.qf!, i < 2 ? 0 : 1), r16[i * 2].result!.winner, r16[i * 2 + 1].result!.winner);
+    return;
+  }
+  qf = fxOf(g, c, "Perempat");
+  const sf = fxOf(g, c, "Semifinal"), fin = fxOf(g, c, "Final");
   if (!qf.length || qf.some((f) => !f.result)) return;
   if (!sf.length) {
-    [[0, 1], [2, 3]].forEach(([x, y], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Semifinal ${i + 1}`,
-      date: c.playoff!.sf, home: qf[x].result!.winner, away: qf[y].result!.winner, bestOf: 3 }));
+    [[0, 1], [2, 3]].forEach(([x, y], i) => pushFx(g, c, `Semifinal ${i + 1}`, c.playoff!.sf, qf[x].result!.winner, qf[y].result!.winner));
     return;
   }
   if (sf.some((f) => !f.result)) return;
-  if (!fin.length) {
-    g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: "Final", date: c.playoff!.final, home: sf[0].result!.winner, away: sf[1].result!.winner, bestOf: 5 });
-    return;
-  }
+  if (!fin.length) { pushFx(g, c, "Final", c.playoff!.final, sf[0].result!.winner, sf[1].result!.winner, 5); return; }
   if (!fin[0].result) return;
-  const loser = (f: Fixture) => (f.result!.winner === f.home ? f.away : f.home);
-  const order = [fin[0].result.winner, loser(fin[0]), ...sf.map(loser), ...qf.map(loser)];
+  const rec = swissRecord(g, c);
+  const swissOut = (c.swiss ?? []).filter((id) => rec[id].l >= 2).sort((a, b) => rec[b].w - rec[a].w);
+  const order = [fin[0].result.winner, loserOf(fin[0]), ...sf.map(loserOf), ...qf.map(loserOf), ...r16.map(loserOf), ...swissOut];
   c.placings = {};
   c.champion = order[0];
   if (!g.unemployed && order[0] === g.userTeamId) managerRep(g, 12);
   else if (!g.unemployed && order.slice(0, 4).includes(g.userTeamId)) managerRep(g, 4);
   order.forEach((id, i) => {
     const t = g.teams[id];
-    c.placings![id] = EVENT_LABELS[i];
-    const prize = c.prize?.[i] ?? 0;
+    c.placings![id] = placeLabel(i, order.length);
+    const prize = c.prize?.[i] ?? 15000;
     t.balance += prize;
     t.champPoints += c.champPoints?.[i] ?? 0;
-    t.reputation = clamp(t.reputation + [600, 400, 250, 250, 120, 120, 120, 120][i], 500, 10000);
-    t.fans += [90000, 60000, 35000, 35000, 15000, 15000, 15000, 15000][i];
+    t.reputation = clamp(t.reputation + ([600, 400, 250, 250, 120, 120, 120, 120][i] ?? 60), 500, 10000);
+    t.fans += [90000, 60000, 35000, 35000, 15000, 15000, 15000, 15000][i] ?? 8000;
     if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
   });
   c.status = "done";
-  const ours = (c.qualified ?? []).filter((id) => c.placings![id]);
+  const ours = order.filter((id) => g.teams[id].region === g.region);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[order[0]].name} juara ${c.name}`,
     body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${fin[0].result.score.join("-")} di final.\n` +
       `Wakil liga kamu: ${ours.map((id) => `${g.teams[id].name} (${c.placings![id]})`).join(", ") || "-"}.`, link: `/competitions/${c.id}` });
@@ -522,7 +603,8 @@ function progressComps(g: GameState, rng: Rng) {
   for (const c of g.comps) {
     if (c.status === "upcoming" && g.date >= c.start) {
       c.status = "running";
-      if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
+      if (c.kind === "league" && c.region && c.region !== g.region) { /* background league */ }
+      else if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
         body: `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
       else startEvent(g, rng, c);
     }
@@ -584,6 +666,7 @@ function newSeason(g: GameState, rng: Rng) {
   const { comps, fixtures } = buildSeason(g.season, ids, rng, seedOrder);
   g.comps = comps;
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
+  ensureWorldLeagues(g, rng);
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
   // retirements and new regens
   for (const p of Object.values(g.players)) {

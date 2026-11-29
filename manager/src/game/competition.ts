@@ -31,8 +31,12 @@ export function lastUserResults(g: GameState, n = 5): Fixture[] {
   return userFixtures(g).filter((f) => f.result).slice(-n).reverse();
 }
 
+/** Competitions the user follows: their own league plus the international events. */
+export const isMine = (g: GameState, c: Competition) => !c.region || c.region === g.region;
+
 export function currentComp(g: GameState): Competition | undefined {
-  return g.comps.find((c) => g.date >= c.start && g.date <= c.end) ?? g.comps.find((c) => c.start > g.date);
+  const mine = g.comps.filter((c) => isMine(g, c));
+  return mine.find((c) => g.date >= c.start && g.date <= c.end) ?? mine.find((c) => c.start > g.date);
 }
 
 export const compById = (g: GameState, id: string) => g.comps.find((c) => c.id === id);

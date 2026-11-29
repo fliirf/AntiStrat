@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { compFixtures, currentComp, standings } from "../game/competition";
+import { compFixtures, currentComp, isMine, standings } from "../game/competition";
+import { swissRecord } from "../game/advance";
+import { REGION_NAMES } from "../game/data/countries";
 import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
@@ -52,14 +54,24 @@ export function Competitions() {
   const { id } = useParams();
   const comp = g.comps.find((c) => c.id === id) ?? currentComp(g) ?? g.comps[0];
   const fx = compFixtures(g, comp.id);
-  const po = fx.filter((f) => !f.group);
+  const po = fx.filter((f) => !f.group && !f.round.startsWith("Swiss"));
   const weeks = [...new Set(fx.filter((f) => f.group).map((f) => f.round.split("· ")[1]))];
-  const cpTable = leagueTeams(g).sort((a, b) => b.champPoints - a.champPoints);
+  const cpTable = (comp.region ? Object.values(g.teams).filter((t) => t.region === comp.region) : leagueTeams(g)).sort((a, b) => b.champPoints - a.champPoints);
+  const swiss = fx.filter((f) => f.round.startsWith("Swiss"));
+  const rec = comp.swiss ? swissRecord(g, comp) : {};
+  const rounds = (["Babak 16 besar", "Perempat final", "Semifinal", "Final"] as const).filter((r) => r !== "Babak 16 besar" || po.some((f) => f.round.startsWith(r)));
   return (
     <>
       <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
         <select value={comp.id} onChange={(e) => nav(`/competitions/${e.target.value}`)}>
-          {g.comps.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          <optgroup label="Liga kamu dan event internasional">
+            {g.comps.filter((c) => isMine(g, c)).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </optgroup>
+          {(["americas", "emea", "pacific", "china"] as const).filter((r) => r !== g.region && g.comps.some((c) => c.region === r)).map((r) => (
+            <optgroup key={r} label={`Liga ${REGION_NAMES[r]}`}>
+              {g.comps.filter((c) => c.region === r).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </optgroup>
+          ))}
         </select>
       } />
       {comp.kind === "league" ? (
@@ -119,10 +131,26 @@ export function Competitions() {
         </div>
       ) : (
         <div className="col" style={{ gap: 14 }}>
-          <Panel title="Bracket" tight>
-            {po.length === 0 ? <div className="empty">Bracket dibuat saat event dimulai ({fmtDate(comp.start)}): wakil liga kamu ditambah tim terkuat dari tiga liga lain, diunggulkan menurut kekuatan starter.</div> : (
+          {comp.swiss && (
+            <Panel title="Swiss stage" tight right={<span className="faint" style={{ fontSize: 12 }}>Bo3 · 2 menang lolos, 2 kalah gugur</span>}>
+              <div className="grid g2">
+                <table className="t"><thead><tr><th>Tim</th><th className="num">Rekor</th><th /></tr></thead><tbody>
+                  {[...comp.swiss].sort((a, b) => (rec[b].w - rec[b].l) - (rec[a].w - rec[a].l)).map((id) => (
+                    <tr key={id} className={id === g.userTeamId ? "me" : ""}><td><TeamLink team={g.teams[id]} /> <span className="faint" style={{ fontSize: 11 }}>{g.teams[id].region.toUpperCase()}</span></td>
+                      <td className="num mono">{rec[id].w}-{rec[id].l}</td>
+                      <td>{rec[id].w >= 2 ? <span className="badge accent">lolos</span> : rec[id].l >= 2 ? <span className="badge">gugur</span> : ""}</td></tr>
+                  ))}
+                </tbody></table>
+                <table className="t"><tbody>
+                  {swiss.map((f) => <Fragment key={f.id}><tr><td colSpan={5} className="faint" style={{ fontSize: 12 }}>{f.round}</td></tr><FixtureRow f={f} /></Fragment>)}
+                </tbody></table>
+              </div>
+            </Panel>
+          )}
+          <Panel title="Playoff" tight>
+            {po.length === 0 ? <div className="empty">{comp.swiss ? "Juara tiap liga menunggu di perempat final, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). ${comp.id.startsWith("champions") ? "16 tim: empat dari tiap liga, sistem gugur." : "12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage."}`}</div> : (
               <div className="bracket">
-                {(["Perempat final", "Semifinal", "Final"] as const).map((r) => (
+                {rounds.map((r) => (
                   <div key={r} className="col" style={{ gap: 10, justifyContent: "space-around" }}>
                     <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{r}{r === "Final" ? " (Bo5)" : " (Bo3)"}</div>
                     {po.filter((f) => f.round.startsWith(r)).map((f) => <BracketMatch key={f.id} f={f} />)}
@@ -134,7 +162,12 @@ export function Competitions() {
             {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
           </Panel>
           <div className="grid g2">
-            <Panel title="Wakil liga kamu" tight>
+            <Panel title="Peserta per liga" tight>
+              {(["americas", "emea", "pacific", "china"] as const).filter((r) => r !== g.region && comp.qualifiedBy?.[r]?.length).map((r) => (
+                <div key={r} className="list-item"><span className="faint" style={{ width: 80 }}>{REGION_NAMES[r]}</span>
+                  <span className="grow">{comp.qualifiedBy![r]!.map((id) => g.teams[id].short).join(", ")}</span></div>
+              ))}
+              <div className="faint" style={{ fontSize: 12, margin: "6px 0 2px" }}>Liga kamu</div>
               {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
               {(comp.qualified ?? []).map((tid) => (
                 <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>

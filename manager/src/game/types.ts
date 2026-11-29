@@ -150,11 +150,14 @@ export interface Competition {
   end: string;
   groups?: { A: string[]; B: string[] };
   qualified?: string[];         // teams from our league that go to this event
+  qualifiedBy?: Partial<Record<RegionId, string[]>>; // events: qualifiers per region
+  region?: RegionId;            // leagues of the other three regions (simulated in the background)
+  swiss?: string[];             // Masters: the eight teams in the Swiss stage
   placings?: Record<string, string>;
   champion?: string;
   prize?: number[];             // prize by placing index
   rosterLock?: [string, string];
-  playoff?: { qf?: string; sf: string; final: string };
+  playoff?: { r16?: string; qf?: string; sf: string; final: string };
   field?: string[];             // events: the 8 teams in seed order
   champPoints?: number[];       // points by placing index
   status: "upcoming" | "running" | "done";

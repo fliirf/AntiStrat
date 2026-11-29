@@ -276,22 +276,45 @@ export function newGame(o: NewGameOpts): GameState {
     owner: { trust: 60, targets: ownerTargets(rank), personality: rng.pick(["Sabar", "Ingin hasil instan", "Mengejar untung", "Mengejar gelar"]) },
     rngSeed: rng.seed, idCounter: ids.n,
   };
+  ensureWorldLeagues(g, rng);
+  g.rngSeed = rng.seed;
   return g;
 }
 
-/** Teams from the other three regions for Masters and Champions, created once on first need. */
+/** The other three regions: twelve partner teams each, created on first need (older saves had four guests). */
 export function ensureInternationalTeams(g: GameState, rng: Rng) {
-  if (Object.values(g.teams).some((t) => t.region !== g.region)) return;
   const ids = new IdGen(g.idCounter);
   const used = new Set(Object.values(g.players).map((p) => p.handle));
   const ctx: BuildCtx = { rng, ids, used, players: g.players, teams: g.teams, staff: g.staff, chemistry: g.chemistry, date: g.date };
-  for (const r of (["americas", "emea", "pacific", "china"] as RegionId[]).filter((x) => x !== g.region)) {
-    listTeams(r).slice(0, 4).forEach((d, i) => {
-      const t = buildTeam(ctx, d, i, r);
+  for (const r of OTHER_REGIONS(g)) {
+    const have = new Set(Object.values(g.teams).filter((t) => t.region === r).map((t) => t.name));
+    const defs = listTeams(r);
+    const order = have.size ? defs.map((d) => d.index) : rng.shuffle(defs.map((d) => d.index));
+    defs.forEach((d, i) => {
+      if (have.has(d.name)) return;
+      const t = buildTeam(ctx, d, order.indexOf(i), r);
       for (const id of t.playerIds) g.knowledge[id] = 15;
     });
   }
   g.idCounter = ids.n;
+}
+
+export const OTHER_REGIONS = (g: GameState) => (["americas", "emea", "pacific", "china"] as RegionId[]).filter((x) => x !== g.region);
+export const regionTeams = (g: GameState, r: RegionId) => Object.values(g.teams).filter((t) => t.region === r);
+
+/** League seasons of the other regions for the current year, built before Kickoff starts. */
+export function ensureWorldLeagues(g: GameState, rng: Rng) {
+  if (g.date >= `${g.season}-01-14`) return;
+  ensureInternationalTeams(g, rng);
+  for (const r of OTHER_REGIONS(g)) {
+    if (g.comps.some((c) => c.region === r)) continue;
+    const ts = regionTeams(g, r);
+    const seed = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
+    const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false });
+    g.comps.push(...comps);
+    g.fixtures.push(...fixtures);
+  }
+  g.comps.sort((a, b) => a.start.localeCompare(b.start));
 }
 
 /** Teams in the user's league (international guests excluded). */

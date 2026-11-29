@@ -2,7 +2,8 @@
 // Stage 2, Champions. League stages use two groups of six with single round robin (Bo3) and a
 // four-team playoff (Bo3 semifinals, Bo5 final). Kickoff's real triple-elimination format is
 // simplified to the same structure for now.
-import type { Competition, Fixture } from "./types";
+import { REGION_NAMES } from "./data/countries";
+import type { Competition, Fixture, RegionId } from "./types";
 import type { Rng } from "./rng";
 
 interface StageDef {
@@ -44,12 +45,16 @@ export function roundRobin(ids: string[]): [string, string][][] {
   return rounds;
 }
 
-export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder?: string[]) {
+/** One league's season. For the user's region it also adds the three international events; the
+ * other regions' leagues get an id prefix ("emea-kickoff-2027") and are simulated in the background. */
+export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder?: string[], o: { region?: RegionId; events?: boolean } = {}) {
   const comps: Competition[] = [];
   const fixtures: Fixture[] = [];
   let fx = 0;
   const order = seedOrder ?? teamIds;
-  for (const st of stageDefs(year)) {
+  const pre = o.region ? `${o.region}-` : "";
+  for (const st0 of stageDefs(year)) {
+    const st = { ...st0, id: pre + st0.id, name: o.region ? st0.name.replace("VCT", `VCT ${REGION_NAMES[o.region]}`) : st0.name };
     // snake draw by seed order so both groups are balanced, with a little shuffle inside pots
     const pots: string[][] = [];
     for (let i = 0; i < order.length; i += 2) pots.push(rng.shuffle(order.slice(i, i + 2)));
@@ -57,7 +62,7 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
     pots.forEach((pot, i) => { (i % 2 ? B : A).push(pot[0]); (i % 2 ? A : B).push(pot[1]); });
     comps.push({ id: st.id, name: st.name, short: st.short, kind: "league", start: st.weeks[0], end: st.final,
       groups: { A, B }, rosterLock: st.lock, playoff: { sf: st.sf, final: st.final }, prize: st.prize,
-      champPoints: st.points, status: "upcoming" });
+      champPoints: st.points, status: "upcoming", ...(o.region ? { region: o.region } : {}) });
     for (const [g, ids] of [["A", A], ["B", B]] as const) {
       roundRobin(ids).forEach((pairs, wi) => {
         for (const [h, a] of pairs) {
@@ -67,6 +72,7 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
       });
     }
   }
+  if (o.events === false) return { comps, fixtures };
   comps.push(
     { id: `masters1-${year}`, name: `Masters Santiago ${year}`, short: "Masters 1", kind: "event",
       start: `${year}-02-20`, end: `${year}-03-08`, status: "upcoming", prize: [350000, 175000, 100000, 60000, 40000, 40000, 25000, 25000],

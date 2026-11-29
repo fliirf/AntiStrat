@@ -18,8 +18,10 @@ describe("a full season", () => {
     let userMatches = 0;
     for (const p of academyCandidates(g).slice(0, 3)) joinAcademy(g, p);
     const joined = academyPlayers(g).length;
+    let lastComps: typeof g.comps = [];
     for (let day = 0; day < 400; day++) {
       const r = advanceDay(g, rng);
+      if (g.date === "2027-10-30") lastComps = structuredClone(g.comps);
       // a manager who signs every sponsor and answers every press question with the first option
       for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
       if (r.stop === "match") {
@@ -35,7 +37,16 @@ describe("a full season", () => {
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
     // all three internationals were played as brackets with guests from other regions
     for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
-    expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(12);
+    expect(Object.values(g.teams).filter((t) => t.region !== g.region)).toHaveLength(36);
+    // the other three leagues were played in full and fed the events
+    const otherLeagues = lastComps.filter((c) => c.region);
+    expect(otherLeagues).toHaveLength(9);
+    for (const c of otherLeagues) expect(c.champion).toBeTruthy();
+    const m1 = lastComps.find((c) => c.id === "masters1-2027")!, ch = lastComps.find((c) => c.id === "champions-2027")!;
+    expect(Object.keys(m1.placings ?? {})).toHaveLength(12);
+    expect(m1.swiss).toHaveLength(8);
+    expect(Object.keys(ch.placings ?? {})).toHaveLength(16);
+    for (const r of ["americas", "emea", "china"] as const) expect(ch.qualifiedBy?.[r]).toHaveLength(4);
     expect(userMatches).toBeGreaterThanOrEqual(10);
     expect(deals(g).length).toBeGreaterThanOrEqual(2);
     expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake
