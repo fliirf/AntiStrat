@@ -1,3 +1,4 @@
+import { focusLabel } from "../game/skills";
 import { Link } from "react-router-dom";
 import { planSummary, trainingHours } from "../game/advance";
 import { ageOn, dayName, fmtShort } from "../game/dates";
@@ -21,7 +22,7 @@ export function Training() {
   const hours = trainingHours(team);
   const players = team.playerIds.map((id) => g.players[id]);
   const coaches = team.staffIds.map((id) => g.staff[id]).filter((s) => s.role === "aimCoach" || s.role === "tacticalCoach").length;
-  const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1), 0);
+  const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1) + (p.skillFocus ? 1 : 0), 0);
   const cap = coaches * 5 + 2;
   const order = [1, 2, 3, 4, 5, 6, 0];
   return (
@@ -97,7 +98,7 @@ export function Training() {
       <div className="sp" />
       <Panel title="Pemain" tight>
         <div className="table-wrap"><table className="t">
-          <thead><tr><th>Pemain</th><th className="num">Umur</th><th>Fokus</th><th>Morale</th><th>Kebugaran</th><th>Kondisi</th><th>Tren CA</th><th className="num">Δ CA 3 bln</th></tr></thead>
+          <thead><tr><th>Pemain</th><th className="num">Umur</th><th>Fokus atribut</th><th>Latihan skill</th><th>Morale</th><th>Kebugaran</th><th>Kondisi</th><th>Tren CA</th><th className="num">Δ CA 3 bln</th></tr></thead>
           <tbody>
             {players.map((p) => {
               const h = p.caHistory;
@@ -111,6 +112,7 @@ export function Training() {
                       {Object.entries(FOCUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                     </select>
                   </td>
+                  <td style={{ fontSize: 12 }}>{p.skillFocus ? <Link to={`/player/${p.id}`}>{focusLabel(p.skillFocus)}{p.skillFocus.kind === "trait" ? ` · ${Math.round(p.skillFocus.prog)}%` : ` · ${p.skillFocus.prog.toFixed(1)}`}</Link> : <Link className="faint" to={`/player/${p.id}`}>Atur →</Link>}</td>
                   <td><Meter v={p.morale} /></td>
                   <td><Meter v={100 - p.fatigue} /></td>
                   <td>{p.injuryUntil && p.injuryUntil > g.date ? <span className="badge bad">{p.injuryNote} · {fmtShort(p.injuryUntil)}</span> : p.fatigue > 65 ? <span className="badge warn">Lelah</span> : <span className="badge good">Fit</span>}</td>

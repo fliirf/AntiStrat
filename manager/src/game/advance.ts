@@ -17,6 +17,7 @@ import { challengersDaily, ensureChallengers, promoteRelegate } from "./challeng
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
+import { agentPlayed, playbookMaps, seasonTraits, skillWeekly, skillsMonthly } from "./skills";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
@@ -58,6 +59,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
         if (side === mapWinner) s.mapsWon++;
         recordMap(p, b, m.rounds.length, level);
         p.maps[m.map] = clamp((p.maps[m.map] ?? 8) + 0.15, 1, 20);
+        agentPlayed(g, p, m.agents[id] && m.agents[id] !== "?" ? m.agents[id] : "");
       }
     });
     for (const t of [home, away]) t.tactics.familiarity[m.map] = clamp((t.tactics.familiarity[m.map] ?? 50) + 1, 0, 100);
@@ -200,12 +202,14 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   const plan = planSummary(t);
   const players = t.playerIds.map((id) => g.players[id]);
   // attention units: individual focus costs 2, general 1; each coach has 5 units
-  const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1), 0);
+  const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1) + (p.skillFocus ? 1 : 0), 0);
   const coaches = teamStaff(g, t).filter((s) => s.role === "aimCoach" || s.role === "tacticalCoach").length;
   // sponsor obligations eat into coaching time and rest
   const oblig = t.id === g.userTeamId ? sponsorHours(g) : 0;
   const attention = clamp((coaches * 5 + 2) / Math.max(1, units), 0.4, 1) * (1 - oblig * 0.012);
   for (const p of players) developPlayer(g, rng, p, t, plan, attention);
+  for (const p of players) skillWeekly(g, rng, p, coachFactor(g, t, p, "tact", attention), t.id === g.userTeamId);
+  playbookMaps(t, g, plan.playbook);
   // fatigue
   const perf = staffOf(g, t, "performanceCoach")[0];
   const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6;
@@ -383,6 +387,7 @@ function monthly(g: GameState, rng: Rng) {
   if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
   openCircuitMonthly(g, rng);
   patchMonthly(g, rng);
+  skillsMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
     if (t.tier) continue;
     const m = monthlyFlows(t, g);
@@ -782,6 +787,7 @@ function newSeason(g: GameState, rng: Rng) {
     t.balance += bonus;
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
+  seasonTraits(g);
   const retired = seasonRetirements(g, rng);
   promoteRelegate(g);
   g.season++;

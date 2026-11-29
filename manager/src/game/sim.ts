@@ -6,12 +6,13 @@ import { MAP_POOL, PATCH } from "./data/agents";
 import { Rng, clamp, sigmoid } from "./rng";
 import { pairKey } from "./world";
 import { instructionDelta, playParams, styleBias } from "./style";
+import { traitFx } from "./skills";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
 export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
 export type EngineAttrs = Record<(typeof ENGINE_ATTRS)[number] | "agresi", number>;
 
-export interface SimTeam { id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[]; pp?: ReturnType<typeof playParams> }
+export interface SimTeam { id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[]; pp?: ReturnType<typeof playParams>; fx?: { low: number; open: number; retake: number }[] }
 
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 export const K = {
@@ -39,7 +40,8 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
   const morale = ((p.morale - 60) / 40) * 0.5;
   const map = (((p.maps[mapId] ?? 8) - 12) / 8) * 0.6;
   const prof = p.agents[agent] ?? 3;
-  const agent_ = (prof < 12 ? -(12 - prof) * 0.12 : (prof - 12) * 0.04) + ((PATCH.strength[agent] ?? 1) - 1) * 5;
+  const tf = traitFx(p, mapId, agent);
+  const agent_ = (prof < 12 ? -(12 - prof) * 0.12 * tf.agentMul : (prof - 12) * 0.04) + ((PATCH.strength[agent] ?? 1) - 1) * 5 + tf.total;
   const chemistry = ((chem - 55) / 30) * 0.5;
   const fatigue = -(p.fatigue / 100) * 0.8;
   const familiarity = (((team.tactics.familiarity[mapId] ?? 50) - 50) / 50) * 0.4;
@@ -52,19 +54,25 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
 export function simTeam(g: GameState, team: Team, lineup: string[], mapId: string): SimTeam {
   const chem = teamChemistry(g, lineup);
   const comp = team.tactics.comps[mapId] ?? {};
+  const fx: { low: number; open: number; retake: number }[] = [];
+  const hype = lineup.some((id) => g.players[id].traits?.some((t) => t.id === "pembakar_semangat")) ? 0.5 : 0;
   const attrs = lineup.map((id) => {
     const p = g.players[id];
     const d = modifiers(g, team, p, mapId, comp[id] ?? "", chem).total;
     const a = p.attrs;
-    const ins = instructionDelta(p, team.tactics.instructions?.[id]);
+    const ins = { ...instructionDelta(p, team.tactics.instructions?.[id]) } as Record<string, number>;
+    const tf = traitFx(p, mapId, comp[id] ?? "");
+    for (const [k, x] of Object.entries(tf.attrs)) ins[k] = (ins[k] ?? 0) + x;
+    if (hype) ins.composure = (ins.composure ?? 0) + hype;
+    fx.push({ low: tf.low, open: tf.open, retake: tf.retake });
     const v = (x: number, k: string) => clamp(x + d + (ins[k] ?? 0), 1, 20);
     return {
       aim: v(a.aim, "aim"), reaksi: v(a.reaksi, "reaksi"), headshot: v(a.headshot, "headshot"), spray: v(a.spray, "spray"), movement: v(a.movement, "movement"),
       positioning: v(a.positioning, "positioning"), trading: v(a.trading, "trading"), teamwork: v(a.teamwork, "teamwork"), clutch: v(a.clutch, "clutch"),
-      composure: v(a.composure, "composure"), konsistensi: p.hidden.konsistensi, agresi: clamp(a.agresi + (ins.agresi ?? 0), 1, 20),
+      composure: v(a.composure, "composure"), konsistensi: clamp(p.hidden.konsistensi + (ins.konsistensi ?? 0), 1, 20), agresi: clamp(a.agresi + (ins.agresi ?? 0), 1, 20),
     };
   });
-  return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team) };
+  return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team), fx };
 }
 
 // ---------- TS quick engine ----------
@@ -91,7 +99,16 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   const feed: [string, string][] = [];
   let plantAfter: number | null = null;
   const lone: Partial<Record<"a" | "d", number>> = {};
-  const S = (side: "a" | "d", i: number) => duelSkill((side === "a" ? att : def).attrs[i]) + (side === "a" ? formA : formD)[i];
+  const S = (side: "a" | "d", i: number) => {
+    const t = side === "a" ? att : def, f = t.fx?.[i];
+    let s = duelSkill(t.attrs[i]) + (side === "a" ? formA : formD)[i];
+    if (f) {
+      if ((side === "a" ? tierA : tierD) === 1) s += f.low;
+      if (!fb) s += f.open;
+      if (planted && side === "d") s += f.retake;
+    }
+    return s;
+  };
   while (alive.a.length && alive.d.length) {
     const ai = rng.weighted(alive.a.map((i) => [i, 4 + att.attrs[i].agresi] as [number, number]));
     const di = rng.pick(alive.d);

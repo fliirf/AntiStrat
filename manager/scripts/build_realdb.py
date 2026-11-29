@@ -58,11 +58,11 @@ for p in P["players"]:
         "a": [p["atribut"][k] for k in ATTRS], "hd": [p["tersembunyi"][k] for k in HIDDEN],
         "ca": p["ca"], "pa": p["pa"], "par": p.get("pa_rentang"),
         "ag": {AGENT.get(a, a.capitalize()): v for a, v in p.get("agent", {}).items()},
-        "mp": p.get("map") or {}, "mpe": [e[4:] for e in p.get("estimasi", []) if e.startswith("map:")],
+        "mp": {m.lower(): v for m, v in (p.get("map") or {}).items()}, "mpe": [e[4:].lower() for e in p.get("estimasi", []) if e.startswith("map:")],
         "end": (p.get("kontrak") or {}).get("habis"), "w": (p.get("kontrak") or {}).get("gaji_tahunan"),
         "bo": (p.get("kontrak") or {}).get("buyout"),
         "s": None if not s else [r1(s.get("rating")), round(s.get("acs") or 0), r1(s.get("kast")), r1(s.get("kpr")), r1(s.get("dpr")), s.get("maps_karier") or s.get("maps") or 0],
-        "pm": {m: [v.get("rnd", 0), r1(v.get("rating"))] for m, v in pm.items()},
+        "pm": {m.lower(): [v.get("rnd", 0), r1(v.get("rating"))] for m, v in pm.items()},
         "pr": [[x["event"], x["tim"], x["tempat"]] for x in p.get("prestasi", [])[:4]],
         "tr": [[x.get("id"), x.get("nama")] for x in p.get("trait", [])] if p.get("trait") else [],
     })

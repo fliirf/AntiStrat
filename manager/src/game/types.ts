@@ -87,6 +87,8 @@ export interface Player {
   mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
   honours?: string[];           // real Masters/Champions placings
   traits?: { id: string; name: string }[];
+  skillFocus?: SkillFocus;      // individual agent / map / trait training (one at a time)
+  agentSeen?: Record<string, number>; // agent -> month index (season*12+month) last played officially
   sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
   loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
   preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends
@@ -120,6 +122,8 @@ export interface Staff {
 export type SliderKey =
   | "tempo" | "agresiDefense" | "utilityUse" | "info" | "rotasi"
   | "jarakTrade" | "lurk" | "ekonomi" | "operator";
+
+export interface SkillFocus { kind: "agent" | "map" | "trait"; id: string; prog: number; since: string; unlearn?: boolean }
 
 export type TrainingFocus = "umum" | "aim" | "utility" | "komunikasi" | "peran" | "istirahat";
 export type SessionKind = "scrim" | "vod" | "aim" | "utility" | "playbook" | "istirahat";

@@ -39,7 +39,7 @@ function BracketMatch({ f }: { f: Fixture }) {
         const lost = f.result && f.result.winner !== id;
         return (
           <div key={id} className={`row ${lost ? "muted" : ""}`} style={{ gap: 8 }}>
-            <Crest team={t} size="sm" /><span className="grow">{t.name}</span>
+            <Crest team={t} size="sm" /><span className="grow" title={t.name} style={{ minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontWeight: f.result && !lost ? 600 : undefined }}>{t.name}</span>
             <span className="faint" style={{ fontSize: 11 }}>{t.region !== g.region ? t.region.toUpperCase() : ""}</span>
             <span className="mono">{f.result ? f.result.score[i] : ""}</span>
           </div>
@@ -63,14 +63,16 @@ function BracketView({ comp, nodes }: { comp: Competition; nodes: BNode[] }) {
         return (
           <div key={grp}>
             <div className="faint" style={{ fontSize: 12, fontWeight: 700, padding: "8px 14px 0", textTransform: "uppercase", letterSpacing: ".06em" }}>{grp === "Grand Final" ? "Grand Final" : `${grp} bracket`}</div>
-            <div className="bracket" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(190px, 1fr))` }}>
+            <div className="bracket" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(${cols.length > 5 ? 158 : 190}px, 1fr))` }}>
               {cols.map((col) => (
-                <div key={col} className="col" style={{ gap: 10, justifyContent: "space-around" }}>
-                  <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{col.replace(/^(Upper|Middle|Lower) /, "")}{ns.find((n) => n.label.startsWith(col))?.bo === 5 ? " (Bo5)" : " (Bo3)"}</div>
+                <div key={col} className="col" style={{ gap: 8 }}>
+                  <div className="faint" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", borderBottom: "1px solid var(--line)", paddingBottom: 4 }}>{col.replace(/^(Upper|Middle|Lower) /, "")}{ns.find((n) => n.label.startsWith(col))?.bo === 5 ? " · Bo5" : " · Bo3"}</div>
+                  <div className="col" style={{ gap: 10, flex: 1, justifyContent: "space-around" }}>
                   {ns.filter((n) => n.label.split(" · ")[0] === col).map((n) => {
                     const f = fx.find((x) => x.round === n.label);
                     return f ? <BracketMatch key={n.id} f={f} /> : <div key={n.id} className="bm faint" style={{ fontSize: 12 }}>Menunggu · {fmtShort(addDays(comp.id.startsWith("masters") ? comp.playoff?.qf ?? comp.start : comp.start, n.day))}</div>;
                   })}
+                  </div>
                 </div>
               ))}
             </div>

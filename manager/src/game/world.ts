@@ -1,4 +1,5 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { seedTraits } from "./traits";
 import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
 import { addDays } from "./dates";
@@ -108,6 +109,7 @@ export function makePlayer(rng: Rng, ids: IdGen, used: Set<string>, o: MakePlaye
   for (const ag of others) p.agents[ag] = clamp(Math.round(rng.range(3, role === "flex" ? 14 : 11)), 1, 20);
   for (const m of MAP_POOL) p.maps[m] = clamp(Math.round(rng.gauss(o.tier === "tier1" ? 12 : 9, 2.5)), 3, 19);
   p.reputation = clamp(Math.round((ca - 70) * 0.75 + rng.gauss(0, 6)), 1, 100);
+  seedTraits(p, rng);
   p.caHistory.push({ date: o.date, ca });
   return p;
 }

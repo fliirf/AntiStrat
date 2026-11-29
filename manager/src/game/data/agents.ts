@@ -6,7 +6,7 @@ export const AGENTS: Record<AgentClass, string[]> = {
   duelist: ["Jett", "Raze", "Reyna", "Phoenix", "Yoru", "Neon", "Iso", "Waylay"],
   initiator: ["Sova", "Breach", "Skye", "KAY/O", "Fade", "Gekko", "Tejo"],
   controller: ["Brimstone", "Viper", "Omen", "Astra", "Harbor", "Clove"],
-  sentinel: ["Killjoy", "Cypher", "Sage", "Chamber", "Deadlock", "Vyse"],
+  sentinel: ["Killjoy", "Cypher", "Sage", "Chamber", "Deadlock", "Vyse", "Veto"],
 };
 
 export const ALL_AGENTS = Object.values(AGENTS).flat();
@@ -23,15 +23,18 @@ export const PATCH = {
     Jett: 1.02, Raze: 1.04, Neon: 1.0, Waylay: 1.03, Yoru: 0.97, Reyna: 0.95, Phoenix: 0.96, Iso: 0.97,
     Sova: 1.03, Fade: 1.03, Breach: 0.99, Skye: 0.98, "KAY/O": 1.0, Gekko: 1.01, Tejo: 1.04,
     Omen: 1.04, Viper: 1.02, Astra: 0.98, Harbor: 0.96, Brimstone: 0.99, Clove: 1.0,
-    Killjoy: 1.0, Cypher: 1.03, Vyse: 1.03, Sage: 0.95, Chamber: 0.96, Deadlock: 0.96,
+    Killjoy: 1.0, Cypher: 1.03, Vyse: 1.03, Sage: 0.95, Chamber: 0.96, Deadlock: 0.96, Veto: 1.0,
   } as Record<string, number>,
 };
 
 export const MAP_POOL = ["ascent", "bind", "breeze", "corrode", "haven", "lotus", "pearl"];
 
+/** Every map with real proficiency data (the active pool above is a subset). */
+export const ALL_MAPS = ["abyss", "ascent", "bind", "breeze", "corrode", "fracture", "haven", "icebox", "lotus", "pearl", "split", "summit", "sunset"];
+
 export const MAP_NAMES: Record<string, string> = {
-  abyss: "Abyss", ascent: "Ascent", bind: "Bind", breeze: "Breeze", corrode: "Corrode",
-  haven: "Haven", lotus: "Lotus", pearl: "Pearl", split: "Split", sunset: "Sunset",
+  abyss: "Abyss", ascent: "Ascent", bind: "Bind", breeze: "Breeze", corrode: "Corrode", fracture: "Fracture",
+  haven: "Haven", icebox: "Icebox", lotus: "Lotus", pearl: "Pearl", split: "Split", summit: "Summit", sunset: "Sunset",
 };
 
 // Default composition template per map: one slot per class, the fifth slot flexes.

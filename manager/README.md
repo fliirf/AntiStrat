@@ -170,6 +170,17 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   mempercepat pemulihan fatigue dan perkembangan.
 - Pencarian global (Ctrl+K), filter scouting (region, peran, nilai, potensi, kontrak habis,
   cadangan yang bisa dipinjam), tooltip atribut.
+- Kemahiran agent dan map dari data asli (vlr.gg, 13 map). Latihan skill individual, satu fokus per
+  pemain: agent (sekelas lebih cepat), map, atau trait. Agent yang 3 bulan tidak dimainkan dan di luar
+  empat teratas turun pelan (minimal 6); map di luar pool aktif juga memudar. Sesi playbook dan map
+  resmi menaikkan kemahiran map pool aktif.
+- Trait (katalog dari pipeline data, `src/game/data/traits.json`): pemain asli membawa trait terukur,
+  pemain buatan dapat beberapa dari atributnya, maksimal 5. Trait yang bisa dilatih butuh berminggu
+  sampai berbulan; profesionalisme, adaptabilitas, umur, coach dan syarat atribut menentukan cepat dan
+  berhasilnya. Trait negatif bisa dihilangkan lewat latihan, trait yang bentrok tidak bisa digabung.
+  Trait statistik (raja duel, pemburu kill, selalu berguna, clutch) dihitung ulang tiap akhir musim
+  dari 12% teratas pemain VCT. Trait memengaruhi simulasi (agent/map andalan, ronde pistol dan eco,
+  duel pembuka, retake, clutch, konsistensi, tilt).
 
 ## Belum ada (berikutnya)
 

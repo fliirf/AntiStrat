@@ -14,6 +14,7 @@ import { ContractModal } from "../components/ContractModal";
 import { formAvg } from "../game/growth";
 import { persuade } from "../game/lifecycle";
 import { LoanModal } from "../components/LoanModal";
+import { SkillTrainingPanel, TraitPanel } from "../components/SkillTraining";
 import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
 
 const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
@@ -114,6 +115,7 @@ export function PlayerProfile() {
               </div>
             </Panel>
           </div>
+          <TraitPanel p={p} />
           <Panel title={`Statistik musim ${g.season}`}>
             {s.maps === 0 ? <div className="muted">Belum main musim ini.</div> : (
               <div className="grid g4">
@@ -149,12 +151,12 @@ export function PlayerProfile() {
                 <div className="row between"><span className="muted">Kebugaran</span><Meter v={100 - p.fatigue} width={140} /></div>
                 {p.injuryUntil && p.injuryUntil > g.date && <div className="note bad">{p.injuryNote} · kembali {fmtDate(p.injuryUntil)}</div>}
                 {p.visaUntil && p.visaUntil > g.date && <div className="note warn">Visa diproses sampai {fmtDate(p.visaUntil)}</div>}
-                <label className="f">Fokus latihan individu
+                <label className="f">Fokus latihan atribut
                   <select value={p.focus ?? "umum"} onChange={(e) => act((d) => { d.players[p.id].focus = e.target.value as TrainingFocus; }, { save: true })}>
                     {FOCUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
                 </label>
-                <div className="faint" style={{ fontSize: 12 }}>Fokus individu memakai 2 unit perhatian coach (umum 1). Kapasitas tiap coach 5 unit.</div>
+                <div className="faint" style={{ fontSize: 12 }}>Fokus atribut memakai 2 unit perhatian coach (umum 1), fokus skill di bawah menambah 1. Kapasitas tiap coach 5 unit.</div>
                 <div className="row between"><span className="muted">Tren CA (bulanan)</span><Spark values={p.caHistory.map((h) => h.ca)} /></div>
                 {p.form && p.form.length > 0 && <div className="row between"><span className="muted tip" title="Rating per map resmi, 1.00 = rata-rata tier 1">Form (map terakhir)</span><span className="row" style={{ gap: 8 }}><Spark values={p.form} /><span className="mono">{formAvg(p)?.toFixed(2)}</span></span></div>}
                 {p.devNote && (
@@ -168,6 +170,7 @@ export function PlayerProfile() {
               </div>
             </Panel>
           )}
+          {own && <SkillTrainingPanel p={p} />}
           <Panel title="Kontrak">
             {p.contract ? (
               <div className="kv">
@@ -184,7 +187,7 @@ export function PlayerProfile() {
               <div className="col" style={{ gap: 6 }}>{p.story.map((l, i) => <div key={i} className="muted">{l}</div>)}</div>
             </Panel>
           )}
-          {(p.career || p.honours?.length || p.traits?.length) && (
+          {(p.career || p.honours?.length) && (
             <Panel title="Data karier asli">
               <div className="col" style={{ gap: 8 }}>
                 {p.career && (
@@ -199,7 +202,6 @@ export function PlayerProfile() {
                 {p.mapStats && Object.keys(p.mapStats).length > 0 && (
                   <div className="muted" style={{ fontSize: 12 }}>Per map: {Object.entries(p.mapStats).sort((a, b) => b[1][0] - a[1][0]).map(([m, [rnd, r]]) => `${m} ${r?.toFixed(2) ?? "-"} (${rnd} ronde)`).join(" · ")}</div>
                 )}
-                {p.traits && p.traits.length > 0 && <div className="row" style={{ flexWrap: "wrap", gap: 4 }}>{p.traits.map((t) => <span key={t.id} className="badge">{t.name}</span>)}</div>}
                 {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}
                 <div className="muted" style={{ fontSize: 11 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
               </div>

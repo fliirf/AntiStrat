@@ -4,7 +4,8 @@
 // organisations. Everyone else is a tier-2 (Challengers) club. Offseason rosters in the database are
 // incomplete, so league teams with fewer than five players sign the best tier-2 players of their
 // region, and small tier-2 clubs are topped up with unsigned Premier talent.
-import { ALL_AGENTS, MAP_POOL } from "./data/agents";
+import { ALL_AGENTS, ALL_MAPS } from "./data/agents";
+import { MAX_TRAITS, traitDef } from "./traits";
 import { COUNTRIES } from "./data/countries";
 import DB from "./data/realdb.json";
 import { computeCA, marketValue, wageDemand } from "./player";
@@ -118,7 +119,7 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
   const agents: Record<string, number> = {};
   for (const [a, v] of Object.entries(d.ag)) if (ALL_AGENTS.includes(a)) agents[a] = v;
   const maps: Record<string, number> = {};
-  for (const m of MAP_POOL) maps[m] = d.mp[m] ?? clamp(Math.round(rng.gauss(tier1 ? 12 : 9, 2.5)), 3, 19);
+  for (const m of ALL_MAPS) maps[m] = d.mp[m] ?? clamp(Math.round(rng.gauss(tier1 ? 12 : 9, 2.5)), 3, 19);
   const p: Player = {
     id: d.id, handle: d.h, firstName: first ?? "", lastName: rest.join(" "), nationality: nat,
     residency: (d.res as RegionId | null) ?? teamRegion, birth: d.b ?? `${2026 - age}-07-01`,
@@ -139,7 +140,7 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
   if (d.s) p.career = { rating: d.s[0], acs: d.s[1] ?? 0, kast: d.s[2], kpr: d.s[3], dpr: d.s[4], maps: d.s[5] ?? 0 };
   if (Object.keys(d.pm).length) p.mapStats = Object.fromEntries(Object.entries(d.pm).map(([m, v]) => [m, [v[0] ?? 0, v[1] ?? null]]));
   p.honours = d.pr.map(([ev, team, place]) => `${place === "1" ? "Juara" : `Peringkat ${place}`} ${ev.replace(/\//g, " ").replace(/^VCT /, "VCT ")} (${team})`);
-  if (d.tr.length) p.traits = d.tr.filter((x) => x[0]).map(([id, name]) => ({ id: id!, name: name ?? id! }));
+  if (d.tr.length) p.traits = d.tr.filter((x) => x[0] && traitDef(x[0])).slice(0, MAX_TRAITS).map(([id]) => ({ id: id!, name: traitDef(id!)!.name }));
   p.reputation = clamp(Math.round((ca - 70) * 0.75 + d.pr.length * 4 + rng.gauss(0, 4)), 1, 100);
   p.story = p.honours.slice(0, 3);
   if (!p.story.length) p.story = [tier1 ? "Pemain VCT." : `Pemain Challengers ${COUNTRIES[nat]?.name ?? ""}.`.replace(" .", ".")];
