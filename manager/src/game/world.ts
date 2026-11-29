@@ -1,4 +1,5 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
 import { addDays } from "./dates";
 import { AGENTS, ALL_AGENTS, MAP_POOL } from "./data/agents";
@@ -214,6 +215,7 @@ export function newGame(o: NewGameOpts): GameState {
     for (const p of roster) { players[p.id] = p; signTo(p, t, rng, date); }
     t.starters = roster.slice(0, 5).map((p) => p.id);
     t.tactics = defaultTactics(roster.slice(0, 5));
+    t.tactics.sliders = randomSliders(rng, t.aiStyle);
     for (let a = 0; a < roster.length; a++) for (let b = a + 1; b < roster.length; b++) {
       chemistry[pairKey(roster[a].id, roster[b].id)] = clamp(Math.round(rng.gauss(58, 12)), 30, 90);
     }

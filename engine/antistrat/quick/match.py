@@ -60,7 +60,10 @@ def _form(team: Team, p: Params, rng: random.Random) -> list[float]:
 
 
 def play_map(a: Team, b: Team, map_id: str | None = None, p: Params | None = None,
-             rng: random.Random | None = None, a_attacks_first: bool = True) -> MapResult:
+             rng: random.Random | None = None, a_attacks_first: bool = True,
+             team_bias: tuple[float, float] = (0.0, 0.0)) -> MapResult:
+    """team_bias[t] is an extra duel logit for team t while it attacks (tactical style edge);
+    it is subtracted when the other team attacks into it, so it is zero-sum per round."""
     p = p or Params()
     rng = rng or random.Random()
     bias = side_bias(map_id, p)
@@ -102,7 +105,8 @@ def play_map(a: Team, b: Team, map_id: str | None = None, p: Params | None = Non
             buys.append(eco.decide_and_buy(kits[t], streak[t], pistol, must))
         att, dfn = attacker, 1 - attacker
         rs = play_round(Side(teams[att].players, kits[att], form[att]),
-                        Side(teams[dfn].players, kits[dfn], form[dfn]), p, rng, bias)
+                        Side(teams[dfn].players, kits[dfn], form[dfn]), p, rng,
+                        bias + team_bias[att])
         winner = att if rs.winner == ATK else dfn
         loser = 1 - winner
         score[winner] += 1

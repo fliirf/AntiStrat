@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { attackEdge } from "./style";
+import { newGame } from "./world";
+
+describe("team identity", () => {
+  it("styles counter each other and stay within the clamp", () => {
+    const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
+    const [a, b] = Object.values(g.teams).filter((t) => t.region === "emea");
+    for (const t of [a, b]) for (const k of Object.keys(t.tactics.sliders) as (keyof typeof t.tactics.sliders)[]) t.tactics.sliders[k] = 50;
+    for (const t of [a, b]) for (const m of Object.keys(t.tactics.familiarity)) t.tactics.familiarity[m] = 80;
+    expect(attackEdge(g, a, b, "haven").v).toBeCloseTo(0, 5);
+    a.tactics.sliders.tempo = 95;
+    b.tactics.sliders.agresiDefense = 10;          // passive defense: fast tempo pays
+    const vsPassive = attackEdge(g, a, b, "haven").v;
+    b.tactics.sliders.agresiDefense = 90;          // aggressive defense: fast tempo gets punished
+    const vsAggro = attackEdge(g, a, b, "haven").v;
+    expect(vsPassive).toBeGreaterThan(0.03);
+    expect(vsAggro).toBeLessThan(0);
+    for (const t of [a, b]) for (const k of Object.keys(t.tactics.sliders) as (keyof typeof t.tactics.sliders)[]) t.tactics.sliders[k] = 100;
+    expect(Math.abs(attackEdge(g, a, b, "haven").v)).toBeLessThanOrEqual(0.25);
+  });
+});

@@ -5,12 +5,13 @@
 import { MAP_POOL, PATCH } from "./data/agents";
 import { Rng, clamp, sigmoid } from "./rng";
 import { pairKey } from "./world";
+import { playParams, styleBias } from "./style";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
 export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
 export type EngineAttrs = Record<(typeof ENGINE_ATTRS)[number] | "agresi", number>;
 
-export interface SimTeam { id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[] }
+export interface SimTeam { id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[]; pp?: ReturnType<typeof playParams> }
 
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 export const K = {
@@ -62,7 +63,7 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
       composure: v(a.composure), konsistensi: p.hidden.konsistensi, agresi: a.agresi,
     };
   });
-  return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs };
+  return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team) };
 }
 
 // ---------- TS quick engine ----------
@@ -71,12 +72,12 @@ const duelSkill = (a: EngineAttrs) => 0.35 * a.aim + 0.2 * a.reaksi + 0.15 * a.h
 
 interface Eco { credits: number; streak: number; wonLast: boolean }
 
-function buy(e: Eco, pistol: boolean, ot: boolean, must: boolean): [string, number] {
+function buy(e: Eco, pistol: boolean, ot: boolean, must: boolean, forceStreak = 2): [string, number] {
   if (ot) return ["full", 3];
   if (pistol) { e.credits -= 500; return ["pistol", 1]; }
   if (e.credits >= 3900) { e.credits -= 3900; return ["full", 3]; }
   if (e.wonLast) { e.credits -= Math.min(e.credits, 1500); return ["bonus", 2]; }
-  if (e.credits >= 2300 && (e.streak >= 2 || must)) { e.credits -= 2300; return ["force", 2]; }
+  if (e.credits >= 2300 && (e.streak >= forceStreak || must)) { e.credits -= 2300; return ["force", 2]; }
   e.credits -= Math.min(e.credits, 300);
   return ["eco", 1];
 }
@@ -93,8 +94,9 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     const di = rng.pick(alive.d);
     let z = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
     z += planted ? K.HOLD_POST : -K.HOLD_PRE;
-    if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20);
-    if (lastDeath === "d") z -= K.TRADE * (def.attrs[di].trading / 20);
+    if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20) * (att.pp?.tradeMul ?? 1);
+    if (lastDeath === "d") z -= K.TRADE * (def.attrs[di].trading / 20) * (def.pp?.tradeMul ?? 1);
+    if (!fb) z += (att.pp?.openWide ?? 0) - (def.pp?.openWide ?? 0) - (def.pp?.opDef ?? 0);
     if (alive.a.length === 1) z += K.CLUTCH * ((att.attrs[ai].clutch + att.attrs[ai].composure) / 2 - 10);
     if (alive.d.length === 1) z -= K.CLUTCH * ((def.attrs[di].clutch + def.attrs[di].composure) / 2 - 10);
     const aWins = rng.next() < sigmoid(z);
@@ -119,7 +121,8 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches };
 }
 
-export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bias = 0): MapPlay {
+/** teamBias[t]: style edge (duel logit) for team t while it attacks; see style.ts. */
+export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bias = 0, teamBias: [number, number] = [0, 0]): MapPlay {
   const teams = [A, B];
   const form = teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
   const eco: Eco[] = [{ credits: 800, streak: 0, wonLast: false }, { credits: 800, streak: 0, wonLast: false }];
@@ -138,10 +141,10 @@ export function simulateMap(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, bia
     const attacker: 0 | 1 = reg ? ((n <= 12) === aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === aFirst ? 0 : 1);
     const pistol = n === 1 || n === 13;
     if (pistol) for (const e of eco) { e.credits = 800; e.streak = 0; e.wonLast = false; }
-    const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12)));
+    const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].pp?.forceStreak));
     const def = (1 - attacker) as 0 | 1;
     const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
-    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], form[attacker], form[def], bias + armor);
+    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], form[attacker], form[def], bias + armor + teamBias[attacker]);
     const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
     const loser = (1 - winner) as 0 | 1;
     score[winner]++;
@@ -234,7 +237,7 @@ export function simulateSeriesLocal(g: GameState, rng: Rng, home: Team, away: Te
   for (const m of maps) {
     if (Math.max(...score) >= need) break;
     const A = simTeam(g, home, lineups[0], m), B = simTeam(g, away, lineups[1], m);
-    const mp = simulateMap(rng, A, B, m);
+    const mp = simulateMap(rng, A, B, m, 0, styleBias(g, home, away, m));
     mp.agents = { ...pickAgents(home, m, lineups[0]), ...pickAgents(away, m, lineups[1]) };
     played.push(mp);
     score[mp.score[0] > mp.score[1] ? 0 : 1]++;
@@ -265,7 +268,7 @@ export async function simulateSeriesRemote(g: GameState, home: Team, away: Team,
       if (Math.max(...score) >= need) break;
       const res = await fetch("/api/quick/series", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i }),
+        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i, team_bias: styleBias(g, home, away, m) }),
         signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) return null;

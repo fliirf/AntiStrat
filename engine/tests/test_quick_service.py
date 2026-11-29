@@ -33,3 +33,15 @@ def test_rejects_short_lineup():
     bad["players"] = bad["players"][:4]
     r = c.post("/api/quick/series", json={"team_a": bad, "team_b": _team("b", 12), "maps": ["haven"]})
     assert r.status_code == 422
+
+
+def test_team_bias_shifts_results():
+    c = TestClient(app)
+    def wins(bias):
+        w = 0
+        for s in range(30):
+            r = c.post("/api/quick/series", json={"team_a": _team("a", 13), "team_b": _team("b", 13), "maps": ["haven"],
+                                                  "best_of": 1, "seed": s, "team_bias": bias}).json()
+            w += sum(m["score"][0] for m in r["maps"]) - sum(m["score"][1] for m in r["maps"])
+        return w
+    assert wins([0.25, -0.25]) > wins([0.0, 0.0]) + 30

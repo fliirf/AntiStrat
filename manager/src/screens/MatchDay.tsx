@@ -13,6 +13,7 @@ import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
 import { Crest, PageHead, Panel } from "../components/ui";
+import { StyleMatchup } from "../components/StyleMatchup";
 
 const BUY: Record<string, string> = { pistol: "P", eco: "E", force: "F", bonus: "B", full: "" };
 const HOW: Record<string, string> = { elim: "eliminasi", detonate: "spike meledak", defuse: "defuse", time: "waktu habis" };
@@ -154,6 +155,8 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
               <span>Map terkuat</span><span>{[...MAP_POOL].sort((a, b) => mapStrength(g, opp, b) - mapStrength(g, opp, a)).slice(0, 2).map((m) => MAP_NAMES[m]).join(", ")}</span>
               <span>Map terlemah</span><span>{[...MAP_POOL].sort((a, b) => mapStrength(g, opp, a) - mapStrength(g, opp, b)).slice(0, 2).map((m) => MAP_NAMES[m]).join(", ")}</span>
             </div>
+            <div className="sp" />
+            <StyleMatchup g={g} me={me} opp={opp} mapId={me.tactics.mapPriority[0]} />
             <div className="sp" />
             <Link className="btn sm" to={`/team/${opp.id}`}>Laporan lengkap</Link>
             <div className="sp" />

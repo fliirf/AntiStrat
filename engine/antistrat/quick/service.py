@@ -48,6 +48,8 @@ class SeriesIn(BaseModel):
     maps: list[str] = Field(min_length=1, max_length=5)
     best_of: int = Field(3, ge=1, le=5)
     seed: int | None = None
+    # style edge from the manager's tactics: duel logit for each team while it attacks
+    team_bias: tuple[float, float] = (0.0, 0.0)
 
 
 def _team(t: TeamIn) -> Team:
@@ -113,7 +115,8 @@ def play_series(body: SeriesIn) -> dict:
         if max(wins) >= need:
             break
         res = play_map(teams[0], teams[1], m if m in known else None, p, rng,
-                       a_attacks_first=rng.random() < 0.5)
+                       a_attacks_first=rng.random() < 0.5,
+                       team_bias=tuple(max(-0.3, min(0.3, x)) for x in body.team_bias))
         wins[res.winner] += 1
         out = map_payload(res, ids)
         out["map"] = m

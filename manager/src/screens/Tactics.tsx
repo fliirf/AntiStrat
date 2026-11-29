@@ -5,6 +5,8 @@ import { mapStrength } from "../game/sim";
 import { useG, useGame } from "../game/store";
 import { autoComp, SLIDERS } from "../game/tactics";
 import { Attr, Bar, PageHead, Panel, Tabs } from "../components/ui";
+import { StyleMatchup } from "../components/StyleMatchup";
+import { nextUserFixture } from "../game/competition";
 
 export function Tactics() {
   const g = useG();
@@ -94,7 +96,8 @@ export function Tactics() {
         </Panel>
       )}
       {tab === "identity" && (
-        <Panel title="Identitas tim" right={<span className="badge warn">Belum dipakai engine mode Cepat</span>}>
+        <div className="grid g-side">
+        <Panel title="Identitas tim" right={<span className="faint" style={{ fontSize: 12 }}>Dipakai engine: gaya saling melawan, tidak ada setelan terbaik</span>}>
           <div className="grid g2" style={{ gap: 18 }}>
             {SLIDERS.map((s) => (
               <div key={s.key} className="col" style={{ gap: 4 }}>
@@ -106,6 +109,16 @@ export function Tactics() {
             ))}
           </div>
         </Panel>
+        <Panel title="Lawan berikutnya">
+          {(() => {
+            const f = nextUserFixture(g);
+            if (!f) return <div className="empty">Belum ada jadwal.</div>;
+            const opp = g.teams[f.home === team.id ? f.away : f.home];
+            return <StyleMatchup g={g} me={team} opp={opp} mapId={map} />;
+          })()}
+          <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Ekonomi mengatur kapan tim force buy, jarak trade mengatur trade vs duel pembuka, operator memperkuat hold defense. Gaya ekstrem lebih mudah dibaca analis lawan dan butuh familiaritas playbook ≥ 60.</div>
+        </Panel>
+        </div>
       )}
     </>
   );
