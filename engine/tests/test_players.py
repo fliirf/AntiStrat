@@ -255,3 +255,23 @@ def test_potential_follows_age_curve():
     for age in (17, 20, 24, 29):
         pa, (lo, hi) = potential(140, age, True, 0.0, rng)
         assert 140 <= lo <= pa <= hi <= 200
+
+
+def test_skills_map_agent_and_traits():
+    from antistrat.players import skills
+
+    per_map = {"Bind": {"vct": [800, 1.20, 240, [["chamber", 80.0], ["jett", 20.0]], 1.3]},
+               "Haven": {"vct": [600, 0.95, 190, [["chamber", 100.0]], 1.0]}}
+    maps, est = skills.map_proficiency(per_map, ["Bind", "Haven", "Summit"])
+    assert maps["Bind"] > maps["Haven"] > maps["Summit"] == skills.NEW_MAP_DEFAULT and est == ["Summit"]
+    recent = skills.recent_agent_rounds(per_map)
+    agents = skills.agent_proficiency(recent, [["sova", 50, 3000, 1.0]], 1.05)
+    assert list(agents)[0] == "chamber"
+    assert skills.trait_entry("main_chamber", "manual")["nama"] == "Chamber main"
+    p = {"id": "x", "nama": "Yay", "tier": 1, "peran_utama": "sentinel", "igl": False, "_pooled": {"rnd": 0},
+         "_recent_agents": recent, "atribut": {"operator": 17}, "tersembunyi": {}, "map": maps}
+    skills.assign_traits([p], {"yay": ["sheriff"]})
+    ids = [t["id"] for t in p["trait"]]
+    assert ids[0] == "sheriff" and "main_chamber" in ids and len(ids) <= skills.MAX_TRAITS
+    ids_cat = {t["id"] for t in skills.catalog()}
+    assert len(ids_cat) >= 40 and all(k in ids_cat for t in skills.catalog() for k in t["konflik"])

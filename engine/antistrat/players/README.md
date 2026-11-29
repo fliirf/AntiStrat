@@ -103,5 +103,18 @@ mendapat atribut perkiraan di bawah median tiernya dan semua atributnya masuk `e
 UI sebaiknya menampilkan atribut berlabel estimasi sebagai rentang (pilar "informasi tidak
 sempurna").
 
-Belum ada: kemahiran map (`map` kosong, perlu statistik per map dari halaman match vlr),
-kontrak tim tier 2 (Riot hanya mempublikasikan kontrak tim partner).
+## Map, agent, dan trait
+
+`skills.py`, dari `raw/vlr_maps.json` (statistik vlr.gg per map, 1 Jan 2025 sampai 20 Okt 2026, VCT dan Challengers):
+
+* `map` (0–20): seberapa sering dimainkan (ronde Challengers dihitung 0,7) ditambah rating pemain di map itu
+  dibanding rata-ratanya sendiri. Map yang belum pernah dimainkan mulai di 7 dan masuk `estimasi`.
+  Angka mentahnya ada di `statistik.per_map`.
+* `agent` (0–20): ronde 2025–2026 dihitung penuh, ronde karier lama 0,25, jadi pool terbaru di atas.
+* `trait`: maksimal 5 per pemain dari katalog 40+ trait (`data/traits.json`). Sumbernya ditandai:
+  `terukur` (statistik di 12% teratas tier-nya), `turunan` (gabungan statistik dan atribut, misalnya
+  lurker, anchor, Operator), `manual` (kurasi di `raw/trait_manual.json`, selalu dipasang), dan `estimasi`
+  (gaya main yang tidak terukur seperti fake atau Sheriff, diundi jarang). Trait yang bertentangan
+  (`konflik`) tidak bisa dipegang bersamaan. `latih: true` artinya bisa dipelajari lewat latihan di game.
+
+Belum ada: kontrak tim tier 2 (Riot hanya mempublikasikan kontrak tim partner).

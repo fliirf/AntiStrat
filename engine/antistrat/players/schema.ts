@@ -82,8 +82,9 @@ export interface Player {
   atribut: Record<VisibleAttr, number>; // 1-20
   kecocokan_peran: Record<"entry" | "lurk" | "anchor" | "support" | "igl" | "flex", number>; // 1-20
   tersembunyi: Record<HiddenAttr, number>; // 1-20, never shown as numbers
-  agent: Record<string, number>; // agent -> 0-20, most proficient first
-  map: Record<string, number>; // empty for now
+  agent: Record<string, number>; // agent -> 0-20, most proficient first (2025-26 rounds weigh fully, career 0.25)
+  map: Record<string, number>; // map -> 0-20; unplayed maps = 7 and listed in estimasi as "map:<name>"
+  trait: PlayerTrait[]; // max 5, most distinctive first; catalog in data/traits.json
   kontrak: {
     tim: string;
     habis: string | null; // "2028-12" (season end) from Riot GCD, null if unknown
@@ -108,6 +109,8 @@ export interface Player {
     // 2025->2026 level-adjusted rating change (shrunk by sample) and levels climbed; display only, not used
     // for PA because season-to-season changes are mostly noise
     tren?: { delta: number; naik_level: number };
+    // vlr per-map stats 2025-01-01..2026-10-20, VCT + Challengers combined, not level-adjusted
+    per_map?: Record<string, { rnd: number; rating: number; acs: number; kd: number | null }>;
   };
   prestasi: { event: string; tim: string; tempat: string }[]; // Masters/Champions 2024-2026, latest first
   sumber: { liquipedia: string | null; vlr_id: string | null; vlr_cocok_nama: boolean }; // matched by handle
@@ -130,3 +133,21 @@ export interface Staff {
 export interface TeamsFile { meta: Meta; teams: Team[] }
 export interface PlayersFile { meta: Meta; players: Player[] }
 export interface StaffFile { meta: Meta; staff: Staff[] }
+
+export interface PlayerTrait {
+  id: string; // catalog id, templates expanded: "main_chamber", "spesialis_bind"
+  nama: string;
+  deskripsi: string;
+  grup: "agent" | "senjata" | "duel" | "aim" | "output" | "posisi" | "utility" | "taktik" | "mental" | "map";
+  sumber: "terukur" | "turunan" | "manual" | "estimasi"; // measured stat / derived / curated / unmeasurable guess
+}
+
+export interface TraitCatalogEntry {
+  id: string; // "main_{x}" / "spesialis_{x}" are templates
+  nama: string;
+  deskripsi: string;
+  grup: PlayerTrait["grup"];
+  latih: boolean; // can be learned in game through individual training
+  konflik: string[]; // cannot be held together
+  negatif: boolean; // a habit to train away
+}

@@ -540,16 +540,3 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
         drive_z = (p["tersembunyi"]["ambisi"] + p["tersembunyi"]["profesionalisme"] - 27) / 4.2
         p["pa"], p["pa_rentang"] = potential(p["ca"], age or p.get("_umur_perkiraan") or 23, age is None, drive_z, rng)
         p["estimasi"] = [k for k in VISIBLE if k in estimated] + ["tersembunyi", "pa"]
-
-
-def agent_proficiency(summary: dict | None, player_rating: float | None) -> dict[str, int]:
-    """0-20 per agent from rounds played on it and relative rating on it."""
-    out = {}
-    for name, _maps, rnd, rating in (summary or {}).get("agents") or []:
-        if rnd < 20:
-            continue
-        base = 6 + 4.2 * math.log2(1 + rnd / 150)
-        if rating is not None and player_rating:
-            base += max(-2.0, min(2.0, (rating - player_rating) * 10))
-        out[name] = _clamp(base, 0, 20)
-    return dict(sorted(out.items(), key=lambda kv: -kv[1]))

@@ -20,7 +20,8 @@ from datetime import date
 from pathlib import Path
 
 from . import club, liquipedia, vlr
-from .attributes import agent_proficiency, build_attributes, growth_trend, level_offsets, pool_seasons, primary_role, region_offsets, season_row
+from . import skills
+from .attributes import build_attributes, growth_trend, level_offsets, pool_seasons, primary_role, region_offsets, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
 ISO_TO_COUNTRY = {}
@@ -270,7 +271,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 "residensi": residency, "status_impor": (residency != t["region"]) if residency else None,
                 "tim": tid, "tier": t["tier"], "status_roster": roster_status(e), "bergabung": e["joined"],
                 "peran_utama": prole, "peran": [prole] + (["igl"] if igl else []), "igl": igl,
-                "agent": agent_proficiency(vsum, pooled.get("rating")), "map": {},
+                "agent": {}, "map": {},
                 "kontrak": {
                     "tim": tid,
                     "habis": f"{g['end_year']}-12" if g and g["end_year"] else None,
@@ -356,7 +357,27 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 p["statistik"].update({k: (round(v, 3) if isinstance(v, float) else v)
                                        for k, v in p["_pooled"].items() if k != "sets"})
 
+    # Maps and recent agent pool from the per-map vlr stats.
+    maps_path = raw_dir / "vlr_maps.json"
+    maps_raw = json.loads(maps_path.read_text(encoding="utf-8")) if maps_path.exists() else None
+    all_maps = sorted(maps_raw["data"]) if maps_raw else []
+    for p in players:
+        per_map = skills.maps_from_raw(maps_raw, p["sumber"]["vlr_id"])
+        p["_recent_agents"] = skills.recent_agent_rounds(per_map)
+        p["agent"] = skills.agent_proficiency(p["_recent_agents"], (p["_vsum"] or {}).get("agents"),
+                                              p["_pooled"].get("rating"))
+        if all_maps:
+            p["map"], p["_map_est"] = skills.map_proficiency(per_map, all_maps)
+        if p["statistik"] and per_map:
+            p["statistik"]["per_map"] = skills.per_map_stats(per_map)
+
     build_attributes(players)
+    manual_path = raw_dir / "trait_manual.json"
+    manual = json.loads(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else {}
+    skills.assign_traits(players, {k: v for k, v in manual.items() if not k.startswith("_")})
+    for p in players:
+        if p.get("_map_est"):
+            p["estimasi"] = p["estimasi"] + [f"map:{m}" for m in p["_map_est"]]
     for p in players:
         team_region = next(t["region"] for t in teams if t["id"] == p["tim"])
         p["kontrak"]["gaji_tahunan"] = salary_estimate(p["ca"], team_region)
@@ -365,6 +386,8 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         p.pop("_prestige", None)
         p.pop("_seasons", None)
         p.pop("_vsum", None)
+        p.pop("_recent_agents", None)
+        p.pop("_map_est", None)
         p.pop("_trend", None)
         p.pop("_umur_perkiraan", None)
         p.pop("_tenure_years")
@@ -395,6 +418,9 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         (out_dir / f"{name}.json").write_text(
             json.dumps({"meta": meta, name: rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
+    (out_dir / "traits.json").write_text(json.dumps({"meta": {"versi_skema": meta.get("versi_skema"),
+        "catatan": "Katalog trait. id dengan {x} adalah template per agent (main_{x}) atau map (spesialis_{x})."},
+        "traits": skills.catalog()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if csv_dir:
         write_csv(Path(csv_dir), teams, players, staff)
     return meta
