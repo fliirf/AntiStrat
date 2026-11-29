@@ -1,20 +1,15 @@
 // Sponsorship (GDD "Keuangan, sponsor, dan owner"). The user's club gets concrete offers with a yearly
 // value, a results target with a bonus, and weekly obligation hours (streams, shoots, brand events)
 // that cost training attention and add fatigue. Sponsors track satisfaction from results and targets
-// and walk away when it collapses. AI clubs keep the simple reputation-based sponsor flow.
+// and walk away when it collapses. Brand names come from data/brands.ts. AI clubs keep the simple reputation-based sponsor flow.
 import { addDays } from "./dates";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN } from "./finance";
 import { money } from "./format";
 import { Rng, clamp } from "./rng";
 import type { GameState, SponsorDeal } from "./types";
+import { brandsFor } from "./data/brands";
 
-const BRANDS: [string, string][] = [
-  ["Voltmesh", "Periferal gaming"], ["Kinetik Energy", "Minuman energi"], ["Nusalink", "Telekomunikasi"], ["Arcform", "Kursi gaming"],
-  ["Pixelfold", "Monitor"], ["Gridline Apparel", "Fashion"], ["Northwind Bank", "Perbankan"], ["Sora Noodles", "Makanan"],
-  ["Haloframe", "Laptop"], ["Quanta Pay", "Dompet digital"], ["Ridgeback Motors", "Otomotif"], ["Lumen Audio", "Headset"],
-  ["Tidepool", "Platform streaming"], ["Brightmart", "E-commerce"],
-];
 
 const TARGETS: { key: SponsorDeal["target"]["key"]; label: string; mul: number }[] = [
   { key: "none", label: "Tanpa target prestasi", mul: 0.85 },
@@ -38,7 +33,8 @@ export function userSponsorYearly(g: GameState) {
 function makeOffer(g: GameState, rng: Rng, brand?: [string, string], bump = 1): SponsorDeal {
   const t = g.teams[g.userTeamId];
   const used = new Set(deals(g).filter((d) => d.status === "aktif").map((d) => d.brand));
-  const [name, cat] = brand ?? rng.pick(BRANDS.filter(([b]) => !used.has(b)));
+  const pool = brandsFor(g.region).filter((b) => !used.has(b.name));
+  const [name, cat] = brand ?? (() => { const b = rng.pick(pool); return [b.name, b.category]; })();
   // stronger clubs get offered tougher targets
   const tgt = rng.weighted(TARGETS.map((x, i) => [x, i === 0 ? 3 : i === 1 ? 4 : i === 2 ? 1 + t.reputation / 2500 : t.reputation / 3000] as [typeof x, number]));
   const hours = rng.int(1, 6);
@@ -97,7 +93,7 @@ export function sponsorsMonthly(g: GameState, rng: Rng) {
   for (const id of t.starters) {
     const p = g.players[id];
     if (p && !p.personalSponsor && p.reputation >= 55 && rng.chance(0.06)) {
-      const [b] = rng.pick(BRANDS);
+      const b = rng.pick(brandsFor(g.region)).name;
       p.personalSponsor = b;
       p.morale = clamp(p.morale + 6, 0, 100);
       t.fans += 4000;
