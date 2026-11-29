@@ -11,6 +11,45 @@ import { addMsg, ledger } from "./inbox";
 
 export interface ContractOffer {
   wage: number; years: number; signingBonus: number; buyout: number; starter: boolean; streaming: boolean;
+  winBonus?: number;            // paid per series won while in the lineup
+}
+
+// ---------- agents ----------
+
+const AGENT_FIRST = ["Rafi", "Dario", "Mina", "Hugo", "Sena", "Kenji", "Lena", "Omar", "Tara", "Viktor", "Yuna", "Marco"];
+const AGENT_LAST = ["Halim", "Varga", "Okafor", "Lindqvist", "Tan", "Moreau", "Sato", "Reyes", "Novak", "Kaplan"];
+export type AgentStyle = "keras" | "wajar" | "lunak";
+
+/** Every player is represented by an agent; derived from the id so it never needs saving. */
+export function agentOf(p: Player): { name: string; style: AgentStyle; patience: number; feePct: number } {
+  let h = 0;
+  for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const style: AgentStyle = (["keras", "wajar", "wajar", "lunak"] as const)[h % 4];
+  return { name: `${AGENT_FIRST[h % AGENT_FIRST.length]} ${AGENT_LAST[(h >> 4) % AGENT_LAST.length]}`, style,
+    patience: style === "keras" ? 2 : style === "wajar" ? 3 : 4, feePct: style === "keras" ? 0.1 : style === "wajar" ? 0.07 : 0.05 };
+}
+
+export interface AgentReply { accept: boolean; walked: boolean; text: string; counter?: Partial<ContractOffer>; patienceCost: number }
+
+/** One round of talks: the agent accepts, counters with a wage and a clause, or walks away. */
+export function agentRespond(g: GameState, p: Player, team: Team, o: ContractOffer, patienceLeft: number): AgentReply {
+  const ag = agentOf(p);
+  const d = playerDecision(g, p, team, o);
+  if (d.ok) return { accept: true, walked: false, text: `${ag.name}: "Deal. Klien saya siap tanda tangan."`, patienceCost: 0 };
+  const demand = wageDemand(p, g.date, team.reputation);
+  const lowball = d.score < 0.5 || o.wage + o.signingBonus / Math.max(1, o.years) < demand * 0.75;
+  const cost = lowball ? 2 : 1;
+  if (patienceLeft - cost <= 0) return { accept: false, walked: true, patienceCost: cost,
+    text: `${ag.name} menghentikan negosiasi: "Kami tidak merasa dihargai." ${p.handle} tidak mau bicara dengan klub kamu selama 30 hari.` };
+  const counter: Partial<ContractOffer> = { wage: Math.max(o.wage, Math.round(demand * (ag.style === "keras" ? 1.12 : 1.03) / 1000) * 1000) };
+  const asks: string[] = [`gaji ${Math.round(counter.wage! / 1000)}rb/thn`];
+  const value = marketValue(p, g.date);
+  if (p.hidden.ambisi >= 14 && o.buyout > value * 1.6) { counter.buyout = Math.round(value * 1.4 / 5000) * 5000; asks.push(`release clause diturunkan ke ${Math.round(counter.buyout / 1000)}rb`); }
+  if (ag.style === "keras" && o.signingBonus < counter.wage! * 0.1) { counter.signingBonus = Math.round(counter.wage! * 0.1 / 1000) * 1000; asks.push(`bonus tanda tangan ${Math.round(counter.signingBonus / 1000)}rb`); }
+  if ((o.winBonus ?? 0) < 2000 && ag.style !== "lunak") { counter.winBonus = 3000; asks.push("bonus 3rb per seri menang"); }
+  const why = d.reasons[0] ? ` Alasan utama: ${d.reasons[0].toLowerCase()}.` : "";
+  return { accept: false, walked: false, counter, patienceCost: cost,
+    text: `${ag.name}${lowball ? " (tersinggung)" : ""}: "Kami minta ${asks.join(", ")}."${why}` };
 }
 
 export interface Decision { ok: boolean; score: number; reasons: string[]; counterWage?: number }
@@ -34,7 +73,8 @@ function squadRankIfJoins(g: GameState, team: Team, p: Player): number {
 export function playerDecision(g: GameState, p: Player, team: Team, o: ContractOffer): Decision {
   const demand = wageDemand(p, g.date, team.reputation);
   const reasons: string[] = [];
-  const pay = o.wage + o.signingBonus / Math.max(1, o.years);
+  // a win bonus is worth roughly ten series wins a year to the player, discounted for uncertainty
+  const pay = o.wage + o.signingBonus / Math.max(1, o.years) + (o.winBonus ?? 0) * 8;
   const uang = clamp((pay / demand - 0.7) / 0.5, 0, 1.2);
   const maxRep = Math.max(...Object.values(g.teams).map((t) => t.reputation));
   const repRatio = team.reputation / maxRep;
@@ -48,7 +88,8 @@ export function playerDecision(g: GameState, p: Player, team: Team, o: ContractO
   const years = o.years;
   const ageNow = Number(g.date.slice(0, 4)) - Number(p.birth.slice(0, 4));
   const yearsFit = ageNow <= 22 && years >= 3 && p.hidden.ambisi >= 14 ? -0.05 : 0;
-  const buyoutFit = o.buyout < marketValue(p, g.date) * 1.2 ? 0.03 : 0;
+  const mv = marketValue(p, g.date);
+  const buyoutFit = o.buyout < mv * 1.2 ? 0.03 : p.hidden.ambisi >= 14 && o.buyout > mv * 3 ? -0.04 : 0;
   const score = 0.35 * uang + 0.25 * ambisi + 0.15 * menit + 0.15 * lokasi + 0.1 * loyal + yearsFit + buyoutFit + (o.streaming ? 0.02 : 0);
   if (uang < 0.6) reasons.push(`Gaji di bawah harapan (minta sekitar $${Math.round(demand / 1000)}rb/tahun)`);
   if (ambisi < 0.6) reasons.push("Ingin bergabung dengan organisasi yang lebih besar");
@@ -91,7 +132,7 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   }
   const contract: Contract = {
     teamId: to.id, wage: o.wage, start: g.date, end: `${Number(g.date.slice(0, 4)) + o.years - (g.date.slice(5) < "11-30" ? 1 : 0)}-11-30`,
-    buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming,
+    buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming, winBonus: o.winBonus,
   };
   p.contract = contract;
   p.teamId = to.id;

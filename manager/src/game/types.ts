@@ -72,6 +72,7 @@ export interface Player {
   focus?: TrainingFocus;
   promisedStarter?: boolean;
   personalSponsor?: string;
+  negoBlockUntil?: string;      // agent walked out of talks with the user club
   academyOf?: string;           // youth academy team id (not on the main roster)
 }
 

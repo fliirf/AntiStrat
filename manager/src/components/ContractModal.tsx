@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { money } from "../game/format";
 import { marketValue, wageDemand } from "../game/player";
 import { useG, useGame } from "../game/store";
-import { clubResponse, MAX_ROSTER, MIN_WAGE, playerDecision, signPlayer, transferWindowOpen, type ContractOffer } from "../game/transfers";
+import { agentOf, agentRespond, clubResponse, MAX_ROSTER, MIN_WAGE, playerDecision, signPlayer, transferWindowOpen, type ContractOffer } from "../game/transfers";
+import { addDays } from "../game/dates";
+import { ledger } from "../game/inbox";
 import type { Player } from "../game/types";
 import { addMsg } from "../game/inbox";
 import { Modal } from "./ui";
@@ -23,13 +25,18 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const [fee, setFee] = useState(otherClub ? Math.round(value / 5000) * 5000 : p.tier === "challengers" ? Math.round(value * 0.3 / 5000) * 5000 : 0);
   const [o, setO] = useState<ContractOffer>({
     wage: Math.max(MIN_WAGE, Math.round(demand * 0.95 / 1000) * 1000), years: 2, signingBonus: 0,
-    buyout: Math.round(value * 2 / 5000) * 5000, starter: false, streaming: false,
+    buyout: Math.round(value * 2 / 5000) * 5000, starter: false, streaming: false, winBonus: 0,
   });
+  const agent = agentOf(p);
+  const [patience, setPatience] = useState(agent.patience);
+  const agentFee = Math.round(o.wage * agent.feePct / 1000) * 1000;
+  const walkedOut = !!p.negoBlockUntil && p.negoBlockUntil > g.date;
   const [stage, setStage] = useState<"fee" | "contract">(otherClub ? "fee" : "contract");
   const [log, setLog] = useState<string[]>([]);
   const win = transferWindowOpen(g);
-  const blocked = !own && (!win.open ? win.reason : team.playerIds.length >= MAX_ROSTER ? "Roster sudah 10 pemain." : null);
-  const cost = fee + o.signingBonus;
+  const blocked = walkedOut ? `Agen ${p.handle} menolak bicara sampai ${p.negoBlockUntil}.` : patience <= 0 ? "Negosiasi sudah putus." :
+    !own && (!win.open ? win.reason : team.playerIds.length >= MAX_ROSTER ? "Roster sudah 10 pemain." : null);
+  const cost = fee + o.signingBonus + agentFee;
   const preview = useMemo(() => playerDecision(g, p, team, o), [g, p, team, o]);
 
   const tryFee = () => {
@@ -39,16 +46,21 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
     else { setLog((l) => [...l, `${r.reason}${r.counter ? ` Mereka minta sekitar ${money(r.counter)}.` : ""}`]); if (r.counter) setFee(r.counter); }
   };
   const tryContract = () => {
-    const d = playerDecision(g, p, team, o);
-    if (!d.ok) {
-      setLog((l) => [...l, `${p.handle} menolak: ${d.reasons.join("; ") || "tawaran kurang menarik"}.${d.counterWage ? ` Agennya minta ${money(d.counterWage)}/thn.` : ""}`]);
-      if (d.counterWage) setO((x) => ({ ...x, wage: d.counterWage! }));
+    if (cost > team.balance) { setLog((l) => [...l, "Saldo tidak cukup untuk biaya ini (termasuk fee agen)."]); return; }
+    const rep = agentRespond(g, p, team, o, patience);
+    if (!rep.accept) {
+      setLog((l) => [...l, rep.text]);
+      setPatience((x) => x - rep.patienceCost);
+      if (rep.counter && !rep.walked) setO((x) => ({ ...x, ...rep.counter }));
+      if (rep.walked) act((dg) => { dg.players[p.id].negoBlockUntil = addDays(dg.date, 30); }, { save: true });
       return;
     }
+    setLog((l) => [...l, rep.text]);
     act((dg, rng) => {
       const pp = dg.players[p.id], tt = dg.teams[dg.userTeamId];
+      if (agentFee) { tt.balance -= agentFee; ledger(dg, "Fee agen", -agentFee, `${agent.name} (${pp.handle})`); }
       if (own) {
-        pp.contract = { ...pp.contract!, wage: o.wage, end: `${Number(dg.date.slice(0, 4)) + o.years}-11-30`, buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming };
+        pp.contract = { ...pp.contract!, wage: o.wage, end: `${Number(dg.date.slice(0, 4)) + o.years}-11-30`, buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming, winBonus: o.winBonus };
         tt.balance -= o.signingBonus;
         pp.promisedStarter = o.starter;
         pp.morale = Math.min(100, pp.morale + 8);
@@ -72,6 +84,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
           <span>Permintaan gaji (menurut GM)</span><span className="mono">{money(demand - spread)} – {money(demand + spread)}/thn</span>
           {otherClub && <><span>Buyout di kontrak</span><span className="mono">{money(p.contract?.buyout ?? 0)}</span></>}
           <span>Saldo klub</span><span className="mono">{money(team.balance)}</span>
+          <span>Agen</span><span>{agent.name} · gaya {agent.style} · kesabaran {"●".repeat(Math.max(0, patience))}{"○".repeat(Math.max(0, agent.patience - patience))}</span>
         </div>
         {stage === "fee" && otherClub && (
           <div className="col">
@@ -85,7 +98,9 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
               {field("Gaji per tahun", <input type="number" step={1000} value={o.wage} onChange={(e) => setO({ ...o, wage: Number(e.target.value) })} />)}
               {field("Durasi (musim)", <select value={o.years} onChange={(e) => setO({ ...o, years: Number(e.target.value) })}>{[1, 2, 3, 4].map((y) => <option key={y} value={y}>{y} musim</option>)}</select>)}
               {field("Bonus tanda tangan", <input type="number" step={5000} value={o.signingBonus} onChange={(e) => setO({ ...o, signingBonus: Number(e.target.value) })} />)}
-              {field("Klausul buyout", <input type="number" step={5000} value={o.buyout} onChange={(e) => setO({ ...o, buyout: Number(e.target.value) })} />)}
+              {field("Release clause", <input type="number" step={5000} value={o.buyout} onChange={(e) => setO({ ...o, buyout: Number(e.target.value) })} />)}
+              {field("Bonus per seri menang", <input type="number" step={500} value={o.winBonus ?? 0} onChange={(e) => setO({ ...o, winBonus: Math.max(0, Number(e.target.value)) })} />)}
+              <div className="f">Fee agen ({Math.round(agent.feePct * 100)}% gaji tahun pertama)<div className="mono" style={{ padding: "8px 0" }}>{money(agentFee)}</div></div>
             </div>
             <label className="row"><input type="checkbox" checked={o.starter} onChange={(e) => setO({ ...o, starter: e.target.checked })} /> Janjikan posisi starter (morale turun kalau dilanggar)</label>
             <label className="row"><input type="checkbox" checked={o.streaming} onChange={(e) => setO({ ...o, streaming: e.target.checked })} /> Klausul streaming (bagi hasil konten)</label>

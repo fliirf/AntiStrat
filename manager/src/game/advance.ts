@@ -74,6 +74,11 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
     if (keys.length > 14) delete g.reports[keys[0]];
     const won = winTeam.id === user;
     sponsorAfterMatch(g, won);
+    if (won) {
+      const lu = res.lineups[f.home === user ? 0 : 1];
+      const wb = lu.reduce((s, id) => s + (g.players[id]?.contract?.winBonus ?? 0), 0);
+      if (wb) { g.teams[user].balance -= wb; ledger(g, "Bonus kemenangan", -wb, `${lu.length} pemain`); }
+    }
     mediaAfterMatch(g, f.id, won);
     g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
     const opp = won ? loseTeam : winTeam;
