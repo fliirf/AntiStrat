@@ -34,6 +34,42 @@ function persist(g: GameState): string | null {
   return null;
 }
 
+// ---------- save files (export / import) ----------
+
+const FILE_FORMAT = "vm26-save";
+
+/** Serialise a save as a downloadable file body. */
+export function saveFileText(g: GameState): string {
+  return JSON.stringify({ format: FILE_FORMAT, version: 1, exportedAt: new Date().toISOString(), game: g });
+}
+
+export function readSaveRaw(id: string): GameState | null {
+  try { const raw = localStorage.getItem(SAVE_KEY(id)); return raw ? JSON.parse(raw) as GameState : null; } catch { return null; }
+}
+
+/** Trigger a browser download of a save. */
+export function downloadSave(g: GameState) {
+  const blob = new Blob([saveFileText(g)], { type: "application/json" });
+  const a = document.createElement("a");
+  const slug = `${g.teams[g.userTeamId]?.short ?? "save"}-${g.date}`.replace(/[^\w-]+/g, "_");
+  a.href = URL.createObjectURL(blob);
+  a.download = `vm26-${slug}.vm26.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/** Parse a save file and store it in this browser. Returns the stored save id, or an error. */
+export function importSaveText(text: string): { id?: string; error?: string } {
+  let data: unknown;
+  try { data = JSON.parse(text); } catch { return { error: "File bukan save VM26 (JSON tidak valid)." }; }
+  const d = data as { format?: string; game?: GameState } & Partial<GameState>;
+  const g = (d.format === FILE_FORMAT ? d.game : d.teams && d.players ? d as GameState : undefined);
+  if (!g || !g.teams || !g.players || !g.userTeamId || !g.teams[g.userTeamId] || !g.date) return { error: "File ini bukan save VM26 yang lengkap." };
+  if (readIndex().some((m) => m.id === g.saveId)) { g.saveId = `${g.saveId}-imp${Date.now().toString(36).slice(-4)}`; g.saveName = `${g.saveName} (impor)`; }
+  const err = persist(g);
+  return err ? { error: err } : { id: g.saveId };
+}
+
 export function deleteSave(id: string) {
   try { localStorage.removeItem(SAVE_KEY(id)); } catch { /* ignore */ }
   writeIndex(readIndex().filter((m) => m.id !== id));

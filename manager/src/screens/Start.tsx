@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { fmtDate } from "../game/dates";
-import { deleteSave, listSaves, useGame } from "../game/store";
+import { deleteSave, downloadSave, importSaveText, listSaves, readSaveRaw, useGame } from "../game/store";
 
 export function Start() {
   const nav = useNavigate();
@@ -24,9 +24,18 @@ export function Start() {
           {err && <div className="note bad">{err}</div>}
         </div>
         <section className="panel">
-          <div className="panel-h"><h2>Save game</h2><span className="muted" style={{ marginLeft: "auto", fontSize: 12 }}>tersimpan di browser ini</span></div>
+          <div className="panel-h"><h2>Save game</h2>
+            <label className="btn sm" style={{ marginLeft: "auto" }} title="Buka file .vm26.json hasil ekspor">Impor dari file
+              <input type="file" accept=".json,application/json" style={{ display: "none" }} onChange={async (e) => {
+                const f = e.target.files?.[0]; if (!f) return;
+                const r = importSaveText(await f.text());
+                if (r.error) setErr(r.error); else { setErr(null); setSaves(listSaves()); }
+                e.target.value = "";
+              }} />
+            </label>
+          </div>
           <div className="panel-b tight">
-            {saves.length === 0 && <div className="empty">Belum ada save. Mulai karier baru.</div>}
+            {saves.length === 0 && <div className="empty">Belum ada save. Mulai karier baru, atau impor file save.</div>}
             {saves.map((s) => (
               <div key={s.id} className="list-item">
                 <div className="grow">
@@ -34,6 +43,7 @@ export function Start() {
                   <div className="muted" style={{ fontSize: 12 }}>{s.manager} · tanggal game {fmtDate(s.date)} · disimpan {new Date(s.updatedAt).toLocaleString("id-ID")}</div>
                 </div>
                 <button className="btn sm primary" onClick={() => { if (load(s.id)) nav("/home"); else setErr("Save tidak bisa dibuka."); }}>Muat</button>
+                <button className="btn sm ghost" title="Unduh save sebagai file untuk backup atau pindah perangkat" onClick={() => { const g = readSaveRaw(s.id); if (g) downloadSave(g); else setErr("Save tidak bisa dibaca."); }}>Ekspor</button>
                 <button className="btn sm ghost danger" onClick={() => { if (confirmDelete(s.team)) { deleteSave(s.id); setSaves(listSaves()); } }}>Hapus</button>
               </div>
             ))}

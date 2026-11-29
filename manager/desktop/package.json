@@ -1,0 +1,28 @@
+{
+  "name": "vm26-manager-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VM26 Manager desktop app (Electron wrapper around the web build)",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "npm --prefix .. run build && electron .",
+    "dev": "electron .",
+    "dist": "npm --prefix .. run build && electron-builder",
+    "dist:win": "npm --prefix .. run build && electron-builder --win",
+    "dist:mac": "npm --prefix .. run build && electron-builder --mac",
+    "dist:linux": "npm --prefix .. run build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.vm26.manager",
+    "productName": "VM26 Manager",
+    "files": ["main.cjs"],
+    "extraResources": [{ "from": "../dist", "to": "dist" }],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.games" },
+    "linux": { "target": "AppImage", "category": "Game" }
+  }
+}

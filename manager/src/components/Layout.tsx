@@ -1,3 +1,4 @@
+import { downloadSave } from "../game/store";
 import { GlobalSearch } from "./GlobalSearch";
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
@@ -71,6 +72,7 @@ export function Layout() {
         </nav>
         <div className="sidebar-foot">
           <button className="btn sm grow" onClick={save}>Simpan</button>
+          <button className="btn sm ghost grow" title="Unduh save sebagai file (backup / pindah perangkat)" onClick={() => { save(); const cur = useGame.getState().game; if (cur) downloadSave(cur); }}>Ekspor</button>
           <button className="btn sm ghost grow" onClick={() => { save(); exit(); nav("/"); }}>Menu utama</button>
         </div>
       </aside>

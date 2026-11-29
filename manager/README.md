@@ -28,6 +28,25 @@ npm test             # kalibrasi simulator TS + simulasi satu musim penuh
 npm run build
 ```
 
+### Versi desktop (Electron)
+
+```bash
+cd manager/desktop
+npm install
+npm start            # build web lalu buka jendela desktop
+npm run dist:win     # installer Windows (.exe, NSIS); juga dist:mac / dist:linux
+```
+
+Aplikasi desktop menyajikan hasil build dari server lokal di port tetap (47826) supaya save tetap
+di tempat yang sama, dan meneruskan `/api` ke engine Python di `:8000` kalau jalan. Set
+`VM26_ENGINE_DIR=<repo>/engine` supaya engine ikut dinyalakan otomatis; tanpa itu game memakai
+simulator TypeScript.
+
+### Save ke file
+
+Save tetap tersimpan di browser/aplikasi, dan bisa diekspor jadi file `.vm26.json` (tombol Ekspor di
+sidebar atau di daftar save) lalu diimpor lagi dari menu utama, untuk backup atau pindah perangkat.
+
 ## Isi
 
 | Layar | Isi |
@@ -37,18 +56,19 @@ npm run build
 | Inbox | Pesan owner, Riot, staf, scout, pemain; tawaran transfer bisa diterima/ditolak |
 | Roster | Starter (maks. 5), atribut, kontrak & planner, kepatuhan aturan (4 lokal, umur 18, ukuran roster) |
 | Profil pemain | 20 atribut (rentang untuk pemain yang belum dikenal), peran, agent pool, map, kepribadian, kontrak, statistik, tren CA, fokus latihan, asal-usul regen |
-| Strategi | Komposisi agent per map, prioritas pick-ban, slider identitas tim |
+| Strategi | Komposisi agent per map, prioritas pick-ban, slider identitas tim, playbook per map/side, instruksi pemain |
 | Training | Jadwal mingguan 7×2 sesi, intensitas, unit perhatian coach, fatigue, cedera |
 | Dynamics | Heatmap chemistry per pasangan, hierarki & lingkaran inti, bahasa, konflik peran |
 | Staf | Staf per peran dengan atribut, pasar staf, batas aturan liga, tugas scout |
 | Scouting | Database pemain dengan pengetahuan scout, rentang kemampuan & potensi, shortlist |
 | Transfer | Jendela & roster lock, tawaran masuk, pemain dijual, agen bebas, berita bursa |
 | Jadwal | Kalender bulanan VCT dengan match, event, dan roster lock |
-| Kompetisi | Grup, jadwal & hasil, playoff, hadiah, Championship Points, event internasional |
+| Kompetisi | Grup, jadwal & hasil, playoff, hadiah, Championship Points untuk keempat liga; Masters dengan Swiss stage, Champions 16 tim |
 | Data Hub | Statistik tim kita dari laporan match, tabel pemain liga, tabel tim |
 | Keuangan | Arus kas bulanan, pemasukan/pengeluaran per kategori, proyeksi setahun, sponsor, buku besar |
 | Akademi | Skuad akademi, kandidat remaja, Challengers bulanan, promosi ke tim utama, upgrade level |
-| Organisasi & Owner | Target owner berlapis, kepercayaan owner, reputasi liga |
+| Organisasi & Owner | Target owner berlapis, kepercayaan owner, permintaan ke owner (dana, fasilitas, target), mood fans, reputasi liga |
+| Bandingkan | Dua pemain berdampingan: atribut (rentang kalau belum di-scout), peran, map, statistik |
 | Hari pertandingan | Lineup + cek aturan → pick-ban interaktif → "Pimpin dari bangku" (round per round, rencana round, timeout) atau "Tonton saja" → box score |
 
 ## Sistem yang sudah jalan
@@ -62,8 +82,13 @@ npm run build
   roster lock, bid AI untuk pemainmu, AI mengisi roster dari agen bebas.
 - Kalender Ruleset A: Kickoff, Stage 1, Stage 2 (grup Bo3 + playoff Bo3/Bo5), Championship Points,
   pergantian musim dengan regen 16–18 tahun.
-- Masters ×2 dan Champions dimainkan: bracket gugur 8 tim (perempat final & semifinal Bo3, final Bo5)
-  berisi wakil liga kita dan tim terkuat dari tiga liga lain (dibuat sekali saat event pertama).
+- Keempat liga (Pacific, EMEA, Americas, China, 12 tim per liga) dimainkan penuh di belakang layar,
+  dengan Championship Points masing-masing.
+- Masters ×2: 12 tim (3 per liga). Juara Stage tiap liga langsung ke playoff; delapan lainnya main
+  Swiss stage Bo3 (2 menang lolos, 2 kalah gugur), lalu playoff gugur 8 tim dengan final Bo5.
+- Champions: 16 tim (4 per liga: finalis Stage 2 + dua teratas Championship Points), sistem gugur.
+- Patch meta tiap tiga bulan (buff/nerf agent). Karier manajer: reputasi, dipecat tanpa game over,
+  tawaran kerja dari klub lain.
 - Slider identitas tim masuk ke kedua engine sebagai keunggulan duel per sisi yang saling melawan
   (tempo vs agresi defense, lurk vs rotasi, utility selaras tempo), plus ambang force buy, jarak trade
   dan operator. Gaya ekstrem dibaca analis lawan dan butuh familiaritas playbook. Tim AI punya gaya
@@ -87,11 +112,22 @@ npm run build
 - Akademi: remaja ≤20 tanpa tim bisa direkrut, berlatih dengan staf tim utama, main blok Challengers
   bulanan, dipromosikan mulai 18 tahun; intake regen tiap musim, level 1–3 menentukan kapasitas & mutu.
 
+- Replay 2D per round (peta abstrak, posisi direkonstruksi dari urutan kill, plant/defuse), team talk
+  sebelum match dan di half-time, laporan analis lawan dengan saran rencana.
+- Playbook: rencana attack/defense default per map; rencana yang dipanggil saat match menimpanya.
+  Instruksi pemain (duel pembuka, main aman, lurk, Operator) menggeser atribut efektif di kedua engine,
+  dengan bonus/penalti kecocokan.
+- Pinjaman keluar/masuk sampai akhir musim, pra-kontrak gratis untuk pemain yang kontraknya habis,
+  sell-on clause (saat beli dan saat menjual), negosiasi gaji/durasi staf, kontrak staf bisa habis.
+- Permintaan ke owner (anggaran, fasilitas, target lebih realistis) dan mood fans yang mengikuti
+  hasil dan transfer besar; mood menggerakkan merch, jumlah fans, dan kepercayaan owner. Fasilitas
+  mempercepat pemulihan fatigue dan perkembangan.
+- Pencarian global (Ctrl+K), filter scouting (region, peran, nilai, potensi, kontrak habis,
+  cadangan yang bisa dipinjam), tooltip atribut.
+
 ## Belum ada (berikutnya)
 
-- Instruksi per pemain belum memengaruhi engine.
-- Scrim belum dimainkan sebagai match; Kickoff masih format grup; Masters belum punya fase Swiss.
-- Pinjaman pemain, Content & Fans lebih dalam, rencana round di engine Python (mode manajer pakai TS).
+- Kickoff masih format grup (aslinya triple elimination); playoff Masters single elimination
+  (aslinya double elimination).
+- Rencana round live di engine Python (mode manajer memakai simulator TS).
 - Database pemain asli dari pipeline Liquipedia (sekarang dunia fiktif hasil generator).
-- Liga lain disimulasikan penuh (sekarang hanya liga yang dipilih), tilt/burnout dalam match.
-- Bungkus desktop (Tauri/Electron) dan save ke file.
