@@ -7,6 +7,7 @@ import { addDays } from "../game/dates";
 import { ledger } from "../game/inbox";
 import type { Player } from "../game/types";
 import { addMsg } from "../game/inbox";
+import { preContractOpen } from "../game/loans";
 import { Modal } from "./ui";
 
 /** One modal for three flows: buy from another team, sign a free/Challengers player, renew our own. */
@@ -32,15 +33,19 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const agentFee = Math.round(o.wage * agent.feePct / 1000) * 1000;
   const walkedOut = !!p.negoBlockUntil && p.negoBlockUntil > g.date;
   const [stage, setStage] = useState<"fee" | "contract">(otherClub ? "fee" : "contract");
+  const [sellOn, setSellOn] = useState(0);
+  const [pre, setPre] = useState(false);
+  const canPre = preContractOpen(g, p);
   const [log, setLog] = useState<string[]>([]);
   const win = transferWindowOpen(g);
   const blocked = walkedOut ? `Agen ${p.handle} menolak bicara sampai ${p.negoBlockUntil}.` : patience <= 0 ? "Negosiasi sudah putus." :
-    !own && (!win.open ? win.reason : team.playerIds.length >= MAX_ROSTER ? "Roster sudah 10 pemain." : null);
+    p.loan ? `${p.handle} sedang berstatus pinjaman sampai ${p.loan.until}.` :
+    !own && !pre && (!win.open ? win.reason : team.playerIds.length >= MAX_ROSTER ? "Roster sudah 10 pemain." : null);
   const cost = fee + o.signingBonus + agentFee;
   const preview = useMemo(() => playerDecision(g, p, team, o), [g, p, team, o]);
 
   const tryFee = () => {
-    const r = clubResponse(g, p, fee);
+    const r = clubResponse(g, p, fee, sellOn);
     if (cost > team.balance) { setLog((l) => [...l, "Saldo tidak cukup untuk biaya ini."]); return; }
     if (r.ok) { setLog((l) => [...l, `${otherClub!.name} menerima $${fee.toLocaleString("id-ID")}. Sekarang negosiasi kontrak dengan pemain.`]); setStage("contract"); }
     else { setLog((l) => [...l, `${r.reason}${r.counter ? ` Mereka minta sekitar ${money(r.counter)}.` : ""}`]); if (r.counter) setFee(r.counter); }
@@ -59,14 +64,19 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
     act((dg, rng) => {
       const pp = dg.players[p.id], tt = dg.teams[dg.userTeamId];
       if (agentFee) { tt.balance -= agentFee; ledger(dg, "Fee agen", -agentFee, `${agent.name} (${pp.handle})`); }
-      if (own) {
+      if (pre) {
+        pp.preContract = { teamId: tt.id, wage: o.wage, years: o.years, buyout: o.buyout, starter: o.starter, winBonus: o.winBonus };
+        tt.balance -= o.signingBonus;
+        if (o.signingBonus) ledger(dg, "Bonus tanda tangan", -o.signingBonus, `${pp.handle} (pra-kontrak)`);
+        addMsg(dg, { from: "Manajemen", kind: "transfer", subject: `Pra-kontrak dengan ${pp.handle}`, body: `${pp.handle} bergabung gratis saat kontraknya di ${g.teams[pp.teamId!].name} habis (${pp.contract!.end}).`, link: `/player/${pp.id}` });
+      } else if (own) {
         pp.contract = { ...pp.contract!, wage: o.wage, end: `${Number(dg.date.slice(0, 4)) + o.years}-11-30`, buyout: o.buyout, signingBonus: o.signingBonus, streaming: o.streaming, winBonus: o.winBonus };
         tt.balance -= o.signingBonus;
         pp.promisedStarter = o.starter;
         pp.morale = Math.min(100, pp.morale + 8);
         addMsg(dg, { from: "Manajemen", kind: "player", subject: `${pp.handle} memperpanjang kontrak`, body: `Sampai ${pp.contract.end}, gaji ${money(o.wage)}/tahun.` });
       } else {
-        signPlayer(dg, rng, pp, tt, fee, o);
+        signPlayer(dg, rng, pp, tt, fee, o, sellOn);
         dg.shortlist = dg.shortlist.filter((x) => x !== p.id);
         addMsg(dg, { from: "Manajemen", kind: "transfer", subject: `${pp.handle} resmi bergabung`, body: `Biaya transfer ${money(fee)}, gaji ${money(o.wage)}/tahun, ${o.years} musim.${pp.visaUntil ? ` Pemain impor: menunggu visa sampai ${pp.visaUntil}.` : ""}`, link: `/player/${pp.id}` });
       }
@@ -88,8 +98,17 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
         </div>
         {stage === "fee" && otherClub && (
           <div className="col">
-            {field(`Tawaran ke ${otherClub.name} (biaya transfer)`, <input type="number" step={5000} value={fee} onChange={(e) => setFee(Math.max(0, Number(e.target.value)))} />)}
-            <div className="row"><button className="btn primary" disabled={!!blocked} onClick={tryFee}>Kirim tawaran</button><button className="btn" onClick={() => setFee(p.contract?.buyout ?? fee)}>Bayar buyout</button></div>
+            <div className="grid g2">
+              {field(`Tawaran ke ${otherClub.name} (biaya transfer)`, <input type="number" step={5000} value={fee} onChange={(e) => setFee(Math.max(0, Number(e.target.value)))} />)}
+              {field("Sell-on clause untuk mereka", <select value={sellOn} onChange={(e) => setSellOn(Number(e.target.value))} title="Klub lama dapat persentase dari penjualan berikutnya. Menurunkan biaya yang mereka minta sekarang, terutama untuk pemain muda.">
+                {[0, 10, 15, 20, 25].map((x) => <option key={x} value={x}>{x ? `${x}% dari penjualan berikutnya` : "Tanpa sell-on"}</option>)}
+              </select>)}
+            </div>
+            <div className="row">
+              <button className="btn primary" disabled={!!blocked} onClick={tryFee}>Kirim tawaran</button>
+              <button className="btn" onClick={() => setFee(p.contract?.buyout ?? fee)}>Bayar buyout</button>
+              {canPre && <button className="btn" title="Kontraknya habis tahun ini. Ia bergabung gratis saat kontrak berakhir." onClick={() => { setPre(true); setFee(0); setStage("contract"); setLog((l) => [...l, `Pra-kontrak: tanpa biaya transfer, ${p.handle} bergabung ${p.contract!.end}.`]); }}>Tawarkan pra-kontrak</button>}
+            </div>
           </div>
         )}
         {stage === "contract" && (
@@ -105,7 +124,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
             <label className="row"><input type="checkbox" checked={o.starter} onChange={(e) => setO({ ...o, starter: e.target.checked })} /> Janjikan posisi starter (morale turun kalau dilanggar)</label>
             <label className="row"><input type="checkbox" checked={o.streaming} onChange={(e) => setO({ ...o, streaming: e.target.checked })} /> Klausul streaming (bagi hasil konten)</label>
             <div className={`note ${preview.ok ? "good" : ""}`}>Firasat GM: {preview.ok ? "pemain kemungkinan setuju." : preview.reasons[0] ?? "masih kurang menarik."}</div>
-            <button className="btn primary" disabled={!!blocked || o.wage < MIN_WAGE} onClick={tryContract}>{own ? "Tawarkan kontrak" : "Ajukan kontrak"}</button>
+            <button className="btn primary" disabled={!!blocked || o.wage < MIN_WAGE} onClick={tryContract}>{own ? "Tawarkan kontrak" : pre ? "Ajukan pra-kontrak" : "Ajukan kontrak"}</button>
           </div>
         )}
         {log.length > 0 && <div className="col" style={{ gap: 4 }}>{log.map((l, i) => <div key={i} className="note">{l}</div>)}</div>}

@@ -1,6 +1,6 @@
 // Transfers, contracts and staff hiring (GDD "Transfer, kontrak, agen, dan visa", "Staf").
 import { isRosterLocked } from "./calendar";
-import { addDays } from "./dates";
+import { addDays, ageOn } from "./dates";
 import { REGION_NAMES } from "./data/countries";
 import { computeCA, marketValue, wageDemand } from "./player";
 import { Rng, clamp } from "./rng";
@@ -103,21 +103,37 @@ export function playerDecision(g: GameState, p: Player, team: Team, o: ContractO
 
 export type ClubAnswer = { ok: true } | { ok: false; counter?: number; reason: string };
 
-export function clubResponse(g: GameState, p: Player, fee: number): ClubAnswer {
+/** `sellOnPct` offered to the selling club counts for part of its expected future value. */
+export function clubResponse(g: GameState, p: Player, fee0: number, sellOnPct = 0): ClubAnswer {
   if (!p.teamId) return { ok: true };
   const t = g.teams[p.teamId];
   const value = marketValue(p, g.date);
-  if (p.contract && fee >= p.contract.buyout) return { ok: true };
+  if (p.loan) return { ok: false, reason: `${p.handle} sedang dipinjam. Hubungi klub induknya setelah masa pinjaman.` };
+  if (p.contract && fee0 >= p.contract.buyout) return { ok: true };
+  const fee = fee0 + value * sellOnPct / 100 * (ageOn(p.birth, g.date) <= 21 ? 1.2 : 0.6);
   const starter = t.starters.includes(p.id);
   const need = (starter ? 1.35 : 0.9) * (t.aiStyle === "hemat" ? 0.9 : t.aiStyle === "agresif" ? 1.15 : 1) * (p.transferListed ? 0.75 : 1);
   if (fee >= value * need) return { ok: true };
-  const counter = Math.round((value * need * 1.05) / 5000) * 5000;
+  const counter = Math.max(0, Math.round((value * need * 1.05 - (fee - fee0)) / 5000) * 5000);
   if (fee < value * 0.5) return { ok: false, reason: `${t.name} menganggap tawaran itu menghina.`, counter };
   return { ok: false, reason: `${t.name} meminta lebih.`, counter };
 }
 
-export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: number, o: ContractOffer) {
+export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: number, o: ContractOffer, sellOnPct = 0) {
   const from = p.teamId ? g.teams[p.teamId] : null;
+  // sell-on clause from an earlier move
+  if (from && fee > 0 && p.sellOn && g.teams[p.sellOn.teamId] && p.sellOn.teamId !== to.id) {
+    const cut = Math.round(fee * p.sellOn.pct / 100 / 1000) * 1000;
+    const holder = g.teams[p.sellOn.teamId];
+    from.balance -= cut; holder.balance += cut;
+    if (from.id === g.userTeamId) ledger(g, "Sell-on clause", -cut, `${p.sellOn.pct}% ke ${holder.name} (${p.handle})`);
+    if (holder.id === g.userTeamId) {
+      ledger(g, "Sell-on clause", cut, `${p.sellOn.pct}% dari penjualan ${p.handle}`);
+      addMsg(g, { from: "Manajemen", kind: "finance", subject: `Sell-on clause: ${p.handle} dijual lagi`, body: `${from.name} menjual ${p.handle} ke ${to.name}. Kita dapat ${p.sellOn.pct}% dari biaya transfer: $${cut.toLocaleString("id-ID")}.` });
+    }
+  }
+  p.sellOn = from && sellOnPct > 0 ? { teamId: from.id, pct: sellOnPct } : from ? undefined : p.sellOn;
+  p.loan = undefined; p.preContract = undefined;
   if (from) {
     from.playerIds = from.playerIds.filter((id) => id !== p.id);
     from.starters = from.starters.filter((id) => id !== p.id);

@@ -3,7 +3,9 @@ import { ageOn, fmtDate } from "../game/dates";
 import { REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
 import { useG, useGame } from "../game/store";
-import { canHire, fireStaff, hireStaff, staffDemand } from "../game/transfers";
+import { canHire, fireStaff, staffDemand } from "../game/transfers";
+import { hireStaffFor, staffRespond } from "../game/loans";
+import { addDays } from "../game/dates";
 import type { Staff, StaffAttr, StaffRole } from "../game/types";
 import { STAFF_ROLE_LABEL } from "../game/world";
 import { Attr, Flag, Modal, PageHead, Panel, Tabs } from "../components/ui";
@@ -22,7 +24,7 @@ const ROLE_HELP: Record<StaffRole, string> = {
   gm: "Biaya transfer, membaca permintaan gaji",
 };
 
-function StaffRow({ s, own, onHire }: { s: Staff; own: boolean; onHire?: () => void }) {
+function StaffRow({ s, own, onHire }: { s: Staff; own: boolean; onHire: () => void }) {
   const g = useG();
   const act = useGame((st) => st.act);
   return (
@@ -38,6 +40,7 @@ function StaffRow({ s, own, onHire }: { s: Staff; own: boolean; onHire?: () => v
             <option value="challengers">Challengers (liga sendiri)</option>
           </select>
         )}
+        {own && s.contractEnd <= addDays(g.date, 180) && <button className="btn sm" style={{ marginRight: 6 }} onClick={onHire}>Perpanjang</button>}
         {own ? <button className="btn sm danger" onClick={() => { if (window.confirm(`Pecat ${s.name}? Pesangon 3 bulan gaji.`)) act((d) => fireStaff(d, d.staff[s.id]), { save: true }); }}>Pecat</button>
           : <button className="btn sm primary" onClick={onHire}>Rekrut</button>}
       </td>
@@ -51,12 +54,17 @@ export function StaffScreen() {
   const [tab, setTab] = useState<"own" | "market">("own");
   const [hire, setHire] = useState<Staff | null>(null);
   const [wage, setWage] = useState(0);
+  const [years, setYears] = useState(2);
+  const [patience, setPatience] = useState(3);
+  const [log, setLog] = useState<string[]>([]);
+  const openTalk = (s: Staff) => { setHire(s); setWage(Math.round(staffDemand(s) * 0.9 / 1000) * 1000); setYears(2); setPatience(3); setLog([]); };
   const [roleF, setRoleF] = useState<StaffRole | "all">("all");
   const team = g.teams[g.userTeamId];
   const mine = team.staffIds.map((id) => g.staff[id]);
   const market = Object.values(g.staff).filter((s) => !s.teamId && (roleF === "all" || s.role === roleF));
   const roles = Object.keys(STAFF_ROLE_LABEL) as StaffRole[];
-  const err = hire ? canHire(g, hire) : null;
+  const renewing = !!hire && hire.teamId === g.userTeamId;
+  const err = !hire ? null : hire.negoBlockUntil && hire.negoBlockUntil > g.date ? `${hire.name} tidak mau bicara sampai ${hire.negoBlockUntil}.` : patience <= 0 ? "Negosiasi sudah putus." : renewing ? null : canHire(g, hire);
   return (
     <>
       <PageHead title="Staf" sub={`${mine.length} staf · gaji total ${money(mine.reduce((s, x) => s + x.wage, 0))}/tahun · aturan liga: 1 GM, 1–3 coach resmi`} />
@@ -68,7 +76,7 @@ export function StaffScreen() {
             return (
               <Panel key={r} title={STAFF_ROLE_LABEL[r]} right={<span className="muted" style={{ fontSize: 12 }}>{ROLE_HELP[r]}</span>} tight>
                 {list.length === 0 ? <div className="empty" style={{ padding: 14 }}>Belum ada. <button className="btn sm" onClick={() => { setRoleF(r); setTab("market"); }}>Cari di pasar</button></div> : (
-                  <table className="t"><tbody>{list.map((s) => <StaffRow key={s.id} s={s} own />)}</tbody></table>
+                  <table className="t"><tbody>{list.map((s) => <StaffRow key={s.id} s={s} own onHire={() => openTalk(s)} />)}</tbody></table>
                 )}
               </Panel>
             );
@@ -79,21 +87,29 @@ export function StaffScreen() {
         <Panel title="Pasar staf" right={<select value={roleF} onChange={(e) => setRoleF(e.target.value as StaffRole | "all")}><option value="all">Semua peran</option>{roles.map((r) => <option key={r} value={r}>{STAFF_ROLE_LABEL[r]}</option>)}</select>} tight>
           <div className="table-wrap"><table className="t">
             <thead><tr><th>Nama</th><th>Atribut</th><th className="num">Gaji</th><th>Reputasi</th><th></th></tr></thead>
-            <tbody>{market.map((s) => <StaffRow key={s.id} s={s} own={false} onHire={() => { setHire(s); setWage(staffDemand(s)); }} />)}</tbody>
+            <tbody>{market.map((s) => <StaffRow key={s.id} s={s} own={false} onHire={() => openTalk(s)} />)}</tbody>
           </table></div>
         </Panel>
       )}
       {hire && (
-        <Modal title={`Rekrut ${hire.name}`} onClose={() => setHire(null)}>
+        <Modal title={`${renewing ? "Perpanjang" : "Rekrut"} ${hire.name}`} onClose={() => setHire(null)}>
           <div className="col" style={{ gap: 10 }}>
-            <div className="muted">{STAFF_ROLE_LABEL[hire.role]} · minta sekitar {money(staffDemand(hire))}/tahun</div>
+            <div className="muted">{STAFF_ROLE_LABEL[hire.role]} · reputasi {hire.reputation} · minta sekitar {money(staffDemand(hire))}/tahun · kesabaran {"●".repeat(Math.max(0, patience))}{"○".repeat(Math.max(0, 3 - patience))}</div>
             {err && <div className="note bad">{err}</div>}
-            <label className="f">Gaji per tahun<input type="number" step={1000} value={wage} onChange={(e) => setWage(Number(e.target.value))} /></label>
+            <div className="grid g2">
+              <label className="f">Gaji per tahun<input type="number" step={1000} value={wage} onChange={(e) => setWage(Number(e.target.value))} /></label>
+              <label className="f">Durasi<select value={years} onChange={(e) => setYears(Number(e.target.value))} title="Staf senior menghargai kontrak panjang; kontrak 1 musim kurang menarik">{[1, 2, 3].map((y) => <option key={y} value={y}>{y} musim</option>)}</select></label>
+            </div>
+            <div className="faint" style={{ fontSize: 12 }}>Klub dengan reputasi lebih besar dari nama staf ini dapat diskon. Tawaran terlalu rendah bisa membuatnya pergi.</div>
             <button className="btn primary" disabled={!!err} onClick={() => {
-              if (wage < staffDemand(hire) * 0.95) { alertNote(`${hire.name} menolak: gaji terlalu rendah.`); return; }
-              act((d) => hireStaff(d, d.staff[hire.id], wage), { save: true });
-              setHire(null);
-            }}>Tawarkan kontrak 2 musim</button>
+              const r = staffRespond(g, hire, wage, years, patience);
+              setLog((l) => [...l, r.text]);
+              if (r.accept) { act((d) => hireStaffFor(d, d.staff[hire.id], wage, years), { save: true }); setHire(null); alertNote(r.text); return; }
+              setPatience((x) => x - 1);
+              if (r.counter) setWage(r.counter);
+              if (r.walked) { setPatience(0); act((d) => { d.staff[hire.id].negoBlockUntil = addDays(d.date, 30); }, { save: true }); }
+            }}>Ajukan tawaran</button>
+            {log.map((l, i) => <div key={i} className="note">{l}</div>)}
           </div>
         </Modal>
       )}

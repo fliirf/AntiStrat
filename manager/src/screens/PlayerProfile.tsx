@@ -11,6 +11,7 @@ import { useG, useGame } from "../game/store";
 import { releasePlayer } from "../game/transfers";
 import { ATTR_GROUPS, type TeamRole, type TrainingFocus } from "../game/types";
 import { ContractModal } from "../components/ContractModal";
+import { LoanModal } from "../components/LoanModal";
 import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Spark, Stars } from "../components/ui";
 
 const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
@@ -20,6 +21,7 @@ export function PlayerProfile() {
   const g = useG();
   const act = useGame((s) => s.act);
   const [modal, setModal] = useState(false);
+  const [loan, setLoan] = useState(false);
   const p = g.players[id ?? ""];
   if (!p) return <div className="empty">Pemain tidak ditemukan.</div>;
   const team = p.teamId ? g.teams[p.teamId] : null;
@@ -41,17 +43,22 @@ export function PlayerProfile() {
           <span>· {team ? <Link to={`/team/${team.id}`}>{team.name}</Link> : p.club}</span>
           {p.residency !== g.region && <span className="badge warn">Impor ({REGION_NAMES[p.residency]})</span>}
           {!own && <span className="badge info">Pengetahuan scout {Math.round(k)}%</span>}
+          {p.loan && <span className="badge warn" title={`Kontrak tetap di klub induk`}>Pinjaman dari {g.teams[p.loan.from]?.short} sampai {p.loan.until}</span>}
+          {p.preContract && <span className="badge accent">Pra-kontrak dengan {g.teams[p.preContract.teamId]?.short}</span>}
+          {p.sellOn && <span className="badge" title="Klub ini dapat persentase dari penjualan berikutnya">Sell-on {p.sellOn.pct}% untuk {g.teams[p.sellOn.teamId]?.short}</span>}
         </span>}
         right={own ? (
           <>
-            <button className="btn" onClick={() => setModal(true)}>Perpanjang kontrak</button>
-            <button className="btn" onClick={() => act((d) => { d.players[p.id].transferListed = !d.players[p.id].transferListed; }, { save: true })}>{p.transferListed ? "Batal jual" : "Daftar jual"}</button>
-            <button className="btn danger" onClick={() => { if (window.confirm(`Putus kontrak ${p.handle}? Klub membayar pesangon 50% sisa gaji.`)) act((d) => releasePlayer(d, d.players[p.id], true), { save: true }); }}>Putus kontrak</button>
+            {!p.loan && <button className="btn" onClick={() => setModal(true)}>Perpanjang kontrak</button>}
+            {!p.loan && <button className="btn" onClick={() => setLoan(true)} title="Pinjamkan ke klub lain sampai akhir musim supaya dapat menit bermain">Pinjamkan</button>}
+            {!p.loan && <button className="btn" onClick={() => act((d) => { d.players[p.id].transferListed = !d.players[p.id].transferListed; }, { save: true })}>{p.transferListed ? "Batal jual" : "Daftar jual"}</button>}
+            {!p.loan && <button className="btn danger" onClick={() => { if (window.confirm(`Putus kontrak ${p.handle}? Klub membayar pesangon 50% sisa gaji.`)) act((d) => releasePlayer(d, d.players[p.id], true), { save: true }); }}>Putus kontrak</button>}
           </>
         ) : (
           <>
             <button className="btn" onClick={() => act((d) => { d.shortlist = shortlisted ? d.shortlist.filter((x) => x !== p.id) : [...d.shortlist, p.id]; }, { save: true })}>{shortlisted ? "★ Di shortlist" : "☆ Shortlist"}</button>
             <button className="btn primary" onClick={() => setModal(true)}>{p.teamId ? "Ajukan tawaran" : "Tawarkan kontrak"}</button>
+            {p.teamId && !p.loan && <button className="btn" onClick={() => setLoan(true)} title="Pinjam pemain cadangan klub lain sampai akhir musim">Pinjam</button>}
           </>
         )}
       />
@@ -165,6 +172,7 @@ export function PlayerProfile() {
         </div>
       </div>
       {modal && <ContractModal p={p} onClose={() => setModal(false)} />}
+      {loan && <LoanModal p={p} onClose={() => setLoan(false)} />}
     </>
   );
 }

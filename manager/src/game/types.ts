@@ -74,6 +74,9 @@ export interface Player {
   personalSponsor?: string;
   negoBlockUntil?: string;      // agent walked out of talks with the user club
   academyOf?: string;           // youth academy team id (not on the main roster)
+  sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
+  loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
+  preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends
 }
 
 export type StaffRole =
@@ -98,6 +101,7 @@ export interface Staff {
   teamId: string | null;
   reputation: number;
   scoutFocus?: string;          // scouting pool key for scouts
+  negoBlockUntil?: string;      // walked out of talks with the user club
 }
 
 export type SliderKey =
@@ -209,6 +213,7 @@ export interface InboxAction {
   fromTeamId?: string;
   fee?: number;
   wage?: number;
+  sellOn?: number;              // transfer bids: sell-on percentage for the selling club
 }
 
 export interface InboxMsg {

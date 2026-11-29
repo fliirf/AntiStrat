@@ -11,6 +11,7 @@ import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
+import { loansDaily, staffContractsDaily } from "./loans";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
@@ -214,6 +215,7 @@ function weekly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   for (const t of Object.values(g.teams)) weeklyTraining(g, rng, t);
   for (const p of Object.values(g.players)) if (!p.teamId && !p.academyOf && p.tier !== "free") developPlayer(g, rng, p, null, null, 0.6);
+  for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
   const userPlan = planSummary(user);
   for (const p of academyPlayers(g)) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
   // morale drift
@@ -263,17 +265,18 @@ function weekly(g: GameState, rng: Rng) {
 
 function aiBid(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  const cands = user.playerIds.map((id) => g.players[id]).filter((p) => !p.visaUntil || p.visaUntil <= g.date);
+  const cands = user.playerIds.map((id) => g.players[id]).filter((p) => (!p.visaUntil || p.visaUntil <= g.date) && !p.loan);
   if (!cands.length) return;
   const p = rng.weighted(cands.map((x) => [x, Math.pow(computeCA(x) / 100, 4) * (x.transferListed ? 3 : 1)] as [Player, number]));
   const value = marketValue(p, g.date);
   const bidders = Object.values(g.teams).filter((t) => t.id !== user.id && t.balance > value && t.reputation > user.reputation - 1500);
   if (!bidders.length) return;
   const b = rng.pick(bidders);
-  const fee = Math.round((value * rng.range(0.8, 1.25)) / 5000) * 5000;
-  addMsg(g, { from: b.name, kind: "transfer", important: true, subject: `Tawaran ${b.short} untuk ${p.handle}: $${Math.round(fee / 1000)}rb`,
-    body: `${b.name} menawar ${p.handle} sebesar $${fee.toLocaleString("id-ID")}. Nilai pasar menurut staf: $${value.toLocaleString("id-ID")}. Buyout di kontrak: $${(p.contract?.buyout ?? 0).toLocaleString("id-ID")}.`,
-    action: { type: "transferBid", playerId: p.id, fromTeamId: b.id, fee }, link: `/player/${p.id}` });
+  const sellOn = ageOn(p.birth, g.date) <= 22 && rng.chance(0.4) ? rng.pick([10, 15, 20]) : 0;
+  const fee = Math.round((value * rng.range(0.8, 1.25) * (1 - sellOn / 200)) / 5000) * 5000;
+  addMsg(g, { from: b.name, kind: "transfer", important: true, subject: `Tawaran ${b.short} untuk ${p.handle}: $${Math.round(fee / 1000)}rb${sellOn ? ` + ${sellOn}% sell-on` : ""}`,
+    body: `${b.name} menawar ${p.handle} sebesar $${fee.toLocaleString("id-ID")}${sellOn ? `, ditambah sell-on clause ${sellOn}% (kita dapat ${sellOn}% kalau ia dijual lagi)` : ""}. Nilai pasar menurut staf: $${value.toLocaleString("id-ID")}. Buyout di kontrak: $${(p.contract?.buyout ?? 0).toLocaleString("id-ID")}.`,
+    action: { type: "transferBid", playerId: p.id, fromTeamId: b.id, fee, sellOn }, link: `/player/${p.id}` });
 }
 
 /** Answer an inbox action: choice 0 = accept / first option. */
@@ -297,7 +300,7 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
   const offer = { wage: Math.round(Math.max(50000, (p.contract?.wage ?? 50000) * rng.range(1.05, 1.4)) / 1000) * 1000, years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false };
   const d = playerDecision(g, p, b, offer);
   if (!d.ok && rng.chance(0.6)) { m.resolved = `${p.handle} menolak pindah ke ${b.name}.`; return; }
-  signPlayer(g, rng, p, b, m.action.fee!, offer);
+  signPlayer(g, rng, p, b, m.action.fee!, offer, m.action.sellOn ?? 0);
   m.resolved = `Diterima. ${p.handle} pindah ke ${b.name}.`;
   addMsg(g, { from: "Media", kind: "news", subject: `${p.handle} resmi ke ${b.name}`, body: `Nilai transfer $${m.action.fee!.toLocaleString("id-ID")}.` });
 }
@@ -622,7 +625,7 @@ function contracts(g: GameState, rng: Rng) {
       addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Kontrak ${p.handle} habis dalam 3 bulan`, body: "Tawarkan kontrak baru dari profil pemain, atau ia pergi sebagai agen bebas.", link: `/player/${p.id}` });
     }
     if (p.contract.end <= g.date) {
-      if (p.teamId && p.teamId !== g.userTeamId && rng.chance(0.75)) {
+      if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && rng.chance(0.75)) {
         p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
         p.contract.wage = Math.max(50000, Math.round(p.contract.wage * rng.range(1, 1.2) / 1000) * 1000);
         continue;
@@ -715,7 +718,9 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)]);
     applySeries(g, f, res);
   }
+  loansDaily(g, rng);
   contracts(g, rng);
+  staffContractsDaily(g);
   if (weekday(g.date) === 1) weekly(g, rng);
   if (g.date.endsWith("-01")) monthly(g, rng);
   progressComps(g, rng);
