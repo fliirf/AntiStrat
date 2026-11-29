@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 from . import club, liquipedia, vlr
-from .attributes import agent_proficiency, build_attributes, level_offsets, pool_seasons, primary_role, region_offsets, season_row
+from .attributes import agent_proficiency, build_attributes, growth_trend, level_offsets, pool_seasons, primary_role, region_offsets, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
 ISO_TO_COUNTRY = {}
@@ -332,6 +332,16 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         p["_prestige"] = pr["skor"] if pr else 0.0
         p["prestasi"] = sorted(pr["prestasi"], key=lambda x: x["event"], reverse=True) if pr else []
 
+    # Players without a birth date: estimate age from their debut year (pros usually debut at ~18).
+    for p in players:
+        if p["umur"] is not None:
+            continue
+        ib = infobox.get(p["sumber"]["liquipedia"] or "") or {}
+        m = re.search(r"(20\d\d)", ib.get("years_active") or "")
+        first = int(m.group(1)) if m else min((int(k[:4]) for k in p["_seasons"]), default=None)
+        p["_umur_perkiraan"] = max(16, min(30, SEASON_START.year - first + 18)) if first else (21 if p["tier"] == 2 else 23)
+        p["umur_perkiraan"] = p["_umur_perkiraan"]
+
     # Region strength, then re-pool every player's stats with it.
     region_of = {t["id"]: t["region"] for t in teams}
     reg_off = region_offsets([(region_of[p["tim"]], p["_seasons"]) for p in players if p["_seasons"]],
@@ -339,6 +349,9 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     for p in players:
         if p["_seasons"] or p["_pooled"].get("rnd"):
             p["_pooled"] = pool_seasons(p["_vsum"], p["_seasons"], offsets, p["tier"], reg_off.get(region_of[p["tim"]]))
+            p["_trend"] = growth_trend(p["_seasons"], offsets, p["tier"], reg_off.get(region_of[p["tim"]]))
+            if p["statistik"]:
+                p["statistik"]["tren"] = p["_trend"]
             if p["statistik"]:
                 p["statistik"].update({k: (round(v, 3) if isinstance(v, float) else v)
                                        for k, v in p["_pooled"].items() if k != "sets"})
@@ -352,6 +365,8 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         p.pop("_prestige", None)
         p.pop("_seasons", None)
         p.pop("_vsum", None)
+        p.pop("_trend", None)
+        p.pop("_umur_perkiraan", None)
         p.pop("_tenure_years")
 
     if results_path.exists():

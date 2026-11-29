@@ -328,6 +328,67 @@ def _clamp(x: float, lo: float = 1, hi: float = 20) -> int:
     return int(max(lo, min(hi, round(x))))
 
 
+LEVEL_ORDER = {"q": 0, "vcl": 1, "league": 2, "masters": 3, "champions": 4}
+
+
+def growth_trend(seasons: dict[str, list], offsets: dict, tier: int, region_off: dict | None) -> dict:
+    """Level-adjusted rating change 2025 -> 2026 (shrunk by sample size) and levels climbed."""
+    by_year = {y: {k: v for k, v in seasons.items() if split_set(k)[0] == y} for y in (2025, 2026)}
+    out = {"delta": 0.0, "naik_level": 0}
+    pools = {y: pool_seasons(None, s, offsets, tier, region_off) for y, s in by_year.items() if s}
+    if 2025 in pools and 2026 in pools and pools[2025].get("rating") and pools[2026].get("rating"):
+        n = min(pools[2025]["rnd"], pools[2026]["rnd"])
+        out["delta"] = round((pools[2026]["rating"] - pools[2025]["rating"]) * n / (n + 400), 3)
+    top = {y: max((LEVEL_ORDER[split_set(k)[1]] for k in s if split_set(k)[1] in LEVEL_ORDER), default=None)
+           for y, s in by_year.items()}
+    if top[2025] is not None and top[2026] is not None:
+        out["naik_level"] = max(0, top[2026] - top[2025])
+    elif top[2025] is None and top[2026] is not None and top[2026] >= LEVEL_ORDER["league"]:
+        out["naik_level"] = 1  # broke straight into VCT this season
+    return out
+
+
+# Development curve, measured from players' level-adjusted rating 2024->2025->2026 (vlr.gg, players with a
+# known birth date, both seasons >= 150 rounds; ages 23-28 gain ~+0.005/season, taken as the zero line):
+#   age 17 +0.064, 18 +0.048, 19 +0.028, 20 +0.016, 21 +0.018, 22 +0.009, 23+ ~0.
+# Fit: g(age) = AGE_GROWTH_PEAK * exp(-(age - 17) / AGE_GROWTH_TAU) rating points per season.
+# The same data shows a season's rating change is mostly noise: consecutive changes correlate at -0.44, so a
+# hot season is NOT extrapolated. From that correlation the real (non-noise) spread of growth between players
+# is about 0.03 rating per development season (GROWTH_SD).
+AGE_GROWTH_PEAK = 0.06
+AGE_GROWTH_TAU = 3.0
+GROWTH_SD = 0.031
+CA_PER_RATING = 190      # slope of CA on pooled rating, tier-1 players with > 1500 rounds (measured 196)
+GROWTH_SHRINK = 0.55     # longitudinal gain is inflated by regression to the mean and survivorship (see below)
+PA_IDEAL_Z = 0.5         # PA is the ceiling under good development, not the average outcome
+
+
+def age_growth(age: float) -> float:
+    return AGE_GROWTH_PEAK * math.exp(-(max(age, 17) - 17) / AGE_GROWTH_TAU)
+
+
+def potential(ca: int, age: float, age_estimated: bool, drive_z: float, rng: random.Random) -> tuple[int, list[int]]:
+    """(PA, [low, high] scout range around it). Gain = expected remaining growth from the age curve plus an individual
+    draw (half from ambition+professionalism, half luck), squeezed near the top because CA is a percentile
+    scale: a CA-196 player has little room left to climb past."""
+    seasons = [age_growth(a) for a in range(max(17, int(age)), 31)]
+    gain = CA_PER_RATING * GROWTH_SHRINK * sum(seasons)
+    sd = CA_PER_RATING * GROWTH_SD * math.sqrt(sum(seasons) / AGE_GROWTH_PEAK)
+    if age_estimated:
+        sd *= 1.3
+    room = max(0.1, min(1.0, (200 - ca) / 40))
+
+    def at(z: float) -> int:
+        return int(max(ca, min(200, round(ca + room * max(0.0, gain + z * sd)))))
+
+    z = PA_IDEAL_Z + 0.5 * max(-2.0, min(2.0, drive_z)) + 0.87 * rng.gauss(0, 1)
+    # Scout range: about +-1 sd around a guess that is itself off by up to half an sd, so the true PA is
+    # inside the range but not always its middle.
+    guess = z + rng.uniform(-0.5, 0.5)
+    pa = at(z)
+    return pa, [min(pa, at(guess - 1.0)), max(pa, at(guess + 1.0))]
+
+
 def level_tier(p: dict) -> int:
     """Level a player is rated at: tier 1 if on a partner team or proven in VCT (ex-partner rosters
     like a Masters winner that lost its slot keep tier-1 ratings), else tier 2."""
@@ -475,14 +536,9 @@ def build_attributes(players: list[dict], season_year: int = 2027) -> None:
         ca += min(PRESTIGE_MAX_CA, PRESTIGE_PER_POINT * prestige)
         p["ca"] = int(max(1, min(200, round(ca))))
 
-        # PA: hidden ceiling. Young + already good = more headroom; >=27 is ~at peak.
-        # Headroom shrinks as CA nears 200 so only a handful of real players get PA 190+.
-        a_ = age or 23
-        headroom = max(0.0, 24 - a_) * (2 + 3 * overall) + rng.uniform(0, 5)
-        if a_ >= 27:
-            headroom = rng.uniform(0, 3)
-        headroom *= (200 - p["ca"]) / 60
-        p["pa"] = int(max(p["ca"], min(200, round(p["ca"] + headroom))))
+        # PA: hidden ceiling from the measured age curve (see ``potential``), not from last season's trend.
+        drive_z = (p["tersembunyi"]["ambisi"] + p["tersembunyi"]["profesionalisme"] - 27) / 4.2
+        p["pa"], p["pa_rentang"] = potential(p["ca"], age or p.get("_umur_perkiraan") or 23, age is None, drive_z, rng)
         p["estimasi"] = [k for k in VISIBLE if k in estimated] + ["tersembunyi", "pa"]
 
 

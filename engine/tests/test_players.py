@@ -238,3 +238,20 @@ def test_club_prestige_and_reputation_order():
     assert econ["t_alpha"]["keuangan"]["stipend_riot"] == club.PARTNER_STIPEND
     assert econ["t_delta"]["keuangan"]["stipend_riot"] == 0
     assert 1 <= econ["t_delta"]["fasilitas"] <= econ["t_alpha"]["fasilitas"] <= 5
+
+
+def test_potential_follows_age_curve():
+    import random
+    from antistrat.players.attributes import potential
+
+    def avg_gain(age, ca=150):
+        rng = random.Random(1)
+        return sum(potential(ca, age, False, 0.0, rng)[0] - ca for _ in range(300)) / 300
+
+    assert avg_gain(18) > avg_gain(21) > avg_gain(25) >= avg_gain(30) >= 0
+    assert avg_gain(30) < 2
+    assert avg_gain(19, ca=196) < 3  # little room left at the top
+    rng = random.Random(2)
+    for age in (17, 20, 24, 29):
+        pa, (lo, hi) = potential(140, age, True, 0.0, rng)
+        assert 140 <= lo <= pa <= hi <= 200

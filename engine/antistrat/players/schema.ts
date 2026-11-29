@@ -63,6 +63,7 @@ export interface Player {
   nama_lengkap: string | null;
   tanggal_lahir: string | null; // YYYY-MM-DD
   umur: number | null; // at meta.musim_mulai
+  umur_perkiraan?: number; // only when umur is null: debut year + 18 (estimate)
   negara: string | null; // ISO alpha-2 (nationality shown on Liquipedia)
   negara_nama: string | null;
   kewarganegaraan_lain: string[];
@@ -77,6 +78,7 @@ export interface Player {
   igl: boolean;
   ca: number; // 1-200
   pa: number; // 1-200, hidden in game
+  pa_rentang: [number, number]; // what scouts see: a range that contains pa, not always centred on it
   atribut: Record<VisibleAttr, number>; // 1-20
   kecocokan_peran: Record<"entry" | "lurk" | "anchor" | "support" | "igl" | "flex", number>; // 1-20
   tersembunyi: Record<HiddenAttr, number>; // 1-20, never shown as numbers
@@ -103,6 +105,9 @@ export interface Player {
     musim: Record<string, { maps: number; rnd: number; rating: number; acs: number; kast: number; adr: number;
       kpr: number; dpr: number | null; apr: number; fkpr: number; fdpr: number; hs: number | null;
       cl_won: number; cl_played: number; kmax: number }>;
+    // 2025->2026 level-adjusted rating change (shrunk by sample) and levels climbed; display only, not used
+    // for PA because season-to-season changes are mostly noise
+    tren?: { delta: number; naik_level: number };
   };
   prestasi: { event: string; tim: string; tempat: string }[]; // Masters/Champions 2024-2026, latest first
   sumber: { liquipedia: string | null; vlr_id: string | null; vlr_cocok_nama: boolean }; // matched by handle

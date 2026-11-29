@@ -64,7 +64,30 @@ Lihat docstring `attributes.py`. Ringkasnya:
    level papan bawah sampai terbukti.
 5. CA = 60% rata-rata atribut tertimbang peran (rumus GDD) + 40% skor impact (rating, ACS, KAST, ADR,
    selisih duel pembuka) + bonus prestasi Masters/Champions (maks +12, `prestasi` di tiap pemain).
-   PA = CA + ruang tumbuh menurut umur.
+   PA: lihat bagian di bawah.
+
+## Potensi (PA)
+
+PA = CA + perkiraan perkembangan sisa karier, dari **kurva umur yang diukur** dari data asli
+(perubahan rating pemain yang sama 2024→2025→2026, sudah disesuaikan level, hanya pemain yang
+tanggal lahirnya diketahui):
+
+| Umur saat musim | 17 | 18 | 19 | 20 | 21 | 22 | 23+ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Naik rating per musim | +0,064 | +0,048 | +0,028 | +0,016 | +0,018 | +0,009 | ±0 |
+
+* Kurva dihaluskan jadi `0,06 × e^(−(umur−17)/3)` per musim lalu dijumlah sampai umur 30, dikonversi
+  ke CA (1 poin rating ≈ 190 CA) dan dikali 0,55 (angka longitudinal ikut terdongkrak regresi ke rata-rata
+  dan pemain yang turun hilang dari data).
+* Tren satu musim **tidak** dipakai: perubahan rating musim ini dan musim lalu berkorelasi −0,44, artinya
+  musim yang meledak biasanya sebagian keberuntungan. `statistik.tren` tetap ada untuk ditampilkan saja.
+* Perbedaan antarpemain yang nyata (bukan noise) ±0,03 rating per musim berkembang. Tiap pemain dapat
+  undian sendiri: setengah dari Ambisi + Profesionalisme (tersembunyi), setengah keberuntungan, digeser
+  +0,5 sd karena PA adalah plafon dengan perkembangan yang baik, bukan hasil rata-rata.
+* Ruang naik makin sempit dekat 200 (CA berskala persentil, pemain CA 196 hampir tidak bisa naik lagi).
+* Umur tanpa tanggal lahir diperkirakan dari tahun debut + 18 (`umur_perkiraan`) dan ketidakpastiannya
+  dilebarkan 30%.
+* `pa_rentang` adalah perkiraan scout: rentang ±1 sd yang memuat PA asli tapi tidak selalu di tengahnya.
 
 ## Reputasi dan keuangan tim
 
