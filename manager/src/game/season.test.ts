@@ -48,6 +48,11 @@ describe("a full season", () => {
     expect(m1.swiss).toHaveLength(8);
     expect(Object.keys(ch.placings ?? {})).toHaveLength(16);
     for (const r of ["americas", "emea", "china"] as const) expect(ch.qualifiedBy?.[r]).toHaveLength(4);
+    // Champions: four GSL groups, one team per league in each, then 8-team double elimination
+    expect(Object.values(ch.gsl ?? {}).map((x) => x.length)).toEqual([4, 4, 4, 4]);
+    for (const ids of Object.values(ch.gsl!)) expect(new Set(ids.map((id) => g.teams[id]?.region)).size).toBe(4);
+    expect(ch.seeds).toHaveLength(8);
+    expect(Object.values(ch.placings!).filter((l) => l === "13-16")).toHaveLength(4);
     expect(userMatches).toBeGreaterThanOrEqual(10);
     expect(deals(g).length).toBeGreaterThanOrEqual(2);
     expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake

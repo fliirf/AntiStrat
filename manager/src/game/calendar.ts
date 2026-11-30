@@ -88,7 +88,7 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
     { id: `masters2-${year}`, name: `Masters London ${year}`, short: "Masters 2", kind: "event", format: "double",
       start: `${year}-06-07`, end: `${year}-06-22`, status: "upcoming", prize: [350000, 175000, 100000, 60000, 40000, 40000, 25000, 25000],
       champPoints: [7, 5, 4, 3, 2, 2, 1, 1] },
-    { id: `champions-${year}`, name: `VCT Champions ${year}`, short: "Champions", kind: "event",
+    { id: `champions-${year}`, name: `VCT Champions ${year}`, short: "Champions", kind: "event", format: "double",
       start: `${year}-09-18`, end: `${year}-10-12`, status: "upcoming", rosterLock: [`${year}-08-24`, `${year}-10-12`],
       prize: [1000000, 500000, 250000, 150000, 80000, 80000, 50000, 50000], champPoints: [] },
   );

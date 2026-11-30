@@ -7,7 +7,7 @@ import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
 import type { Competition, Fixture } from "../game/types";
-import { type BNode, DOUBLE8, KICKOFF } from "../game/brackets";
+import { type BNode, DOUBLE8, GSL_GROUPS, gslNodes, gslPlacing, KICKOFF } from "../game/brackets";
 import { addDays } from "../game/dates";
 import { leagueTeams } from "../game/world";
 import { Crest, PageHead, Panel, TeamLink } from "../components/ui";
@@ -51,7 +51,7 @@ function BracketMatch({ f }: { f: Fixture }) {
 }
 
 /** Elimination bracket by section (Upper / Middle / Lower / Grand Final), one column per round. */
-function BracketView({ comp, nodes }: { comp: Competition; nodes: BNode[] }) {
+function BracketView({ comp, nodes, base, title = true, minCol }: { comp: Competition; nodes: BNode[]; base?: string; title?: boolean; minCol?: number }) {
   const g = useG();
   const fx = compFixtures(g, comp.id);
   const groups = [...new Set(nodes.map((n) => n.group))];
@@ -62,15 +62,15 @@ function BracketView({ comp, nodes }: { comp: Competition; nodes: BNode[] }) {
         const cols = [...new Set(ns.map((n) => n.label.split(" · ")[0]))];
         return (
           <div key={grp}>
-            <div className="faint" style={{ fontSize: 12, fontWeight: 700, padding: "8px 14px 0", textTransform: "uppercase", letterSpacing: ".06em" }}>{grp === "Grand Final" ? "Grand Final" : `${grp} bracket`}</div>
-            <div className="bracket" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(${cols.length > 5 ? 158 : 190}px, 1fr))` }}>
+            {title && <div className="faint" style={{ fontSize: 12, fontWeight: 700, padding: "8px 14px 0", textTransform: "uppercase", letterSpacing: ".06em" }}>{grp === "Grand Final" ? "Grand Final" : `${grp} bracket`}</div>}
+            <div className="bracket" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(${minCol ?? (cols.length > 5 ? 158 : 190)}px, 1fr))` }}>
               {cols.map((col) => (
                 <div key={col} className="col" style={{ gap: 8 }}>
-                  <div className="faint" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", borderBottom: "1px solid var(--line)", paddingBottom: 4 }}>{col.replace(/^(Upper|Middle|Lower) /, "")}{ns.find((n) => n.label.startsWith(col))?.bo === 5 ? " · Bo5" : " · Bo3"}</div>
+                  <div className="faint" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", borderBottom: "1px solid var(--line)", paddingBottom: 4 }}>{col.replace(/^(Upper|Middle|Lower|Grup [A-D]) /, "")}{ns.find((n) => n.label.startsWith(col))?.bo === 5 ? " · Bo5" : " · Bo3"}</div>
                   <div className="col" style={{ gap: 10, flex: 1, justifyContent: "space-around" }}>
                   {ns.filter((n) => n.label.split(" · ")[0] === col).map((n) => {
                     const f = fx.find((x) => x.round === n.label);
-                    return f ? <BracketMatch key={n.id} f={f} /> : <div key={n.id} className="bm faint" style={{ fontSize: 12 }}>Menunggu · {fmtShort(addDays(comp.id.startsWith("masters") ? comp.playoff?.qf ?? comp.start : comp.start, n.day))}</div>;
+                    return f ? <BracketMatch key={n.id} f={f} /> : <div key={n.id} className="bm faint" style={{ fontSize: 12 }}>Menunggu · {fmtShort(addDays(base ?? comp.start, n.day))}</div>;
                   })}
                   </div>
                 </div>
@@ -204,9 +204,34 @@ export function Competitions() {
               </div>
             </Panel>
           )}
+          {comp.gsl && (
+            <div className="grid g2">
+              {GSL_GROUPS.map((grp) => {
+                const pl = gslPlacing(g, comp, grp);
+                const wl = (id: string) => fx.filter((f) => f.result && f.round.startsWith(`Grup ${grp} `) && (f.home === id || f.away === id))
+                  .reduce((a, f) => (f.result!.winner === id ? [a[0] + 1, a[1]] : [a[0], a[1] + 1]), [0, 0]);
+                const order = pl ?? [...comp.gsl![grp]].sort((a, b) => { const x = wl(a), y = wl(b); return (y[0] - y[1]) - (x[0] - x[1]); });
+                return (
+                  <Panel key={grp} title={`Grup ${grp}`} tight right={<span className="faint" style={{ fontSize: 12 }}>GSL · Bo3 · dua teratas lolos</span>}>
+                    <table className="t dense"><tbody>
+                      {order.map((id, i) => (
+                        <tr key={id} className={id === g.userTeamId ? "me" : ""}>
+                          <td className={pl && i < 2 ? "accent" : "faint"}>{i + 1}</td>
+                          <td><TeamLink team={g.teams[id]} /> <span className="faint" style={{ fontSize: 11 }}>{g.teams[id].region.toUpperCase()}</span></td>
+                          <td className="num mono">{wl(id).join("-")}</td>
+                          <td className="right">{pl ? (i < 2 ? <span className="badge accent">lolos</span> : <span className="badge">gugur</span>) : ""}</td>
+                        </tr>
+                      ))}
+                    </tbody></table>
+                    <BracketView comp={comp} nodes={gslNodes(grp)} title={false} minCol={150} />
+                  </Panel>
+                );
+              })}
+            </div>
+          )}
           {comp.format === "double" ? (
             <Panel title="Playoff (double elimination)" tight right={<span className="faint" style={{ fontSize: 12 }}>Kalah sekali turun ke lower bracket · grand final Bo5</span>}>
-              {!comp.seeds ? <div className="empty">{comp.swiss ? "Juara tiap liga menunggu di perempat final upper, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage.`}</div> : <BracketView comp={comp} nodes={DOUBLE8} />}
+              {!comp.seeds ? <div className="empty">{comp.gsl ? `Dua teratas tiap grup lolos. Playoff mulai ${fmtDate(comp.playoff!.qf!)}: juara grup lawan runner-up grup lain di upper bracket.` : comp.id.startsWith("champions") ? `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 16 tim: empat dari tiap liga, dibagi ke empat grup GSL (satu tim per liga di tiap grup). Dua teratas tiap grup lolos ke playoff double elimination.` : comp.swiss ? "Juara tiap liga menunggu di perempat final upper, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage.`}</div> : <BracketView comp={comp} nodes={DOUBLE8} base={comp.playoff?.qf} />}
               {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
             </Panel>
           ) : (
@@ -239,7 +264,7 @@ export function Competitions() {
             </Panel>
             <Panel title="Hadiah & poin" tight>
               <table className="t"><tbody>
-                {["Juara", "Runner-up", "3-4", "5-8"].map((l, i) => { const k = [0, 1, 2, 4][i]; return <tr key={l}><td>{l}</td><td className="num mono">{money(comp.prize?.[k] ?? 0)}</td><td className="num mono">{comp.champPoints?.[k] ?? 0} CP</td></tr>; })}
+                {["Juara", "Runner-up", "3", "4", "5-6", "7-8"].map((l, i) => { const k = [0, 1, 2, 3, 4, 6][i]; return <tr key={l}><td>{l}</td><td className="num mono">{money(comp.prize?.[k] ?? 0)}</td><td className="num mono">{comp.champPoints?.[k] ?? 0} CP</td></tr>; })}
               </tbody></table>
             </Panel>
           </div>

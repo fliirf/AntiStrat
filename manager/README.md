@@ -81,7 +81,7 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 | Scouting | Database pemain dengan pengetahuan scout, rentang kemampuan & potensi, shortlist |
 | Transfer | Jendela & roster lock, tawaran masuk, pemain dijual, agen bebas, berita bursa |
 | Jadwal | Kalender bulanan VCT dengan match, event, dan roster lock |
-| Kompetisi | Grup, jadwal & hasil, playoff, hadiah, Championship Points untuk keempat liga; Masters dengan Swiss stage, Champions 16 tim |
+| Kompetisi | Grup, jadwal & hasil, playoff, hadiah, Championship Points untuk keempat liga; Masters dengan Swiss stage, Champions dengan empat grup GSL; playoff double elimination |
 | Data Hub | Statistik tim kita dari laporan match, tabel pemain liga, tabel tim |
 | Keuangan | Arus kas bulanan, pemasukan/pengeluaran per kategori, proyeksi setahun, sponsor, buku besar |
 | Akademi | Skuad akademi, kandidat remaja, Challengers bulanan, promosi ke tim utama, upgrade level |
@@ -132,7 +132,9 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   dengan Championship Points masing-masing.
 - Masters ×2: 12 tim (3 per liga). Juara Stage tiap liga langsung ke playoff; delapan lainnya main
   Swiss stage Bo3 (2 menang lolos, 2 kalah gugur), lalu playoff gugur 8 tim dengan final Bo5.
-- Champions: 16 tim (4 per liga: finalis Stage 2 + dua teratas Championship Points), sistem gugur.
+- Champions: 16 tim (4 per liga: finalis Stage 2 + dua teratas Championship Points) dalam empat grup
+  GSL (satu tim per liga di tiap grup, Bo3, kalah dua kali gugur). Dua teratas tiap grup masuk playoff
+  double elimination 8 tim; juara grup lawan runner-up grup lain, grand final Bo5.
 - Patch meta tiap tiga bulan (buff/nerf agent). Karier manajer: reputasi, dipecat tanpa game over,
   tawaran kerja dari klub lain.
 - Slider identitas tim masuk ke kedua engine sebagai keunggulan duel per sisi yang saling melawan
@@ -193,5 +195,4 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 
 ## Belum ada (berikutnya)
 
-- Playoff Champions masih sistem gugur setelah babak 16 besar.
 - Rencana round live di engine Python (mode manajer memakai simulator TS).

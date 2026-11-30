@@ -70,6 +70,36 @@ export const DOUBLE8: BNode[] = [
   { id: "gf", label: "Grand Final", group: "Grand Final", day: 7, bo: 5, a: w("uf"), b: w("lf"), out: 1 },
 ];
 
+/**
+ * Champions group stage: four groups of four, GSL format (double elimination inside the group).
+ * Openers 1v4 and 2v3, then winners' match (winner finishes 1st) and elimination match (loser 4th),
+ * then the decider between the winners' match loser and the elimination match winner (winner 2nd).
+ * Groups A and B start on day 0, C and D on day 1; the base date is the event start.
+ */
+export const GSL_GROUPS = ["A", "B", "C", "D"] as const;
+export function gslNodes(grp: string): BNode[] {
+  const o = GSL_GROUPS.indexOf(grp as "A") >= 2 ? 1 : 0, p = (x: string) => `g${grp}${x}`, gr = `Grup ${grp}`;
+  return [
+    { id: p("o1"), label: `Grup ${grp} Opening · 1`, group: gr, day: o, bo: 3, a: s(0), b: s(3) },
+    { id: p("o2"), label: `Grup ${grp} Opening · 2`, group: gr, day: o, bo: 3, a: s(1), b: s(2) },
+    { id: p("wm"), label: `Grup ${grp} Babak 2 · Winners`, group: gr, day: o + 2, bo: 3, a: w(p("o1")), b: w(p("o2")) },
+    { id: p("em"), label: `Grup ${grp} Babak 2 · Elimination`, group: gr, day: o + 2, bo: 3, a: l(p("o1")), b: l(p("o2")), out: 3 },
+    { id: p("dm"), label: `Grup ${grp} Decider`, group: gr, day: o + 4, bo: 3, a: l(p("wm")), b: w(p("em")), out: 2 },
+  ];
+}
+export const GSL_DAYS = 5;
+
+/** Group results once the group is finished: [1st, 2nd, 3rd, 4th]. */
+export function gslPlacing(g: GameState, c: Competition, grp: string): string[] | null {
+  const ns = gslNodes(grp), id = (x: string) => `g${grp}${x}`;
+  const first = nodeWinner(g, c, ns, id("wm")), second = nodeWinner(g, c, ns, id("dm"));
+  if (!first || !second) return null;
+  return [first, second, nodeLoser(g, c, ns, id("dm"))!, nodeLoser(g, c, ns, id("em"))!];
+}
+
+/** Playoff seeds from the four groups: winners, then runners-up placed so no group meets again before the upper final. */
+export const gslSeeds = (p: Record<string, string[]>) => [p.A[0], p.B[0], p.C[0], p.D[0], p.C[1], p.A[1], p.D[1], p.B[1]];
+
 const fxFor = (g: GameState, c: Competition, n: BNode) => g.fixtures.find((f) => f.compId === c.id && f.round === n.label);
 const loser = (f: Fixture) => (f.result!.winner === f.home ? f.away : f.home);
 
@@ -128,9 +158,21 @@ export const nodeLoser = (g: GameState, c: Competition, nodes: BNode[], id: stri
  * teams are): its round label, date and where the opponent comes from.
  */
 export function pendingSlot(g: GameState, c: Competition, teamId: string): { label: string; date: string; from: string } | null {
+  if (c.status === "done") return null;
+  if (c.format === "double" && c.gsl && !c.seeds) {
+    for (const grp of GSL_GROUPS) {
+      const r = slotIn(g, c, gslNodes(grp), c.gsl[grp] ?? [], c.start, teamId);
+      if (r) return r;
+    }
+    return null;
+  }
   const nodes = c.format === "triple" ? KICKOFF : c.format === "double" ? DOUBLE8 : null;
   const base = c.format === "triple" ? c.start : c.playoff?.qf;
-  if (!nodes || !base || !c.seeds || c.status === "done") return null;
+  if (!nodes || !base || !c.seeds) return null;
+  return slotIn(g, c, nodes, c.seeds, base, teamId);
+}
+
+function slotIn(g: GameState, c: Competition, nodes: BNode[], seeds: string[], base: string, teamId: string) {
   const name = (src: Src) => {
     if ("seed" in src) return "unggulan";
     const n = nodes.find((x) => x.id === ("w" in src ? src.w : src.l))!;
@@ -138,7 +180,7 @@ export function pendingSlot(g: GameState, c: Competition, teamId: string): { lab
   };
   for (const n of nodes) {
     if (fxFor(g, c, n)) continue;
-    const a = resolve(g, c, nodes, c.seeds, n.a), b = resolve(g, c, nodes, c.seeds, n.b);
+    const a = resolve(g, c, nodes, seeds, n.a), b = resolve(g, c, nodes, seeds, n.b);
     if (a === teamId && !b) return { label: n.label, date: addDays(base, n.day), from: name(n.b) };
     if (b === teamId && !a) return { label: n.label, date: addDays(base, n.day), from: name(n.a) };
   }
