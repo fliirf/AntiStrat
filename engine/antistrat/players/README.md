@@ -90,6 +90,12 @@ id yang salah dihapus.
 jadi: unduh dan cache di perangkat saat runtime, tampilkan kredit (link `halaman_file`), jangan
 didistribusikan ulang dalam paket game. Placeholder Liquipedia ("VALORANT …") dibuang.
 
+Liquipedia memblokir hotlink (permintaan dari situs lain dapat banner 289×33), jadi game tidak memuat
+URL ini langsung. Sekali per update data, `browser/liquipedia_thumbs.js` (tab liquipedia.net) mengunduh
+thumbnail 256 px, lalu `python -m antistrat.players.ingest thumbs <file> manager/public/media` menulis
+`pemain/<id>.<ext>`, `tim/<id>_{terang,gelap}.<ext>`, dan `index.json` (key → file + `halaman_file`).
+Folder itu tidak di-commit.
+
 ## Staf
 
 `staff.json` mendapat `atribut` 1–20 (taktik, latih_mekanik, latih_taktik, latih_muda,

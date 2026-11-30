@@ -8,6 +8,7 @@ Both fetch routes produce the same export shape, so this is the single converter
     python -m antistrat.players.ingest maps   <export.json>   -> raw/vlr_maps.json
     python -m antistrat.players.ingest pages                  -> page titles for browser/liquipedia_media.js
     python -m antistrat.players.ingest media  <export.json>   -> raw/media.json
+    python -m antistrat.players.ingest thumbs <export.json> <out_dir>   -> <out_dir>/{pemain,tim}/*, index.json
 
 Export shape: ``{"fetched": iso, "sets": {name: [row, ...]}}`` where a stats row is
 ``{"id", "name", "team", "agents": [[agent, "45%"]], <column>: str}`` (season) or ``{"id", "name", "agents", "v": [...]}``
@@ -142,12 +143,38 @@ def write_media(src: dict, raw_dir: Path = RAW) -> int:
     return len(src["pages"])
 
 
+_EXT = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "image/svg+xml": "svg"}
+
+
+def write_thumbs(src: dict, out_dir: Path) -> int:
+    """Unpack browser/liquipedia_thumbs.js output into image files plus index.json (key -> file + credit).
+
+    Layout: pemain/<player id>.<ext>, tim/<team id>_{terang,gelap}.<ext>. Keep it out of the repo."""
+    import base64
+    idx_path = out_dir / "index.json"  # merge, so a retry run for failed files adds to the earlier one
+    index = json.loads(idx_path.read_text(encoding="utf-8"))["files"] if idx_path.exists() else {}
+    for key, f in src["files"].items():
+        head, b64 = f["data"].split(",", 1)
+        ext = _EXT.get(head[5:].split(";")[0], "bin")
+        rel = f"{key}.{ext}"
+        path = out_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(base64.b64decode(b64))
+        index[key] = {"file": rel, "halaman_file": f.get("halaman_file")}
+    (out_dir / "index.json").write_text(json.dumps({"fetched": src["fetched"], "lebar": src.get("lebar"), "files": index},
+                                                   ensure_ascii=False, indent=0), encoding="utf-8")
+    return len(index)
+
+
 def main() -> None:
     kind = sys.argv[1]
     if kind == "pages":
         print(json.dumps(pages(), ensure_ascii=False))
         return
     src = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    if kind == "thumbs":
+        print(kind, write_thumbs(src, Path(sys.argv[3])), "files written")
+        return
     n = {"stats": write_stats, "maps": write_maps, "media": write_media}[kind](src)
     print(kind, n, "rows kept")
 
