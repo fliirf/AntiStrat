@@ -1,7 +1,7 @@
 {
  "meta": {
   "schema_version": 1,
-  "dibuat": "2026-11-29",
+  "dibuat": "2026-11-30",
   "musim_mulai": "2027-01-01",
   "snapshot": {
    "liquipedia": "2026-11-29",
@@ -29,7 +29,7 @@
   "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
   "jumlah": {
    "tim": 337,
-   "pemain": 1671,
+   "pemain": 1670,
    "staf": 421,
    "tim_tier1": 34,
    "tim_tier2": 303
@@ -433,7 +433,7 @@
     "analisis": 16,
     "motivasi": 13
    },
-   "reputasi": 8333,
+   "reputasi": 8334,
    "atribut_estimasi": true
   },
   {
@@ -458,7 +458,7 @@
     "analisis": 13,
     "motivasi": 14
    },
-   "reputasi": 7833,
+   "reputasi": 7834,
    "atribut_estimasi": true
   },
   {
@@ -483,7 +483,7 @@
     "analisis": 15,
     "motivasi": 13
    },
-   "reputasi": 6448,
+   "reputasi": 6449,
    "atribut_estimasi": true
   },
   {
@@ -533,7 +533,7 @@
     "analisis": 14,
     "motivasi": 12
    },
-   "reputasi": 6448,
+   "reputasi": 6449,
    "atribut_estimasi": true
   },
   {
@@ -758,7 +758,7 @@
     "analisis": 14,
     "motivasi": 14
    },
-   "reputasi": 6455,
+   "reputasi": 6456,
    "atribut_estimasi": true
   },
   {
@@ -783,7 +783,7 @@
     "analisis": 12,
     "motivasi": 14
    },
-   "reputasi": 7344,
+   "reputasi": 7345,
    "atribut_estimasi": true
   },
   {
@@ -1083,7 +1083,7 @@
     "analisis": 13,
     "motivasi": 12
    },
-   "reputasi": 5349,
+   "reputasi": 5350,
    "atribut_estimasi": true
   },
   {
@@ -1108,7 +1108,7 @@
     "analisis": 14,
     "motivasi": 13
    },
-   "reputasi": 5805,
+   "reputasi": 5806,
    "atribut_estimasi": true
   },
   {
@@ -1133,7 +1133,7 @@
     "analisis": 16,
     "motivasi": 16
    },
-   "reputasi": 8115,
+   "reputasi": 8116,
    "atribut_estimasi": true
   },
   {
@@ -1383,7 +1383,7 @@
     "analisis": 11,
     "motivasi": 10
    },
-   "reputasi": 5778,
+   "reputasi": 5773,
    "atribut_estimasi": true
   },
   {
@@ -1483,7 +1483,7 @@
     "analisis": 12,
     "motivasi": 12
    },
-   "reputasi": 5865,
+   "reputasi": 5867,
    "atribut_estimasi": true
   },
   {
@@ -1508,7 +1508,7 @@
     "analisis": 14,
     "motivasi": 11
    },
-   "reputasi": 7203,
+   "reputasi": 7204,
    "atribut_estimasi": true
   },
   {
@@ -1533,7 +1533,7 @@
     "analisis": 11,
     "motivasi": 11
    },
-   "reputasi": 5469,
+   "reputasi": 5470,
    "atribut_estimasi": true
   },
   {
@@ -1558,7 +1558,7 @@
     "analisis": 11,
     "motivasi": 14
    },
-   "reputasi": 5365,
+   "reputasi": 5367,
    "atribut_estimasi": true
   },
   {
@@ -1583,7 +1583,7 @@
     "analisis": 10,
     "motivasi": 13
    },
-   "reputasi": 5365,
+   "reputasi": 5367,
    "atribut_estimasi": true
   },
   {
@@ -1608,7 +1608,7 @@
     "analisis": 10,
     "motivasi": 14
    },
-   "reputasi": 5021,
+   "reputasi": 5023,
    "atribut_estimasi": true
   },
   {
@@ -1633,7 +1633,7 @@
     "analisis": 15,
     "motivasi": 13
    },
-   "reputasi": 7254,
+   "reputasi": 7256,
    "atribut_estimasi": true
   },
   {
@@ -1658,7 +1658,7 @@
     "analisis": 12,
     "motivasi": 11
    },
-   "reputasi": 6817,
+   "reputasi": 6818,
    "atribut_estimasi": true
   },
   {
@@ -1683,7 +1683,7 @@
     "analisis": 10,
     "motivasi": 13
    },
-   "reputasi": 6443,
+   "reputasi": 6445,
    "atribut_estimasi": true
   },
   {
@@ -1708,7 +1708,7 @@
     "analisis": 12,
     "motivasi": 13
    },
-   "reputasi": 4832,
+   "reputasi": 4834,
    "atribut_estimasi": true
   },
   {
@@ -1883,7 +1883,7 @@
     "analisis": 11,
     "motivasi": 13
    },
-   "reputasi": 4710,
+   "reputasi": 4711,
    "atribut_estimasi": true
   },
   {
@@ -1908,7 +1908,7 @@
     "analisis": 12,
     "motivasi": 14
    },
-   "reputasi": 6890,
+   "reputasi": 6891,
    "atribut_estimasi": true
   },
   {
@@ -2158,7 +2158,7 @@
     "analisis": 16,
     "motivasi": 16
    },
-   "reputasi": 7148,
+   "reputasi": 7149,
    "atribut_estimasi": true
   },
   {
@@ -2208,7 +2208,7 @@
     "analisis": 12,
     "motivasi": 14
    },
-   "reputasi": 7705,
+   "reputasi": 7706,
    "atribut_estimasi": true
   },
   {
@@ -2233,7 +2233,7 @@
     "analisis": 12,
     "motivasi": 12
    },
-   "reputasi": 5591,
+   "reputasi": 5592,
    "atribut_estimasi": true
   },
   {
@@ -2483,7 +2483,7 @@
     "analisis": 15,
     "motivasi": 15
    },
-   "reputasi": 8341,
+   "reputasi": 8342,
    "atribut_estimasi": true
   },
   {
@@ -2508,7 +2508,7 @@
     "analisis": 14,
     "motivasi": 12
    },
-   "reputasi": 7841,
+   "reputasi": 7842,
    "atribut_estimasi": true
   },
   {
@@ -2533,7 +2533,7 @@
     "analisis": 12,
     "motivasi": 15
    },
-   "reputasi": 7970,
+   "reputasi": 7971,
    "atribut_estimasi": true
   },
   {
@@ -2608,7 +2608,7 @@
     "analisis": 14,
     "motivasi": 10
    },
-   "reputasi": 5703,
+   "reputasi": 5704,
    "atribut_estimasi": true
   },
   {
@@ -2633,7 +2633,7 @@
     "analisis": 12,
     "motivasi": 12
    },
-   "reputasi": 6576,
+   "reputasi": 6577,
    "atribut_estimasi": true
   },
   {
@@ -2658,7 +2658,7 @@
     "analisis": 12,
     "motivasi": 13
    },
-   "reputasi": 6076,
+   "reputasi": 6077,
    "atribut_estimasi": true
   },
   {
@@ -2683,7 +2683,7 @@
     "analisis": 9,
     "motivasi": 12
    },
-   "reputasi": 6076,
+   "reputasi": 6077,
    "atribut_estimasi": true
   },
   {
@@ -2708,7 +2708,7 @@
     "analisis": 15,
     "motivasi": 12
    },
-   "reputasi": 6402,
+   "reputasi": 6403,
    "atribut_estimasi": true
   },
   {
@@ -4308,7 +4308,7 @@
     "analisis": 9,
     "motivasi": 10
    },
-   "reputasi": 3421,
+   "reputasi": 3418,
    "atribut_estimasi": true
   },
   {
@@ -4333,7 +4333,7 @@
     "analisis": 13,
     "motivasi": 10
    },
-   "reputasi": 5312,
+   "reputasi": 5308,
    "atribut_estimasi": true
   },
   {
@@ -4358,7 +4358,7 @@
     "analisis": 10,
     "motivasi": 10
    },
-   "reputasi": 4812,
+   "reputasi": 4808,
    "atribut_estimasi": true
   },
   {
@@ -6483,7 +6483,7 @@
     "analisis": 8,
     "motivasi": 9
    },
-   "reputasi": 4477,
+   "reputasi": 4476,
    "atribut_estimasi": true
   },
   {
@@ -6508,7 +6508,7 @@
     "analisis": 10,
     "motivasi": 7
    },
-   "reputasi": 3977,
+   "reputasi": 3976,
    "atribut_estimasi": true
   },
   {
@@ -6533,7 +6533,7 @@
     "analisis": 11,
     "motivasi": 11
    },
-   "reputasi": 4102,
+   "reputasi": 4101,
    "atribut_estimasi": true
   },
   {
@@ -6558,7 +6558,7 @@
     "analisis": 10,
     "motivasi": 8
    },
-   "reputasi": 2983,
+   "reputasi": 2982,
    "atribut_estimasi": true
   },
   {

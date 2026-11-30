@@ -148,8 +148,10 @@ def tier2_as_team(t2: dict) -> dict:
     }
 
 
-def roster_status(entry: dict) -> str:
+def roster_status(entry: dict, gcd_row: dict | None = None) -> str:
     pos, sec = entry["position"].lower(), entry["section"]
+    if gcd_row and ("RESERVE" in gcd_row["role"] or gcd_row["status"].lower() == "reserve"):
+        return "cadangan"  # Riot registers the player as reserve
     if "inactive" in sec or "inactive" in pos or "benched" in pos:
         return "tidak_aktif"
     if "loan" in pos or "loan" in sec:
@@ -182,6 +184,9 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     season_sets = season_raw["data"]
     offsets = level_offsets(season_sets)
     # Players without a vlr id on Liquipedia: match a stats row by handle when exactly one vlr id has it.
+    vm_path = raw_dir / "vlr_manual.json"  # handle -> vlr id for players without a Liquipedia page
+    vlr_manual = {norm_handle(k): v for k, v in (json.loads(vm_path.read_text(encoding="utf-8")) if vm_path.exists() else {}).items()
+                  if not k.startswith("_")}
     by_name: dict[str, set[str]] = {}
     for rows in season_sets.values():
         for vid, row in rows.items():
@@ -243,8 +248,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             if resident is None:
                 resident = home_region == t["region"] if home_region else None
             residency = t["region"] if resident else home_region
-            vid = (ib.get("vlr") or "").strip() or None
-            vsum = vlr_raw.get(vid) if vid else None
+            vid = (ib.get("vlr") or "").strip() or vlr_manual.get(norm_handle(ib.get("id") or e["handle"]))
             roles_lp = (ib.get("roles") or "") + "," + (ib.get("role") or "") + "," + (ib.get("role2") or "")
             igl = "igl" in roles_lp.lower() or "in-game leader" in roles_lp.lower()
             if not vid:
@@ -253,6 +257,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 vid_matched = bool(vid)
             else:
                 vid_matched = False
+            vsum = vlr_raw.get(vid) if vid else None
             seasons = {k: rows[vid] for k, rows in season_sets.items() if vid and vid in rows}
             pooled = pool_seasons(vsum, seasons, offsets, t["tier"])
             intl_rows = [r for r in (season_row(seasons[k]) for k in sorted(seasons) if k.split("_", 1)[1] in ("champions", "masters"))
@@ -272,7 +277,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 "umur": _age(ib.get("birth_date"), SEASON_START),
                 "negara": iso, "negara_nama": country_name, "kewarganegaraan_lain": extra,
                 "residensi": residency, "status_impor": (residency != t["region"]) if residency else None,
-                "tim": tid, "tier": t["tier"], "status_roster": "bebas" if t.get("type") == "free_agent" else roster_status(e), "bergabung": e["joined"],
+                "tim": tid, "tier": t["tier"], "status_roster": "bebas" if t.get("type") == "free_agent" else roster_status(e, g), "bergabung": e["joined"],
                 "peran_utama": prole, "peran": [prole] + (["igl"] if igl else []), "igl": igl,
                 "agent": {}, "map": {},
                 "kontrak": {

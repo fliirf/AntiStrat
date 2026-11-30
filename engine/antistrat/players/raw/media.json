@@ -4126,6 +4126,11 @@
 "kind": "tim",
 "image": "Z11 2022 allmode.png",
 "imagedark": "Z11 2022 allmode.png"
+},
+"Gentle Mates": {
+"kind": "tim",
+"image": "Gentle Mates 2024 lightmode.png",
+"imagedark": "Gentle Mates 2024 darkmode.png"
 }
 },
 "files": {
@@ -12121,6 +12126,24 @@
 "w": 672,
 "h": 780,
 "desc": "https://liquipedia.net/commons/File:Team_Heretics_2022_full_lightmode.png",
+"license": null,
+"artist": null,
+"credit": null
+},
+"Gentle Mates 2024 lightmode.png": {
+"url": "https://liquipedia.net/commons/images/c/c0/Gentle_Mates_2024_lightmode.png",
+"w": 3000,
+"h": 2895,
+"desc": "https://liquipedia.net/commons/File:Gentle_Mates_2024_lightmode.png",
+"license": null,
+"artist": null,
+"credit": null
+},
+"Gentle Mates 2024 darkmode.png": {
+"url": "https://liquipedia.net/commons/images/4/42/Gentle_Mates_2024_darkmode.png",
+"w": 3000,
+"h": 2895,
+"desc": "https://liquipedia.net/commons/File:Gentle_Mates_2024_darkmode.png",
 "license": null,
 "artist": null,
 "credit": null

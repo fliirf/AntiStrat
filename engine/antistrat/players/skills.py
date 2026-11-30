@@ -170,11 +170,12 @@ def recent_agent_rounds(per_map: dict[str, dict]) -> dict[str, float]:
 
 
 def agent_proficiency(recent: dict[str, float], career: list | None, player_rating: float | None) -> dict[str, int]:
-    """0-20 per agent: recent rounds weigh fully, career rounds 0.25; relative career rating +-2."""
+    """0-20 per agent: recent rounds weigh fully, career rounds 0.25 (1.0 when there is no recent data); relative career rating +-2."""
     rating_of = {}
     rounds = defaultdict(float, recent)
+    w = CAREER_AGENT_WEIGHT if recent else 1.0  # no recent split known: career is all we have
     for name, _maps, rnd, rating in career or []:
-        rounds[name] += CAREER_AGENT_WEIGHT * rnd
+        rounds[name] += w * rnd
         rating_of[name] = rating
     out = {}
     for name, r in rounds.items():

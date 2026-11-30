@@ -288,7 +288,9 @@ def test_roster_fix_gcd_move_and_free_agents():
         {"team": "Old Team", "region": "Americas", "partner_2027": False, "tables": roster("johnqt")},
     ], "tier2": [{"persons": [{"id": "johnqt", "type": "player"}]}]}
     infobox = {"johnqt": {"id": "johnqt", "vlr": "1265", "country": "Morocco"}, "kiwi": {"id": "kiwi", "vlr": ""}}
-    gcd = [{"team": "SENTINELS", "tag": "SEN", "handle": "johnqt", "role": "PLAYER", "status": "Active", "updated": "19/11/2026"}]
+    teams_raw["teams"][0]["tables"].append({"h2": "Organization", "h3": "Active", "rows": [{"page": "coachy", "id": "coachy"}]})
+    gcd = [{"team": "SENTINELS", "tag": "SEN", "handle": "johnqt", "role": "PLAYER", "status": "Active", "updated": "19/11/2026"},
+           {"team": "SENTINELS", "tag": "SEN", "handle": "coachy", "role": "PLAYER", "status": "Active", "updated": "19/11/2026"}]
     fa = {"players": {
         "77": {"handle": "kiwi", "page": None, "region": "Americas"},  # links vlr id to the rostered-less page
         "88": {"handle": "nova", "page": None, "region": "EMEA", "infobox": {"id": "nova", "country": "Germany"}},
@@ -322,3 +324,10 @@ def test_staff_ratings_follow_reputation_and_results():
         assert all(1 <= v <= 20 for v in s["atribut"].values()) and s["atribut_estimasi"] is True
     assert sum(a["atribut"].values()) > sum(b["atribut"].values())
     assert a["reputasi"] > b["reputasi"] and a["reputasi"] > an["reputasi"]
+
+
+def test_roster_status_uses_gcd_reserve():
+    e = {"position": "", "section": "Active"}
+    assert build.roster_status(e) == "starter"
+    assert build.roster_status(e, {"role": "RESERVE PLAYER", "status": "Reserve"}) == "cadangan"
+    assert build.roster_status(e, {"role": "PLAYER", "status": "Active"}) == "starter"

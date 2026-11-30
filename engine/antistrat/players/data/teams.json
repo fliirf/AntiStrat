@@ -1,7 +1,7 @@
 {
  "meta": {
   "schema_version": 1,
-  "dibuat": "2026-11-29",
+  "dibuat": "2026-11-30",
   "musim_mulai": "2027-01-01",
   "snapshot": {
    "liquipedia": "2026-11-29",
@@ -29,7 +29,7 @@
   "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
   "jumlah": {
    "tim": 337,
-   "pemain": 1671,
+   "pemain": 1670,
    "staf": 421,
    "tim_tier1": 34,
    "tim_tier2": 303
@@ -605,8 +605,8 @@
     },
     "gelap": null
    },
-   "reputasi": 6047,
-   "fans": 334000,
+   "reputasi": 6048,
+   "fans": 335000,
    "fasilitas": 3,
    "saldo": 1410000,
    "pasar": "AR",
@@ -680,8 +680,8 @@
    "keuangan": {
     "stipend_riot": 900000,
     "sponsor": 360000,
-    "merch_konten": 150000,
-    "gaji_pemain": 764000,
+    "merch_konten": 151000,
+    "gaji_pemain": 770000,
     "estimasi": true
    }
   },
@@ -1095,7 +1095,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 6004,
+   "reputasi": 6005,
    "fans": 380000,
    "fasilitas": 3,
    "saldo": 1400000,
@@ -1171,7 +1171,7 @@
     "stipend_riot": 900000,
     "sponsor": 380000,
     "merch_konten": 171000,
-    "gaji_pemain": 1308000,
+    "gaji_pemain": 1312000,
     "estimasi": true
    }
   },
@@ -1512,7 +1512,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 155000,
-    "gaji_pemain": 808000,
+    "gaji_pemain": 812000,
     "estimasi": true
    }
   },
@@ -1560,7 +1560,7 @@
     },
     "gelap": null
    },
-   "reputasi": 5510,
+   "reputasi": 5511,
    "fans": 343000,
    "fasilitas": 3,
    "saldo": 1330000,
@@ -1636,7 +1636,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 154000,
-    "gaji_pemain": 693000,
+    "gaji_pemain": 697000,
     "estimasi": true
    }
   },
@@ -1693,7 +1693,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 6854,
+   "reputasi": 6855,
    "fans": 497000,
    "fasilitas": 4,
    "saldo": 1530000,
@@ -1769,7 +1769,7 @@
     "stipend_riot": 900000,
     "sponsor": 440000,
     "merch_konten": 224000,
-    "gaji_pemain": 759000,
+    "gaji_pemain": 767000,
     "estimasi": true
    }
   },
@@ -2053,8 +2053,8 @@
     },
     "gelap": null
    },
-   "reputasi": 4625,
-   "fans": 191000,
+   "reputasi": 4618,
+   "fans": 190000,
    "fasilitas": 3,
    "saldo": 1190000,
    "pasar": "HK",
@@ -2114,7 +2114,7 @@
     "stipend_riot": 900000,
     "sponsor": 270000,
     "merch_konten": 86000,
-    "gaji_pemain": 530000,
+    "gaji_pemain": 509000,
     "estimasi": true
    }
   },
@@ -2279,7 +2279,7 @@
     },
     "gelap": null
    },
-   "reputasi": 5193,
+   "reputasi": 5195,
    "fans": 310000,
    "fasilitas": 3,
    "saldo": 1280000,
@@ -2350,7 +2350,7 @@
     "stipend_riot": 900000,
     "sponsor": 340000,
     "merch_konten": 140000,
-    "gaji_pemain": 501000,
+    "gaji_pemain": 507000,
     "estimasi": true
    }
   },
@@ -2400,7 +2400,7 @@
     },
     "gelap": null
    },
-   "reputasi": 5398,
+   "reputasi": 5401,
    "fans": 331000,
    "fasilitas": 3,
    "saldo": 1310000,
@@ -2466,7 +2466,7 @@
     "stipend_riot": 900000,
     "sponsor": 350000,
     "merch_konten": 149000,
-    "gaji_pemain": 633000,
+    "gaji_pemain": 643000,
     "estimasi": true
    }
   },
@@ -2755,7 +2755,7 @@
     },
     "gelap": null
    },
-   "reputasi": 5673,
+   "reputasi": 5675,
    "fans": 360000,
    "fasilitas": 3,
    "saldo": 1350000,
@@ -2826,7 +2826,7 @@
     "stipend_riot": 900000,
     "sponsor": 370000,
     "merch_konten": 162000,
-    "gaji_pemain": 611000,
+    "gaji_pemain": 620000,
     "estimasi": true
    }
   },
@@ -3264,7 +3264,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 5568,
+   "reputasi": 5569,
    "fans": 305000,
    "fasilitas": 3,
    "saldo": 1340000,
@@ -3335,7 +3335,7 @@
     "stipend_riot": 900000,
     "sponsor": 340000,
     "merch_konten": 137000,
-    "gaji_pemain": 914000,
+    "gaji_pemain": 917000,
     "estimasi": true
    }
   },
@@ -3472,8 +3472,7 @@
    },
    "pemain": [
     "p_benjyfishy",
-    "p_riens",
-    "p_weber"
+    "p_riens"
    ],
    "staf": [
     "s_neilzinho",
@@ -3576,7 +3575,7 @@
     "stipend_riot": 900000,
     "sponsor": 360000,
     "merch_konten": 154000,
-    "gaji_pemain": 516000,
+    "gaji_pemain": 409000,
     "estimasi": true
    }
   },
@@ -3633,7 +3632,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 5625,
+   "reputasi": 5626,
    "fans": 266000,
    "fasilitas": 3,
    "saldo": 1340000,
@@ -3709,7 +3708,7 @@
     "stipend_riot": 900000,
     "sponsor": 320000,
     "merch_konten": 120000,
-    "gaji_pemain": 623000,
+    "gaji_pemain": 628000,
     "estimasi": true
    }
   },
@@ -3760,8 +3759,8 @@
     },
     "gelap": null
    },
-   "reputasi": 6378,
-   "fans": 384000,
+   "reputasi": 6379,
+   "fans": 385000,
    "fasilitas": 3,
    "saldo": 1460000,
    "pasar": "FR",
@@ -3836,7 +3835,7 @@
     "stipend_riot": 900000,
     "sponsor": 390000,
     "merch_konten": 173000,
-    "gaji_pemain": 941000,
+    "gaji_pemain": 944000,
     "estimasi": true
    }
   },
@@ -3997,7 +3996,24 @@
     "s_manyfender",
     "s_luinwes"
    ],
-   "logo": null,
+   "logo": {
+    "terang": {
+     "url": "https://liquipedia.net/commons/images/c/c0/Gentle_Mates_2024_lightmode.png",
+     "lebar": 3000,
+     "tinggi": 2895,
+     "halaman_file": "https://liquipedia.net/commons/File:Gentle_Mates_2024_lightmode.png",
+     "lisensi": null,
+     "pembuat": null
+    },
+    "gelap": {
+     "url": "https://liquipedia.net/commons/images/4/42/Gentle_Mates_2024_darkmode.png",
+     "lebar": 3000,
+     "tinggi": 2895,
+     "halaman_file": "https://liquipedia.net/commons/File:Gentle_Mates_2024_darkmode.png",
+     "lisensi": null,
+     "pembuat": null
+    }
+   },
    "reputasi": 5003,
    "fans": 254000,
    "fasilitas": 3,
@@ -5073,7 +5089,7 @@
     },
     "gelap": null
    },
-   "reputasi": 6340,
+   "reputasi": 6341,
    "fans": 417000,
    "fasilitas": 3,
    "saldo": 1450000,
@@ -5149,7 +5165,7 @@
     "stipend_riot": 900000,
     "sponsor": 400000,
     "merch_konten": 188000,
-    "gaji_pemain": 730000,
+    "gaji_pemain": 738000,
     "estimasi": true
    }
   },
@@ -5653,7 +5669,7 @@
     "stipend_riot": 0,
     "sponsor": 260000,
     "merch_konten": 90000,
-    "gaji_pemain": 295000,
+    "gaji_pemain": 293000,
     "estimasi": true
    }
   },
@@ -5707,7 +5723,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 4270,
+   "reputasi": 4264,
    "fans": 222000,
    "fasilitas": 2,
    "saldo": 1140000,
@@ -5722,7 +5738,7 @@
     "stipend_riot": 900000,
     "sponsor": 280000,
     "merch_konten": 100000,
-    "gaji_pemain": 411000,
+    "gaji_pemain": 392000,
     "estimasi": true
    }
   },
@@ -7858,7 +7874,7 @@
     "stipend_riot": 0,
     "sponsor": 60000,
     "merch_konten": 7000,
-    "gaji_pemain": 596000,
+    "gaji_pemain": 601000,
     "estimasi": true
    }
   },
@@ -10107,7 +10123,7 @@
      "pembuat": null
     }
    },
-   "reputasi": 1992,
+   "reputasi": 1991,
    "fans": 68000,
    "fasilitas": 1,
    "saldo": 130000,
@@ -10133,7 +10149,7 @@
     "stipend_riot": 0,
     "sponsor": 140000,
     "merch_konten": 31000,
-    "gaji_pemain": 366000,
+    "gaji_pemain": 364000,
     "estimasi": true
    }
   },

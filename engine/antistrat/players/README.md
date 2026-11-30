@@ -76,6 +76,9 @@ Sebelum build:
    `status_roster: "bebas"`, `kontrak.tim: null`, dan `kontrak.gaji_tahunan` = gaji yang diminta.
    Tim semu ini tidak punya ekonomi (reputasi, fans, keuangan = null). Game bisa merekrut dari sini.
 3. Halaman pemain tanpa id vlr ditautkan lewat id vlr pemain bebas transfer dengan handle yang sama.
+4. Staf yang didaftarkan Riot sebagai pemain (mis. pelatih di daftar darurat) tidak dipindah ke roster.
+5. Pemain yang di GCD berstatus reserve jadi `cadangan`. Pemain tanpa halaman Liquipedia bisa ditautkan ke vlr
+   lewat `raw/vlr_manual.json` (handle → id vlr, dicek manual).
 
 Id vlr ganda (satu orang dua halaman) dibersihkan di build: nama sama → duplikat dibuang, nama beda →
 id yang salah dihapus.

@@ -1,7 +1,7 @@
 {
  "meta": {
   "schema_version": 1,
-  "dibuat": "2026-11-29",
+  "dibuat": "2026-11-30",
   "musim_mulai": "2027-01-01",
   "snapshot": {
    "liquipedia": "2026-11-29",
@@ -29,7 +29,7 @@
   "gambar": "foto/logo hanya berupa URL Liquipedia Commons. Hak cipta tetap milik fotografer/pemilik merek; lihat halaman_file untuk lisensi, tampilkan kredit, unduh dan cache di perangkat, jangan didistribusikan ulang.",
   "jumlah": {
    "tim": 337,
-   "pemain": 1671,
+   "pemain": 1670,
    "staf": 421,
    "tim_tier1": 34,
    "tim_tier2": 303
@@ -3512,7 +3512,7 @@
    "status_impor": false,
    "tim": "t_kru_esports",
    "tier": 1,
-   "status_roster": "starter",
+   "status_roster": "cadangan",
    "bergabung": "2025-12-13",
    "peran_utama": "controller",
    "peran": [
@@ -4396,7 +4396,7 @@
     "aim": 17,
     "reaksi": 18,
     "spray_control": 17,
-    "headshot": 15,
+    "headshot": 14,
     "movement": 18,
     "operator": 18,
     "game_sense": 20,
@@ -4535,7 +4535,7 @@
     "habis": "2027-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "19/11/2026",
-    "gaji_tahunan": 234000,
+    "gaji_tahunan": 240000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -4725,7 +4725,7 @@
    "atribut": {
     "aim": 17,
     "reaksi": 17,
-    "spray_control": 16,
+    "spray_control": 17,
     "headshot": 12,
     "movement": 16,
     "operator": 17,
@@ -4734,11 +4734,11 @@
     "utility": 19,
     "trading": 18,
     "timing": 18,
-    "map_awareness": 16,
+    "map_awareness": 17,
     "composure": 16,
     "clutch": 17,
     "agresi": 16,
-    "teamwork": 18,
+    "teamwork": 19,
     "komunikasi": 16,
     "leadership": 12,
     "stamina": 14,
@@ -4762,10 +4762,10 @@
     "adaptabilitas": 17,
     "rawan_cedera": 9
    },
-   "ca": 174,
-   "pa": 193,
+   "ca": 175,
+   "pa": 194,
    "pa_rentang": [
-    187,
+    188,
     198
    ],
    "estimasi": [
@@ -9252,7 +9252,7 @@
     "habis": "2029-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "19/11/2026",
-    "gaji_tahunan": 141000,
+    "gaji_tahunan": 145000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -9422,11 +9422,11 @@
     "adaptabilitas": 9,
     "rawan_cedera": 6
    },
-   "ca": 155,
-   "pa": 168,
+   "ca": 156,
+   "pa": 169,
    "pa_rentang": [
-    158,
-    177
+    159,
+    178
    ],
    "estimasi": [
     "operator",
@@ -11515,7 +11515,7 @@
     "map_awareness": 17,
     "composure": 15,
     "clutch": 12,
-    "agresi": 12,
+    "agresi": 13,
     "teamwork": 16,
     "komunikasi": 15,
     "leadership": 13,
@@ -11534,7 +11534,7 @@
     "profesionalisme": 14,
     "ambisi": 17,
     "konsistensi": 14,
-    "big_match": 9,
+    "big_match": 10,
     "temperamen": 14,
     "loyalitas": 15,
     "adaptabilitas": 4,
@@ -16812,7 +16812,7 @@
     "operator": 18,
     "game_sense": 16,
     "positioning": 15,
-    "utility": 11,
+    "utility": 12,
     "trading": 13,
     "timing": 16,
     "map_awareness": 14,
@@ -16829,7 +16829,7 @@
     "entry": 20,
     "lurk": 15,
     "anchor": 14,
-    "support": 9,
+    "support": 10,
     "igl": 11,
     "flex": 9
    },
@@ -17301,7 +17301,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 202000,
+    "gaji_tahunan": 206000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -17633,7 +17633,7 @@
     "utility": 19,
     "trading": 18,
     "timing": 18,
-    "map_awareness": 18,
+    "map_awareness": 19,
     "composure": 15,
     "clutch": 13,
     "agresi": 12,
@@ -17661,11 +17661,11 @@
     "adaptabilitas": 13,
     "rawan_cedera": 12
    },
-   "ca": 177,
-   "pa": 179,
+   "ca": 178,
+   "pa": 180,
    "pa_rentang": [
     178,
-    182
+    183
    ],
    "estimasi": [
     "operator",
@@ -18044,7 +18044,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 130000,
+    "gaji_tahunan": 134000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -18326,7 +18326,7 @@
     "pembuat": null
    },
    "atribut": {
-    "aim": 17,
+    "aim": 18,
     "reaksi": 16,
     "spray_control": 17,
     "headshot": 12,
@@ -18340,7 +18340,7 @@
     "map_awareness": 13,
     "composure": 14,
     "clutch": 13,
-    "agresi": 17,
+    "agresi": 18,
     "teamwork": 14,
     "komunikasi": 14,
     "leadership": 10,
@@ -18348,7 +18348,7 @@
     "ketahanan_pergelangan": 15
    },
    "kecocokan_peran": {
-    "entry": 19,
+    "entry": 20,
     "lurk": 14,
     "anchor": 12,
     "support": 12,
@@ -18365,11 +18365,11 @@
     "adaptabilitas": 7,
     "rawan_cedera": 7
    },
-   "ca": 160,
+   "ca": 161,
    "pa": 169,
    "pa_rentang": [
-    164,
-    172
+    165,
+    173
    ],
    "estimasi": [
     "operator",
@@ -20065,7 +20065,7 @@
     "trading": 15,
     "timing": 12,
     "map_awareness": 13,
-    "composure": 14,
+    "composure": 13,
     "clutch": 14,
     "agresi": 13,
     "teamwork": 15,
@@ -21067,7 +21067,7 @@
     "habis": "2027-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "02/07/2026",
-    "gaji_tahunan": 79000,
+    "gaji_tahunan": 82000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -21291,7 +21291,7 @@
    },
    "atribut": {
     "aim": 14,
-    "reaksi": 14,
+    "reaksi": 15,
     "spray_control": 14,
     "headshot": 17,
     "movement": 14,
@@ -21329,11 +21329,11 @@
     "adaptabilitas": 15,
     "rawan_cedera": 6
    },
-   "ca": 143,
-   "pa": 143,
+   "ca": 144,
+   "pa": 144,
    "pa_rentang": [
-    143,
-    147
+    144,
+    148
    ],
    "estimasi": [
     "operator",
@@ -22736,7 +22736,7 @@
     "habis": "2026-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "02/07/2026",
-    "gaji_tahunan": 165000,
+    "gaji_tahunan": 170000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -23067,7 +23067,7 @@
     "spray_control": 18,
     "headshot": 11,
     "movement": 16,
-    "operator": 17,
+    "operator": 18,
     "game_sense": 17,
     "positioning": 12,
     "utility": 13,
@@ -23101,11 +23101,11 @@
     "adaptabilitas": 9,
     "rawan_cedera": 3
    },
-   "ca": 169,
+   "ca": 170,
    "pa": 178,
    "pa_rentang": [
-    175,
-    182
+    176,
+    183
    ],
    "estimasi": [
     "operator",
@@ -28117,13 +28117,16 @@
    "tier": 1,
    "status_roster": "starter",
    "bergabung": "2026-05-05",
-   "peran_utama": "flex",
+   "peran_utama": "duelist",
    "peran": [
-    "flex"
+    "duelist"
    ],
    "igl": false,
    "agent": {
-    "jett": 5
+    "jett": 8,
+    "killjoy": 7,
+    "neon": 6,
+    "raze": 4
    },
    "map": {
     "Bind": 7,
@@ -28145,11 +28148,74 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 98000,
+    "gaji_tahunan": 77000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": 0.96,
+    "acs": 222.746,
+    "kast": 67.355,
+    "adr": 146.186,
+    "kpr": 0.761,
+    "dpr": 0.77,
+    "apr": 0.195,
+    "fkpr": 0.168,
+    "fdpr": 0.174,
+    "hs": null,
+    "rnd": 656,
+    "rnd_efektif": 98,
+    "maps": 34,
+    "maps_karier": 34,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.804,
+     "initiator": 0.0,
+     "controller": 0.0,
+     "sentinel": 0.196
+    },
+    "musim": {
+     "2025_league": {
+      "maps": 5,
+      "rnd": 89,
+      "rating": null,
+      "acs": 210.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.73,
+      "dpr": 0.716,
+      "apr": 0.2,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 22
+     }
+    },
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 0
+    },
+    "per_map": {
+     "Abyss": {
+      "rnd": 17,
+      "rating": 0.72,
+      "acs": 182.0,
+      "kd": 0.73
+     },
+     "Pearl": {
+      "rnd": 13,
+      "rating": 0.18,
+      "acs": 94.0,
+      "kd": 0.23
+     }
+    }
+   },
    "sumber": {
     "liquipedia": null,
     "vlr_id": "39060",
@@ -28165,68 +28231,55 @@
    "umur_perkiraan": 20,
    "foto": null,
    "atribut": {
-    "aim": 15,
-    "reaksi": 16,
-    "spray_control": 15,
-    "headshot": 15,
-    "movement": 15,
-    "operator": 13,
-    "game_sense": 16,
-    "positioning": 15,
-    "utility": 15,
-    "trading": 15,
-    "timing": 15,
-    "map_awareness": 16,
-    "composure": 15,
-    "clutch": 15,
-    "agresi": 16,
-    "teamwork": 15,
-    "komunikasi": 11,
-    "leadership": 9,
-    "stamina": 11,
-    "ketahanan_pergelangan": 11
+    "aim": 14,
+    "reaksi": 14,
+    "spray_control": 14,
+    "headshot": 14,
+    "movement": 14,
+    "operator": 14,
+    "game_sense": 15,
+    "positioning": 14,
+    "utility": 14,
+    "trading": 14,
+    "timing": 14,
+    "map_awareness": 14,
+    "composure": 14,
+    "clutch": 14,
+    "agresi": 15,
+    "teamwork": 14,
+    "komunikasi": 15,
+    "leadership": 10,
+    "stamina": 13,
+    "ketahanan_pergelangan": 12
    },
    "kecocokan_peran": {
-    "entry": 15,
-    "lurk": 16,
+    "entry": 17,
+    "lurk": 14,
     "anchor": 14,
-    "support": 13,
-    "igl": 9,
-    "flex": 13
+    "support": 12,
+    "igl": 10,
+    "flex": 10
    },
    "tersembunyi": {
-    "profesionalisme": 6,
-    "ambisi": 17,
-    "konsistensi": 6,
-    "big_match": 11,
-    "temperamen": 14,
-    "loyalitas": 14,
-    "adaptabilitas": 11,
+    "profesionalisme": 12,
+    "ambisi": 12,
+    "konsistensi": 10,
+    "big_match": 14,
+    "temperamen": 8,
+    "loyalitas": 9,
+    "adaptabilitas": 12,
     "rawan_cedera": 9
    },
-   "ca": 150,
-   "pa": 150,
+   "ca": 142,
+   "pa": 160,
    "pa_rentang": [
-    150,
-    157
+    155,
+    172
    ],
    "estimasi": [
-    "aim",
-    "reaksi",
-    "spray_control",
     "headshot",
-    "movement",
     "operator",
-    "game_sense",
-    "positioning",
-    "utility",
-    "trading",
-    "timing",
-    "map_awareness",
-    "composure",
     "clutch",
-    "agresi",
-    "teamwork",
     "komunikasi",
     "leadership",
     "stamina",
@@ -29446,7 +29499,7 @@
     "aim": 11,
     "reaksi": 12,
     "spray_control": 11,
-    "headshot": 15,
+    "headshot": 16,
     "movement": 12,
     "operator": 12,
     "game_sense": 12,
@@ -31538,14 +31591,16 @@
    "status_impor": false,
    "tim": "t_trace_esports",
    "tier": 1,
-   "status_roster": "starter",
+   "status_roster": "cadangan",
    "bergabung": "2026-08-01",
-   "peran_utama": "flex",
+   "peran_utama": "sentinel",
    "peran": [
-    "flex"
+    "sentinel"
    ],
    "igl": false,
-   "agent": {},
+   "agent": {
+    "cypher": 5
+   },
    "map": {
     "Abyss": 7,
     "Ascent": 7,
@@ -31566,14 +31621,45 @@
     "habis": "2028-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "02/07/2026",
-    "gaji_tahunan": 95000,
+    "gaji_tahunan": 101000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": null,
+    "acs": 165.8,
+    "kast": null,
+    "adr": null,
+    "kpr": 0.619,
+    "dpr": 0.762,
+    "apr": 0.167,
+    "fkpr": 0.0,
+    "fdpr": 0.0,
+    "hs": null,
+    "rnd": 42,
+    "rnd_efektif": 6,
+    "maps": 2,
+    "maps_karier": 2,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.0,
+     "initiator": 0.0,
+     "controller": 0.0,
+     "sentinel": 1.0
+    },
+    "musim": {},
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 0
+    }
+   },
    "sumber": {
     "liquipedia": null,
-    "vlr_id": null,
+    "vlr_id": "66427",
     "vlr_cocok_nama": false
    },
    "prestasi": [],
@@ -31585,7 +31671,7 @@
     "spray_control": 15,
     "headshot": 16,
     "movement": 15,
-    "operator": 12,
+    "operator": 16,
     "game_sense": 15,
     "positioning": 15,
     "utility": 16,
@@ -31596,34 +31682,34 @@
     "clutch": 14,
     "agresi": 14,
     "teamwork": 16,
-    "komunikasi": 12,
-    "leadership": 8,
+    "komunikasi": 13,
+    "leadership": 9,
     "stamina": 14,
     "ketahanan_pergelangan": 12
    },
    "kecocokan_peran": {
     "entry": 14,
     "lurk": 16,
-    "anchor": 14,
+    "anchor": 18,
     "support": 14,
-    "igl": 8,
-    "flex": 13
+    "igl": 9,
+    "flex": 8
    },
    "tersembunyi": {
     "profesionalisme": 13,
     "ambisi": 14,
-    "konsistensi": 11,
+    "konsistensi": 12,
     "big_match": 10,
     "temperamen": 9,
     "loyalitas": 11,
     "adaptabilitas": 12,
     "rawan_cedera": 6
    },
-   "ca": 149,
-   "pa": 160,
+   "ca": 151,
+   "pa": 162,
    "pa_rentang": [
-    156,
-    166
+    158,
+    168
    ],
    "estimasi": [
     "aim",
@@ -32210,7 +32296,7 @@
     "utility": 17,
     "trading": 16,
     "timing": 16,
-    "map_awareness": 16,
+    "map_awareness": 17,
     "composure": 15,
     "clutch": 12,
     "agresi": 12,
@@ -32222,7 +32308,7 @@
    },
    "kecocokan_peran": {
     "entry": 14,
-    "lurk": 16,
+    "lurk": 17,
     "anchor": 15,
     "support": 17,
     "igl": 12,
@@ -32318,7 +32404,7 @@
     "habis": "2028-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "02/07/2026",
-    "gaji_tahunan": 149000,
+    "gaji_tahunan": 153000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -32543,7 +32629,7 @@
     "aim": 18,
     "reaksi": 16,
     "spray_control": 18,
-    "headshot": 15,
+    "headshot": 16,
     "movement": 14,
     "operator": 15,
     "game_sense": 18,
@@ -32551,7 +32637,7 @@
     "utility": 15,
     "trading": 16,
     "timing": 16,
-    "map_awareness": 13,
+    "map_awareness": 14,
     "composure": 14,
     "clutch": 14,
     "agresi": 17,
@@ -32579,10 +32665,10 @@
     "adaptabilitas": 11,
     "rawan_cedera": 9
    },
-   "ca": 165,
+   "ca": 166,
    "pa": 178,
    "pa_rentang": [
-    172,
+    173,
     186
    ],
    "estimasi": [
@@ -33330,18 +33416,18 @@
    "status_impor": false,
    "tim": "t_tyloo",
    "tier": 1,
-   "status_roster": "starter",
+   "status_roster": "cadangan",
    "bergabung": "2026-07-01",
-   "peran_utama": "flex",
+   "peran_utama": "initiator",
    "peran": [
-    "flex"
+    "initiator"
    ],
    "igl": false,
    "agent": {
+    "omen": 8,
     "kayo": 8,
     "breach": 7,
-    "omen": 7,
-    "yoru": 6,
+    "yoru": 7,
     "phoenix": 5
    },
    "map": {
@@ -33364,11 +33450,78 @@
     "habis": "2029-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "02/07/2026",
-    "gaji_tahunan": 104000,
+    "gaji_tahunan": 110000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": null,
+    "acs": 191.819,
+    "kast": null,
+    "adr": null,
+    "kpr": 0.664,
+    "dpr": 0.763,
+    "apr": 0.412,
+    "fkpr": 0.0,
+    "fdpr": 0.0,
+    "hs": null,
+    "rnd": 274,
+    "rnd_efektif": 41,
+    "maps": 13,
+    "maps_karier": 13,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.208,
+     "initiator": 0.525,
+     "controller": 0.266,
+     "sentinel": 0.0
+    },
+    "musim": {
+     "2026_league": {
+      "maps": 13,
+      "rnd": 274,
+      "rating": null,
+      "acs": 192.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.66,
+      "dpr": 0.759,
+      "apr": 0.41,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 35
+     },
+     "2026_vcl": {
+      "maps": 13,
+      "rnd": 274,
+      "rating": null,
+      "acs": 192.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.66,
+      "dpr": 0.759,
+      "apr": 0.41,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 35
+     }
+    },
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 1
+    },
+    "per_map": {}
+   },
    "sumber": {
     "liquipedia": null,
     "vlr_id": "64854",
@@ -33390,7 +33543,7 @@
     "headshot": 15,
     "movement": 14,
     "operator": 12,
-    "game_sense": 16,
+    "game_sense": 17,
     "positioning": 16,
     "utility": 15,
     "trading": 15,
@@ -33400,34 +33553,34 @@
     "clutch": 14,
     "agresi": 15,
     "teamwork": 16,
-    "komunikasi": 12,
-    "leadership": 7,
+    "komunikasi": 14,
+    "leadership": 9,
     "stamina": 13,
     "ketahanan_pergelangan": 12
    },
    "kecocokan_peran": {
-    "entry": 14,
+    "entry": 15,
     "lurk": 16,
     "anchor": 15,
-    "support": 13,
-    "igl": 7,
-    "flex": 13
+    "support": 17,
+    "igl": 9,
+    "flex": 14
    },
    "tersembunyi": {
     "profesionalisme": 12,
     "ambisi": 17,
-    "konsistensi": 10,
+    "konsistensi": 13,
     "big_match": 9,
     "temperamen": 12,
     "loyalitas": 13,
-    "adaptabilitas": 11,
+    "adaptabilitas": 13,
     "rawan_cedera": 4
    },
-   "ca": 152,
-   "pa": 173,
+   "ca": 154,
+   "pa": 175,
    "pa_rentang": [
-    165,
-    185
+    167,
+    187
    ],
    "estimasi": [
     "aim",
@@ -34203,7 +34356,7 @@
    "status_impor": false,
    "tim": "t_wolves_esports",
    "tier": 2,
-   "status_roster": "starter",
+   "status_roster": "cadangan",
    "bergabung": "2026-07-02",
    "peran_utama": "flex",
    "peran": [
@@ -34730,7 +34883,7 @@
    "status_impor": false,
    "tim": "t_dragon_ranger_gaming",
    "tier": 1,
-   "status_roster": "starter",
+   "status_roster": "cadangan",
    "bergabung": "2024-11-28",
    "peran_utama": "controller",
    "peran": [
@@ -37797,15 +37950,16 @@
    "tier": 1,
    "status_roster": "starter",
    "bergabung": "2026-07-13",
-   "peran_utama": "flex",
+   "peran_utama": "duelist",
    "peran": [
-    "flex"
+    "duelist"
    ],
    "igl": false,
    "agent": {
     "phoenix": 6,
     "chamber": 6,
     "raze": 6,
+    "jett": 5,
     "waylay": 5
    },
    "map": {
@@ -37828,11 +37982,95 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 89000,
+    "gaji_tahunan": 98000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": null,
+    "acs": 232.875,
+    "kast": 69.901,
+    "adr": null,
+    "kpr": 0.766,
+    "dpr": 0.783,
+    "apr": 0.162,
+    "fkpr": 0.043,
+    "fdpr": 0.043,
+    "hs": null,
+    "rnd": 235,
+    "rnd_efektif": 35,
+    "maps": 11,
+    "maps_karier": 11,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.844,
+     "initiator": 0.0,
+     "controller": 0.0,
+     "sentinel": 0.156
+    },
+    "musim": {
+     "2026_league": {
+      "maps": 7,
+      "rnd": 165,
+      "rating": null,
+      "acs": 231.0,
+      "kast": 70.0,
+      "adr": null,
+      "kpr": 0.78,
+      "dpr": 0.729,
+      "apr": 0.19,
+      "fkpr": 0.21,
+      "fdpr": 0.21,
+      "hs": 25.0,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 21
+     },
+     "2026_q": {
+      "maps": 4,
+      "rnd": 70,
+      "rating": null,
+      "acs": null,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.73,
+      "dpr": 0.901,
+      "apr": 0.09,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 17
+     },
+     "2026_vcl": {
+      "maps": 5,
+      "rnd": 118,
+      "rating": null,
+      "acs": 231.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.81,
+      "dpr": 0.711,
+      "apr": 0.19,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 21
+     }
+    },
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 1
+    },
+    "per_map": {}
+   },
    "sumber": {
     "liquipedia": null,
     "vlr_id": "64849",
@@ -37847,8 +38085,8 @@
     "spray_control": 15,
     "headshot": 16,
     "movement": 15,
-    "operator": 12,
-    "game_sense": 14,
+    "operator": 16,
+    "game_sense": 15,
     "positioning": 15,
     "utility": 14,
     "trading": 16,
@@ -37858,34 +38096,34 @@
     "clutch": 16,
     "agresi": 15,
     "teamwork": 15,
-    "komunikasi": 10,
-    "leadership": 8,
+    "komunikasi": 12,
+    "leadership": 10,
     "stamina": 14,
     "ketahanan_pergelangan": 12
    },
    "kecocokan_peran": {
-    "entry": 13,
+    "entry": 17,
     "lurk": 14,
-    "anchor": 14,
+    "anchor": 15,
     "support": 12,
-    "igl": 8,
-    "flex": 13
+    "igl": 10,
+    "flex": 10
    },
    "tersembunyi": {
     "profesionalisme": 9,
     "ambisi": 11,
-    "konsistensi": 10,
+    "konsistensi": 12,
     "big_match": 7,
     "temperamen": 17,
     "loyalitas": 13,
-    "adaptabilitas": 9,
+    "adaptabilitas": 10,
     "rawan_cedera": 8
    },
-   "ca": 147,
-   "pa": 151,
+   "ca": 150,
+   "pa": 154,
    "pa_rentang": [
-    147,
-    160
+    150,
+    163
    ],
    "estimasi": [
     "aim",
@@ -37924,7 +38162,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_wsleo",
@@ -38560,7 +38806,7 @@
     "aim": 11,
     "reaksi": 12,
     "spray_control": 11,
-    "headshot": 16,
+    "headshot": 17,
     "movement": 13,
     "operator": 13,
     "game_sense": 12,
@@ -38938,7 +39184,7 @@
     "composure": 13,
     "clutch": 14,
     "agresi": 17,
-    "teamwork": 13,
+    "teamwork": 14,
     "komunikasi": 14,
     "leadership": 12,
     "stamina": 16,
@@ -38986,10 +39232,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -39314,9 +39560,9 @@
      "sumber": "turunan"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -39642,9 +39888,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -40467,7 +40713,7 @@
    "atribut": {
     "aim": 16,
     "reaksi": 17,
-    "spray_control": 15,
+    "spray_control": 16,
     "headshot": 15,
     "movement": 16,
     "operator": 16,
@@ -40548,6 +40794,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -40869,6 +41122,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Yoru kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -41456,7 +41716,7 @@
     "game_sense": 18,
     "positioning": 16,
     "utility": 13,
-    "trading": 14,
+    "trading": 15,
     "timing": 16,
     "map_awareness": 16,
     "composure": 17,
@@ -41524,16 +41784,16 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
      "sumber": "estimasi"
     },
     {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
      "grup": "aim",
      "sumber": "estimasi"
     }
@@ -42670,6 +42930,13 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
+    },
+    {
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -43815,10 +44082,10 @@
    ],
    "trait": [
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -44412,6 +44679,13 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -45140,10 +45414,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -45481,6 +45755,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -45808,17 +46089,17 @@
      "sumber": "turunan"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -45874,7 +46155,7 @@
     "habis": "2027-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "27/11/2026",
-    "gaji_tahunan": 120000,
+    "gaji_tahunan": 123000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -46072,7 +46353,7 @@
     "reaksi": 16,
     "spray_control": 16,
     "headshot": 18,
-    "movement": 15,
+    "movement": 16,
     "operator": 15,
     "game_sense": 16,
     "positioning": 14,
@@ -46107,11 +46388,11 @@
     "adaptabilitas": 11,
     "rawan_cedera": 8
    },
-   "ca": 155,
-   "pa": 170,
+   "ca": 156,
+   "pa": 171,
    "pa_rentang": [
-    165,
-    178
+    166,
+    179
    ],
    "estimasi": [
     "operator",
@@ -46129,6 +46410,13 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -46521,10 +46809,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -46821,10 +47109,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -48066,160 +48354,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    }
-   ]
-  },
-  {
-   "id": "p_weber",
-   "nama": "Weber",
-   "nama_lengkap": null,
-   "tanggal_lahir": null,
-   "umur": null,
-   "negara": null,
-   "negara_nama": null,
-   "kewarganegaraan_lain": [],
-   "residensi": "EMEA",
-   "status_impor": false,
-   "tim": "t_team_heretics",
-   "tier": 1,
-   "status_roster": "starter",
-   "bergabung": "2026-11-27",
-   "peran_utama": "flex",
-   "peran": [
-    "flex"
-   ],
-   "igl": false,
-   "agent": {},
-   "map": {
-    "Abyss": 7,
-    "Ascent": 7,
-    "Bind": 7,
-    "Breeze": 7,
-    "Corrode": 7,
-    "Fracture": 7,
-    "Haven": 7,
-    "Icebox": 7,
-    "Lotus": 7,
-    "Pearl": 7,
-    "Split": 7,
-    "Summit": 7,
-    "Sunset": 7
-   },
-   "kontrak": {
-    "tim": "t_team_heretics",
-    "habis": "2027-12",
-    "sumber": "riot_gcd",
-    "gcd_diperbarui": "27/11/2026",
-    "gaji_tahunan": 107000,
-    "gaji_estimasi": true,
-    "buyout": null
-   },
-   "statistik": null,
-   "sumber": {
-    "liquipedia": null,
-    "vlr_id": null,
-    "vlr_cocok_nama": false
-   },
-   "prestasi": [],
-   "umur_perkiraan": 23,
-   "foto": null,
-   "atribut": {
-    "aim": 16,
-    "reaksi": 15,
-    "spray_control": 16,
-    "headshot": 14,
-    "movement": 16,
-    "operator": 14,
-    "game_sense": 16,
-    "positioning": 15,
-    "utility": 16,
-    "trading": 15,
-    "timing": 15,
-    "map_awareness": 16,
-    "composure": 15,
-    "clutch": 14,
-    "agresi": 15,
-    "teamwork": 15,
-    "komunikasi": 13,
-    "leadership": 9,
-    "stamina": 14,
-    "ketahanan_pergelangan": 11
-   },
-   "kecocokan_peran": {
-    "entry": 14,
-    "lurk": 16,
-    "anchor": 14,
-    "support": 14,
-    "igl": 9,
-    "flex": 13
-   },
-   "tersembunyi": {
-    "profesionalisme": 9,
-    "ambisi": 16,
-    "konsistensi": 2,
-    "big_match": 8,
-    "temperamen": 11,
-    "loyalitas": 3,
-    "adaptabilitas": 16,
-    "rawan_cedera": 9
-   },
-   "ca": 151,
-   "pa": 160,
-   "pa_rentang": [
-    155,
-    165
-   ],
-   "estimasi": [
-    "aim",
-    "reaksi",
-    "spray_control",
-    "headshot",
-    "movement",
-    "operator",
-    "game_sense",
-    "positioning",
-    "utility",
-    "trading",
-    "timing",
-    "map_awareness",
-    "composure",
-    "clutch",
-    "agresi",
-    "teamwork",
-    "komunikasi",
-    "leadership",
-    "stamina",
-    "ketahanan_pergelangan",
-    "tersembunyi",
-    "pa",
-    "map:Abyss",
-    "map:Ascent",
-    "map:Bind",
-    "map:Breeze",
-    "map:Corrode",
-    "map:Fracture",
-    "map:Haven",
-    "map:Icebox",
-    "map:Lotus",
-    "map:Pearl",
-    "map:Split",
-    "map:Summit",
-    "map:Sunset"
-   ],
-   "trait": [
-    {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -48276,7 +48410,7 @@
     "habis": "2027-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "27/11/2026",
-    "gaji_tahunan": 162000,
+    "gaji_tahunan": 167000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -48580,10 +48714,10 @@
    "atribut": {
     "aim": 16,
     "reaksi": 15,
-    "spray_control": 16,
+    "spray_control": 17,
     "headshot": 18,
     "movement": 15,
-    "operator": 17,
+    "operator": 18,
     "game_sense": 18,
     "positioning": 16,
     "utility": 15,
@@ -48617,10 +48751,10 @@
     "adaptabilitas": 14,
     "rawan_cedera": 8
    },
-   "ca": 166,
+   "ca": 167,
    "pa": 172,
    "pa_rentang": [
-    166,
+    167,
     176
    ],
    "estimasi": [
@@ -48945,13 +49079,6 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -49376,6 +49503,13 @@
      "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
      "grup": "taktik",
      "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -49680,7 +49814,7 @@
     "headshot": 20,
     "movement": 16,
     "operator": 15,
-    "game_sense": 16,
+    "game_sense": 17,
     "positioning": 18,
     "utility": 14,
     "trading": 15,
@@ -51268,13 +51402,6 @@
      "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -51606,9 +51733,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -51669,7 +51796,7 @@
     "habis": "2027-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "27/11/2026",
-    "gaji_tahunan": 110000,
+    "gaji_tahunan": 113000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -51990,11 +52117,11 @@
     "adaptabilitas": 10,
     "rawan_cedera": 11
    },
-   "ca": 152,
-   "pa": 154,
+   "ca": 153,
+   "pa": 155,
    "pa_rentang": [
-    152,
-    155
+    153,
+    156
    ],
    "estimasi": [
     "operator",
@@ -52019,13 +52146,6 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -53845,13 +53965,6 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
-    },
-    {
-     "id": "lineup",
-     "nama": "Lineup",
-     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
-     "grup": "utility",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -54254,6 +54367,13 @@
      "nama": "IGL terstruktur",
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -56071,15 +56191,7 @@
     "map:Split",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_vdekjenn",
@@ -56301,7 +56413,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_echo",
@@ -57312,13 +57432,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -57681,20 +57794,6 @@
      "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -57835,7 +57934,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_krostaly",
@@ -58520,7 +58627,15 @@
     "pa",
     "map:Breeze"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_ssees",
@@ -59666,13 +59781,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -59899,6 +60007,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Fade kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -60518,13 +60633,6 @@
      "deskripsi": "Jarang ambil duel pembuka tapi tetap dapat kill: main sisi sepi dan timing.",
      "grup": "posisi",
      "sumber": "turunan"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -61919,10 +62027,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -62187,10 +62295,10 @@
    ],
    "trait": [
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -62385,7 +62493,7 @@
     "positioning": 16,
     "utility": 16,
     "trading": 16,
-    "timing": 15,
+    "timing": 16,
     "map_awareness": 16,
     "composure": 16,
     "clutch": 17,
@@ -62461,6 +62569,13 @@
      "deskripsi": "Jauh lebih kuat di Haven daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -63698,7 +63813,7 @@
     "map_awareness": 19,
     "composure": 17,
     "clutch": 16,
-    "agresi": 13,
+    "agresi": 14,
     "teamwork": 16,
     "komunikasi": 16,
     "leadership": 12,
@@ -64125,13 +64240,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -64519,7 +64627,15 @@
     "tersembunyi",
     "pa"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_primmie",
@@ -65247,20 +65363,6 @@
      "deskripsi": "Tahan satu site sendirian dan jarang mati duluan.",
      "grup": "posisi",
      "sumber": "turunan"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -65635,6 +65737,20 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -66014,13 +66130,6 @@
      "deskripsi": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
      "grup": "agent",
      "sumber": "turunan"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -66373,6 +66482,13 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -67597,13 +67713,6 @@
      "deskripsi": "Assist tinggi: flash, info, dan setup buat rekan.",
      "grup": "utility",
      "sumber": "terukur"
-    },
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -67660,7 +67769,7 @@
     "habis": "2026-12",
     "sumber": "riot_gcd",
     "gcd_diperbarui": "16/11/2026",
-    "gaji_tahunan": 147000,
+    "gaji_tahunan": 155000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -67980,21 +68089,21 @@
    },
    "atribut": {
     "aim": 17,
-    "reaksi": 15,
+    "reaksi": 16,
     "spray_control": 17,
     "headshot": 11,
     "movement": 15,
     "operator": 16,
     "game_sense": 17,
     "positioning": 15,
-    "utility": 15,
+    "utility": 16,
     "trading": 16,
     "timing": 15,
     "map_awareness": 15,
     "composure": 15,
     "clutch": 15,
     "agresi": 16,
-    "teamwork": 15,
+    "teamwork": 16,
     "komunikasi": 16,
     "leadership": 13,
     "stamina": 16,
@@ -68004,7 +68113,7 @@
     "entry": 18,
     "lurk": 15,
     "anchor": 14,
-    "support": 13,
+    "support": 14,
     "igl": 12,
     "flex": 9
    },
@@ -68018,11 +68127,11 @@
     "adaptabilitas": 12,
     "rawan_cedera": 6
    },
-   "ca": 167,
-   "pa": 170,
+   "ca": 169,
+   "pa": 172,
    "pa_rentang": [
-    168,
-    174
+    170,
+    176
    ],
    "estimasi": [
     "operator",
@@ -68040,6 +68149,13 @@
      "deskripsi": "Jauh lebih kuat di Bind daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -69536,13 +69652,6 @@
      "deskripsi": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
      "grup": "agent",
      "sumber": "turunan"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -69819,6 +69928,20 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -70095,13 +70218,6 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -70403,10 +70519,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -70716,6 +70832,13 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -71049,10 +71172,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -71414,6 +71537,13 @@
      "deskripsi": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -71726,13 +71856,6 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -72077,10 +72200,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -72386,7 +72509,7 @@
     "movement": 14,
     "operator": 12,
     "game_sense": 18,
-    "positioning": 16,
+    "positioning": 17,
     "utility": 18,
     "trading": 16,
     "timing": 15,
@@ -72813,7 +72936,15 @@
     "tersembunyi",
     "pa"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_rb",
@@ -73451,7 +73582,7 @@
    "atribut": {
     "aim": 15,
     "reaksi": 15,
-    "spray_control": 15,
+    "spray_control": 16,
     "headshot": 14,
     "movement": 14,
     "operator": 17,
@@ -73572,7 +73703,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 66000,
+    "gaji_tahunan": 64000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -73778,7 +73909,7 @@
     "pembuat": null
    },
    "atribut": {
-    "aim": 12,
+    "aim": 11,
     "reaksi": 12,
     "spray_control": 12,
     "headshot": 16,
@@ -73817,11 +73948,11 @@
     "adaptabilitas": 7,
     "rawan_cedera": 2
    },
-   "ca": 139,
-   "pa": 148,
+   "ca": 138,
+   "pa": 147,
    "pa_rentang": [
-    145,
-    155
+    144,
+    154
    ],
    "estimasi": [
     "operator",
@@ -73846,6 +73977,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -74196,9 +74334,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -74756,18 +74894,19 @@
    "tier": 1,
    "status_roster": "starter",
    "bergabung": "2026-04-01",
-   "peran_utama": "flex",
+   "peran_utama": "duelist",
    "peran": [
-    "flex"
+    "duelist"
    ],
    "igl": false,
    "agent": {
+    "neon": 10,
     "raze": 8,
-    "waylay": 7,
-    "neon": 7,
     "yoru": 6,
+    "cypher": 6,
+    "waylay": 5,
     "iso": 5,
-    "cypher": 5,
+    "jett": 5,
     "chamber": 5
    },
    "map": {
@@ -74790,11 +74929,95 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 95000,
+    "gaji_tahunan": 70000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": 0.849,
+    "acs": 211.519,
+    "kast": 68.503,
+    "adr": 115.946,
+    "kpr": 0.75,
+    "dpr": 0.729,
+    "apr": 0.223,
+    "fkpr": 0.049,
+    "fdpr": 0.026,
+    "hs": null,
+    "rnd": 803,
+    "rnd_efektif": 120,
+    "maps": 37,
+    "maps_karier": 37,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.777,
+     "initiator": 0.101,
+     "controller": 0.0,
+     "sentinel": 0.122
+    },
+    "musim": {
+     "2025_vcl": {
+      "maps": 16,
+      "rnd": 353,
+      "rating": null,
+      "acs": 229.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.82,
+      "dpr": 0.739,
+      "apr": 0.22,
+      "fkpr": 0.18,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 30
+     },
+     "2026_league": {
+      "maps": 6,
+      "rnd": 129,
+      "rating": null,
+      "acs": 206.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.71,
+      "dpr": 0.724,
+      "apr": 0.18,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 19
+     },
+     "2026_vcl": {
+      "maps": 8,
+      "rnd": 179,
+      "rating": null,
+      "acs": 197.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.69,
+      "dpr": 0.704,
+      "apr": 0.18,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 19
+     }
+    },
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 1
+    },
+    "per_map": {}
+   },
    "sumber": {
     "liquipedia": "Satoshi",
     "vlr_id": "46532",
@@ -74810,68 +75033,55 @@
     "pembuat": null
    },
    "atribut": {
-    "aim": 15,
-    "reaksi": 16,
-    "spray_control": 15,
-    "headshot": 15,
-    "movement": 15,
-    "operator": 12,
+    "aim": 14,
+    "reaksi": 14,
+    "spray_control": 14,
+    "headshot": 14,
+    "movement": 14,
+    "operator": 15,
     "game_sense": 15,
-    "positioning": 16,
+    "positioning": 14,
     "utility": 14,
-    "trading": 16,
+    "trading": 14,
     "timing": 15,
-    "map_awareness": 16,
-    "composure": 15,
-    "clutch": 15,
-    "agresi": 15,
-    "teamwork": 15,
-    "komunikasi": 12,
-    "leadership": 7,
+    "map_awareness": 14,
+    "composure": 14,
+    "clutch": 14,
+    "agresi": 13,
+    "teamwork": 14,
+    "komunikasi": 15,
+    "leadership": 10,
     "stamina": 14,
     "ketahanan_pergelangan": 13
    },
    "kecocokan_peran": {
-    "entry": 14,
-    "lurk": 16,
-    "anchor": 14,
+    "entry": 15,
+    "lurk": 14,
+    "anchor": 13,
     "support": 12,
-    "igl": 7,
-    "flex": 13
+    "igl": 10,
+    "flex": 11
    },
    "tersembunyi": {
-    "profesionalisme": 16,
-    "ambisi": 15,
-    "konsistensi": 6,
+    "profesionalisme": 5,
+    "ambisi": 9,
+    "konsistensi": 13,
     "big_match": 13,
-    "temperamen": 14,
-    "loyalitas": 12,
-    "adaptabilitas": 16,
-    "rawan_cedera": 1
+    "temperamen": 6,
+    "loyalitas": 7,
+    "adaptabilitas": 8,
+    "rawan_cedera": 7
    },
-   "ca": 149,
-   "pa": 162,
+   "ca": 139,
+   "pa": 142,
    "pa_rentang": [
-    155,
-    166
+    139,
+    148
    ],
    "estimasi": [
-    "aim",
-    "reaksi",
-    "spray_control",
     "headshot",
-    "movement",
     "operator",
-    "game_sense",
-    "positioning",
-    "utility",
-    "trading",
-    "timing",
-    "map_awareness",
-    "composure",
     "clutch",
-    "agresi",
-    "teamwork",
     "komunikasi",
     "leadership",
     "stamina",
@@ -75146,13 +75356,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Fade kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -75486,6 +75689,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -75504,13 +75714,14 @@
    "tier": 1,
    "status_roster": "starter",
    "bergabung": "2026-07-09",
-   "peran_utama": "flex",
+   "peran_utama": "controller",
    "peran": [
-    "flex"
+    "controller"
    ],
    "igl": false,
    "agent": {
-    "deadlock": 5
+    "deadlock": 6,
+    "omen": 6
    },
    "map": {
     "Abyss": 7,
@@ -75532,11 +75743,78 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 92000,
+    "gaji_tahunan": 98000,
     "gaji_estimasi": true,
     "buyout": null
    },
-   "statistik": null,
+   "statistik": {
+    "sumber": "vlr.gg: career (disesuaikan ke level VCT)",
+    "rating": null,
+    "acs": 157.905,
+    "kast": null,
+    "adr": null,
+    "kpr": 0.62,
+    "dpr": 0.754,
+    "apr": 0.377,
+    "fkpr": 0.0,
+    "fdpr": 0.0,
+    "hs": null,
+    "rnd": 382,
+    "rnd_efektif": 57,
+    "maps": 18,
+    "maps_karier": 18,
+    "cl_won": 0,
+    "cl_played": 0,
+    "rnd_vct": 0,
+    "rnd_intl": 0,
+    "role_shares": {
+     "duelist": 0.0,
+     "initiator": 0.0,
+     "controller": 0.88,
+     "sentinel": 0.12
+    },
+    "musim": {
+     "2025_league": {
+      "maps": 3,
+      "rnd": 65,
+      "rating": null,
+      "acs": 158.0,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.57,
+      "dpr": 0.77,
+      "apr": 0.29,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 17
+     },
+     "2026_q": {
+      "maps": 15,
+      "rnd": 317,
+      "rating": null,
+      "acs": null,
+      "kast": null,
+      "adr": null,
+      "kpr": 0.63,
+      "dpr": 0.75,
+      "apr": 0.39,
+      "fkpr": null,
+      "fdpr": null,
+      "hs": null,
+      "cl_won": 0,
+      "cl_played": 0,
+      "kmax": 22
+     }
+    },
+    "tren": {
+     "delta": 0.0,
+     "naik_level": 0
+    },
+    "per_map": {}
+   },
    "sumber": {
     "liquipedia": null,
     "vlr_id": "58014",
@@ -75552,7 +75830,7 @@
     "headshot": 15,
     "movement": 16,
     "operator": 13,
-    "game_sense": 15,
+    "game_sense": 16,
     "positioning": 16,
     "utility": 14,
     "trading": 14,
@@ -75562,34 +75840,34 @@
     "clutch": 15,
     "agresi": 15,
     "teamwork": 16,
-    "komunikasi": 12,
-    "leadership": 7,
+    "komunikasi": 14,
+    "leadership": 9,
     "stamina": 13,
     "ketahanan_pergelangan": 13
    },
    "kecocokan_peran": {
     "entry": 14,
     "lurk": 16,
-    "anchor": 14,
-    "support": 13,
-    "igl": 7,
-    "flex": 13
+    "anchor": 15,
+    "support": 16,
+    "igl": 9,
+    "flex": 9
    },
    "tersembunyi": {
     "profesionalisme": 7,
     "ambisi": 20,
-    "konsistensi": 7,
+    "konsistensi": 10,
     "big_match": 7,
     "temperamen": 6,
     "loyalitas": 12,
-    "adaptabilitas": 14,
+    "adaptabilitas": 15,
     "rawan_cedera": 3
    },
-   "ca": 148,
-   "pa": 157,
+   "ca": 150,
+   "pa": 159,
    "pa_rentang": [
-    152,
-    169
+    154,
+    171
    ],
    "estimasi": [
     "aim",
@@ -75822,7 +76100,7 @@
     "timing": 14,
     "map_awareness": 14,
     "composure": 14,
-    "clutch": 14,
+    "clutch": 15,
     "agresi": 16,
     "teamwork": 13,
     "komunikasi": 15,
@@ -76422,20 +76700,6 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "lineup",
-     "nama": "Lineup",
-     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
-     "grup": "utility",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -76720,6 +76984,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -77915,13 +78186,6 @@
      "deskripsi": "Assist tinggi: flash, info, dan setup buat rekan.",
      "grup": "utility",
      "sumber": "terukur"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -78217,24 +78481,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -78486,6 +78736,20 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -78541,7 +78805,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 112000,
+    "gaji_tahunan": 115000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -78797,11 +79061,11 @@
     "adaptabilitas": 18,
     "rawan_cedera": 12
    },
-   "ca": 147,
-   "pa": 155,
+   "ca": 148,
+   "pa": 156,
    "pa_rentang": [
-    152,
-    160
+    153,
+    161
    ],
    "estimasi": [
     "operator",
@@ -79474,7 +79738,7 @@
     "timing": 16,
     "map_awareness": 17,
     "composure": 17,
-    "clutch": 17,
+    "clutch": 18,
     "agresi": 18,
     "teamwork": 18,
     "komunikasi": 15,
@@ -79952,17 +80216,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -80269,6 +80526,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -80987,10 +81251,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -81582,13 +81846,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -81906,6 +82163,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -82217,10 +82481,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -82519,6 +82783,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Sova kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -82813,13 +83084,6 @@
      "nama": "IGL terstruktur",
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -83379,7 +83643,7 @@
     "movement": 13,
     "operator": 13,
     "game_sense": 13,
-    "positioning": 13,
+    "positioning": 12,
     "utility": 15,
     "trading": 13,
     "timing": 12,
@@ -83395,8 +83659,8 @@
    },
    "kecocokan_peran": {
     "entry": 18,
-    "lurk": 13,
-    "anchor": 11,
+    "lurk": 12,
+    "anchor": 10,
     "support": 13,
     "igl": 11,
     "flex": 8
@@ -83447,13 +83711,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -83759,10 +84016,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -84028,13 +84285,6 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -84179,7 +84429,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_babyblue",
@@ -85234,9 +85492,9 @@
    ],
    "trait": [
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -85753,15 +86011,7 @@
     "map:Breeze",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_vakk",
@@ -86745,13 +86995,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Tejo kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -87069,7 +87312,15 @@
     "map:Icebox",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_qraxs",
@@ -87716,13 +87967,6 @@
      "deskripsi": "Jauh lebih kuat di Bind daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -88013,6 +88257,13 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -88332,6 +88583,13 @@
      "deskripsi": "Jauh lebih kuat di Split daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -89835,6 +90093,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -90173,6 +90438,13 @@
      "deskripsi": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -90852,9 +91124,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -92688,6 +92960,13 @@
      "deskripsi": "Kill per ronde di papan atas, pusat damage tim.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -92976,13 +93255,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -93361,10 +93633,17 @@
      "sumber": "turunan"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -93639,7 +93918,7 @@
     "movement": 16,
     "operator": 13,
     "game_sense": 15,
-    "positioning": 15,
+    "positioning": 16,
     "utility": 13,
     "trading": 14,
     "timing": 14,
@@ -93656,7 +93935,7 @@
    "kecocokan_peran": {
     "entry": 15,
     "lurk": 15,
-    "anchor": 15,
+    "anchor": 16,
     "support": 13,
     "igl": 12,
     "flex": 16
@@ -93700,6 +93979,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -94966,10 +95252,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -95315,6 +95601,13 @@
      "deskripsi": "Tenang di situasi 1vX, menang clutch di atas rata-rata.",
      "grup": "mental",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -95603,13 +95896,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -95996,6 +96282,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -96876,13 +97169,6 @@
      "deskripsi": "KAST tinggi, jarang ronde kosong.",
      "grup": "output",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -97198,13 +97484,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -97505,9 +97784,9 @@
      "sumber": "estimasi"
     },
     {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
      "grup": "aim",
      "sumber": "estimasi"
     }
@@ -97856,10 +98135,17 @@
      "sumber": "estimasi"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -98179,6 +98465,13 @@
      "deskripsi": "KAST tinggi, jarang ronde kosong.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -98912,6 +99205,13 @@
      "deskripsi": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -99240,13 +99540,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -99487,6 +99780,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -99786,20 +100086,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -100119,6 +100405,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -100408,6 +100701,13 @@
      "deskripsi": "Jauh lebih kuat di Lotus daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -101330,13 +101630,6 @@
      "deskripsi": "Jauh lebih kuat di Bind daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -101581,10 +101874,17 @@
      "sumber": "turunan"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -101840,7 +102140,7 @@
     "movement": 13,
     "operator": 13,
     "game_sense": 15,
-    "positioning": 15,
+    "positioning": 16,
     "utility": 17,
     "trading": 15,
     "timing": 15,
@@ -102462,6 +102762,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -103271,10 +103578,10 @@
    ],
    "trait": [
     {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -103451,7 +103758,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_studd",
@@ -103592,9 +103907,9 @@
    ],
    "trait": [
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -104928,9 +105243,16 @@
      "sumber": "terukur"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -105288,10 +105610,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -105617,20 +105939,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -105923,6 +106231,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -106240,13 +106555,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -106542,6 +106850,13 @@
      "nama": "IGL terstruktur",
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -106845,20 +107160,6 @@
      "deskripsi": "Jauh lebih kuat di Lotus daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -107186,6 +107487,13 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -107481,13 +107789,6 @@
      "deskripsi": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
      "grup": "agent",
      "sumber": "turunan"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -108045,15 +108346,7 @@
     "pa",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_kwn",
@@ -108322,7 +108615,15 @@
     "map:Icebox",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_duht",
@@ -108611,7 +108912,15 @@
     "pa",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_pryze",
@@ -109211,13 +109520,6 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -109517,9 +109819,16 @@
      "sumber": "terukur"
     },
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -109834,6 +110143,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -110127,13 +110443,6 @@
      "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -110713,6 +111022,20 @@
      "deskripsi": "Main sentinel tapi suka ambil duel pembuka dan space.",
      "grup": "agent",
      "sumber": "turunan"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -111607,13 +111930,6 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -111919,6 +112235,13 @@
      "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
      "grup": "senjata",
      "sumber": "estimasi"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -112189,13 +112512,6 @@
      "deskripsi": "Kill per ronde di papan atas, pusat damage tim.",
      "grup": "output",
      "sumber": "terukur"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -113964,17 +114280,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -114301,22 +114610,7 @@
     "map:Abyss",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "timing_smoke",
-     "nama": "Timing smoke",
-     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
-     "grup": "utility",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_ambition",
@@ -114646,6 +114940,13 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
+    },
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -115204,6 +115505,13 @@
      "deskripsi": "KAST tinggi, jarang ronde kosong.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -116621,10 +116929,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -117410,15 +117718,7 @@
     "map:Pearl",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_tiezzi",
@@ -117712,6 +118012,13 @@
      "deskripsi": "Kill per ronde di papan atas, pusat damage tim.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -118594,10 +118901,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -119098,13 +119405,6 @@
      "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -120850,13 +121150,6 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
-    },
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -121444,13 +121737,6 @@
      "deskripsi": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
      "grup": "agent",
      "sumber": "turunan"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -121726,10 +122012,17 @@
      "sumber": "terukur"
     },
     {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -122026,6 +122319,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -122288,6 +122588,13 @@
      "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -122771,22 +123078,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_renna",
@@ -123060,10 +123352,17 @@
    ],
    "trait": [
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -123205,15 +123504,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_yay",
@@ -124889,9 +125180,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -125034,7 +125325,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_rglm",
@@ -125630,13 +125929,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -126511,13 +126803,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -126807,6 +127092,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -127340,17 +127632,10 @@
    ],
    "trait": [
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -127527,7 +127812,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_jezam_luska",
@@ -128228,22 +128521,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_mattpia",
@@ -128417,7 +128695,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_calamity",
@@ -128943,13 +129229,6 @@
      "sumber": "terukur"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
      "id": "multikill",
      "nama": "Multikill",
      "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
@@ -129268,16 +129547,16 @@
    ],
    "igl": false,
    "agent": {
-    "raze": 10,
-    "yoru": 9,
-    "fade": 9,
-    "waylay": 9,
-    "neon": 8,
-    "jett": 8,
-    "vyse": 8,
-    "phoenix": 7,
-    "sova": 7,
-    "iso": 7
+    "raze": 15,
+    "yoru": 14,
+    "fade": 14,
+    "neon": 13,
+    "waylay": 13,
+    "jett": 13,
+    "vyse": 12,
+    "phoenix": 11,
+    "sova": 10,
+    "iso": 10
    },
    "map": {
     "Abyss": 7,
@@ -129436,7 +129715,22 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "pencari_info",
+     "nama": "Pencari info",
+     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_yearn",
@@ -129705,20 +129999,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Viper kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -130027,6 +130307,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -130597,6 +130884,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -131823,13 +132117,6 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -132138,6 +132425,13 @@
      "deskripsi": "Jauh lebih kuat di Fracture daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -133332,17 +133626,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "pencari_info",
-     "nama": "Pencari info",
-     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
-     "grup": "utility",
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -133545,7 +133832,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_noia",
@@ -134370,6 +134665,13 @@
      "deskripsi": "Jauh lebih kuat di Haven daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -135180,9 +135482,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -135495,13 +135797,6 @@
      "deskripsi": "Assist tinggi: flash, info, dan setup buat rekan.",
      "grup": "utility",
      "sumber": "terukur"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -135771,7 +136066,15 @@
     "map:Icebox",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_caiobaz",
@@ -137008,13 +137311,6 @@
      "deskripsi": "Jauh lebih kuat di Ascent daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -137326,9 +137622,9 @@
    ],
    "trait": [
     {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -137662,10 +137958,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -138266,6 +138562,13 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
+    },
+    {
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -138607,13 +138910,6 @@
      "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -139525,15 +139821,7 @@
     "map:Breeze",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_zerona",
@@ -139845,10 +140133,10 @@
    ],
    "trait": [
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -140186,24 +140474,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "lineup",
-     "nama": "Lineup",
-     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
-     "grup": "utility",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -140539,6 +140813,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -141161,13 +141442,6 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -141483,10 +141757,17 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -141872,7 +142153,15 @@
     "map:Split",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_governor",
@@ -142225,16 +142514,16 @@
      "sumber": "terukur"
     },
     {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
      "sumber": "estimasi"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -143150,22 +143439,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_atlas",
@@ -143446,6 +143720,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -144264,7 +144545,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_leo",
@@ -144408,15 +144697,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_flyuh",
@@ -144709,6 +144990,13 @@
      "id": "igl_terstruktur",
      "nama": "IGL terstruktur",
      "deskripsi": "Playbook rapi dan default disiplin.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -145656,13 +145944,6 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -145966,6 +146247,13 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -146420,6 +146708,13 @@
      "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
      "grup": "taktik",
      "sumber": "estimasi"
+    },
+    {
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -146720,6 +147015,13 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -147489,7 +147791,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 209000,
+    "gaji_tahunan": 214000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -147811,7 +148113,7 @@
     "utility": 14,
     "trading": 15,
     "timing": 16,
-    "map_awareness": 15,
+    "map_awareness": 16,
     "composure": 17,
     "clutch": 17,
     "agresi": 18,
@@ -147839,11 +148141,11 @@
     "adaptabilitas": 10,
     "rawan_cedera": 14
    },
-   "ca": 176,
-   "pa": 178,
+   "ca": 177,
+   "pa": 179,
    "pa_rentang": [
-    176,
-    181
+    177,
+    182
    ],
    "estimasi": [
     "operator",
@@ -149217,6 +149519,13 @@
      "deskripsi": "Jauh lebih kuat di Lotus daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -149509,24 +149818,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -149811,6 +150106,20 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -150133,13 +150442,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -150513,13 +150815,6 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -150812,6 +151107,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Viper kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -151132,13 +151434,6 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -151437,6 +151732,20 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -151738,13 +152047,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Cypher kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -152088,6 +152390,13 @@
      "deskripsi": "Tenang di situasi 1vX, menang clutch di atas rata-rata.",
      "grup": "mental",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -153036,17 +153345,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -153343,17 +153645,10 @@
    ],
    "trait": [
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -153625,6 +153920,20 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -153937,13 +154246,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -155244,9 +155546,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -155823,13 +156125,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -156427,10 +156722,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -157647,9 +157942,9 @@
      "sumber": "terukur"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -157977,13 +158272,6 @@
      "deskripsi": "Jauh lebih kuat di Ascent daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -158310,6 +158598,13 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -158935,20 +159230,6 @@
      "deskripsi": "Jauh lebih kuat di Bind daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -159245,6 +159526,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -159556,6 +159844,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -161015,20 +161310,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -161333,6 +161614,20 @@
      "deskripsi": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -161663,13 +161958,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Cypher kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -161959,6 +162247,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -162272,13 +162567,6 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -162586,7 +162874,15 @@
     "pa",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_al0rante",
@@ -163479,13 +163775,6 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -163769,6 +164058,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Sova kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -164052,13 +164348,6 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -164346,7 +164635,15 @@
     "pa",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "pencari_info",
+     "nama": "Pencari info",
+     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_veqaj",
@@ -164657,13 +164954,6 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -165008,13 +165298,6 @@
      "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -165355,10 +165638,17 @@
    ],
    "trait": [
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -166055,6 +166345,13 @@
      "deskripsi": "Jarang ambil duel pembuka tapi tetap dapat kill: main sisi sepi dan timing.",
      "grup": "posisi",
      "sumber": "turunan"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -166356,6 +166653,13 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -166606,22 +166910,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_kospa1n",
@@ -166882,6 +167171,20 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -167458,7 +167761,15 @@
     "map:Corrode",
     "map:Pearl"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_pawn1",
@@ -167730,9 +168041,9 @@
      "sumber": "turunan"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
      "grup": "taktik",
      "sumber": "estimasi"
     }
@@ -168511,13 +168822,6 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -168827,6 +169131,13 @@
      "deskripsi": "Jauh lebih kuat di Pearl daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -169407,6 +169718,13 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -169694,15 +170012,7 @@
     "pa",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "timing_smoke",
-     "nama": "Timing smoke",
-     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
-     "grup": "utility",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_neptunee",
@@ -169975,7 +170285,15 @@
     "map:Icebox",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_avey",
@@ -170552,13 +170870,6 @@
      "deskripsi": "Jauh lebih kuat di Breeze daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -170850,10 +171161,10 @@
      "sumber": "estimasi"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -171188,17 +171499,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -171473,7 +171777,15 @@
     "map:Icebox",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_spy",
@@ -172059,13 +172371,6 @@
      "deskripsi": "Jauh lebih kuat di Bind daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "pembakar_semangat",
-     "nama": "Pembakar semangat",
-     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
-     "grup": "mental",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -172601,13 +172906,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Yoru kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -172896,6 +173194,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -174115,13 +174420,6 @@
      "deskripsi": "Jauh lebih kuat di Haven daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -174421,10 +174719,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -174709,6 +175007,13 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -175280,6 +175585,13 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -175618,6 +175930,13 @@
      "deskripsi": "Jarang main jelek, performa stabil tiap map.",
      "grup": "mental",
      "sumber": "turunan"
+    },
+    {
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -175893,10 +176212,10 @@
    ],
    "trait": [
     {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
      "sumber": "estimasi"
     }
    ]
@@ -176271,15 +176590,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_siskoefe",
@@ -176454,16 +176765,9 @@
    ],
    "trait": [
     {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
      "grup": "aim",
      "sumber": "estimasi"
     }
@@ -176641,7 +176945,22 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_deidames",
@@ -178609,13 +178928,6 @@
      "deskripsi": "Playbook rapi dan default disiplin.",
      "grup": "taktik",
      "sumber": "estimasi"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -178904,7 +179216,15 @@
     "pa",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_flickless",
@@ -180489,13 +180809,6 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -180813,6 +181126,13 @@
      "deskripsi": "Jauh lebih kuat di Ascent daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -181147,10 +181467,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -181436,6 +181756,20 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -181845,6 +182179,13 @@
      "deskripsi": "Jauh lebih kuat di Lotus daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -182847,7 +183188,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "pencari_info",
+     "nama": "Pencari info",
+     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_kobra",
@@ -183550,6 +183899,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Cypher kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -183991,17 +184347,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "pencari_info",
-     "nama": "Pencari info",
-     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
-     "grup": "utility",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -184291,6 +184640,13 @@
      "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
      "grup": "duel",
      "sumber": "terukur"
+    },
+    {
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -184604,10 +184960,10 @@
      "sumber": "turunan"
     },
     {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -184887,7 +185243,15 @@
     "pa",
     "map:Summit"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_wolverine",
@@ -185473,10 +185837,10 @@
    ],
    "trait": [
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -185779,13 +186143,6 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
-    },
-    {
-     "id": "sheriff",
-     "nama": "Sheriff",
-     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -186272,6 +186629,13 @@
      "deskripsi": "Selalu dekat rekan untuk trade kill.",
      "grup": "output",
      "sumber": "turunan"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -186552,6 +186916,13 @@
      "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
      "grup": "aim",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -186783,10 +187154,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -187016,6 +187387,13 @@
      "deskripsi": "KAST tinggi, jarang ronde kosong.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -187533,10 +187911,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -187715,10 +188093,17 @@
    ],
    "trait": [
     {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
-     "grup": "senjata",
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "off_angle",
+     "nama": "Off-angle",
+     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -188012,22 +188397,7 @@
     "pa",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_medusa",
@@ -188324,6 +188694,13 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "judge_dekat",
+     "nama": "Judge / jarak dekat",
+     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -189046,15 +189423,7 @@
     "map:Abyss",
     "map:Summit"
    ],
-   "trait": [
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_winnable",
@@ -189240,7 +189609,22 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_honeybunny",
@@ -190748,10 +191132,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -191040,6 +191424,20 @@
      "deskripsi": "Jauh lebih kuat di Split daripada map lain.",
      "grup": "map",
      "sumber": "terukur"
+    },
+    {
+     "id": "lineup",
+     "nama": "Lineup",
+     "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "wide_swing",
+     "nama": "Wide swing",
+     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+     "grup": "aim",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -191780,7 +192178,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "timing_smoke",
+     "nama": "Timing smoke",
+     "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+     "grup": "utility",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_xizen",
@@ -192709,9 +193115,9 @@
    ],
    "trait": [
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -193850,10 +194256,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -194198,9 +194604,9 @@
      "sumber": "estimasi"
     },
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -195242,7 +195648,7 @@
     "headshot": 13,
     "movement": 15,
     "operator": 16,
-    "game_sense": 17,
+    "game_sense": 18,
     "positioning": 16,
     "utility": 17,
     "trading": 16,
@@ -195308,17 +195714,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -195656,7 +196055,7 @@
     "habis": null,
     "sumber": null,
     "gcd_diperbarui": null,
-    "gaji_tahunan": 94000,
+    "gaji_tahunan": 92000,
     "gaji_estimasi": true,
     "buyout": null
    },
@@ -195847,14 +196246,14 @@
     "aim": 15,
     "reaksi": 16,
     "spray_control": 15,
-    "headshot": 15,
+    "headshot": 14,
     "movement": 16,
     "operator": 17,
     "game_sense": 16,
     "positioning": 15,
     "utility": 13,
     "trading": 14,
-    "timing": 16,
+    "timing": 15,
     "map_awareness": 15,
     "composure": 16,
     "clutch": 16,
@@ -195883,11 +196282,11 @@
     "adaptabilitas": 9,
     "rawan_cedera": 7
    },
-   "ca": 151,
-   "pa": 151,
+   "ca": 150,
+   "pa": 150,
    "pa_rentang": [
-    151,
-    154
+    150,
+    153
    ],
    "estimasi": [
     "operator",
@@ -196216,10 +196615,10 @@
    ],
    "trait": [
     {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
+     "id": "pencari_info",
+     "nama": "Pencari info",
+     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+     "grup": "utility",
      "sumber": "estimasi"
     }
    ]
@@ -196545,17 +196944,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "judge_dekat",
-     "nama": "Judge / jarak dekat",
-     "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
      "grup": "senjata",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "off_angle",
-     "nama": "Off-angle",
-     "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
-     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -196819,6 +197211,13 @@
      "deskripsi": "KAST tinggi, jarang ronde kosong.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "pencari_info",
+     "nama": "Pencari info",
+     "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+     "grup": "utility",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -197483,15 +197882,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "spesialis_retake",
-     "nama": "Spesialis retake",
-     "deskripsi": "Kuat di retake post-plant.",
-     "grup": "posisi",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_yamadatarono1",
@@ -198060,16 +198451,16 @@
      "sumber": "terukur"
     },
     {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "id": "ronde_pistol",
+     "nama": "Spesialis ronde pistol",
+     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
      "grup": "senjata",
      "sumber": "estimasi"
     }
@@ -198597,17 +198988,10 @@
    ],
    "trait": [
     {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "wide_swing",
-     "nama": "Wide swing",
-     "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
-     "grup": "aim",
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
      "sumber": "estimasi"
     }
    ]
@@ -199406,15 +199790,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "fake",
-     "nama": "Jago fake",
-     "deskripsi": "Suka fake eksekusi dan mind game.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_kellsea",
@@ -199645,15 +200021,7 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": [
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    }
-   ]
+   "trait": []
   },
   {
    "id": "p_sayu",
@@ -199903,6 +200271,20 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    },
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -200045,24 +200427,10 @@
    ],
    "trait": [
     {
-     "id": "mudah_tilt",
-     "nama": "Mudah tilt",
-     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
-     "grup": "mental",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "sabar",
-     "nama": "Sabar",
-     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
-     "grup": "taktik",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "eco_ninja",
-     "nama": "Raja eco",
-     "deskripsi": "Berbahaya di ronde eco dan force buy.",
-     "grup": "taktik",
+     "id": "spray_transfer",
+     "nama": "Spray transfer",
+     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+     "grup": "senjata",
      "sumber": "estimasi"
     }
    ]
@@ -200297,7 +200665,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_monk",
@@ -200591,13 +200967,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "ronde_pistol",
-     "nama": "Spesialis ronde pistol",
-     "deskripsi": "Statistik ronde pistol di atas rata-rata.",
-     "grup": "senjata",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -201364,6 +201733,13 @@
      "deskripsi": "Kill per ronde di papan atas, pusat damage tim.",
      "grup": "output",
      "sumber": "terukur"
+    },
+    {
+     "id": "sabar",
+     "nama": "Sabar",
+     "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -201644,10 +202020,10 @@
    ],
    "trait": [
     {
-     "id": "spray_transfer",
-     "nama": "Spray transfer",
-     "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
-     "grup": "senjata",
+     "id": "spesialis_retake",
+     "nama": "Spesialis retake",
+     "deskripsi": "Kuat di retake post-plant.",
+     "grup": "posisi",
      "sumber": "estimasi"
     }
    ]
@@ -201926,7 +202302,7 @@
     "map_awareness": 12,
     "composure": 15,
     "clutch": 17,
-    "agresi": 16,
+    "agresi": 17,
     "teamwork": 14,
     "komunikasi": 14,
     "leadership": 12,
@@ -201934,7 +202310,7 @@
     "ketahanan_pergelangan": 14
    },
    "kecocokan_peran": {
-    "entry": 17,
+    "entry": 18,
     "lurk": 12,
     "anchor": 12,
     "support": 13,
@@ -201974,13 +202350,6 @@
      "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
      "grup": "duel",
      "sumber": "terukur"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -202222,6 +202591,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "fake",
+     "nama": "Jago fake",
+     "deskripsi": "Suka fake eksekusi dan mind game.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -202462,7 +202838,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_s1mon",
@@ -203097,13 +203481,6 @@
      "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -203344,6 +203721,13 @@
      "deskripsi": "Jarang ambil duel pembuka tapi tetap dapat kill: main sisi sepi dan timing.",
      "grup": "posisi",
      "sumber": "turunan"
+    },
+    {
+     "id": "outlaw_marshal",
+     "nama": "Outlaw / Marshal",
+     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+     "grup": "senjata",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -203598,10 +203982,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "outlaw_marshal",
-     "nama": "Outlaw / Marshal",
-     "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
-     "grup": "senjata",
+     "id": "jiggle_peek",
+     "nama": "Jiggle dan movement",
+     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+     "grup": "aim",
      "sumber": "estimasi"
     }
    ]
@@ -203938,13 +204322,6 @@
      "deskripsi": "Agent andalan: hampir selalu main Neon kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
-    },
-    {
-     "id": "jiggle_peek",
-     "nama": "Jiggle dan movement",
-     "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
-     "grup": "aim",
-     "sumber": "estimasi"
     }
    ]
   },
@@ -204488,6 +204865,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "multikill",
+     "nama": "Multikill",
+     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+     "grup": "output",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -205188,8 +205572,15 @@
    ],
    "igl": false,
    "agent": {
-    "jett": 10,
-    "chamber": 5
+    "jett": 15,
+    "chamber": 8,
+    "skye": 8,
+    "omen": 7,
+    "viper": 7,
+    "clove": 6,
+    "brimstone": 3,
+    "sova": 3,
+    "killjoy": 3
    },
    "map": {
     "Abyss": 7,
@@ -205850,7 +206241,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "eco_ninja",
+     "nama": "Raja eco",
+     "deskripsi": "Berbahaya di ronde eco dan force buy.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_potter",
@@ -206142,17 +206541,10 @@
      "sumber": "terukur"
     },
     {
-     "id": "multikill",
-     "nama": "Multikill",
-     "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
-     "grup": "output",
-     "sumber": "estimasi"
-    },
-    {
-     "id": "tempo_cepat",
-     "nama": "Tempo cepat",
-     "deskripsi": "Suka rush dan eksekusi cepat.",
-     "grup": "taktik",
+     "id": "mudah_tilt",
+     "nama": "Mudah tilt",
+     "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+     "grup": "mental",
      "sumber": "estimasi"
     }
    ]
@@ -206300,7 +206692,15 @@
     "map:Summit",
     "map:Sunset"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "sheriff",
+     "nama": "Sheriff",
+     "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+     "grup": "senjata",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_z1yan",
@@ -207203,7 +207603,15 @@
     "tersembunyi",
     "pa"
    ],
-   "trait": []
+   "trait": [
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
+     "sumber": "estimasi"
+    }
+   ]
   },
   {
    "id": "p_hopedawn",
@@ -207352,6 +207760,13 @@
      "deskripsi": "Agent andalan: hampir selalu main Omen kalau ada di komposisi.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "tempo_cepat",
+     "nama": "Tempo cepat",
+     "deskripsi": "Suka rush dan eksekusi cepat.",
+     "grup": "taktik",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -207933,6 +208348,13 @@
      "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
      "grup": "agent",
      "sumber": "terukur"
+    },
+    {
+     "id": "pembakar_semangat",
+     "nama": "Pembakar semangat",
+     "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+     "grup": "mental",
+     "sumber": "estimasi"
     }
    ]
   },
@@ -208543,7 +208965,9 @@
     "duelist"
    ],
    "igl": false,
-   "agent": {},
+   "agent": {
+    "jett": 7
+   },
    "map": {
     "Abyss": 7,
     "Ascent": 7,
@@ -245367,14 +245791,15 @@
    ],
    "igl": false,
    "agent": {
-    "sova": 13,
-    "sage": 8,
-    "reyna": 7,
-    "skye": 6,
-    "breach": 6,
-    "raze": 5,
-    "astra": 5,
-    "cypher": 5
+    "sova": 19,
+    "sage": 11,
+    "skye": 10,
+    "breach": 10,
+    "reyna": 10,
+    "raze": 8,
+    "cypher": 8,
+    "astra": 7,
+    "brimstone": 7
    },
    "map": {
     "Abyss": 7,
@@ -316791,10 +317216,15 @@
    ],
    "igl": false,
    "agent": {
-    "chamber": 9,
-    "jett": 8,
-    "viper": 5,
-    "neon": 3
+    "jett": 13,
+    "chamber": 13,
+    "reyna": 8,
+    "viper": 7,
+    "raze": 7,
+    "sage": 7,
+    "kayo": 7,
+    "waylay": 6,
+    "neon": 5
    },
    "map": {
     "Abyss": 7,
@@ -321284,7 +321714,10 @@
    ],
    "igl": false,
    "agent": {
-    "skye": 6
+    "skye": 8,
+    "killjoy": 7,
+    "astra": 7,
+    "sova": 6
    },
    "map": {
     "Abyss": 7,
@@ -326380,7 +326813,9 @@
     "controller"
    ],
    "igl": false,
-   "agent": {},
+   "agent": {
+    "omen": 8
+   },
    "map": {
     "Abyss": 7,
     "Ascent": 7,
@@ -338469,12 +338904,16 @@
    ],
    "igl": false,
    "agent": {
-    "jett": 9,
-    "omen": 8,
-    "viper": 6,
-    "killjoy": 6,
-    "skye": 6,
-    "brimstone": 4
+    "jett": 13,
+    "omen": 12,
+    "viper": 9,
+    "killjoy": 8,
+    "skye": 8,
+    "astra": 8,
+    "reyna": 7,
+    "fade": 7,
+    "brimstone": 6,
+    "cypher": 5
    },
    "map": {
     "Abyss": 7,
@@ -339983,12 +340422,15 @@
    ],
    "igl": false,
    "agent": {
-    "omen": 13,
-    "astra": 11,
-    "brimstone": 9,
-    "viper": 7,
-    "sova": 7,
-    "cypher": 4
+    "omen": 18,
+    "astra": 17,
+    "brimstone": 14,
+    "viper": 11,
+    "sova": 11,
+    "raze": 8,
+    "breach": 7,
+    "cypher": 6,
+    "killjoy": 6
    },
    "map": {
     "Abyss": 7,
@@ -352135,13 +352577,16 @@
    ],
    "igl": false,
    "agent": {
-    "sova": 9,
-    "kayo": 9,
-    "breach": 7,
-    "phoenix": 7,
-    "skye": 6,
-    "sage": 6,
-    "raze": 5
+    "sova": 14,
+    "kayo": 14,
+    "breach": 11,
+    "skye": 10,
+    "sage": 9,
+    "phoenix": 9,
+    "jett": 9,
+    "raze": 8,
+    "viper": 5,
+    "fade": 5
    },
    "map": {
     "Abyss": 7,
@@ -357071,15 +357516,16 @@
    ],
    "igl": false,
    "agent": {
-    "omen": 13,
-    "astra": 10,
-    "brimstone": 9,
-    "fade": 8,
-    "viper": 8,
-    "killjoy": 6,
-    "sage": 6,
-    "harbor": 6,
-    "breach": 3
+    "omen": 19,
+    "astra": 15,
+    "brimstone": 13,
+    "viper": 12,
+    "fade": 11,
+    "killjoy": 9,
+    "sage": 9,
+    "sova": 9,
+    "harbor": 8,
+    "breach": 6
    },
    "map": {
     "Abyss": 7,
@@ -441160,16 +441606,16 @@
    ],
    "igl": true,
    "agent": {
-    "sova": 12,
-    "fade": 11,
-    "killjoy": 11,
-    "cypher": 9,
-    "viper": 9,
-    "deadlock": 8,
-    "astra": 7,
-    "chamber": 7,
-    "gekko": 6,
-    "breach": 5
+    "sova": 18,
+    "fade": 17,
+    "killjoy": 16,
+    "cypher": 14,
+    "viper": 14,
+    "deadlock": 11,
+    "chamber": 11,
+    "gekko": 10,
+    "astra": 10,
+    "breach": 8
    },
    "map": {
     "Abyss": 7,

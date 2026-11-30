@@ -39,6 +39,11 @@ def _active_ids(team: dict) -> set[str]:
             for r in tab["rows"] if (tab.get("h3") or "Active").lower() == "active"}
 
 
+def _staff_ids(team: dict) -> set[str]:
+    return {_n(r["id"]) for tab in team.get("tables", []) if tab["h2"] != "Player Roster"
+            for r in tab["rows"] if (tab.get("h3") or "Active").lower() == "active"}
+
+
 def _drop_player(teams_raw: dict, handle: str, keep: dict) -> None:
     h = _n(handle)
     for t in teams_raw["teams"]:
@@ -89,8 +94,8 @@ def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | N
         if "PLAYER" not in g["role"] or (g.get("status") or "").lower() not in ("active", ""):
             continue
         team = _gcd_team(g, partners)
-        if not team or _n(g["handle"]) in _active_ids(team):
-            continue
+        if not team or _n(g["handle"]) in _active_ids(team) | _staff_ids(team):
+            continue  # already there, or staff Riot registers as a player (e.g. a coach on the emergency list)
         page = page_by_handle.get(_n(g["handle"]))
         if page is None:  # a free agent known by its vlr name (e.g. "whzy" for Liquipedia's "whz")
             vid = next((v for v, f in fa.items() if _n(f["handle"]) == _n(g["handle"])), None)
