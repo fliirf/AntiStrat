@@ -27,7 +27,9 @@ export const PATCH = {
   } as Record<string, number>,
 };
 
-export const MAP_POOL = ["ascent", "bind", "breeze", "corrode", "haven", "lotus", "pearl"];
+/** Active competitive pool (seven maps). Riot rotates it; see maps.ts. Mutated in place on load and rotation. */
+export const DEFAULT_MAP_POOL = ["ascent", "bind", "breeze", "corrode", "haven", "lotus", "pearl"];
+export const MAP_POOL: string[] = [...DEFAULT_MAP_POOL];
 
 /** Every map with real proficiency data (the active pool above is a subset). */
 export const ALL_MAPS = ["abyss", "ascent", "bind", "breeze", "corrode", "fracture", "haven", "icebox", "lotus", "pearl", "split", "summit", "sunset"];
@@ -46,4 +48,10 @@ export const MAP_COMP_HINT: Record<string, string[]> = {
   haven: ["Jett", "Sova", "Omen", "Killjoy", "Breach"],
   lotus: ["Raze", "Fade", "Omen", "Vyse", "Gekko"],
   pearl: ["Neon", "Fade", "Astra", "Killjoy", "Tejo"],
+  abyss: ["Jett", "Sova", "Astra", "Cypher", "Gekko"],
+  fracture: ["Raze", "Breach", "Brimstone", "Cypher", "Fade"],
+  icebox: ["Jett", "Sova", "Viper", "Killjoy", "Gekko"],
+  split: ["Raze", "Skye", "Omen", "Cypher", "Viper"],
+  sunset: ["Raze", "Gekko", "Omen", "Cypher", "Breach"],
+  summit: ["Jett", "Sova", "Omen", "Killjoy", "Tejo"],
 };

@@ -3,7 +3,7 @@ import { seedTraits } from "./traits";
 import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
 import { addDays } from "./dates";
-import { AGENTS, ALL_AGENTS, MAP_POOL } from "./data/agents";
+import { AGENTS, ALL_AGENTS, DEFAULT_MAP_POOL, MAP_POOL } from "./data/agents";
 import { COUNTRIES, HANDLE_PARTS, STAFF_FIRST, STAFF_LAST, TALENT_MAP, TEAM_NAMES } from "./data/countries";
 import { computeCA, wageDemand, marketValue } from "./player";
 import { Rng, clamp } from "./rng";
@@ -148,13 +148,19 @@ export const STAFF_ROLE_LABEL: Record<StaffRole, string> = {
   performanceCoach: "Performance Coach", psychologist: "Psikolog", scout: "Scout", gm: "General Manager",
 };
 
+/** A name that fits the nationality (the generic list only when the country has none). */
+function staffName(rng: Rng, nat: string) {
+  const c = COUNTRIES[nat];
+  return c?.first.length && c.last.length ? `${rng.pick(c.first)} ${rng.pick(c.last)}` : `${rng.pick(STAFF_FIRST)} ${rng.pick(STAFF_LAST)}`;
+}
+
 export function makeStaff(rng: Rng, ids: IdGen, role: StaffRole, level: number, region: RegionId, date: string): Staff {
   const nat = rng.weighted(TALENT_MAP[region]);
   const attrs: Staff["attrs"] = {};
   for (const a of staffAttrsFor(role)) attrs[a] = clamp(Math.round(rng.gauss(level, 2.2)), 1, 20);
   const avg = Object.values(attrs).reduce((s, v) => s + (v ?? 0), 0) / Object.values(attrs).length;
   return {
-    id: ids.next("s"), name: `${rng.pick(STAFF_FIRST)} ${rng.pick(STAFF_LAST)}`, nationality: nat, role, attrs,
+    id: ids.next("s"), name: staffName(rng, nat), nationality: nat, role, attrs,
     birth: birthFor(rng, rng.int(26, 48), date), wage: Math.round((25000 + Math.pow(avg, 2.2) * 120) / 1000) * 1000,
     contractEnd: `${FIRST_SEASON + rng.int(0, 2)}-11-30`, teamId: null, reputation: Math.round(avg * 5),
     scoutFocus: role === "scout" ? region : undefined,
@@ -233,6 +239,7 @@ function buildTeam(c: BuildCtx, d: { name: string; short: string; colors: [strin
 
 export function newGame(o: NewGameOpts): GameState {
   const rng = new Rng(o.seed ?? Math.floor(Math.random() * 2 ** 31));
+  MAP_POOL.splice(0, MAP_POOL.length, ...DEFAULT_MAP_POOL);
   const ids = new IdGen();
   const used = new Set<string>();
   const date = START_DATE;
@@ -304,7 +311,7 @@ export function newGame(o: NewGameOpts): GameState {
     date, season: FIRST_SEASON, region: o.region, userTeamId, players, teams, staff, fixtures, comps,
     inbox: [], ledger: [], knowledge, shortlist: [], chemistry, reports: {},
     owner: { trust: 60, targets: ownerTargets(rank), personality: rng.pick(["Sabar", "Ingin hasil instan", "Mengejar untung", "Mengejar gelar"]) },
-    rngSeed: rng.seed, idCounter: ids.n, world,
+    rngSeed: rng.seed, idCounter: ids.n, world, mapPool: [...DEFAULT_MAP_POOL],
   };
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });

@@ -122,3 +122,25 @@ export const nodeLoser = (g: GameState, c: Competition, nodes: BNode[], id: stri
   const f = fxFor(g, c, nodes.find((n) => n.id === id)!);
   return f?.result ? loser(f) : undefined;
 };
+
+/**
+ * The user's next bracket slot when the opponent is not known yet (the fixture is created once both
+ * teams are): its round label, date and where the opponent comes from.
+ */
+export function pendingSlot(g: GameState, c: Competition, teamId: string): { label: string; date: string; from: string } | null {
+  const nodes = c.format === "triple" ? KICKOFF : c.format === "double" ? DOUBLE8 : null;
+  const base = c.format === "triple" ? c.start : c.playoff?.qf;
+  if (!nodes || !base || !c.seeds || c.status === "done") return null;
+  const name = (src: Src) => {
+    if ("seed" in src) return "unggulan";
+    const n = nodes.find((x) => x.id === ("w" in src ? src.w : src.l))!;
+    return `${"w" in src ? "pemenang" : "yang kalah di"} ${n.label}`;
+  };
+  for (const n of nodes) {
+    if (fxFor(g, c, n)) continue;
+    const a = resolve(g, c, nodes, c.seeds, n.a), b = resolve(g, c, nodes, c.seeds, n.b);
+    if (a === teamId && !b) return { label: n.label, date: addDays(base, n.day), from: name(n.b) };
+    if (b === teamId && !a) return { label: n.label, date: addDays(base, n.day), from: name(n.a) };
+  }
+  return null;
+}

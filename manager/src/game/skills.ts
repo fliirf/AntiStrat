@@ -213,7 +213,7 @@ export function traitFx(p: Player, mapId: string, agent: string, bigStage = fals
   for (const t of p.traits ?? []) {
     if (t.id.startsWith("main_")) { if (agent && traitDef(t.id)?.agent === agent) fx.total += 0.35; continue; }
     if (t.id.startsWith("spesialis_")) { if (t.id === `spesialis_${mapId}`) fx.total += 0.35; continue; }
-    if (t.id === "big_match") { if (bigStage) fx.total += 0.4; continue; }
+    if (t.id === "big_match") { if (bigStage) fx.total += 0.4; continue; }   // applied in simTeam
     const e = FX[t.id];
     if (!e) continue;
     if (e.agentMul) fx.agentMul = Math.min(fx.agentMul, e.agentMul);

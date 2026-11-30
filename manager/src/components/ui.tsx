@@ -145,3 +145,26 @@ export function Spark({ values, w = 120, h = 30 }: { values: number[]; w?: numbe
   const pts = values.map((v, i) => `${(i / (values.length - 1)) * w},${h - ((v - lo) / (hi - lo)) * h}`).join(" ");
   return <svg className="spark" width={w} height={h}><polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth={1.6} /></svg>;
 }
+
+/** Hexagon-style attribute profile (values 1-20). `cmp` draws a second outline (e.g. the squad average). */
+export function Radar({ axes, cmp, size = 250 }: { axes: [string, number][]; cmp?: number[]; size?: number }) {
+  const c = size / 2, r = size / 2 - 46, n = axes.length;
+  const pt = (i: number, v: number) => {
+    const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+    const k = (Math.max(0, Math.min(20, v)) / 20) * r;
+    return [c + Math.cos(a) * k, c + Math.sin(a) * k];
+  };
+  const poly = (vals: number[]) => vals.map((v, i) => pt(i, v).join(",")).join(" ");
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="radar" role="img" aria-label="Profil atribut">
+      {[5, 10, 15, 20].map((v) => <polygon key={v} points={poly(axes.map(() => v))} className="ring" />)}
+      {axes.map((_, i) => { const [x, y] = pt(i, 20); return <line key={i} x1={c} y1={c} x2={x} y2={y} className="spoke" />; })}
+      {cmp && <polygon points={poly(cmp)} className="cmp" />}
+      <polygon points={poly(axes.map(([, v]) => v))} className="val" />
+      {axes.map(([label, v], i) => {
+        const [x, y0] = pt(i, 27.5); const y = y0 - 6;
+        return <text key={label} x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="lbl">{label}<tspan x={x} dy="12" className="num">{v.toFixed(1)}</tspan></text>;
+      })}
+    </svg>
+  );
+}

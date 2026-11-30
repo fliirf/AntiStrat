@@ -3,6 +3,7 @@
 // in sync with the save (g.patch) on load and on every patch change.
 import { PATCH } from "./data/agents";
 import { addMsg } from "./inbox";
+import { rotateMapPool } from "./maps";
 import { clamp, Rng } from "./rng";
 import type { GameState } from "./types";
 
@@ -28,6 +29,7 @@ export function patchMonthly(g: GameState, rng: Rng) {
   for (const a of buffs) p.strength[a] = Math.round(clamp(p.strength[a] + rng.range(0.02, 0.05), 0.9, 1.1) * 1000) / 1000;
   for (const a of nerfs) p.strength[a] = Math.round(clamp(p.strength[a] - rng.range(0.02, 0.05), 0.9, 1.1) * 1000) / 1000;
   syncPatch(g);
+  if (m === 7) rotateMapPool(g, rng);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${p.name} dirilis`,
     body: `Buff: ${buffs.join(", ")}.\nNerf: ${nerfs.join(", ")}.\nAgent lain bergeser sedikit ke tengah. Cek komposisi di layar Strategi.`, link: "/tactics" });
 }

@@ -1,6 +1,7 @@
 // App state: the current save plus actions. Save bodies live in IndexedDB (savestore.ts), the index in localStorage.
 import { create } from "zustand";
 import { syncPatch } from "./meta";
+import { syncMapPool } from "./maps";
 import { advanceDay, answerMsg, applySeries, resolveBid, welcome } from "./advance";
 import { Rng } from "./rng";
 import type { GameState, SeriesResult } from "./types";
@@ -115,6 +116,7 @@ export const useGame = create<Store>((set, get) => ({
       if (!raw) return false;
       const g = JSON.parse(raw) as GameState;
       syncPatch(g);
+      syncMapPool(g);
       set({ game: g, version: get().version + 1 });
       return true;
     } catch { return false; }

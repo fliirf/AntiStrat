@@ -301,6 +301,8 @@ export interface Manager {
 
 export interface GameState {
   version: number;
+  mapPool?: string[];           // active competitive map pool (maps.ts)
+  mapHistory?: Record<string, string>; // map -> date it last entered or left the pool
   saveId: string;
   saveName: string;
   createdAt: string;

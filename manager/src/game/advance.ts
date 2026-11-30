@@ -17,6 +17,7 @@ import { challengersDaily, ensureChallengers, promoteRelegate } from "./challeng
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
 import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
+import { rotateMapPool } from "./maps";
 import { agentPlayed, playbookMaps, seasonTraits, skillWeekly, skillsMonthly } from "./skills";
 import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
 import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
@@ -788,6 +789,7 @@ function newSeason(g: GameState, rng: Rng) {
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
   seasonTraits(g);
+  rotateMapPool(g, rng);
   const retired = seasonRetirements(g, rng);
   promoteRelegate(g);
   g.season++;
@@ -826,7 +828,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
     const h = g.teams[f.home], a = g.teams[f.away];
     const veto = autoVeto(g, h, a, f.bestOf);
-    const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)]);
+    const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)], /^(masters|champions)/.test(f.compId));
     applySeries(g, f, res);
   }
   if (g.world === "asli") challengersDaily(g, rng);

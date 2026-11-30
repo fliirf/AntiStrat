@@ -51,14 +51,15 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
   return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, total };
 }
 
-export function simTeam(g: GameState, team: Team, lineup: string[], mapId: string): SimTeam {
+/** `big`: Masters or Champions (the big-match trait kicks in). */
+export function simTeam(g: GameState, team: Team, lineup: string[], mapId: string, big = false): SimTeam {
   const chem = teamChemistry(g, lineup);
   const comp = team.tactics.comps[mapId] ?? {};
   const fx: { low: number; open: number; retake: number }[] = [];
   const hype = lineup.some((id) => g.players[id].traits?.some((t) => t.id === "pembakar_semangat")) ? 0.5 : 0;
   const attrs = lineup.map((id) => {
     const p = g.players[id];
-    const d = modifiers(g, team, p, mapId, comp[id] ?? "", chem).total;
+    const d = modifiers(g, team, p, mapId, comp[id] ?? "", chem).total + (big && p.traits?.some((t) => t.id === "big_match") ? 0.4 : 0);
     const a = p.attrs;
     const ins = { ...instructionDelta(p, team.tactics.instructions?.[id]) } as Record<string, number>;
     const tf = traitFx(p, mapId, comp[id] ?? "");
@@ -304,14 +305,14 @@ export function lineupFor(g: GameState, team: Team): string[] {
   return out.slice(0, 5);
 }
 
-export function simulateSeriesLocal(g: GameState, rng: Rng, home: Team, away: Team, bestOf: number, veto: VetoStep[], lineups: [string[], string[]]): SeriesResult {
+export function simulateSeriesLocal(g: GameState, rng: Rng, home: Team, away: Team, bestOf: number, veto: VetoStep[], lineups: [string[], string[]], big = false): SeriesResult {
   const maps = vetoMaps(veto);
   const need = Math.floor(bestOf / 2) + 1;
   const score: [number, number] = [0, 0];
   const played: MapPlay[] = [];
   for (const m of maps) {
     if (Math.max(...score) >= need) break;
-    const A = simTeam(g, home, lineups[0], m), B = simTeam(g, away, lineups[1], m);
+    const A = simTeam(g, home, lineups[0], m, big), B = simTeam(g, away, lineups[1], m, big);
     const mp = simulateMap(rng, A, B, m, 0, styleBias(g, home, away, m));
     mp.agents = { ...pickAgents(home, m, lineups[0]), ...pickAgents(away, m, lineups[1]) };
     played.push(mp);

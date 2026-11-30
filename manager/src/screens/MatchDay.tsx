@@ -102,7 +102,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
     const lineups: [string[], string[]] = [lineupFor(g, teams[0]), lineupFor(g, teams[1])];
     let r: SeriesResult | null = null;
     if (online) r = await simulateSeriesRemote(g, teams[0], teams[1], f.bestOf, veto, lineups, g.rngSeed);
-    if (!r) r = simulateSeriesLocal(g, new Rng(g.rngSeed ^ 0x5bd1e995), teams[0], teams[1], f.bestOf, veto, lineups);
+    if (!r) r = simulateSeriesLocal(g, new Rng(g.rngSeed ^ 0x5bd1e995), teams[0], teams[1], f.bestOf, veto, lineups, /^(masters|champions)/.test(f.compId));
     setRes(r);
     setBusy(false);
   };
@@ -402,7 +402,8 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
   };
   const simRef = useRef<{ map: string; sim: MapSim } | null>(null);
   if (!over && mapId && simRef.current?.map !== mapId) {
-    const A = simTeam(g, teams[0], lineups[0], mapId), B = simTeam(g, teams[1], lineups[1], mapId);
+    const big = /^(masters|champions)/.test(f.compId);
+    const A = simTeam(g, teams[0], lineups[0], mapId, big), B = simTeam(g, teams[1], lineups[1], mapId, big);
     const auto: [boolean, boolean] = us === 0 ? [false, true] : [true, false];
     const sim = new MapSim(rng.current, A, B, mapId, 0, styleBias(g, teams[0], teams[1], mapId), auto);
     simRef.current = { map: mapId, sim };

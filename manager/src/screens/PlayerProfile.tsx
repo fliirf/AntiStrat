@@ -15,7 +15,20 @@ import { formAvg } from "../game/growth";
 import { persuade } from "../game/lifecycle";
 import { LoanModal } from "../components/LoanModal";
 import { SkillTrainingPanel, TraitPanel } from "../components/SkillTraining";
-import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Portrait, Spark, Stars } from "../components/ui";
+import { Attr, Bar, Crest, Flag, Meter, PageHead, Panel, Portrait, Radar, Spark, Stars } from "../components/ui";
+import type { AttrKey, Player } from "../game/types";
+
+const RADAR: [string, AttrKey[]][] = [
+  ["Mekanik", ["aim", "reaksi", "spray", "headshot"]], ["Gerak", ["movement", "positioning"]], ["Utility", ["utility", "gameSense", "mapAwareness"]],
+  ["Teamplay", ["trading", "teamwork", "komunikasi"]], ["Mental", ["composure", "clutch", "timing"]], ["Fisik", ["stamina", "pergelangan"]],
+];
+const radarAxes = (a: Record<AttrKey, number>): [string, number][] => RADAR.map(([l, ks]) => [l, ks.reduce((s, k) => s + a[k], 0) / ks.length]);
+/** Attributes as the user sees them: exact for own players, the middle of the scouting range otherwise. */
+const seenAttrs = (p: Player, own: boolean, k: number) => Object.fromEntries(Object.entries(p.attrs).map(([key, v]) => {
+  if (own) return [key, v];
+  const [lo, hi] = attrRange(v, k, p.id + key);
+  return [key, (lo + hi) / 2];
+})) as Record<AttrKey, number>;
 import { Credit } from "../components/media";
 
 const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
@@ -38,6 +51,9 @@ export function PlayerProfile() {
   const s = p.stats;
   const shortlisted = g.shortlist.includes(p.id);
   const kpr = s.rounds ? s.k / s.rounds : 0;
+  const shown = seenAttrs(p, own, k);
+  const mates = team ? team.starters.filter((x) => x !== p.id).map((x) => g.players[x]).filter(Boolean) : [];
+  const teamAvg = mates.length && (own || k >= 60) ? radarAxes(Object.fromEntries((Object.keys(p.attrs) as AttrKey[]).map((key) => [key, mates.reduce((a, m) => a + m.attrs[key], 0) / mates.length])) as Record<AttrKey, number>).map(([, v]) => v) : undefined;
   return (
     <>
       <PageHead
@@ -133,6 +149,9 @@ export function PlayerProfile() {
           </Panel>
         </div>
         <div className="col" style={{ gap: 14 }}>
+          <Panel title="Profil" right={teamAvg && <span className="faint" style={{ fontSize: 11 }}>garis putus: rata-rata starter lain di timnya</span>}>
+            <div className="row" style={{ justifyContent: "center" }}><Radar axes={radarAxes(shown)} cmp={teamAvg} /></div>
+          </Panel>
           <Panel title="Ringkasan">
             <div className="kv">
               <span>Kemampuan</span><span><Stars n={caStars[0]} range={caStars} /></span>

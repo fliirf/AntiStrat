@@ -70,3 +70,24 @@ describe("agent, map and trait training", () => {
     expect(traitFx(p, "bind", "Sova").low).toBeGreaterThan(0);
   });
 });
+
+describe("map pool rotation", () => {
+  it("swaps one map, builds comps for the new one and keeps the pool at seven", async () => {
+    const { rotateMapPool } = await import("./maps");
+    const { MAP_POOL } = await import("./data/agents");
+    const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 9 });
+    const before = [...MAP_POOL];
+    const r = rotateMapPool(g, new Rng(2))!;
+    expect(MAP_POOL).toHaveLength(7);
+    expect(before).toContain(r.out);
+    expect(MAP_POOL).toContain(r.in);
+    const t = g.teams[g.userTeamId];
+    expect(Object.keys(t.tactics.comps[r.in])).toHaveLength(5);
+    expect(t.tactics.comps[r.out]).toBeUndefined();
+    expect(t.tactics.mapPriority).toContain(r.in);
+    expect(t.tactics.familiarity[r.in]).toBeLessThan(40);
+    // a new game starts from the default pool again
+    newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 10 });
+    expect(MAP_POOL).toEqual(before);
+  });
+});

@@ -4,7 +4,7 @@ import { GlobalSearch } from "./GlobalSearch";
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { isRosterLocked } from "../game/calendar";
-import { nextUserFixture } from "../game/competition";
+import { nextUserEvent } from "../game/competition";
 import { fmtLong, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useGame } from "../game/store";
@@ -44,7 +44,8 @@ export function Layout() {
   if (!g) return null;
   const team = g.teams[g.userTeamId];
   const unread = g.inbox.filter((m) => !m.read).length;
-  const nf = nextUserFixture(g);
+  const ne = nextUserEvent(g);
+  const nf = ne.fixture;
   const lock = isRosterLocked(g.comps, g.date);
 
   const onContinue = () => {
@@ -72,7 +73,7 @@ export function Layout() {
             </div>
           ))}
         </nav>
-        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim diunduh dari Liquipedia Commons saat ditampilkan dan disimpan di cache browser. Matikan untuk hemat kuota.">
+        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim dari Liquipedia Commons, diunduh saat ditampilkan. Liquipedia membatasi tampilan gambarnya di situs lain, jadi gambar yang ditolak diganti lambang dan inisial.">
           <input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto & logo (online)
         </label>
         <div className="sidebar-foot">
@@ -94,7 +95,7 @@ export function Layout() {
           <div className="meta">
             {lock && <span className="badge warn hide-sm">Roster lock</span>}
             <div className="hide-sm"><div className="k">Saldo</div><div className={`v mono ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</div></div>
-            <div className="hide-sm"><div className="k">Match berikutnya</div><div className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : "–"}</div></div>
+            <div className="hide-sm"><div className="k">Match berikutnya</div><div className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : ne.slot ? `${fmtShort(ne.slot.date)} · ${ne.slot.label}` : "–"}</div></div>
             <button id="continue-btn" className={`btn primary continue`} onClick={onContinue} disabled={!!g.gameOver} title="Spasi">
               {g.pendingMatch ? "Ke hari pertandingan ▶" : "Lanjut ▶"}
             </button>

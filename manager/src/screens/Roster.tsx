@@ -1,3 +1,6 @@
+import { focusLabel } from "../game/skills";
+import { traitDef } from "../game/traits";
+import { formAvg } from "../game/growth";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ageOn, fmtDate } from "../game/dates";
@@ -8,7 +11,7 @@ import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import { ATTR_GROUPS, type Player } from "../game/types";
 import { ATTR_LABEL } from "../game/player";
-import { Attr, Flag, Meter, PageHead, Panel, Stars, Tabs, useSort } from "../components/ui";
+import { Attr, Flag, Meter, PageHead, Panel, Portrait, Stars, Tabs, useSort } from "../components/ui";
 
 export function Roster() {
   const g = useG();
@@ -38,10 +41,10 @@ export function Roster() {
       <Tabs tabs={[["squad", "Skuad"], ["attrs", "Atribut"], ["planner", "Kontrak & planner"]]} value={tab} onChange={setTab} />
       {tab === "squad" && (
         <Panel tight>
-          <div className="table-wrap"><table className="t">
+          <div className="table-wrap"><table className="t dense">
             <thead><tr>
-              {th("starter", "Starter")}{th("name", "Pemain")}<th>Neg.</th>{th("age", "Umur", "num")}{th("cls", "Kelas")}<th>Peran</th>
-              {th("ca", "Kemampuan")}<th>Potensi</th>{th("morale", "Morale")}{th("fatigue", "Fatigue")}<th>Status</th>{th("value", "Nilai", "num")}
+              {th("starter", "Starter")}{th("name", "Pemain")}<th>Neg.</th>{th("age", "Umur", "num")}{th("cls", "Kelas · peran")}
+              {th("ca", "Kemampuan")}<th>Potensi</th><th className="num" title="Rating rata-rata map resmi terakhir (1.00 = rata-rata tier 1)">Form</th><th>Trait</th>{th("morale", "Morale")}{th("fatigue", "Fatigue")}<th>Status</th>{th("value", "Nilai", "num")}
             </tr></thead>
             <tbody>
               {sorted.map((p) => {
@@ -51,15 +54,16 @@ export function Roster() {
                 return (
                   <tr key={p.id} className="click" onClick={() => nav(`/player/${p.id}`)}>
                     <td onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={st} onChange={() => toggleStarter(p.id)} disabled={!st && team.starters.length >= 5} /></td>
-                    <td><b>{p.handle}</b> <span className="faint" style={{ fontSize: 12 }}>{p.firstName} {p.lastName}</span></td>
+                    <td><span className="row" style={{ gap: 8 }}><Portrait p={p} size={26} /><span title={`${p.firstName} ${p.lastName}`}><b>{p.handle}</b>{p.skillFocus && <div className="faint" style={{ fontSize: 11 }}>Latihan: {focusLabel(p.skillFocus)}</div>}</span></span></td>
                     <td><Flag code={p.nationality} />{p.residency !== team.region && <span className="badge warn" style={{ marginLeft: 4, height: 17, fontSize: 10 }}>IMPOR</span>}</td>
                     <td className="num">{ageOn(p.birth, g.date)}</td>
-                    <td>{CLASS_LABEL[p.cls]}</td>
-                    <td>{ROLE_LABEL[p.primaryRole]}</td>
+                    <td>{CLASS_LABEL[p.cls]} <span className="faint">· {ROLE_LABEL[p.primaryRole]}</span></td>
                     <td><Stars n={stars(computeCA(p))} /></td>
                     <td><Stars n={0} range={paEstimate(p, pk)} /></td>
-                    <td><Meter v={p.morale} width={56} /></td>
-                    <td><Meter v={100 - p.fatigue} width={56} /></td>
+                    <td className={`num mono ${(() => { const f = formAvg(p); return f === null ? "faint" : f >= 1.05 ? "good" : f <= 0.95 ? "bad" : ""; })()}`}>{formAvg(p)?.toFixed(2) ?? "–"}</td>
+                    <td><span className="row" style={{ gap: 3, flexWrap: "nowrap" }}>{(p.traits ?? []).slice(0, 1).map((t) => { const d = traitDef(t.id); return <span key={t.id} className={`badge ${d?.negative ? "bad" : ""}`} title={d?.desc} style={{ maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", display: "inline-block", lineHeight: "18px" }}>{d?.name ?? t.name}</span>; })}{(p.traits?.length ?? 0) > 1 && <span className="faint" style={{ fontSize: 11 }} title={p.traits!.slice(1).map((t) => traitDef(t.id)?.name ?? t.name).join(", ")}>+{p.traits!.length - 1}</span>}</span></td>
+                    <td><Meter v={p.morale} width={40} /></td>
+                    <td><Meter v={100 - p.fatigue} width={40} /></td>
                     <td>{inj ? <span className="badge bad">Cedera</span> : visa ? <span className="badge warn">Visa</span> : p.transferListed ? <span className="badge info">Dijual</span> : <span className="badge good">Fit</span>}</td>
                     <td className="num mono">{money(marketValue(p, g.date))}</td>
                   </tr>

@@ -184,10 +184,11 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 - Pemain bebas transfer dari database (pool "Bebas transfer" per region) masuk pasar tanpa biaya
   transfer; tim liga yang rosternya kurang dari 6 merekrut mereka dulu sebelum membeli dari tim tier 2.
   Atribut dan reputasi staf asli dipakai untuk kualitas latihan dan taktik.
-- Foto pemain dan logo tim: URL Liquipedia Commons dari database, tidak dibundel. Browser
-  mengunduhnya saat pertama tampil (thumbnail MediaWiki) lalu menyimpannya di cache; kalau gagal
-  atau dimatikan (centang "Foto & logo" di sidebar), kembali ke lambang warna dan inisial. Kredit
-  ditautkan ke halaman file Commons di profil pemain dan halaman tim.
+- Foto pemain dan logo tim: URL Liquipedia Commons dari database, tidak dibundel. Kalau dinyalakan
+  (centang "Foto & logo" di sidebar, default mati) browser mengunduhnya saat tampil. Liquipedia
+  memblokir hotlink (gambar diganti banner 289x33); game tidak menyembunyikan referrer untuk
+  mengakalinya, banner dianggap gagal dan tampilan kembali ke lambang warna dan inisial. Kredit
+  ditautkan ke halaman file Commons.
 
 ## Belum ada (berikutnya)
 

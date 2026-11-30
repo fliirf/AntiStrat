@@ -1,3 +1,4 @@
+import { pendingSlot } from "./brackets";
 import type { Competition, Fixture, GameState } from "./types";
 
 export interface StandingRow { teamId: string; p: number; w: number; l: number; mw: number; ml: number; rw: number; rl: number }
@@ -25,6 +26,15 @@ export const userFixtures = (g: GameState) =>
 
 export function nextUserFixture(g: GameState): Fixture | undefined {
   return userFixtures(g).find((f) => !f.result);
+}
+
+/** Next thing on the user's calendar: a fixture, or a bracket slot whose opponent is not known yet. */
+export function nextUserEvent(g: GameState): { fixture?: Fixture; slot?: { label: string; date: string; from: string; compId: string } } {
+  const c = currentComp(g);
+  const slot = c ? pendingSlot(g, c, g.userTeamId) : null;
+  const nf = nextUserFixture(g);
+  if (slot && (!nf || nf.date > slot.date)) return { slot: { ...slot, compId: c!.id } };
+  return { fixture: nf };
 }
 
 export function lastUserResults(g: GameState, n = 5): Fixture[] {
