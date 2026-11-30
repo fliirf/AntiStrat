@@ -49,3 +49,6 @@ web/public/aggregates/*
 !web/public/aggregates/.gitkeep
 engine/antistrat/data/site_centers.json
 engine/antistrat/data/model_metrics.json
+
+# Manager UI build output
+manager/dist/

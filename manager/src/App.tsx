@@ -1,0 +1,61 @@
+import { Challengers } from "./screens/Challengers";
+import { Compare } from "./screens/Compare";
+import { Academy } from "./screens/Academy";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { useGame } from "./game/store";
+import { Club } from "./screens/Club";
+import { Competitions } from "./screens/Competitions";
+import { DataHub } from "./screens/DataHub";
+import { Dynamics } from "./screens/Dynamics";
+import { Finances } from "./screens/Finances";
+import { Home } from "./screens/Home";
+import { Inbox } from "./screens/Inbox";
+import { MatchDay } from "./screens/MatchDay";
+import { NewGame } from "./screens/NewGame";
+import { PlayerProfile } from "./screens/PlayerProfile";
+import { Roster } from "./screens/Roster";
+import { Schedule } from "./screens/Schedule";
+import { Scouting } from "./screens/Scouting";
+import { StaffScreen } from "./screens/Staff";
+import { Start } from "./screens/Start";
+import { Tactics } from "./screens/Tactics";
+import { TeamView } from "./screens/TeamView";
+import { Training } from "./screens/Training";
+import { Transfers } from "./screens/Transfers";
+
+export function App() {
+  const has = useGame((s) => !!s.game);
+  return (
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={has ? <Navigate to="/home" replace /> : <Start />} />
+        <Route path="/new" element={<NewGame />} />
+        <Route element={<Layout />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/inbox" element={<Inbox />} />
+          <Route path="/roster" element={<Roster />} />
+          <Route path="/player/:id" element={<PlayerProfile />} />
+          <Route path="/team/:id" element={<TeamView />} />
+          <Route path="/dynamics" element={<Dynamics />} />
+          <Route path="/tactics" element={<Tactics />} />
+          <Route path="/training" element={<Training />} />
+          <Route path="/academy" element={<Academy />} />
+          <Route path="/staff" element={<StaffScreen />} />
+          <Route path="/schedule" element={<Schedule />} />
+          <Route path="/competitions" element={<Competitions />} />
+          <Route path="/competitions/:id" element={<Competitions />} />
+          <Route path="/datahub" element={<DataHub />} />
+          <Route path="/challengers" element={<Challengers />} />
+          <Route path="/scouting" element={<Scouting />} />
+          <Route path="/transfers" element={<Transfers />} />
+          <Route path="/compare" element={<Compare />} />
+          <Route path="/finances" element={<Finances />} />
+          <Route path="/club" element={<Club />} />
+          <Route path="/match/:id" element={<MatchDay />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </HashRouter>
+  );
+}

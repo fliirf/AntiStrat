@@ -1,0 +1,160 @@
+// Loans, pre-contracts and staff negotiation (GDD "Transfer, kontrak, agen, dan visa", "Staf").
+// A loan moves a player to another roster until the end of the season while the parent club keeps
+// the contract; the borrowing club pays the wage. A pre-contract lets a club sign a player whose
+// contract runs out this year for free; he joins on the day it ends.
+import { addDays } from "./dates";
+import { addMsg, ledger } from "./inbox";
+import { computeCA, marketValue } from "./player";
+import { clamp, type Rng } from "./rng";
+import { lineupFor } from "./sim";
+import { MAX_ROSTER, refillStarters, signPlayer, staffDemand, transferWindowOpen, type ContractOffer } from "./transfers";
+import type { GameState, Player, Staff, Team } from "./types";
+import { leagueTeams, pairKey } from "./world";
+
+const loanEnd = (g: GameState) => `${g.season}-10-30`;
+
+function move(g: GameState, p: Player, from: Team, to: Team) {
+  from.playerIds = from.playerIds.filter((id) => id !== p.id);
+  from.starters = from.starters.filter((id) => id !== p.id);
+  to.playerIds.push(p.id);
+  for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] ??= 30;
+  p.teamId = to.id;
+  refillStarters(g, from);
+}
+
+/** Why a loan is not possible right now, or null. */
+export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | null {
+  const w = transferWindowOpen(g);
+  if (!w.open) return w.reason ?? "Jendela transfer tutup.";
+  if (p.loan) return "Pemain ini sedang dipinjam.";
+  if (g.date >= addDays(loanEnd(g), -21)) return "Musim hampir selesai.";
+  const user = g.teams[g.userTeamId];
+  if (dir === "in") {
+    if (!p.teamId || p.teamId === user.id) return "Hanya pemain klub lain yang bisa dipinjam.";
+    if (g.teams[p.teamId].starters.includes(p.id)) return `${g.teams[p.teamId].name} tidak meminjamkan starter.`;
+    if (user.playerIds.length >= MAX_ROSTER) return "Roster sudah penuh.";
+  } else {
+    if (p.teamId !== user.id) return "Bukan pemain kita.";
+    if (user.playerIds.length <= 5) return "Roster terlalu tipis untuk meminjamkan pemain.";
+  }
+  return null;
+}
+
+/** Clubs in the league that would take this player on loan, best playing-time chance first. */
+export function loanTargets(g: GameState, p: Player) {
+  const ca = computeCA(p);
+  // VCT clubs of the league, plus the region's Challengers clubs (regular minutes at a lower level)
+  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && t.region === g.region)];
+  return pool.filter((t) => t.id !== g.userTeamId && t.playerIds.length < MAX_ROSTER)
+    .map((t) => {
+      const weakest = Math.min(...lineupFor(g, t).map((id) => computeCA(g.players[id])));
+      return { t, starts: ca >= weakest - 2, weakest };
+    })
+    .filter((x) => ca >= x.weakest - 12)
+    .sort((a, b) => Number(b.starts) - Number(a.starts) || Number(!!a.t.tier) - Number(!!b.t.tier) || (a.t.tier ? b.weakest - a.weakest : a.weakest - b.weakest))
+    .slice(0, 12);
+}
+
+export function loanOut(g: GameState, p: Player, to: Team) {
+  const user = g.teams[g.userTeamId];
+  move(g, p, user, to);
+  p.loan = { from: user.id, until: loanEnd(g) };
+  const weakest = [...to.starters].sort((a, b) => computeCA(g.players[a]) - computeCA(g.players[b]))[0];
+  const starts = weakest && computeCA(p) >= computeCA(g.players[weakest]) - 2;
+  if (starts) { to.starters = to.starters.filter((id) => id !== weakest); to.starters.push(p.id); }
+  p.morale = clamp(p.morale + (starts ? 6 : -4), 0, 100);
+  addMsg(g, { from: "Manajemen", kind: "transfer", subject: `${p.handle} dipinjamkan ke ${to.name}`,
+    body: `Sampai ${p.loan.until}. ${to.name} menanggung gaji. ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
+}
+
+export const loanFee = (g: GameState, p: Player) => Math.round(marketValue(p, g.date) * 0.06 / 5000) * 5000;
+
+export function loanIn(g: GameState, p: Player): string {
+  const user = g.teams[g.userTeamId];
+  const from = g.teams[p.teamId!];
+  const fee = loanFee(g, p);
+  if (user.balance < fee) return "Saldo tidak cukup untuk biaya pinjaman.";
+  user.balance -= fee; from.balance += fee;
+  if (fee) ledger(g, "Biaya pinjaman", -fee, `${p.handle} dari ${from.name}`);
+  move(g, p, from, user);
+  p.loan = { from: from.id, until: loanEnd(g) };
+  addMsg(g, { from: "Manajemen", kind: "transfer", subject: `${p.handle} dipinjam dari ${from.name}`,
+    body: `Sampai ${p.loan.until}. Biaya pinjaman ${fee ? `$${fee.toLocaleString("id-ID")}` : "gratis"}, gaji ditanggung kita.`, link: `/player/${p.id}` });
+  return `${p.handle} bergabung dengan status pinjaman.`;
+}
+
+/** Daily: loans that ran out go home; pre-contracts take effect when the old contract ends. */
+export function loansDaily(g: GameState, rng: Rng) {
+  for (const p of Object.values(g.players)) {
+    if (p.loan && p.loan.until <= g.date) {
+      const parent = g.teams[p.loan.from], cur = p.teamId ? g.teams[p.teamId] : null;
+      p.loan = undefined;
+      if (parent && cur && cur.id !== parent.id) {
+        move(g, p, cur, parent);
+        if (parent.id === g.userTeamId || cur.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
+          body: `${p.handle} kembali ke ${parent.name}.`, link: `/player/${p.id}` });
+      }
+    }
+    if (p.preContract && p.contract && p.contract.end <= g.date) {
+      const to = g.teams[p.preContract.teamId];
+      const pc = p.preContract;
+      if (!to || to.playerIds.length >= MAX_ROSTER) { p.preContract = undefined; continue; }
+      const o: ContractOffer = { wage: pc.wage, years: pc.years, signingBonus: 0, buyout: pc.buyout, starter: pc.starter, streaming: false, winBonus: pc.winBonus };
+      signPlayer(g, rng, p, to, 0, o);
+      if (to.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "transfer", important: true, subject: `${p.handle} bergabung (pra-kontrak)`,
+        body: `Kontrak lamanya habis hari ini. ${p.handle} resmi pemain kita tanpa biaya transfer.`, link: `/player/${p.id}` });
+    }
+  }
+}
+
+/** A player at another club can sign a pre-contract from 1 June if his contract ends this year. */
+export function preContractOpen(g: GameState, p: Player): boolean {
+  return !!p.contract && !!p.teamId && p.teamId !== g.userTeamId && !p.loan && !p.preContract &&
+    p.contract.end <= `${g.season}-11-30` && g.date >= `${g.season}-06-01`;
+}
+
+// ---------- staff negotiation ----------
+
+export interface StaffReply { accept: boolean; walked: boolean; text: string; counter?: number }
+
+/** Staff weigh money, contract length and how big the club is compared to their own name. */
+export function staffRespond(g: GameState, s: Staff, wage: number, years: number, patienceLeft: number): StaffReply {
+  const t = g.teams[g.userTeamId];
+  const demand = staffDemand(s);
+  const prestige = clamp((t.reputation / 100 - s.reputation) / 40, -0.1, 0.1);   // big clubs get a discount
+  const age = Number(g.date.slice(0, 4)) - Number(s.birth.slice(0, 4));
+  const security = years >= 3 ? (age >= 40 ? 0.06 : 0.02) : years === 1 ? -0.04 : 0;
+  const ratio = wage / demand + prestige + security;
+  if (ratio >= 0.97) return { accept: true, walked: false, text: `${s.name} setuju: ${years} musim, $${Math.round(wage / 1000)}rb per tahun.` };
+  const counter = Math.round(demand * (1 - prestige - security) / 1000) * 1000;
+  if (ratio < 0.75 || patienceLeft <= 1) return { accept: false, walked: true, text: `${s.name} merasa tidak dihargai dan menghentikan pembicaraan.` };
+  return { accept: false, walked: false, counter, text: `${s.name} meminta sekitar $${Math.round(counter / 1000)}rb per tahun${years === 1 ? " (kontrak 1 musim kurang menarik baginya)" : ""}.` };
+}
+
+export function hireStaffFor(g: GameState, s: Staff, wage: number, years: number) {
+  const t = g.teams[g.userTeamId];
+  const renewing = s.teamId === t.id;
+  s.teamId = t.id; s.wage = wage; s.contractEnd = `${Number(g.date.slice(0, 4)) + years}-11-30`;
+  if (!renewing) {
+    if (s.role === "scout") s.scoutFocus = g.region;
+    t.staffIds.push(s.id);
+  }
+  addMsg(g, { from: "Manajemen", kind: "staff", subject: renewing ? `${s.name} memperpanjang kontrak` : `${s.name} bergabung`,
+    body: `Kontrak sampai ${s.contractEnd}, gaji $${Math.round(wage / 1000)}rb per tahun.` });
+}
+
+/** Daily: staff contracts. AI clubs renew; the user is warned and loses staff who are not renewed. */
+export function staffContractsDaily(g: GameState) {
+  for (const s of Object.values(g.staff)) {
+    if (!s.teamId) continue;
+    if (s.teamId === g.userTeamId && s.contractEnd === addDays(g.date, 60))
+      addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `Kontrak ${s.name} habis dalam 2 bulan`, body: "Perpanjang dari layar Staf, atau ia pergi.", link: "/staff" });
+    if (s.contractEnd <= g.date) {
+      if (s.teamId !== g.userTeamId) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
+      const t = g.teams[s.teamId];
+      t.staffIds = t.staffIds.filter((id) => id !== s.id);
+      s.teamId = null;
+      addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `${s.name} meninggalkan klub`, body: "Kontraknya habis dan tidak diperpanjang.", link: "/staff" });
+    }
+  }
+}

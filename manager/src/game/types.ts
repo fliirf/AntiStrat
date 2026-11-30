@@ -1,0 +1,363 @@
+// Core data model for the manager game. Follows the GDD "Format data" and "Model pemain" sections.
+
+export type RegionId = "americas" | "emea" | "pacific" | "china";
+export type AgentClass = "duelist" | "initiator" | "controller" | "sentinel";
+export type TeamRole = "entry" | "lurk" | "anchor" | "support" | "igl" | "flex";
+export type Tier = "tier1" | "challengers" | "free";
+
+export const ATTR_GROUPS = {
+  Mekanik: ["aim", "reaksi", "spray", "headshot", "movement", "operator"],
+  Taktik: ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"],
+  Mental: ["composure", "clutch", "agresi", "teamwork", "komunikasi", "leadership"],
+  Fisik: ["stamina", "pergelangan"],
+} as const;
+
+export type AttrKey = (typeof ATTR_GROUPS)[keyof typeof ATTR_GROUPS][number];
+export const ATTR_KEYS = Object.values(ATTR_GROUPS).flat() as AttrKey[];
+
+export const HIDDEN_KEYS = [
+  "profesionalisme", "ambisi", "konsistensi", "bigMatch",
+  "temperamen", "loyalitas", "adaptabilitas", "rawanCedera",
+] as const;
+export type HiddenKey = (typeof HIDDEN_KEYS)[number];
+
+export interface Contract {
+  teamId: string;
+  wage: number;        // per year, USD
+  start: string;       // ISO date
+  end: string;         // ISO date
+  buyout: number;
+  signingBonus?: number;
+  winBonus?: number;
+  streaming?: boolean;
+  tier1Clause?: boolean;
+}
+
+export interface SeasonStats {
+  maps: number; rounds: number; k: number; d: number; fk: number; fd: number;
+  kast: number; clutchWon: number; mapsWon: number;
+}
+
+export interface Player {
+  id: string;
+  handle: string;
+  firstName: string;
+  lastName: string;
+  nationality: string;          // ISO-2
+  residency: RegionId;
+  birth: string;                // ISO date
+  languages: string[];
+  cls: AgentClass;
+  primaryRole: TeamRole;
+  roles: Record<TeamRole, number>;
+  attrs: Record<AttrKey, number>;
+  hidden: Record<HiddenKey, number>;
+  pa: number;
+  agents: Record<string, number>;
+  maps: Record<string, number>;
+  teamId: string | null;
+  contract: Contract | null;
+  tier: Tier;
+  morale: number;               // 0-100
+  fatigue: number;              // 0-100
+  injuryUntil?: string;
+  injuryNote?: string;
+  visaUntil?: string;
+  reputation: number;           // 0-100
+  story: string[];
+  club?: string;                // Challengers / Premier club for unsigned talent
+  stats: SeasonStats;
+  caHistory: { date: string; ca: number }[];
+  transferListed?: boolean;
+  focus?: TrainingFocus;
+  promisedStarter?: boolean;
+  personalSponsor?: string;
+  negoBlockUntil?: string;      // agent walked out of talks with the user club
+  academyOf?: string;           // youth academy team id (not on the main roster)
+  form?: number[];              // last 10 map ratings (1.0 = average)
+  devWeek?: import("./growth").DevWeek;     // this week's official matches, reset after development
+  devNote?: { date: string; train: number; xp: number; perf: number; result: number; dCA: number; perfAvg: number | null; paDelta: number };
+  paSample?: { n: number; sum: number; base: number };   // official maps vs CA-expected rating, for PA drift
+  retireThinking?: boolean;     // told the user in July he may retire
+  retireTalk?: "bujuk" | "kontrak" | "gagal"; // the manager's response this season
+  regenSeason?: number;         // season an unsigned prospect entered the world
+  oqTeam?: string;              // open qualifier / Premier squad of an unsigned prospect
+  inactiveUntil?: number;       // stepped away from competitive play (school/work) until this season
+  career?: { rating: number | null; acs: number; kast: number | null; kpr: number | null; dpr: number | null; maps: number }; // real pooled stats (vlr)
+  mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
+  honours?: string[];           // real Masters/Champions placings
+  traits?: { id: string; name: string }[];
+  photo?: [string, string | null];   // Liquipedia Commons image URL and its file page (credit); loaded at runtime
+  skillFocus?: SkillFocus;      // individual agent / map / trait training (one at a time)
+  agentSeen?: Record<string, number>; // agent -> month index (season*12+month) last played officially
+  sellOn?: { teamId: string; pct: number }; // a previous club gets pct% of the next transfer fee
+  loan?: { from: string; until: string };   // on loan from the parent club (which still holds the contract)
+  preContract?: { teamId: string; wage: number; years: number; buyout: number; starter: boolean; winBonus?: number }; // joins when the contract ends
+}
+
+export type StaffRole =
+  | "headCoach" | "aimCoach" | "tacticalCoach" | "analyst"
+  | "performanceCoach" | "psychologist" | "scout" | "gm";
+
+export type StaffAttr =
+  | "taktik" | "manManagement" | "motivasi" | "bacaLawan"
+  | "latihMekanik" | "latihTaktik" | "latihMuda" | "analisis" | "ketelitian" | "meta"
+  | "kebugaran" | "cegahCedera" | "psikologi" | "empati"
+  | "nilaiKemampuan" | "nilaiPotensi" | "negosiasi" | "jaringan";
+
+export interface Staff {
+  id: string;
+  name: string;
+  nationality: string;
+  role: StaffRole;
+  attrs: Partial<Record<StaffAttr, number>>;
+  birth: string;
+  wage: number;
+  contractEnd: string;
+  teamId: string | null;
+  reputation: number;
+  scoutFocus?: string;          // scouting pool key for scouts
+  negoBlockUntil?: string;      // walked out of talks with the user club
+}
+
+export type SliderKey =
+  | "tempo" | "agresiDefense" | "utilityUse" | "info" | "rotasi"
+  | "jarakTrade" | "lurk" | "ekonomi" | "operator";
+
+export interface SkillFocus { kind: "agent" | "map" | "trait"; id: string; prog: number; since: string; unlearn?: boolean }
+
+export type TrainingFocus = "umum" | "aim" | "utility" | "komunikasi" | "peran" | "istirahat";
+export type SessionKind = "scrim" | "vod" | "aim" | "utility" | "playbook" | "istirahat";
+
+export interface TrainingPlan {
+  week: SessionKind[][];        // 7 days x 2 slots
+  intensity: number;            // 0-100
+}
+
+export interface Tactics {
+  sliders: Record<SliderKey, number>;
+  comps: Record<string, Record<string, string>>;   // mapId -> playerId -> agent
+  mapPriority: string[];                           // best map first
+  training: TrainingPlan;
+  familiarity: Record<string, number>;             // mapId -> 0-100 playbook familiarity
+  playbook?: Record<string, { atk?: string; def?: string }>; // mapId -> default round plan per side
+  instructions?: Record<string, Instruction>;      // playerId -> individual instruction
+  liveOver?: Partial<Record<SliderKey, number>>;   // transient: plans called during a live match
+}
+
+export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
+
+export interface Team {
+  id: string;
+  name: string;
+  short: string;
+  region: RegionId;
+  colors: [string, string];
+  logo?: [string, string | null];    // Liquipedia Commons logo URL and file page; loaded at runtime, crest as fallback
+  reputation: number;           // 0-10000
+  partner: boolean;
+  balance: number;
+  fans: number;
+  facilities: number;           // 1-5
+  playerIds: string[];
+  starters: string[];
+  staffIds: string[];
+  tactics: Tactics;
+  aiStyle: "agresif" | "hemat" | "pengembang";
+  champPoints: number;
+  tier?: 2;                     // Challengers / tier-2 club (absent = VCT league team)
+  subregion?: string;           // tier 2: Challengers league ("Indonesia", "North America", ...)
+  country?: string;             // home country (ISO-2), real world only
+  city?: string;
+  history?: string[];           // recent real results, newest first
+}
+
+export type CompKind = "league" | "event";
+
+export interface Competition {
+  id: string;
+  name: string;
+  short: string;
+  kind: CompKind;
+  start: string;
+  end: string;
+  groups?: { A: string[]; B: string[] };
+  qualified?: string[];         // teams from our league that go to this event
+  qualifiedBy?: Partial<Record<RegionId, string[]>>; // events: qualifiers per region
+  region?: RegionId;            // leagues of the other three regions (simulated in the background)
+  swiss?: string[];             // Masters: the eight teams in the Swiss stage
+  placings?: Record<string, string>;
+  champion?: string;
+  prize?: number[];             // prize by placing index
+  rosterLock?: [string, string];
+  playoff?: { r16?: string; qf?: string; sf: string; final: string };
+  field?: string[];             // events: the 8 teams in seed order
+  format?: "triple" | "double"; // Kickoff triple elimination / Masters double-elimination playoffs
+  gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
+  seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
+  champPoints?: number[];       // points by placing index
+  status: "upcoming" | "running" | "done";
+}
+
+export interface MapResultSummary { map: string; score: [number, number] }
+
+export interface Fixture {
+  id: string;
+  compId: string;
+  round: string;                // "Grup A · Pekan 1", "Semifinal", "Final"
+  group?: "A" | "B";
+  date: string;
+  home: string;
+  away: string;
+  bestOf: number;
+  result?: { score: [number, number]; winner: string; maps: MapResultSummary[]; engine: string };
+}
+
+export type InboxKind = "board" | "transfer" | "player" | "staff" | "riot" | "match" | "scout" | "finance" | "news";
+
+export interface SponsorDeal {
+  id: string;
+  brand: string;
+  category: string;
+  yearly: number;                 // USD per year
+  start: string;
+  end: string;
+  target: { key: "none" | "playoff" | "masters" | "champions"; label: string; bonus: number };
+  hours: number;                  // obligation hours per week (streams, shoots, brand events)
+  satisfaction: number;           // 0-100
+  status: "aktif" | "selesai" | "diputus";
+}
+
+export interface ScrimLog { date: string; partner: string; map: string; score: [number, number]; note: string }
+export interface ScrimSettings { partner: string; map: string }   // team id / map id, or "auto"
+
+export interface InboxAction {
+  type: "transferBid" | "contractRequest" | "sponsorOffer" | "press" | "jobOffer" | "none";
+  sponsor?: SponsorDeal;
+  choices?: string[];             // press: answer options
+  press?: string;                 // press: topic key
+  playerId?: string;
+  fromTeamId?: string;
+  fee?: number;
+  wage?: number;
+  sellOn?: number;              // transfer bids: sell-on percentage for the selling club
+}
+
+export interface InboxMsg {
+  id: string;
+  date: string;
+  from: string;
+  kind: InboxKind;
+  subject: string;
+  body: string;
+  read: boolean;
+  important?: boolean;
+  action?: InboxAction;
+  resolved?: string;            // text describing the outcome
+  link?: string;
+}
+
+export interface LedgerEntry { date: string; cat: string; amount: number; note: string }
+
+export interface RoundLog {
+  no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string;
+  planted: boolean; firstBlood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[];
+  kills: Record<string, number>;
+  feed?: [string, string][];      // [killer, victim] in order (for the 2D replay)
+  plantAfter?: number | null;     // kills before the plant
+}
+
+export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number }
+
+export interface MapPlay {
+  map: string;
+  score: [number, number];
+  overtime: boolean;
+  rounds: RoundLog[];
+  box: Record<string, BoxLine>;
+  agents: Record<string, string>;
+}
+
+export interface SeriesResult {
+  engine: string;
+  teams: [string, string];
+  lineups: [string[], string[]];
+  maps: MapPlay[];
+  score: [number, number];
+  winner: 0 | 1;
+  veto: VetoStep[];
+}
+
+export interface VetoStep { team: 0 | 1 | null; action: "ban" | "pick" | "decider"; map: string }
+
+export interface OwnerTarget { label: string; level: "wajib" | "diharapkan" | "bonus"; key: string; status: "berjalan" | "tercapai" | "gagal" }
+
+export interface Manager {
+  name: string;
+  nationality: string;
+  reputation: number;
+  joined: string;
+  style: string;
+}
+
+export interface GameState {
+  version: number;
+  mapPool?: string[];           // active competitive map pool (maps.ts)
+  mapHistory?: Record<string, string>; // map -> date it last entered or left the pool
+  saveId: string;
+  saveName: string;
+  createdAt: string;
+  updatedAt: string;
+  manager: Manager;
+  date: string;
+  season: number;
+  region: RegionId;
+  userTeamId: string;
+  players: Record<string, Player>;
+  teams: Record<string, Team>;
+  staff: Record<string, Staff>;
+  fixtures: Fixture[];
+  comps: Competition[];
+  inbox: InboxMsg[];
+  ledger: LedgerEntry[];
+  knowledge: Record<string, number>;
+  shortlist: string[];
+  chemistry: Record<string, number>;
+  reports: Record<string, SeriesResult>;
+  sponsors?: SponsorDeal[];
+  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string };
+  scrimSettings?: ScrimSettings;
+  talkDone?: string;
+  unemployed?: { since: string; from: string };
+  board?: { asked: Record<string, string | undefined>; fanMood: number };
+  patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
+  scrimLog?: ScrimLog[];
+  media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
+  owner: { trust: number; targets: OwnerTarget[]; personality: string };
+  rngSeed: number;
+  pendingMatch?: string;
+  gameOver?: string;
+  idCounter: number;
+  world?: "asli" | "fiksi";     // real 2027 database or the fictional world
+  challengers?: ChallengersState;
+}
+
+// ---------------------------------------------------------------- tier 2
+
+export interface ChRow { w: number; l: number; mw: number; ml: number }
+export interface ChSeries { a: string; b: string; date: string; round: string; score?: [number, number]; winner?: string }
+export interface ChLeague {
+  id: string; region: RegionId; name: string; teams: string[];
+  split: 1 | 2;
+  tables: [Record<string, ChRow>, Record<string, ChRow>];
+  series: ChSeries[];                    // league matches and playoffs of both splits
+  champions: (string | undefined)[];     // split winners
+  points: Record<string, number>;        // Ascension points from split placings
+}
+export interface ChallengersState {
+  season: number;
+  leagues: ChLeague[];
+  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string }>>;
+  promoted?: Partial<Record<RegionId, string>>;
+  history?: string[];                    // promotion/relegation log, newest first
+}

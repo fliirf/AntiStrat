@@ -1,0 +1,399 @@
+[
+{
+"id": "main_{x}",
+"n": "{X} main",
+"d": "Agent andalan: hampir selalu main {X} kalau ada di komposisi.",
+"g": "agent",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "flex_agent",
+"n": "Flexibel agent",
+"d": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
+"g": "agent",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "pool_luas",
+"n": "Pool agent luas",
+"d": "Punya banyak agent siap tanding dalam satu kelas.",
+"g": "agent",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "sentinel_agresif",
+"n": "Sentinel agresif",
+"d": "Main sentinel tapi suka ambil duel pembuka dan space.",
+"g": "agent",
+"l": true,
+"k": [
+"anchor_kokoh"
+],
+"neg": false
+},
+{
+"id": "duelis_pendukung",
+"n": "Duelis pendukung",
+"d": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
+"g": "agent",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "operator",
+"n": "Operator",
+"d": "AWPer tim: nyaman pegang Operator dan memenangkan angle panjang.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "sheriff",
+"n": "Sheriff",
+"d": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "outlaw_marshal",
+"n": "Outlaw / Marshal",
+"d": "Suka sniper murah untuk force buy dan off-angle.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "judge_dekat",
+"n": "Judge / jarak dekat",
+"d": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "spray_transfer",
+"n": "Spray transfer",
+"d": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "ronde_pistol",
+"n": "Spesialis ronde pistol",
+"d": "Statistik ronde pistol di atas rata-rata.",
+"g": "senjata",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "pembuka_agresif",
+"n": "Cari duel pembuka",
+"d": "Selalu jadi yang pertama kontak di awal ronde.",
+"g": "duel",
+"l": true,
+"k": [
+"lurker"
+],
+"neg": false
+},
+{
+"id": "raja_duel",
+"n": "Raja duel pembuka",
+"d": "Menang duel pembuka jauh lebih sering daripada kalah.",
+"g": "duel",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "suka_overpeek",
+"n": "Suka overpeek",
+"d": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
+"g": "duel",
+"l": true,
+"k": [],
+"neg": true
+},
+{
+"id": "flick",
+"n": "Flick / one-tap",
+"d": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
+"g": "aim",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "jiggle_peek",
+"n": "Jiggle dan movement",
+"d": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+"g": "aim",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "wide_swing",
+"n": "Wide swing",
+"d": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+"g": "aim",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "pemburu_kill",
+"n": "Pemburu kill",
+"d": "Kill per ronde di papan atas, pusat damage tim.",
+"g": "output",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "mesin_damage",
+"n": "Mesin damage",
+"d": "ADR tinggi: selalu melukai walau tidak dapat kill.",
+"g": "output",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "selalu_berguna",
+"n": "Selalu berkontribusi",
+"d": "KAST tinggi, jarang ronde kosong.",
+"g": "output",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "partner_trade",
+"n": "Partner trade",
+"d": "Selalu dekat rekan untuk trade kill.",
+"g": "output",
+"l": true,
+"k": [
+"lurker"
+],
+"neg": false
+},
+{
+"id": "multikill",
+"n": "Multikill",
+"d": "Sering dapat 3K-4K dalam satu ronde.",
+"g": "output",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "lurker",
+"n": "Lurker",
+"d": "Jarang ambil duel pembuka tapi tetap dapat kill: main sisi sepi dan timing.",
+"g": "posisi",
+"l": true,
+"k": [
+"pembuka_agresif",
+"partner_trade"
+],
+"neg": false
+},
+{
+"id": "anchor_kokoh",
+"n": "Anchor kokoh",
+"d": "Tahan satu site sendirian dan jarang mati duluan.",
+"g": "posisi",
+"l": true,
+"k": [
+"sentinel_agresif"
+],
+"neg": false
+},
+{
+"id": "spesialis_retake",
+"n": "Spesialis retake",
+"d": "Kuat di retake post-plant.",
+"g": "posisi",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "off_angle",
+"n": "Off-angle",
+"d": "Suka posisi tak terduga yang bikin lawan kaget.",
+"g": "posisi",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "support_utility",
+"n": "Pemain utility",
+"d": "Assist tinggi: flash, info, dan setup buat rekan.",
+"g": "utility",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "lineup",
+"n": "Lineup",
+"d": "Hafal lineup panjang untuk post-plant dan retake.",
+"g": "utility",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "timing_smoke",
+"n": "Timing smoke",
+"d": "Smoke selalu tepat waktu dan tempat.",
+"g": "utility",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "pencari_info",
+"n": "Pencari info",
+"d": "Utility info dipakai cerdas, tim jarang buta informasi.",
+"g": "utility",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "igl_terstruktur",
+"n": "IGL terstruktur",
+"d": "Playbook rapi dan default disiplin.",
+"g": "taktik",
+"l": true,
+"k": [
+"igl_mid_round"
+],
+"neg": false
+},
+{
+"id": "igl_mid_round",
+"n": "IGL mid-round",
+"d": "Kuat baca situasi dan ubah rencana di tengah ronde.",
+"g": "taktik",
+"l": true,
+"k": [
+"igl_terstruktur"
+],
+"neg": false
+},
+{
+"id": "fake",
+"n": "Jago fake",
+"d": "Suka fake eksekusi dan mind game.",
+"g": "taktik",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "eco_ninja",
+"n": "Raja eco",
+"d": "Berbahaya di ronde eco dan force buy.",
+"g": "taktik",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "tempo_cepat",
+"n": "Tempo cepat",
+"d": "Suka rush dan eksekusi cepat.",
+"g": "taktik",
+"l": true,
+"k": [
+"sabar"
+],
+"neg": false
+},
+{
+"id": "sabar",
+"n": "Sabar",
+"d": "Main lambat, menunggu lawan buat kesalahan.",
+"g": "taktik",
+"l": true,
+"k": [
+"tempo_cepat"
+],
+"neg": false
+},
+{
+"id": "clutch",
+"n": "Clutch",
+"d": "Tenang di situasi 1vX, menang clutch di atas rata-rata.",
+"g": "mental",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "big_match",
+"n": "Pemain big match",
+"d": "Main lebih bagus di Masters dan Champions.",
+"g": "mental",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "konsisten",
+"n": "Konsisten",
+"d": "Jarang main jelek, performa stabil tiap map.",
+"g": "mental",
+"l": false,
+"k": [],
+"neg": false
+},
+{
+"id": "mudah_tilt",
+"n": "Mudah tilt",
+"d": "Performa turun setelah kalah beberapa ronde beruntun.",
+"g": "mental",
+"l": true,
+"k": [],
+"neg": true
+},
+{
+"id": "pembakar_semangat",
+"n": "Pembakar semangat",
+"d": "Komunikasi positif yang menaikkan moral tim.",
+"g": "mental",
+"l": true,
+"k": [],
+"neg": false
+},
+{
+"id": "spesialis_{x}",
+"n": "Spesialis {X}",
+"d": "Jauh lebih kuat di {X} daripada map lain.",
+"g": "map",
+"l": true,
+"k": [],
+"neg": false
+}
+]

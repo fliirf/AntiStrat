@@ -1,0 +1,907 @@
+// The game clock: one call = one day. Weekly training and development, monthly finances and
+// reports, competitions progressing into playoffs and international events, AI transfers.
+import { buildSeason, seasonEnd } from "./calendar";
+import { standings } from "./competition";
+import { addDays, ageOn, toDate, weekday } from "./dates";
+import { MAP_POOL } from "./data/agents";
+import { COUNTRIES } from "./data/countries";
+import { addMsg, ledger, newId } from "./inbox";
+import { FIN, monthlyFlows } from "./finance";
+import { weeklyScrims } from "./scrims";
+import { patchMonthly } from "./meta";
+import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
+import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
+import { loansDaily, staffContractsDaily } from "./loans";
+import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
+import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
+import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
+import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
+import { fansAfterMatch, fansEvent, fansMonthly } from "./board";
+import { rotateMapPool } from "./maps";
+import { agentPlayed, playbookMaps, seasonTraits, skillWeekly, skillsMonthly } from "./skills";
+import { mediaAfterMatch, mediaDaily, resolvePress } from "./media";
+import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, sponsorsSeasonEnd, sponsorsWelcome } from "./sponsors";
+import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
+import { Rng, clamp } from "./rng";
+import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
+import { SESSION_LOAD } from "./tactics";
+import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
+import type { AttrKey, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
+import { ATTR_KEYS } from "./types";
+import { ensureInternationalTeams, ensureWorldLeagues, leagueTeams, pairKey, ownerTargets } from "./world";
+
+const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "operator"];
+const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
+const MENT: AttrKey[] = ["composure", "clutch", "teamwork", "komunikasi", "leadership"];
+
+export interface DayResult { stop: null | "match" | "inbox" | "gameover" }
+
+const teamStaff = (g: GameState, t: Team) => t.staffIds.map((id) => g.staff[id]).filter(Boolean) as Staff[];
+const staffOf = (g: GameState, t: Team, role: Staff["role"]) => teamStaff(g, t).filter((s) => s.role === role);
+
+// ---------------------------------------------------------------- series results
+
+export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
+  const home = g.teams[f.home], away = g.teams[f.away];
+  const winTeam = res.winner === 0 ? home : away;
+  const loseTeam = res.winner === 0 ? away : home;
+  f.result = { score: res.score, winner: winTeam.id, maps: res.maps.map((m) => ({ map: m.map, score: m.score })), engine: res.engine };
+  const comp = g.comps.find((c) => c.id === f.compId);
+  const level = comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
+  res.maps.forEach((m) => {
+    const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
+    res.lineups.forEach((lu, side) => {
+      for (const id of lu) {
+        const p = g.players[id];
+        const b = m.box[id];
+        if (!p || !b) continue;
+        const s = p.stats;
+        s.maps++; s.rounds += m.rounds.length; s.k += b.k; s.d += b.d; s.fk += b.fk; s.fd += b.fd; s.kast += b.kast; s.clutchWon += b.clutchWon;
+        if (side === mapWinner) s.mapsWon++;
+        recordMap(p, b, m.rounds.length, level);
+        p.maps[m.map] = clamp((p.maps[m.map] ?? 8) + 0.15, 1, 20);
+        agentPlayed(g, p, m.agents[id] && m.agents[id] !== "?" ? m.agents[id] : "");
+      }
+    });
+    for (const t of [home, away]) t.tactics.familiarity[m.map] = clamp((t.tactics.familiarity[m.map] ?? 50) + 1, 0, 100);
+  });
+  res.lineups.forEach((lu, side) => {
+    const won = side === res.winner;
+    const t = side === 0 ? home : away;
+    for (const id of t.playerIds) {
+      const p = g.players[id];
+      const played = lu.includes(id);
+      if (played) {
+        recordSeries(p, won);
+        if (!f.group) bigStageAftermath(p, won, /Final$/.test(f.round), Math.max(...res.score) - Math.min(...res.score) >= 2);
+      }
+      p.morale = clamp(p.morale + (won ? (played ? 5 : 2) : (played ? -5 : -2)), 0, 100);
+      if (played) p.fatigue = clamp(p.fatigue + 6, 0, 100);
+    }
+    for (let i = 0; i < lu.length; i++) for (let j = i + 1; j < lu.length; j++) {
+      const k = pairKey(lu[i], lu[j]);
+      g.chemistry[k] = clamp((g.chemistry[k] ?? 30) + 1.5, 0, 100);
+    }
+  });
+  winTeam.reputation = clamp(winTeam.reputation + 40, 500, 10000);
+  loseTeam.reputation = clamp(loseTeam.reputation - 20, 500, 10000);
+  winTeam.fans += 1500;
+  if (f.group) winTeam.champPoints += 1;
+  const user = g.userTeamId;
+  if (f.home === user || f.away === user) {
+    g.reports[f.id] = res;
+    const keys = Object.keys(g.reports);
+    if (keys.length > 14) delete g.reports[keys[0]];
+    const won = winTeam.id === user;
+    sponsorAfterMatch(g, won);
+    if (won) {
+      const lu = res.lineups[f.home === user ? 0 : 1];
+      const wb = lu.reduce((s, id) => s + (g.players[id]?.contract?.winBonus ?? 0), 0);
+      if (wb) { g.teams[user].balance -= wb; ledger(g, "Bonus kemenangan", -wb, `${lu.length} pemain`); }
+    }
+    mediaAfterMatch(g, f.id, won);
+    fansAfterMatch(g, won, !f.group);
+    g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
+    const opp = won ? loseTeam : winTeam;
+    const sc = won ? `${Math.max(...res.score)}-${Math.min(...res.score)}` : `${Math.min(...res.score)}-${Math.max(...res.score)}`;
+    addMsg(g, {
+      from: "Analis tim", kind: "match", subject: `${won ? "Menang" : "Kalah"} ${sc} melawan ${opp.name}`,
+      body: res.maps.map((m) => `${m.map}: ${f.home === user ? m.score[0] : m.score[1]}-${f.home === user ? m.score[1] : m.score[0]}`).join(" · "),
+      link: `/match/${f.id}`,
+    });
+  }
+}
+
+// ---------------------------------------------------------------- development
+
+function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" | "tact" | "general", attention: number) {
+  if (!t) return 0.95;
+  const aim = staffOf(g, t, "aimCoach")[0], tac = staffOf(g, t, "tacticalCoach")[0], hc = staffOf(g, t, "headCoach")[0];
+  const young = ageOn(p.birth, g.date) <= 21;
+  let attr = 6;
+  if (focusKind === "mech") attr = aim?.attrs.latihMekanik ?? 6;
+  else if (focusKind === "tact") attr = tac?.attrs.latihTaktik ?? 6;
+  else attr = ((aim?.attrs.latihMekanik ?? 6) + (tac?.attrs.latihTaktik ?? 6) + (hc?.attrs.taktik ?? 6)) / 3;
+  if (young && aim?.attrs.latihMuda) attr = (attr * 2 + aim.attrs.latihMuda) / 3;
+  return 0.8 + 0.02 * attr * attention;
+}
+
+// Age curve from the real DB (rating gain per season relative to age 21: 17 3.7, 18 2.7, 19 1.9, 20 1.4,
+// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean.
+const AGE_REL: Record<number, number> = { 16: 4.2, 17: 3.7, 18: 2.7, 19: 1.9, 20: 1.4, 21: 1, 22: 0.7, 23: 0.5, 24: 0.35, 25: 0.25, 26: 0.18, 27: 0.13, 28: 0.09 };
+const AGE_F = (a: number) => Math.sqrt(AGE_REL[clamp(a, 16, 28)] ?? 0.06);
+
+interface WeekPlan { mech: number; tact: number; ment: number; load: number; rest: number; scrims: number; playbook: number }
+
+export function planSummary(t: Team): WeekPlan {
+  const c = { scrim: 0, vod: 0, aim: 0, utility: 0, playbook: 0, istirahat: 0 };
+  for (const d of t.tactics.training.week) for (const s of d) c[s]++;
+  const k = t.tactics.training.intensity / 60;
+  const load = Object.entries(c).reduce((s, [kind, n]) => s + SESSION_LOAD[kind as keyof typeof SESSION_LOAD] * n, 0) * k;
+  return { mech: c.aim * 1.0 + c.scrim * 0.3, tact: c.utility + c.playbook * 0.6 + c.vod * 0.8 + c.scrim * 0.3, ment: c.vod * 0.4 + c.scrim * 0.4,
+    load, rest: c.istirahat, scrims: c.scrim, playbook: c.playbook };
+}
+
+export const trainingHours = (t: Team) => Math.round(planSummary(t).load * 1.4);
+
+function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: WeekPlan | null, attention: number) {
+  const a = ageOn(p.birth, g.date);
+  const ca = computeCA(p);
+  const focus = p.focus ?? "umum";
+  const focusKind = focus === "aim" ? "mech" : focus === "utility" || focus === "komunikasi" || focus === "peran" ? "tact" : "general";
+  const gap = p.pa > ca ? Math.pow((p.pa - ca) / p.pa, 0.7) : 0;
+  const fProf = 0.6 + 0.04 * p.hidden.profesionalisme;
+  const fCoach = coachFactor(g, t, p, focusKind, attention);
+  const fLawan = t ? 1.0 : 0.82;
+  // match experience and performance come from this week's maps (official, Challengers, scrims)
+  const mf = devFactors(p, !!t && t.starters.includes(p.id));
+  const fXp = t || p.academyOf || p.oqTeam ? mf.xpF : 0.5;
+  const fPerf = mf.perfF, fResult = mf.result;
+  const bias = statBias(p);
+  const hours = plan ? plan.load * 1.4 : 40;
+  const fBeban = (p.fatigue > 70 ? 0.7 : 1) * (hours > 50 ? 0.88 : 1) * (focus === "istirahat" ? 0.4 : 1);
+  const fMorale = 0.8 + 0.3 * (p.morale / 100);
+  const fFas = t ? 0.94 + 0.03 * t.facilities : 1;
+  const fTrain = fProf * fCoach * fBeban * fFas;
+  // training ~50%, match experience ~30%, performance vs expectation ~20%
+  const fDev = 0.5 * fTrain + 0.3 * fXp + 0.2 * fPerf;
+  let dCA = 0.25 * AGE_F(a) * gap * fDev * fLawan * fResult * fMorale;
+  if (ca + dCA > p.pa) dCA = Math.max(0, p.pa - ca);
+  // distribute to attributes: weights from role and training focus
+  const w = roleWeights(p.cls, p.primaryRole === "igl");
+  const gw = {} as Record<AttrKey, number>;
+  for (const k of ATTR_KEYS) {
+    let x = w[k];
+    if (MECH.includes(k)) x *= (focus === "aim" ? 3 : 1) * (plan ? 0.6 + plan.mech / 6 : 1) * (a >= 26 ? 0 : 1);
+    if (TACT.includes(k)) x *= (focus === "utility" ? 3 : 1) * (plan ? 0.6 + plan.tact / 8 : 1) * (a >= 31 ? 0.3 : 1);
+    if (MENT.includes(k)) x *= focus === "komunikasi" ? 3 : 1;
+    if (focus === "peran" && w[k] > 1.3) x *= 2.5;
+    x *= bias[k] ?? 1;
+    gw[k] = x;
+  }
+  const sw = ATTR_KEYS.reduce((s, k) => s + w[k], 0);
+  const swg = ATTR_KEYS.reduce((s, k) => s + w[k] * gw[k], 0) || 1;
+  const c = (dCA * sw) / (10 * swg);
+  for (const k of ATTR_KEYS) p.attrs[k] = clamp(p.attrs[k] + c * gw[k] * rng.range(0.6, 1.4), 1, 20);
+  if (t || p.academyOf) {
+    p.morale = clamp(p.morale + perfMorale(mf.perfAvg), 0, 100);
+    const paDelta = paDrift(p);
+    const r2 = (x: number) => Math.round(x * 100) / 100;
+    // the weekly breakdown is shown for your own squad and academy (kept off other players to keep saves small)
+    if (t?.id === g.userTeamId || p.academyOf || p.loan) p.devNote = { date: g.date, train: r2(fTrain), xp: r2(fXp), perf: r2(fPerf), result: r2(fResult), dCA: r2(dCA), perfAvg: mf.perfAvg === null ? null : r2(mf.perfAvg), paDelta };
+  }
+  p.devWeek = undefined;
+  // ageing: mechanics fade from 26, slowed by professionalism
+  if (a >= 26) {
+    const dec = (0.3 * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
+    for (const k of MECH) p.attrs[k] = clamp(p.attrs[k] - dec * rng.range(0.5, 1.5), 1, 20);
+    p.attrs.reaksi = clamp(p.attrs.reaksi - dec * 0.5, 1, 20);
+  }
+}
+
+function weeklyTraining(g: GameState, rng: Rng, t: Team) {
+  const plan = planSummary(t);
+  const players = t.playerIds.map((id) => g.players[id]);
+  // attention units: individual focus costs 2, general 1; each coach has 5 units
+  const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1) + (p.skillFocus ? 1 : 0), 0);
+  const coaches = teamStaff(g, t).filter((s) => s.role === "aimCoach" || s.role === "tacticalCoach").length;
+  // sponsor obligations eat into coaching time and rest
+  const oblig = t.id === g.userTeamId ? sponsorHours(g) : 0;
+  const attention = clamp((coaches * 5 + 2) / Math.max(1, units), 0.4, 1) * (1 - oblig * 0.012);
+  for (const p of players) developPlayer(g, rng, p, t, plan, attention);
+  for (const p of players) skillWeekly(g, rng, p, coachFactor(g, t, p, "tact", attention), t.id === g.userTeamId);
+  playbookMaps(t, g, plan.playbook);
+  // fatigue
+  const perf = staffOf(g, t, "performanceCoach")[0];
+  const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6;
+  for (const p of players) {
+    const injured = p.injuryUntil && p.injuryUntil > g.date;
+    p.fatigue = clamp(p.fatigue + (injured ? -15 : plan.load * 0.9 - recover + oblig * 0.5), 0, 100);
+  }
+  // playbook familiarity and chemistry
+  for (const m of MAP_POOL) {
+    const f = t.tactics.familiarity[m] ?? 50;
+    t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 + plan.scrims * 0.4) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
+  }
+  if (t.id === g.userTeamId && !g.unemployed) weeklyScrims(g, rng, plan.scrims);
+  for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
+    const a = players[i], b = players[j];
+    const share = a.languages.some((l) => b.languages.includes(l));
+    const fBahasa = share ? (a.languages.includes("en") && b.languages.includes("en") && !a.languages.some((l) => l !== "en" && b.languages.includes(l)) ? 0.7 : 1) : 0.4;
+    const both = t.starters.includes(a.id) && t.starters.includes(b.id) ? 1 : 0.5;
+    const k = pairKey(a.id, b.id);
+    g.chemistry[k] = clamp((g.chemistry[k] ?? 30) + 0.8 * plan.scrims * 0.35 * fBahasa * both, 0, 100);
+  }
+  // injuries (RSI)
+  const prevent = perf?.attrs.cegahCedera ?? 4;
+  for (const p of players) {
+    if (p.injuryUntil && p.injuryUntil > g.date) continue;
+    const risk = 0.0015 + p.hidden.rawanCedera * 0.0003 + Math.max(0, p.fatigue - 50) / 100 * 0.03 - prevent * 0.00008;
+    if (rng.chance(Math.max(0.0005, risk))) {
+      const weeks = rng.int(1, 6);
+      p.injuryUntil = addDays(g.date, weeks * 7);
+      p.injuryNote = rng.pick(["Cedera pergelangan (RSI)", "Nyeri punggung", "Tendinitis jari", "Kelelahan berat"]);
+      if (t.id === g.userTeamId) addMsg(g, { from: "Performance Center", kind: "staff", important: true,
+        subject: `${p.handle} cedera ${weeks} minggu`, body: `${p.injuryNote}. Perkiraan kembali ${p.injuryUntil}. Beban latihan dan fatigue tinggi menaikkan risiko cedera.`, link: `/player/${p.id}` });
+    }
+  }
+}
+
+// ---------------------------------------------------------------- weekly / monthly
+
+function weekly(g: GameState, rng: Rng) {
+  const user = g.teams[g.userTeamId];
+  emergencyFill(g, rng);
+  for (const t of Object.values(g.teams)) weeklyTraining(g, rng, t);
+  openCircuitWeekly(g);
+  for (const p of Object.values(g.players)) if (isProspect(p)) developPlayer(g, rng, p, null, null, 0.6);
+  for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
+  const userPlan = planSummary(user);
+  for (const p of academyPlayers(g)) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
+  // morale drift
+  for (const t of Object.values(g.teams)) for (const id of t.playerIds) {
+    const p = g.players[id];
+    const starter = t.starters.includes(id);
+    p.morale = clamp(p.morale + (60 - p.morale) * 0.08 + (starter ? 0.5 : p.promisedStarter ? -3 : -1), 0, 100);
+    if (t.id === g.userTeamId && !starter && p.morale < 40 && rng.chance(0.25)) {
+      addMsg(g, { from: p.handle, kind: "player", important: true, subject: `${p.handle} ingin bicara soal menit bermain`,
+        body: `"Aku datang ke sini untuk main, bukan duduk di bangku. Kalau situasinya tidak berubah, aku mau mempertimbangkan opsi lain."`, link: `/player/${p.id}` });
+    }
+  }
+  // wages
+  const pw = user.playerIds.reduce((s, id) => s + (g.players[id].contract?.wage ?? 0), 0) / 52;
+  const sw = teamStaff(g, user).reduce((s, x) => s + x.wage, 0) / 52;
+  ledger(g, "Gaji pemain", -Math.round(pw), "Mingguan");
+  ledger(g, "Gaji staf", -Math.round(sw), "Mingguan");
+  user.balance -= Math.round(pw + sw);
+  for (const t of Object.values(g.teams)) if (t.id !== g.userTeamId && !t.tier) {
+    const w = t.playerIds.reduce((s, id) => s + (g.players[id].contract?.wage ?? 0), 0) + teamStaff(g, t).reduce((s, x) => s + x.wage, 0);
+    t.balance -= Math.round(w / 52);
+  }
+  // scouting knowledge
+  for (const s of staffOf(g, user, "scout")) {
+    const pool = Object.values(g.players).filter((p) => p.teamId !== user.id && (s.scoutFocus === "all" || p.residency === s.scoutFocus || (s.scoutFocus === "challengers" && p.tier === "challengers")));
+    for (let i = 0; i < 8 && pool.length; i++) {
+      const p = rng.pick(pool);
+      g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 4 + (s.attrs.nilaiKemampuan ?? 8) * 0.6, 0, 95);
+    }
+    for (const id of g.shortlist) g.knowledge[id] = clamp((g.knowledge[id] ?? 0) + 3 + (s.attrs.nilaiKemampuan ?? 8) * 0.4, 0, 95);
+  }
+  for (const p of Object.values(g.players)) if (p.tier === "tier1" && p.teamId !== user.id) g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 0.7, 0, 95);
+  const nf = nextFixtureFor(g, user.id);
+  const analyst = staffOf(g, user, "analyst")[0];
+  if (nf && analyst) {
+    const opp = g.teams[nf.home === user.id ? nf.away : nf.home];
+    for (const id of opp.playerIds) g.knowledge[id] = clamp((g.knowledge[id] ?? 0) + 3 + (analyst.attrs.analisis ?? 8) * 0.5, 0, 95);
+  }
+  // AI bids for user players
+  const win = transferWindowOpen(g);
+  if (win.open && rng.chance(0.12)) aiBid(g, rng);
+  // expire old bids
+  for (const m of g.inbox) if (m.action?.type === "transferBid" && !m.resolved && toDate(g.date).getTime() - toDate(m.date).getTime() > 10 * 864e5) m.resolved = "Tawaran kedaluwarsa.";
+  // AI roster upkeep and occasional AI-AI moves
+  for (const t of Object.values(g.teams)) if (t.id !== g.userTeamId) aiRoster(g, rng, t, win.open);
+}
+
+function aiBid(g: GameState, rng: Rng) {
+  const user = g.teams[g.userTeamId];
+  const cands = user.playerIds.map((id) => g.players[id]).filter((p) => (!p.visaUntil || p.visaUntil <= g.date) && !p.loan);
+  if (!cands.length) return;
+  const p = rng.weighted(cands.map((x) => [x, Math.pow(computeCA(x) / 100, 4) * (x.transferListed ? 3 : 1)] as [Player, number]));
+  const value = marketValue(p, g.date);
+  const bidders = Object.values(g.teams).filter((t) => t.id !== user.id && !t.tier && t.balance > value && t.reputation > user.reputation - 1500);
+  if (!bidders.length) return;
+  const b = rng.pick(bidders);
+  const sellOn = ageOn(p.birth, g.date) <= 22 && rng.chance(0.4) ? rng.pick([10, 15, 20]) : 0;
+  const fee = Math.round((value * rng.range(0.8, 1.25) * (1 - sellOn / 200)) / 5000) * 5000;
+  addMsg(g, { from: b.name, kind: "transfer", important: true, subject: `Tawaran ${b.short} untuk ${p.handle}: $${Math.round(fee / 1000)}rb${sellOn ? ` + ${sellOn}% sell-on` : ""}`,
+    body: `${b.name} menawar ${p.handle} sebesar $${fee.toLocaleString("id-ID")}${sellOn ? `, ditambah sell-on clause ${sellOn}% (kita dapat ${sellOn}% kalau ia dijual lagi)` : ""}. Nilai pasar menurut staf: $${value.toLocaleString("id-ID")}. Buyout di kontrak: $${(p.contract?.buyout ?? 0).toLocaleString("id-ID")}.`,
+    action: { type: "transferBid", playerId: p.id, fromTeamId: b.id, fee, sellOn }, link: `/player/${p.id}` });
+}
+
+/** Answer an inbox action: choice 0 = accept / first option. */
+export function answerMsg(g: GameState, rng: Rng, msgId: string, choice: number) {
+  const m = g.inbox.find((x) => x.id === msgId);
+  if (!m?.action || m.resolved) return;
+  m.read = true;
+  if (m.action.type === "transferBid") resolveBid(g, rng, msgId, choice === 0);
+  else if (m.action.type === "sponsorOffer") resolveSponsor(g, msgId, choice === 0);
+  else if (m.action.type === "press") resolvePress(g, rng, msgId, choice);
+  else if (m.action.type === "jobOffer") acceptJob(g, msgId, choice === 0);
+}
+
+export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolean) {
+  const m = g.inbox.find((x) => x.id === msgId);
+  if (!m || !m.action || m.resolved) return;
+  const p = g.players[m.action.playerId!];
+  const b = g.teams[m.action.fromTeamId!];
+  if (!accept) { m.resolved = "Kamu menolak tawaran ini."; p.morale = clamp(p.morale - (p.hidden.ambisi > 15 ? 6 : 0), 0, 100); return; }
+  if (p.teamId !== g.userTeamId) { m.resolved = "Pemain sudah tidak di tim."; return; }
+  const offer = { wage: Math.round(Math.max(50000, (p.contract?.wage ?? 50000) * rng.range(1.05, 1.4)) / 1000) * 1000, years: 2, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false };
+  const d = playerDecision(g, p, b, offer);
+  if (!d.ok && rng.chance(0.6)) { m.resolved = `${p.handle} menolak pindah ke ${b.name}.`; return; }
+  signPlayer(g, rng, p, b, m.action.fee!, offer, m.action.sellOn ?? 0);
+  m.resolved = `Diterima. ${p.handle} pindah ke ${b.name}.`;
+  addMsg(g, { from: "Media", kind: "news", subject: `${p.handle} resmi ke ${b.name}`, body: `Nilai transfer $${m.action.fee!.toLocaleString("id-ID")}.` });
+}
+
+/** Any team left with fewer than five players (retirements, releases) signs a stand-in so it can play. */
+function emergencyFill(g: GameState, rng: Rng) {
+  for (const t of Object.values(g.teams)) {
+    while (t.playerIds.length < 5) {
+      const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && ageOn(p.birth, g.date) >= 17);
+      const local = pool.filter((p) => p.residency === t.region);
+      const p = (local.length ? local : pool).sort((a, b) => computeCA(b) - computeCA(a))[0];
+      if (!p) return;
+      const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.2 / 1000) * 1000), years: 1, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
+      signPlayer(g, rng, p, t, 0, offer);
+      if (t.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Pemain darurat: ${p.handle}`, body: `Tim tinggal kurang dari lima pemain, jadi manajemen mengontrak ${p.handle} selama satu tahun agar tetap bisa bertanding. Cari pengganti yang lebih cocok di bursa transfer.`, link: `/player/${p.id}` });
+    }
+  }
+}
+
+function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
+  if (!windowOpen) return;
+  if (t.playerIds.length >= 6) return;
+  const age = (p: Player) => ageOn(p.birth, g.date);
+  // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
+  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (
+    !p.teamId ? age(p) >= (t.tier ? 17 : 18) && (p.residency === t.region || rng.chance(t.tier ? 0.05 : 0.3))
+      : !t.tier && g.teams[p.teamId]?.tier === 2 && g.teams[p.teamId].region === t.region && g.teams[p.teamId].playerIds.length > 3));
+  pool.sort((a, b) => computeCA(b) - computeCA(a));
+  for (const p of pool.slice(0, 6)) {
+    const mv = marketValue(p, g.date);
+    const offer = { wage: Math.max(t.tier ? 12000 : 50000, Math.round(mv * (t.tier ? 0.15 : 0.25) / 1000) * 1000), years: 2, signingBonus: 0, buyout: mv * 2, starter: false, streaming: false };
+    if (playerDecision(g, p, t, offer).ok || rng.chance(0.5)) {
+      const fee = p.teamId ? Math.round(mv * 0.6 / 5000) * 5000 : p.tier === "challengers" && !t.tier ? Math.round(mv * 0.3 / 5000) * 5000 : 0;
+      const from = p.teamId ? g.teams[p.teamId] : null;
+      signPlayer(g, rng, p, t, fee, offer);
+      if (!t.tier && t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}${from ? ` dari ${from.name}` : ""}.` });
+      else if (g.shortlist.includes(p.id)) addMsg(g, { from: "Scout", kind: "news", subject: `${p.handle} gabung ${t.name}`, body: `Pemain di shortlist-mu, ${p.handle}, dikontrak ${t.name}${t.tier ? " (Challengers)" : ""}.`, link: `/player/${p.id}` });
+      return;
+    }
+  }
+}
+
+function monthly(g: GameState, rng: Rng) {
+  const user = g.teams[g.userTeamId];
+  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
+  openCircuitMonthly(g, rng);
+  patchMonthly(g, rng);
+  skillsMonthly(g, rng);
+  for (const t of Object.values(g.teams)) {
+    if (t.tier) continue;
+    const m = monthlyFlows(t, g);
+    const net = m.partner + m.sponsor + m.merch + m.facilities + m.travel;
+    t.balance += net;
+    if (t.id === user.id) {
+      ledger(g, "Partner Riot", m.partner, "Pembayaran bulanan");
+      ledger(g, "Sponsor", m.sponsor, "Kontrak sponsor dan sponsor lokal");
+      ledger(g, "Merch & konten", m.merch, "Penjualan dan konten");
+      ledger(g, "Fasilitas", m.facilities, "Gaming house dan peralatan");
+      ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
+    }
+  }
+  for (const p of Object.values(g.players)) {
+    const ca = computeCA(p);
+    p.caHistory.push({ date: g.date, ca });
+    if (p.caHistory.length > 24) p.caHistory.shift();
+    const a = ageOn(p.birth, g.date);
+    if (a <= 21 && p.hidden.ambisi >= 14 && rng.chance(0.03) && ca < p.pa - 5) {
+      const jump = rng.int(3, 6);
+      const k = rng.pick(ATTR_KEYS);
+      for (const key of ATTR_KEYS) p.attrs[key] = clamp(p.attrs[key] + (jump / 10) * (key === k ? 2 : 1), 1, 20);
+      if (p.teamId === user.id || g.shortlist.includes(p.id)) addMsg(g, { from: "Staf pelatih", kind: "staff", subject: `Terobosan: ${p.handle} berkembang pesat`,
+        body: `${p.handle} menunjukkan lonjakan kemampuan bulan ini, terutama di ${ATTR_LABEL[k]}.`, link: `/player/${p.id}` });
+    }
+  }
+  // coach report
+  const hc = staffOf(g, user, "headCoach")[0];
+  const ps = user.playerIds.map((id) => g.players[id]);
+  const delta = (p: Player) => { const h = p.caHistory; return h.length >= 2 ? h[h.length - 1].ca - h[h.length - 2].ca : 0; };
+  const best = [...ps].sort((a, b) => delta(b) - delta(a))[0];
+  const tired = ps.filter((p) => p.fatigue > 65).map((p) => p.handle);
+  const lowMor = ps.filter((p) => p.morale < 45).map((p) => p.handle);
+  addMsg(g, { from: hc ? `${hc.name} (Head Coach)` : "Staf pelatih", kind: "staff", subject: "Laporan bulanan tim",
+    body: [best ? `Perkembangan terbaik bulan ini: ${best.handle} (${delta(best) >= 0 ? "+" : ""}${delta(best)} CA).` : "",
+      tired.length ? `Fatigue tinggi: ${tired.join(", ")}. Pertimbangkan sesi istirahat.` : "Kondisi fisik tim aman.",
+      lowMor.length ? `Morale rendah: ${lowMor.join(", ")}.` : "Suasana tim positif.",
+      `Saldo klub: $${Math.round(user.balance).toLocaleString("id-ID")}.`].filter(Boolean).join("\n") });
+  // scout report
+  const scouts = staffOf(g, user, "scout");
+  if (scouts.length) {
+    const known = Object.values(g.players).filter((p) => p.teamId !== user.id && (g.knowledge[p.id] ?? 0) >= 45 && ageOn(p.birth, g.date) <= 21)
+      .sort((a, b) => b.pa - a.pa).slice(0, 3);
+    if (known.length) addMsg(g, { from: `${scouts[0].name} (Scout)`, kind: "scout", subject: "Laporan talenta muda",
+      body: known.map((p) => `• ${p.handle} (${ageOn(p.birth, g.date)} th, ${COUNTRIES[p.nationality]?.name}), ${p.club ?? g.teams[p.teamId ?? ""]?.name ?? ""}`).join("\n") + "\nLihat detail di layar Scouting.", link: "/scouting" });
+  }
+  // owner
+  const loss = netSince(g, `${g.season - 1}-11-01`);
+  if (loss < -600000) g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+}
+
+const netSince = (g: GameState, from: string) => g.ledger.filter((l) => l.date >= from).reduce((s, l) => s + l.amount, 0);
+export const seasonNet = (g: GameState) => netSince(g, `${g.season - 1}-12-01`);
+
+function nextFixtureFor(g: GameState, teamId: string) {
+  return g.fixtures.filter((f) => !f.result && (f.home === teamId || f.away === teamId)).sort((a, b) => a.date.localeCompare(b.date))[0];
+}
+
+// ---------------------------------------------------------------- competitions
+
+function placeStage(g: GameState, c: Competition) {
+  const fin = g.fixtures.find((f) => f.compId === c.id && f.round === "Final");
+  if (!fin?.result) return;
+  const sfs = g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith("Semifinal"));
+  const champ = fin.result.winner, runner = fin.result.winner === fin.home ? fin.away : fin.home;
+  const semis = sfs.map((f) => (f.result!.winner === f.home ? f.away : f.home));
+  c.champion = champ;
+  const mine = !c.region || c.region === g.region;
+  if (mine && !g.unemployed && champ === g.userTeamId) { managerRep(g, 8); fansEvent(g, 12, `${g.teams[champ].name} juara ${c.name}!`); }
+  c.placings = { [champ]: "Juara", [runner]: "Runner-up", ...Object.fromEntries(semis.map((s) => [s, "Semifinal"])) };
+  const order = [champ, runner, ...semis];
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    const prize = c.prize?.[i] ?? 0;
+    t.balance += prize;
+    t.champPoints += c.champPoints?.[i] ?? 0;
+    t.reputation = clamp(t.reputation + [300, 180, 90, 90][i], 500, 10000);
+    t.fans += [40000, 20000, 8000, 8000][i];
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
+  });
+  c.status = "done";
+  const next = c.short === "Kickoff" ? "masters1" : c.short === "Stage 1" ? "masters2" : "champions";
+  const ev = g.comps.find((x) => x.id === `${next}-${g.season}`);
+  const region = c.region ?? g.region;
+  if (ev) {
+    // Masters: 3 per region (champion, runner-up, best semifinalist). Champions: Stage 2 finalists + top 2 by CP.
+    let q = [champ, runner];
+    if (next === "champions") {
+      const rest = Object.values(g.teams).filter((t) => !t.tier && t.region === region && !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
+      q = [...q, ...rest.slice(0, 2).map((t) => t.id)];
+    } else q = [...q, semis.sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints)[0]];
+    ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: q };
+    if (mine) ev.qualified = q;
+  }
+  if (!mine) return;
+  const userIn = order.includes(g.userTeamId);
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[champ].name} juara ${c.name}`,
+    body: `${g.teams[champ].name} mengalahkan ${g.teams[runner].name} ${fin.result.score.join("-")} di final.` +
+      (ev ? `\nLolos ke ${ev.name}: ${(ev.qualified ?? []).map((id) => g.teams[id].name).join(", ")}.` : "") +
+      (userIn ? `\nTim kamu: ${c.placings![g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
+  for (const tg of g.owner.targets) if (tg.key === "playoff" && order.includes(g.userTeamId) && tg.status === "berjalan" && !tg.label.includes("setiap")) tg.status = "tercapai";
+}
+
+function makePlayoffs(g: GameState, c: Competition) {
+  const groupFx = g.fixtures.filter((f) => f.compId === c.id && f.group);
+  if (!groupFx.length || groupFx.some((f) => !f.result)) return;
+  const has = (r: string) => g.fixtures.some((f) => f.compId === c.id && f.round.startsWith(r));
+  if (!has("Semifinal")) {
+    const A = standings(g, c, "A"), B = standings(g, c, "B");
+    const pairs: [string, string][] = [[A[0].teamId, B[1].teamId], [B[0].teamId, A[1].teamId]];
+    pairs.forEach(([h, a], i) => g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: `Semifinal ${i + 1}`, date: c.playoff!.sf, home: h, away: a, bestOf: 3 }));
+    if (c.region && c.region !== g.region) return;
+    const user = g.userTeamId;
+    const inPO = pairs.flat().includes(user);
+    for (const tg of g.owner.targets) {
+      if (tg.key === "notLast" && tg.status === "berjalan") {
+        const last = [A[A.length - 1].teamId, B[B.length - 1].teamId];
+        if (last.includes(user)) tg.status = "gagal";
+      }
+      if (tg.key === "playoff" && tg.label.includes("setiap") && !inPO) tg.status = "gagal";
+    }
+    addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: fase grup selesai`, body: `Semifinal: ${pairs.map(([h, a]) => `${g.teams[h].short} vs ${g.teams[a].short}`).join(" dan ")}. ${inPO ? "Tim kamu lolos playoff!" : "Tim kamu tidak lolos playoff."}`, important: true, link: `/competitions/${c.id}` });
+    if (inPO) g.owner.trust = clamp(g.owner.trust + 4, 0, 100);
+    else g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+    return;
+  }
+  const sfs = g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith("Semifinal"));
+  if (sfs.some((f) => !f.result)) return;
+  if (!has("Final")) {
+    g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round: "Final", date: c.playoff!.final, home: sfs[0].result!.winner, away: sfs[1].result!.winner, bestOf: 5 });
+    return;
+  }
+  placeStage(g, c);
+}
+
+const EVENT_LABELS = ["Juara", "Runner-up", "3-4", "3-4", "5-8", "5-8", "5-8", "5-8"];
+
+const starterStrength = (g: GameState, id: string) => {
+  const t = g.teams[id];
+  return lineupFor(g, t).reduce((s, pid) => s + computeCA(g.players[pid]), 0) / 5;
+};
+
+const ALL_REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
+const fxOf = (g: GameState, c: Competition, r: string) => g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith(r));
+const loserOf = (f: Fixture) => (f.result!.winner === f.home ? f.away : f.home);
+const pushFx = (g: GameState, c: Competition, round: string, date: string, home: string, away: string, bestOf = 3) =>
+  g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round, date, home, away, bestOf });
+
+/** Qualifiers per region, topped up by strength when a league did not record them (older saves). */
+function eventField(g: GameState, rng: Rng, c: Competition, per: number): Record<RegionId, string[]> {
+  const out = {} as Record<RegionId, string[]>;
+  for (const r of ALL_REGIONS) {
+    const q = [...((r === g.region ? c.qualified : undefined) ?? c.qualifiedBy?.[r] ?? [])].slice(0, per);
+    const rest = Object.values(g.teams).filter((t) => !t.tier && t.region === r && !q.includes(t.id))
+      .map((t) => ({ id: t.id, s: starterStrength(g, t.id) + rng.gauss(0, 3) })).sort((a, b) => b.s - a.s);
+    while (q.length < per && rest.length) q.push(rest.shift()!.id);
+    out[r] = q;
+  }
+  return out;
+}
+
+/**
+ * Masters (12 teams): the four Stage champions go straight to the playoffs, the other eight play a
+ * Swiss stage (Bo3, two wins advance, two losses out). Champions (16 teams): four GSL groups of four
+ * (one team per league in each group), top two advance. Both then play an 8-team double-elimination
+ * playoff with a Bo5 grand final.
+ */
+function startEvent(g: GameState, rng: Rng, c: Competition) {
+  ensureInternationalTeams(g, rng);
+  const champs = c.id.startsWith("champions");
+  const by = eventField(g, rng, c, champs ? 4 : 3);
+  const all = ALL_REGIONS.flatMap((r) => by[r]);
+  const str = (id: string) => starterStrength(g, id);
+  if (champs) {
+    // Draw: a league's k-th qualifier goes to group (k + league index) % 4, so every group has one
+    // team from each league and one first seed. Inside the group, seed order is the qualifying order.
+    c.format = "double";
+    c.field = [...all].sort((a, b) => str(b) - str(a));
+    c.gsl = Object.fromEntries(GSL_GROUPS.map((grp) => [grp, [] as string[]]));
+    ALL_REGIONS.forEach((r, ri) => by[r].forEach((id, k) => c.gsl![GSL_GROUPS[(k + ri) % 4]][k] = id));
+    for (const grp of GSL_GROUPS) c.gsl[grp] = c.gsl[grp].filter(Boolean);
+    c.playoff = { qf: addDays(c.start, GSL_DAYS + 4), sf: addDays(c.start, GSL_DAYS + 6), final: addDays(c.start, GSL_DAYS + 11) };
+    for (const grp of GSL_GROUPS) progressBracket(g, c, gslNodes(grp), c.gsl[grp], c.start, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  } else {
+    const direct = ALL_REGIONS.map((r) => by[r][0]).sort((a, b) => str(b) - str(a));
+    const swiss = all.filter((id) => !direct.includes(id)).sort((a, b) => str(b) - str(a));
+    c.field = direct; c.swiss = swiss;
+    c.playoff = { qf: addDays(c.start, 8), sf: addDays(c.start, 12), final: addDays(c.end, -1) };
+    [[0, 7], [1, 6], [2, 5], [3, 4]].forEach(([h, a], i) => pushFx(g, c, `Swiss R1 · ${i + 1}`, addDays(c.start, 1), swiss[h], swiss[a]));
+  }
+  const user = g.userTeamId;
+  if (all.includes(user)) {
+    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && champs)) tg.status = "tercapai";
+    const opp = g.fixtures.find((f) => f.compId === c.id && (f.home === user || f.away === user));
+    const o = opp && g.teams[opp.home === user ? opp.away : opp.home];
+    addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Tim kamu tampil di ${c.name}`,
+      body: (champs ? `16 tim dalam empat grup GSL (Bo3, kalah dua kali gugur). Dua teratas tiap grup lolos ke playoff double elimination, grand final Bo5. Tim kamu di Grup ${GSL_GROUPS.find((grp) => c.gsl![grp].includes(user))}.` : "12 tim. Juara tiap liga langsung ke playoff, delapan lainnya main Swiss stage (2 menang lolos, 2 kalah gugur).") +
+        (o ? `\nLawan pertama (Bo3) ${opp!.date}: ${o.name} (${o.region.toUpperCase()}).` : `\nKamu juara liga, langsung ke playoff ${c.playoff!.qf}.`), link: `/competitions/${c.id}` });
+  }
+}
+
+/** Swiss records from the fixtures played so far. */
+export function swissRecord(g: GameState, c: Competition) {
+  const rec: Record<string, { w: number; l: number }> = {};
+  for (const id of c.swiss ?? []) rec[id] = { w: 0, l: 0 };
+  for (const f of fxOf(g, c, "Swiss")) if (f.result) { rec[f.result.winner].w++; rec[loserOf(f)].l++; }
+  return rec;
+}
+
+/** Advances the Swiss stage; returns the four qualifiers once it is finished. */
+function progressSwiss(g: GameState, c: Competition): string[] | null {
+  const sw = fxOf(g, c, "Swiss");
+  if (sw.some((f) => !f.result)) return null;
+  const rec = swissRecord(g, c);
+  const at = (w: number, l: number) => (c.swiss ?? []).filter((id) => rec[id].w === w && rec[id].l === l);
+  const r2 = fxOf(g, c, "Swiss R2"), r3 = fxOf(g, c, "Swiss R3");
+  if (!r2.length) {
+    const hi = at(1, 0), lo = at(0, 1);
+    [[hi[0], hi[3]], [hi[1], hi[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R2 (1-0) · ${i + 1}`, addDays(c.start, 3), h, a));
+    [[lo[0], lo[3]], [lo[1], lo[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R2 (0-1) · ${i + 1}`, addDays(c.start, 3), h, a));
+    return null;
+  }
+  if (!r3.length) {
+    const mid = at(1, 1);
+    [[mid[0], mid[3]], [mid[1], mid[2]]].forEach(([h, a], i) => pushFx(g, c, `Swiss R3 (1-1) · ${i + 1}`, addDays(c.start, 5), h, a));
+    return null;
+  }
+  return [...at(2, 0), ...r3.map((f) => f.result!.winner)];
+}
+
+/** Champions group stage; returns the 8 playoff seeds once every group is finished. */
+function progressGroups(g: GameState, c: Competition): string[] | null {
+  let done = true;
+  for (const grp of GSL_GROUPS)
+    if (!progressBracket(g, c, gslNodes(grp), c.gsl![grp], c.start, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo))) done = false;
+  if (!done) return null;
+  const pl = Object.fromEntries(GSL_GROUPS.map((grp) => [grp, gslPlacing(g, c, grp)!]));
+  const seeds = gslSeeds(pl);
+  const user = g.userTeamId;
+  if (Object.values(c.gsl!).some((ids) => ids.includes(user))) addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${c.short}: fase grup selesai`,
+    body: `Lolos ke playoff: ${seeds.map((id) => g.teams[id].short).join(", ")}. Juara grup mulai di upper bracket melawan runner-up grup lain. ${seeds.includes(user) ? "Tim kamu masih bertahan." : "Tim kamu tersingkir di fase grup."}`, link: `/competitions/${c.id}` });
+  return seeds;
+}
+
+/** Teams knocked out before the playoffs, best first (Swiss record, or group 3rd places then 4th places). */
+function preOut(g: GameState, c: Competition): string[] {
+  if (c.gsl) {
+    const pl = GSL_GROUPS.map((grp) => gslPlacing(g, c, grp) ?? []);
+    const str = (id: string) => starterStrength(g, id);
+    return [...pl.map((p) => p[2]).filter(Boolean).sort((a, b) => str(b) - str(a)), ...pl.map((p) => p[3]).filter(Boolean).sort((a, b) => str(b) - str(a))];
+  }
+  const rec = swissRecord(g, c);
+  return (c.swiss ?? []).filter((id) => rec[id].l >= 2).sort((a, b) => rec[b].w - rec[a].w);
+}
+
+/** International playoffs: 8-team double elimination after the Swiss stage (Masters) or the groups (Champions). */
+function progressDouble(g: GameState, c: Competition) {
+  if (!c.seeds) {
+    if (c.gsl) {
+      const s = progressGroups(g, c);
+      if (!s) return;
+      c.seeds = s;
+    } else {
+      const q = progressSwiss(g, c);
+      if (!q) return;
+      const d = c.field ?? [];
+      c.seeds = [d[0], d[1], d[2], d[3], q[0], q[1], q[2], q[3]];
+      if ((c.swiss ?? []).includes(g.userTeamId) || d.includes(g.userTeamId)) addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: Swiss stage selesai`,
+        body: `Lolos ke playoff: ${q.map((id) => g.teams[id].short).join(", ")}. Playoff double elimination: kalah sekali turun ke lower bracket, kalah dua kali gugur. ${[...q, ...d].includes(g.userTeamId) ? "Tim kamu masih bertahan." : "Tim kamu tersingkir di Swiss stage."}`, important: true, link: `/competitions/${c.id}` });
+    }
+  }
+  const done = progressBracket(g, c, DOUBLE8, c.seeds, c.playoff!.qf!, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  if (!done || c.status === "done") return;
+  const gf = fxOf(g, c, "Grand Final")[0];
+  const order = [...bracketOrder(g, c, DOUBLE8, [gf.result!.winner]), ...preOut(g, c)];
+  finishEvent(g, c, order, gf, ["Juara", "Runner-up", "3", "4", "5-6", "5-6", "7-8", "7-8", ...(c.gsl ? [...Array(4).fill("9-12"), ...Array(4).fill("13-16")] : [])]);
+}
+
+function progressEvent(g: GameState, c: Competition) {
+  if (c.format === "double") { progressDouble(g, c); return; }
+  let qf = fxOf(g, c, "Perempat");
+  if (c.swiss && !qf.length) {
+    const q = progressSwiss(g, c);
+    if (!q) return;
+    const d = c.field ?? [];
+    [[d[0], q[3]], [d[3], q[0]], [d[1], q[2]], [d[2], q[1]]].forEach(([h, a], i) =>
+      pushFx(g, c, `Perempat final ${i + 1}`, addDays(c.playoff!.qf!, i < 2 ? 0 : 1), h, a));
+    if ((c.swiss ?? []).includes(g.userTeamId) || d.includes(g.userTeamId)) addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: Swiss stage selesai`,
+      body: `Lolos ke playoff: ${q.map((id) => g.teams[id].short).join(", ")}. ${[...q, ...d].includes(g.userTeamId) ? "Tim kamu masih bertahan." : "Tim kamu tersingkir di Swiss stage."}`, important: true, link: `/competitions/${c.id}` });
+    return;
+  }
+  const r16 = fxOf(g, c, "Babak 16");
+  if (r16.length && r16.some((f) => !f.result)) return;
+  if (r16.length && !qf.length) {
+    for (let i = 0; i < 4; i++) pushFx(g, c, `Perempat final ${i + 1}`, addDays(c.playoff!.qf!, i < 2 ? 0 : 1), r16[i * 2].result!.winner, r16[i * 2 + 1].result!.winner);
+    return;
+  }
+  qf = fxOf(g, c, "Perempat");
+  const sf = fxOf(g, c, "Semifinal"), fin = fxOf(g, c, "Final");
+  if (!qf.length || qf.some((f) => !f.result)) return;
+  if (!sf.length) {
+    [[0, 1], [2, 3]].forEach(([x, y], i) => pushFx(g, c, `Semifinal ${i + 1}`, c.playoff!.sf, qf[x].result!.winner, qf[y].result!.winner));
+    return;
+  }
+  if (sf.some((f) => !f.result)) return;
+  if (!fin.length) { pushFx(g, c, "Final", c.playoff!.final, sf[0].result!.winner, sf[1].result!.winner, 5); return; }
+  if (!fin[0].result) return;
+  const rec = swissRecord(g, c);
+  const swissOut = (c.swiss ?? []).filter((id) => rec[id].l >= 2).sort((a, b) => rec[b].w - rec[a].w);
+  const order = [fin[0].result.winner, loserOf(fin[0]), ...sf.map(loserOf), ...qf.map(loserOf), ...r16.map(loserOf), ...swissOut];
+  finishEvent(g, c, order, fin[0], EVENT_LABELS);
+}
+
+function finishEvent(g: GameState, c: Competition, order: string[], final: Fixture, labels: string[]) {
+  const lab = (i: number) => labels[i] ?? (order.length > 12 ? "9-16" : "9-12");
+  c.placings = {};
+  c.champion = order[0];
+  if (!g.unemployed && order[0] === g.userTeamId) { managerRep(g, 12); fansEvent(g, 18, `Juara ${c.name}!`); }
+  else if (!g.unemployed && order.slice(0, 4).includes(g.userTeamId)) managerRep(g, 4);
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    c.placings![id] = lab(i);
+    const prize = c.prize?.[i] ?? 15000;
+    t.balance += prize;
+    t.champPoints += c.champPoints?.[i] ?? 0;
+    t.reputation = clamp(t.reputation + ([600, 400, 250, 250, 120, 120, 120, 120][i] ?? 60), 500, 10000);
+    t.fans += [90000, 60000, 35000, 35000, 15000, 15000, 15000, 15000][i] ?? 8000;
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
+  });
+  c.status = "done";
+  const ours = order.filter((id) => g.teams[id].region === g.region);
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[order[0]].name} juara ${c.name}`,
+    body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${final.result!.score.join("-")} di final.\n` +
+      `Wakil liga kamu: ${ours.map((id) => `${g.teams[id].name} (${c.placings![id]})`).join(", ") || "-"}.`, link: `/competitions/${c.id}` });
+}
+
+/** Kickoff: 12-team triple elimination; the three bracket winners go to Masters. */
+function progressKickoff(g: GameState, c: Competition) {
+  const seeds = c.seeds ?? [];
+  const done = progressBracket(g, c, KICKOFF, seeds, c.start, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  if (!done || c.status === "done") return;
+  const winners = KICKOFF_WINNERS.map((id) => nodeWinner(g, c, KICKOFF, id)!);
+  const order = bracketOrder(g, c, KICKOFF, winners);
+  const labels = ["Juara Upper", "Juara Middle", "Juara Lower", "4", "5", "6", "7-8", "7-8", "9-10", "9-10", "11-12", "11-12"];
+  c.champion = winners[0];
+  c.placings = Object.fromEntries(order.map((id, i) => [id, labels[i] ?? "-"]));
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    const prize = c.prize?.[i] ?? 0;
+    t.balance += prize;
+    t.champPoints += c.champPoints?.[i] ?? 0;
+    t.reputation = clamp(t.reputation + ([250, 160, 120, 60, 40, 30][i] ?? 0) - (i >= 10 ? 60 : 0), 500, 10000);
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
+  });
+  c.status = "done";
+  const mine = !c.region || c.region === g.region;
+  const ev = g.comps.find((x) => x.id === `masters1-${g.season}`);
+  const region = c.region ?? g.region;
+  if (ev) { ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: winners }; if (mine) ev.qualified = winners; }
+  if (!mine) return;
+  const pos = order.indexOf(g.userTeamId);
+  if (!g.unemployed && pos === 0) { managerRep(g, 6); fansEvent(g, 10, `${g.teams[winners[0]].name} juara upper bracket ${c.name}!`); }
+  for (const tg of g.owner.targets) {
+    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 10) tg.status = "gagal";
+    if (tg.key === "playoff" && tg.status === "berjalan" && !tg.label.includes("setiap") && pos >= 0 && pos < 6) tg.status = "tercapai";
+  }
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${c.name} selesai`,
+    body: `Lolos ke ${ev?.name ?? "Masters"}: ${winners.map((id, i) => `${g.teams[id].name} (${["upper", "middle", "lower"][i]} bracket)`).join(", ")}.` +
+      (pos >= 0 ? `\nTim kamu: ${c.placings[g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
+}
+
+function progressComps(g: GameState, rng: Rng) {
+  for (const c of g.comps) {
+    if (c.status === "upcoming" && g.date >= c.start) {
+      c.status = "running";
+      if (c.kind === "league" && c.region && c.region !== g.region) { /* background league */ }
+      else if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
+        body: c.format === "triple"
+          ? "Triple elimination 12 tim: kalah di upper turun ke middle, kalah di middle turun ke lower, kalah di lower gugur. Juara upper, middle, dan lower lolos ke Masters. Empat unggulan teratas langsung ke perempat final upper."
+          : `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
+      else startEvent(g, rng, c);
+    }
+    if (c.kind === "league" && c.status === "running") { if (c.format === "triple") progressKickoff(g, c); else makePlayoffs(g, c); }
+    if (c.kind === "event" && c.status === "running") progressEvent(g, c);
+  }
+}
+
+// ---------------------------------------------------------------- contracts & season
+
+function contracts(g: GameState, rng: Rng) {
+  for (const p of Object.values(g.players)) {
+    if (!p.contract) continue;
+    if (p.contract.end === addDays(g.date, 90) && p.teamId === g.userTeamId) {
+      addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Kontrak ${p.handle} habis dalam 3 bulan`, body: "Tawarkan kontrak baru dari profil pemain, atau ia pergi sebagai agen bebas.", link: `/player/${p.id}` });
+    }
+    if (p.contract.end <= g.date) {
+      if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && rng.chance(0.75)) {
+        p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
+        p.contract.wage = Math.max(50000, Math.round(p.contract.wage * rng.range(1, 1.2) / 1000) * 1000);
+        continue;
+      }
+      const t = p.teamId ? g.teams[p.teamId] : null;
+      if (t?.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `${p.handle} pergi sebagai agen bebas`, body: "Kontraknya habis dan tidak diperpanjang." });
+      releasePlayer(g, p, false);
+    }
+  }
+  for (const p of Object.values(g.players)) {
+    if (p.injuryUntil && p.injuryUntil === g.date) {
+      p.injuryUntil = undefined;
+      if (p.teamId === g.userTeamId) addMsg(g, { from: "Performance Center", kind: "staff", subject: `${p.handle} sudah pulih`, body: "Siap dimainkan lagi." });
+    }
+    if (p.visaUntil && p.visaUntil === g.date) {
+      p.visaUntil = undefined;
+      if (p.teamId === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", subject: `Visa ${p.handle} disetujui`, body: "Pemain impor ini sekarang bisa didaftarkan untuk match LAN." });
+    }
+  }
+}
+
+function newSeason(g: GameState, rng: Rng) {
+  // final owner review of the season just finished
+  const wajibGagal = g.owner.targets.filter((t) => t.level === "wajib" && t.status === "gagal").length;
+  for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > -500000 ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
+  const ok = g.owner.targets.filter((t) => t.status === "tercapai").length;
+  g.owner.trust = clamp(g.owner.trust + ok * 4 - wajibGagal * 12, 0, 100);
+  if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
+  else careerSeasonEnd(g, rng);
+  if (!g.unemployed) sponsorsSeasonEnd(g, rng);
+  for (const t of Object.values(g.teams)) {
+    const bonus = t.champPoints * FIN.bonusPerCP;
+    if (!bonus) continue;
+    t.balance += bonus;
+    if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
+  }
+  seasonTraits(g);
+  rotateMapPool(g, rng);
+  const retired = seasonRetirements(g, rng);
+  promoteRelegate(g);
+  g.season++;
+  const ids = leagueTeams(g).map((t) => t.id);
+  const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
+  for (const t of Object.values(g.teams)) t.champPoints = 0;
+  const { comps, fixtures } = buildSeason(g.season, ids, rng, seedOrder);
+  g.comps = comps;
+  g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
+  ensureWorldLeagues(g, rng);
+  for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
+  seasonRegens(g, rng, retired);
+  emergencyFill(g, rng);
+  if (g.world === "asli") ensureChallengers(g);
+  academyIntake(g, rng);
+  const rank = seedOrder.indexOf(g.userTeamId);
+  g.owner.targets = ownerTargets(Math.max(0, rank - 1));
+  addMsg(g, { from: "Owner", kind: "board", important: true, subject: `Target musim ${g.season}`,
+    body: g.owner.targets.map((t) => `• [${t.level}] ${t.label}`).join("\n") + `\nKepercayaan owner: ${g.owner.trust}/100.`, link: "/club" });
+  addMsg(g, { from: "Riot Games", kind: "riot", subject: `Kalender VCT ${g.season} dirilis`, body: "Kickoff dimulai pertengahan Januari. Jendela transfer terbuka sampai roster lock.", link: "/schedule" });
+  for (const t of Object.values(g.teams)) refillStarters(g, t);
+}
+
+// ---------------------------------------------------------------- the day
+
+export function advanceDay(g: GameState, rng: Rng): DayResult {
+  if (g.gameOver) return { stop: "gameover" };
+  if (g.pendingMatch) return { stop: "match" };
+  const before = g.inbox.filter((m) => m.important && !m.read).length;
+  g.date = addDays(g.date, 1);
+  // daily fatigue recovery
+  for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
+  // AI matches today
+  for (const f of g.fixtures) {
+    if (f.date !== g.date || f.result) continue;
+    if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
+    const h = g.teams[f.home], a = g.teams[f.away];
+    const veto = autoVeto(g, h, a, f.bestOf);
+    const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)], /^(masters|champions)/.test(f.compId));
+    applySeries(g, f, res);
+  }
+  if (g.world === "asli") challengersDaily(g, rng);
+  loansDaily(g, rng);
+  contracts(g, rng);
+  staffContractsDaily(g);
+  if (weekday(g.date) === 1) weekly(g, rng);
+  if (g.date.endsWith("-01")) monthly(g, rng);
+  progressComps(g, rng);
+  if (!g.unemployed) mediaDaily(g, rng);
+  careerDaily(g, rng);
+  if (g.date === seasonEnd(g.season)) newSeason(g, rng);
+  if (g.gameOver) return { stop: "gameover" };
+  const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
+  if (uf) { g.pendingMatch = uf.id; return { stop: "match" }; }
+  const after = g.inbox.filter((m) => m.important && !m.read).length;
+  return { stop: after > before ? "inbox" : null };
+}
+
+export function welcome(g: GameState) {
+  const t = g.teams[g.userTeamId];
+  addMsg(g, { from: "Owner", kind: "board", important: true, subject: `Selamat datang di ${t.name}`,
+    body: `Halo ${g.manager.name}. Musim ${g.season} dimulai dengan Kickoff pertengahan Januari. Target dari owner:\n` +
+      g.owner.targets.map((x) => `• [${x.level}] ${x.label}`).join("\n") +
+      `\n\nAnggaran awal: $${Math.round(t.balance).toLocaleString("id-ID")}. Jendela transfer terbuka sampai roster lock.`, link: "/club" });
+  addMsg(g, { from: "Riot Games", kind: "riot", subject: "Aturan musim (Ruleset A)",
+    body: "• Minimal 4 pemain lokal (residensi region liga) di starting lineup\n• Umur minimal 18 untuk liga internasional\n• Kontrak 1–4 musim, gaji minimum ~$50rb/tahun\n• Pemain impor butuh 2–8 minggu proses visa\n• Roster lock menjelang playoff dan Champions" });
+  addMsg(g, { from: "Asisten manajer", kind: "staff", subject: "Langkah pertama yang disarankan",
+    body: "1. Cek Roster dan tentukan 5 starter.\n2. Atur Strategi: komposisi agent per map dan prioritas pick-ban.\n3. Lihat Training untuk jadwal mingguan.\n4. Tekan Lanjut untuk memajukan waktu." });
+  const rng = new Rng(g.rngSeed);
+  sponsorsWelcome(g, rng);
+  g.rngSeed = rng.seed;
+  void ledger;
+}
+
+export function seedRngFrom(g: GameState) { return new Rng(g.rngSeed); }
+
+export function idleMarketPlayers(g: GameState) {
+  return Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil);
+}
+
+export { clubResponse };
