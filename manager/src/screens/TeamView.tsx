@@ -1,4 +1,4 @@
-import { Credit } from "../components/media";
+import { Credit, teamKeys } from "../components/media";
 import { Link, useParams } from "react-router-dom";
 import { ageOn } from "../game/dates";
 import { MAP_NAMES, MAP_POOL } from "../game/data/agents";
@@ -25,7 +25,7 @@ export function TeamView() {
     <>
       <PageHead title={<span className="row" style={{ gap: 12 }}><Crest team={t} size="lg" />{t.name}</span>} sub={`${t.tier ? `Challengers${t.subregion ? ` ${t.subregion}` : ""}` : t.partner ? "Partner VCT" : "Liga VCT"}${t.city ? ` · ${t.city}` : ""} · Reputasi ${t.reputation} · ${t.aiStyle === "agresif" ? "Agresif di bursa" : t.aiStyle === "hemat" ? "Hemat" : "Pengembang talenta"} · saldo ${money(t.balance)}`} />
       {t.history && t.history.length > 0 && <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>Hasil terakhir: {t.history.join(" · ")}</div>}
-      {t.logo && <div style={{ marginTop: -6, marginBottom: 10 }}><Credit page={t.logo[1]} what="Logo" /></div>}
+      <div style={{ marginTop: -6, marginBottom: 10 }}><Credit keys={teamKeys(t.id)} page={t.logo?.[1]} what="Logo" /></div>
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Rekor musim ini" v={`${w}-${res.length - w}`} />
         <Stat k="Chemistry starter" v={own || known > 50 ? Math.round(teamChemistry(g, t.starters)) : "?"} />

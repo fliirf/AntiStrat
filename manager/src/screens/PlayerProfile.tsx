@@ -29,7 +29,7 @@ const seenAttrs = (p: Player, own: boolean, k: number) => Object.fromEntries(Obj
   const [lo, hi] = attrRange(v, k, p.id + key);
   return [key, (lo + hi) / 2];
 })) as Record<AttrKey, number>;
-import { Credit } from "../components/media";
+import { Credit, playerKeys } from "../components/media";
 
 const FOCUS: [TrainingFocus, string][] = [["umum", "Umum"], ["aim", "Mekanik / aim"], ["utility", "Utility & taktik"], ["komunikasi", "Komunikasi & mental"], ["peran", "Peran utama"], ["istirahat", "Istirahat"]];
 
@@ -224,7 +224,7 @@ export function PlayerProfile() {
                 )}
                 {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}
                 <div className="muted" style={{ fontSize: 11 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
-                <Credit page={p.photo?.[1]} what="Foto" />
+                <Credit keys={playerKeys(p.id)} page={p.photo?.[1]} what="Foto" />
               </div>
             </Panel>
           )}

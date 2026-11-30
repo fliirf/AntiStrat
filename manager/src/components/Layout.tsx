@@ -73,8 +73,8 @@ export function Layout() {
             </div>
           ))}
         </nav>
-        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim dari Liquipedia Commons, diunduh saat ditampilkan. Liquipedia membatasi tampilan gambarnya di situs lain, jadi gambar yang ditolak diganti lambang dan inisial.">
-          <input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto & logo (online)
+        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim (thumbnail lokal dari Liquipedia Commons, CC-BY-SA). Kalau berkasnya tidak ada, diganti lambang dan inisial.">
+          <input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto & logo
         </label>
         <div className="sidebar-foot">
           <button className="btn sm grow" onClick={save}>Simpan</button>

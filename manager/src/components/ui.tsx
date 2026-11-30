@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { COUNTRIES } from "../game/data/countries";
 import type { Player, Team } from "../game/types";
-import { RemoteImg } from "./media";
+import { MediaImg, playerKeys, teamKeys } from "./media";
 
 export function attrColor(v: number): string {
   if (v >= 17) return "var(--a6)";
@@ -44,15 +44,13 @@ export function Crest({ team, size }: { team: Team; size?: "sm" | "lg" }) {
       {team.short}
     </span>
   );
-  if (!team.logo) return plain;
-  return <RemoteImg url={team.logo[0]} px={size === "lg" ? 120 : 60} alt={team.short} className={`crest logo ${size ?? ""}`} fallback={plain} />;
+  return <MediaImg keys={teamKeys(team.id)} alt={team.short} className={`crest logo ${size ?? ""}`} fallback={plain} />;
 }
 
-/** Player photo (Liquipedia Commons) or initials. */
+/** Player photo (local thumbnail of a Liquipedia Commons file) or initials. */
 export function Portrait({ p, size = 64 }: { p: Player; size?: number }) {
   const plain = <span className="portrait" style={{ width: size, height: size, fontSize: size / 3 }}>{p.handle.slice(0, 2).toUpperCase()}</span>;
-  if (!p.photo) return plain;
-  return <RemoteImg url={p.photo[0]} px={Math.max(120, size * 2)} alt={p.handle} className="portrait" style={{ width: size, height: size }} fallback={plain} />;
+  return <MediaImg keys={playerKeys(p.id)} alt={p.handle} className="portrait" style={{ width: size, height: size }} fallback={plain} />;
 }
 
 export function TeamLink({ team, short }: { team: Team; short?: boolean }) {
