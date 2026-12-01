@@ -274,7 +274,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
       <Header g={g} f={f} score={seriesScore} />
       <div className="grid g-side">
         <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{sc[0]} : {sc[1]}</span></span>}>
-          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} duration={speed * 0.9} /></div>}
+          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.9} /></div>}
           <Timeline m={cur} teams={teams} />
         </Panel>
         <Panel title="Jalannya round" tight>
@@ -319,6 +319,12 @@ function Timeline({ m, teams, onPick, picked }: { m: MapPlay; teams: Team[]; onP
   );
 }
 
+/** Agents per player for the 2D replay: the map's own record, else each team's comp for that map. */
+const agentMap = (teams: Team[], lineups: [string[], string[]], mapId: string, given?: Record<string, string>) => {
+  const out: Record<string, string> = { ...pickAgents(teams[0], mapId, lineups[0]), ...pickAgents(teams[1], mapId, lineups[1]) };
+  for (const [id, a] of Object.entries(given ?? {})) if (a && a !== "?") out[id] = a;
+  return out;
+};
 const nameMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].map((id) => [id, g.players[id]?.handle ?? "?"]));
 
 // ------------------------------------------------------------------ result
@@ -344,7 +350,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
           <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
           <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 12 }}>Klik round untuk replay 2D</span>}>
             <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
-            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay mapId={m.map} round={m.rounds[pick - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} /></div>}
+            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay mapId={m.map} round={m.rounds[pick - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
           </Panel>
           <div className="sp" />
           <div className="grid g2">
@@ -459,7 +465,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
           <div className="col" style={{ gap: 14 }}>
             <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
               right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
-              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={lineups} teams={teams} names={nameMap(g, lineups)} duration={2200} /></div>}
+              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={lineups} teams={teams} names={nameMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
               <Timeline m={cur} teams={teams} />
               <div className="sp" />
               <div className="row wrap">
