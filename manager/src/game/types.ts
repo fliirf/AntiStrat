@@ -201,6 +201,7 @@ export interface Competition {
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
   host?: { city: string; country: string }; // host city (hosts.ts)
+  pending?: boolean;            // Cup whose field is drawn a week before it starts (opens.ts)
   status: "upcoming" | "running" | "done";
 }
 
@@ -358,6 +359,8 @@ export interface GameState {
   challengers?: ChallengersState;
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
+  ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
+  opens?: Record<number, import("./opens").OpenBracket[]>; // Open Qualifier / Open Playoffs brackets per season
 }
 
 // ---------------------------------------------------------------- tier 2

@@ -1,7 +1,8 @@
 import { Fragment } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { compFixtures, currentComp, isMine, standings } from "../game/competition";
 import { swissRecord } from "../game/advance";
+import { cupDrawDate } from "../game/calendar";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
@@ -126,6 +127,13 @@ export function Competitions() {
             </Panel>
           </div>
         </div>
+      ) : comp.kind === "league" && comp.pending ? (
+        <Panel title="Peserta belum ditentukan">
+          <div className="muted" style={{ lineHeight: 1.6 }}>
+            Delapan besar event sebelumnya langsung masuk. Empat kursi sisanya diperebutkan di Open Playoffs pada {fmtDate(cupDrawDate(comp))}: empat tim terbawah event sebelumnya melawan klub tier 2 terbaik.
+            Grup dan jadwal diundi setelah Open Playoffs selesai. <Link to="/challengers/opens">Lihat Opens →</Link>
+          </div>
+        </Panel>
       ) : comp.kind === "league" ? (
         <div className="col" style={{ gap: 14 }}>
           <div className="grid g2">
@@ -257,7 +265,7 @@ export function Competitions() {
                   <span className="grow">{comp.qualifiedBy![r]!.map((id) => g.teams[id].short).join(", ")}</span></div>
               ))}
               <div className="faint" style={{ fontSize: 12, margin: "6px 0 2px" }}>Liga kamu</div>
-              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
+              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? (g.ruleset === "2027" ? "Cup 1" : "Stage 1") : (g.ruleset === "2027" ? "Cup 2" : "Stage 2") + " dan Championship Points"}.</div>}
               {(comp.qualified ?? []).map((tid) => (
                 <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
               ))}

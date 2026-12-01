@@ -14,6 +14,7 @@ import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensure
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
+import { opensDaily, openQualifier } from "./opens";
 import { seasonChurn, tier2Monthly } from "./orgs";
 import { enrichSeries } from "./boxscore";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
@@ -479,7 +480,7 @@ function placeStage(g: GameState, c: Competition) {
   });
   c.status = "done";
   recordComp(g, c);
-  const next = c.short === "Kickoff" ? "masters1" : c.short === "Stage 1" ? "masters2" : "champions";
+  const next = /kickoff-/.test(c.id) ? "masters1" : /stage1-/.test(c.id) ? "masters2" : "champions";
   const ev = g.comps.find((x) => x.id === `${next}-${g.season}`);
   const region = c.region ?? g.region;
   if (ev) {
@@ -841,12 +842,14 @@ function newSeason(g: GameState, rng: Rng) {
   seasonTraits(g);
   rotateMapPool(g, rng);
   const retired = seasonRetirements(g, rng);
-  promoteRelegate(g);
+  if (g.ruleset !== "2027") promoteRelegate(g);
   g.season++;
-  const ids = leagueTeams(g).map((t) => t.id);
+  // VCT 2027: non-partner places are decided again every offseason by the Open Qualifier
+  const missed = g.ruleset === "2027" ? openQualifier(g, rng) : [];
+  const ids = leagueTeams(g).map((t) => t.id).filter((id) => !missed.includes(id));
   const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
   for (const t of Object.values(g.teams)) t.champPoints = 0;
-  const { comps, fixtures } = buildSeason(g.season, ids, rng, seedOrder);
+  const { comps, fixtures } = buildSeason(g.season, ids, rng, seedOrder, { ruleset: g.ruleset });
   g.comps = comps;
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
   ensureWorldLeagues(g, rng);
@@ -857,10 +860,10 @@ function newSeason(g: GameState, rng: Rng) {
   if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); }
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
-  g.owner.targets = ownerTargets(Math.max(0, rank - 1));
+  g.owner.targets = ownerTargets(rank < 0 ? 11 : Math.max(0, rank - 1));
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: `Target musim ${g.season}`,
     body: g.owner.targets.map((t) => `• [${t.level}] ${t.label}`).join("\n") + `\nKepercayaan owner: ${g.owner.trust}/100.`, link: "/club" });
-  addMsg(g, { from: "Riot Games", kind: "riot", subject: `Kalender VCT ${g.season} dirilis`, body: "Kickoff dimulai pertengahan Januari. Jendela transfer terbuka sampai roster lock.", link: "/schedule" });
+  addMsg(g, { from: "Riot Games", kind: "riot", subject: `Kalender VCT ${g.season} dirilis`, body: g.ruleset === "2027" ? "Kickoff dimulai pertengahan Januari, lalu Masters, Cup 1, Masters, Cup 2, dan Champions. Peserta tiap Cup ditentukan lewat Open Playoffs seminggu sebelumnya. Jendela transfer terbuka sampai roster lock." : "Kickoff dimulai pertengahan Januari. Jendela transfer terbuka sampai roster lock.", link: "/schedule" });
   for (const t of Object.values(g.teams)) refillStarters(g, t);
 }
 
@@ -891,6 +894,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   staffContractsDaily(g);
   if (weekday(g.date) === 1) weekly(g, rng);
   if (g.date.endsWith("-01")) monthly(g, rng);
+  opensDaily(g, rng);
   progressComps(g, rng);
   if (!g.unemployed) mediaDaily(g, rng);
   careerDaily(g, rng);

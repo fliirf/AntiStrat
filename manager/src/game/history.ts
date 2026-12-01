@@ -55,7 +55,7 @@ export function recordComp(g: GameState, c: Competition) {
 }
 
 const COMP_ID = /^(?:(americas|emea|pacific|china)-)?(kickoff|stage1|stage2|masters1|masters2|champions)-(\d{4})$/;
-const DEFAULT_EVENT_NAME = /^(Masters (Santiago|London)|VCT Champions) \d{4}$/;
+const DEFAULT_EVENT_NAME = /^(Masters( Santiago| London)?|VCT Champions) \d{4}$/;
 
 /** Give the season's competitions their host city, and the international events their host name. */
 export function applyHosts(g: GameState) {

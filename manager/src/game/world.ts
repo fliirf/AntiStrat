@@ -301,7 +301,8 @@ export function newGame(o: NewGameOpts): GameState {
   const teamIds = leagueIds;
   const userTeamId = teamIds[clamp(o.teamIndex, 0, teamIds.length - 1)];
   const seedOrder = [...teamIds].sort((a, b) => teams[b].reputation - teams[a].reputation);
-  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder);
+  const ruleset = world === "asli" ? "2027" : "2026";
+  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
   const knowledge: Record<string, number> = {};
   for (const p of Object.values(players)) knowledge[p.id] = p.tier === "tier1" ? 40 : p.tier === "free" ? 30 : p.teamId ? 15 : 8;
 
@@ -314,7 +315,7 @@ export function newGame(o: NewGameOpts): GameState {
     date, season: FIRST_SEASON, region: o.region, userTeamId, players, teams, staff, fixtures, comps,
     inbox: [], ledger: [], knowledge, shortlist: [], chemistry, reports: {},
     owner: { trust: 60, targets: ownerTargets(rank), personality: rng.pick(["Sabar", "Ingin hasil instan", "Mengejar untung", "Mengejar gelar"]) },
-    rngSeed: rng.seed, idCounter: ids.n, world, mapPool: [...DEFAULT_MAP_POOL],
+    rngSeed: rng.seed, idCounter: ids.n, world, ruleset, mapPool: [...DEFAULT_MAP_POOL],
   };
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
@@ -355,7 +356,7 @@ export function ensureWorldLeagues(g: GameState, rng: Rng) {
     if (g.comps.some((c) => c.region === r)) continue;
     const ts = regionTeams(g, r);
     const seed = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
-    const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false });
+    const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false, ruleset: g.ruleset });
     g.comps.push(...comps);
     g.fixtures.push(...fixtures);
   }
@@ -367,7 +368,7 @@ export const leagueTeams = (g: GameState) => vctTeams(g).filter((t) => t.region 
 
 export function ownerTargets(rank: number): OwnerTarget[] {
   if (rank <= 2) return [
-    { key: "playoff", label: "Lolos playoff di setiap Stage", level: "wajib", status: "berjalan" },
+    { key: "playoff", label: "Lolos playoff di setiap Stage/Cup", level: "wajib", status: "berjalan" },
     { key: "masters", label: "Lolos ke minimal satu Masters", level: "diharapkan", status: "berjalan" },
     { key: "champions", label: "Lolos ke Champions", level: "bonus", status: "berjalan" },
     { key: "profit", label: "Jangan rugi lebih dari $500rb", level: "wajib", status: "berjalan" },

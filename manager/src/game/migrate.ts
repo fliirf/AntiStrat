@@ -2,10 +2,11 @@
 // older files. Each step is idempotent and safe to run on a save that already has the field.
 import { ensureAcademyTeam } from "./academy";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
+import { stageWeeks } from "./calendar";
 import { applyHosts, archiveOf, recordComp } from "./history";
 import type { GameState } from "./types";
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 export function migrate(g: GameState): GameState {
   // v2: host cities, competition archive, academy sides marked
@@ -34,5 +35,35 @@ export function migrate(g: GameState): GameState {
     }
     g.version = 3;
   }
+  // v4: the real world plays the VCT 2027 format. Stage 1 / Stage 2 of the current season that have
+  // not started yet become Cups: their fixtures go, the field is decided by the Open Playoffs.
+  if (g.version < 4) {
+    if (g.world === "asli") {
+      g.ruleset = "2027";
+      const y = g.season;
+      for (const c of g.comps) {
+        const m = /^(?:(?:americas|emea|pacific|china)-)?(stage1|stage2)-(\d{4})$/.exec(c.id);
+        if (!m || Number(m[2]) !== y || c.status !== "upcoming") continue;
+        const n = m[1] === "stage1" ? 1 : 2;
+        const start = n === 1 ? `${y}-04-29` : `${y}-08-05`;
+        if (c.start <= g.date || start <= addDaysIso(g.date, 7)) continue;
+        c.name = c.name.replace(/Stage \d/, `Cup ${n}`);
+        c.short = `Cup ${n}`;
+        const weeks = stageWeeks(c);
+        const sf = n === 1 ? `${y}-05-20` : `${y}-08-26`, fin = n === 1 ? `${y}-05-23` : `${y}-08-29`;
+        g.fixtures = g.fixtures.filter((f) => f.compId !== c.id);
+        Object.assign(c, { start: weeks[0], end: fin, groups: { A: [], B: [] }, pending: true, playoff: { sf, final: fin },
+          rosterLock: n === 1 ? [`${y}-05-09`, fin] : [`${y}-08-15`, fin] });
+      }
+      for (const c of g.comps) if (/^masters[12]-|^champions-/.test(c.id) && c.status === "upcoming") {
+        if (c.id.startsWith("masters1")) Object.assign(c, { end: `${y}-03-07` });
+        if (c.id.startsWith("masters2")) Object.assign(c, { start: `${y}-06-05`, end: `${y}-06-20` });
+        if (c.id.startsWith("champions")) Object.assign(c, { start: `${y}-09-16`, end: `${y}-10-10`, rosterLock: [`${y}-08-30`, `${y}-10-10`] });
+      }
+    }
+    g.version = 4;
+  }
   return g;
 }
+
+const addDaysIso = (d: string, n: number) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };

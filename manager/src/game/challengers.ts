@@ -97,7 +97,7 @@ function strength(g: GameState, t: Team) {
 }
 
 /** Light Bo3 (Bo5 for finals) between two tier-2 clubs. */
-function play(g: GameState, rng: Rng, s: ChSeries, bestOf = 3) {
+export function play(g: GameState, rng: Rng, s: ChSeries, bestOf = 3) {
   const A = g.teams[s.a], B = g.teams[s.b];
   if (!A || !B) { s.winner = A ? s.a : s.b; s.score = [A ? 2 : 0, A ? 0 : 2]; return; }
   const p = 1 / (1 + Math.exp(-(strength(g, A) - strength(g, B)) / 9));
@@ -158,7 +158,8 @@ export function challengersDaily(g: GameState, rng: Rng) {
       }
     }
   }
-  ascensionDaily(g, rng, d);
+  // VCT 2027 has no Ascension: tier-2 clubs reach the league through the Opens (opens.ts)
+  if (g.ruleset !== "2027") ascensionDaily(g, rng, d);
 }
 
 function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {

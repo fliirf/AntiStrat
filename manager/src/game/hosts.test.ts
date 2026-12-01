@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { championsRegion, CITY_POOL, generateHosts } from "./hosts";
-import { migrate } from "./migrate";
+import { migrate, SAVE_VERSION } from "./migrate";
 import type { GameState, RegionId } from "./types";
 
 describe("host cities", () => {
@@ -38,7 +38,7 @@ describe("host cities", () => {
       ],
     } as unknown as GameState;
     migrate(g);
-    expect(g.version).toBe(3);
+    expect(g.version).toBe(SAVE_VERSION);
     expect(g.comps[1].name).toBe(`Masters ${g.comps[1].host!.city} 2029`);
     expect(g.comps[2].name).toMatch(/^VCT Champions \S/);
     expect(g.comps[2].host).toBeTruthy();
