@@ -2,6 +2,7 @@ import { Challengers } from "./screens/Challengers";
 import { History } from "./screens/History";
 import { Rankings } from "./screens/Rankings";
 import { Press } from "./screens/Press";
+import { Social } from "./screens/Social";
 import { Compare } from "./screens/Compare";
 import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -55,6 +56,7 @@ export function App() {
           <Route path="/history/:tab" element={<History />} />
           <Route path="/rankings" element={<Rankings />} />
           <Route path="/press" element={<Press />} />
+          <Route path="/social" element={<Social />} />
           <Route path="/scouting" element={<Scouting />} />
           <Route path="/transfers" element={<Transfers />} />
           <Route path="/compare" element={<Compare />} />

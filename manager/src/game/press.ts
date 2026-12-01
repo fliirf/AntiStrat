@@ -6,6 +6,7 @@
 // can rattle or fire up their players. Big lines become headlines. Bold claims are remembered and
 // thrown back after a loss. Skipping sends the assistant instead, which the media and owner notice.
 // The mix of tones a manager uses becomes their media style.
+import { socialQuote } from "./social";
 import { addDays } from "./dates";
 import { gprPoints } from "./gpr";
 import { addMsg, newId } from "./inbox";
@@ -311,6 +312,7 @@ export function answerPress(g: GameState, qi: number, ai: number) {
     conf.status = "done";
     const hl = conf.questions.map((x) => x.answers[x.picked!].fx.headline).find(Boolean);
     conf.headline = hl ?? `${g.teams[g.userTeamId].short}: ${q.answers[ai].text}`;
+    if (hl) socialQuote(g, hl);
     if (hl) addMsg(g, { from: "Media", kind: "news", subject: hl, body: conf.questions.filter((x) => x.answers[x.picked!].fx.headline === hl).map((x) => `${x.outlet} bertanya: "${x.text}"\nJawabanmu: "${x.answers[x.picked!].text}"`).join("\n"), link: "/press" });
     close(g, conf);
   }

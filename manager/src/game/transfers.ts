@@ -1,5 +1,6 @@
 // Transfers, contracts and staff hiring (GDD "Transfer, kontrak, agen, dan visa", "Staf").
 import { contractStarterPromise } from "./promises";
+import { socialTransfer } from "./social";
 import { isRosterLocked } from "./calendar";
 import { addDays, ageOn } from "./dates";
 import { REGION_NAMES } from "./data/countries";
@@ -173,6 +174,8 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   repairComps(to.tactics, to.starters.map((id) => g.players[id]));
   g.knowledge[p.id] = Math.max(g.knowledge[p.id] ?? 0, to.id === g.userTeamId ? 100 : 0);
   if (o.starter && to.id === g.userTeamId) contractStarterPromise(g, p);
+  if (to.id === g.userTeamId) socialTransfer(g, p, true, fee);
+  else if (from?.id === g.userTeamId) socialTransfer(g, p, false, fee);
 }
 
 export function refillStarters(g: GameState, t: Team) {

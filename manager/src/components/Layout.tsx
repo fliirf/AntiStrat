@@ -11,7 +11,7 @@ import { useGame } from "../game/store";
 import { Crest } from "./ui";
 
 const NAV: [string, [string, string, string][]][] = [
-  ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"], ["/press", "🎙", "Pers"]]],
+  ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"], ["/press", "🎙", "Pers"], ["/social", "#", "Linimasa"]]],
   ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/academy", "✦", "Akademi"], ["/staff", "♟", "Staf"]]],
   ["Kompetisi", [["/schedule", "▦", "Jadwal"], ["/competitions", "🏆", "Kompetisi"], ["/challengers", "◇", "Challengers"], ["/rankings", "≡", "Power Ranking"], ["/history", "⌛", "Sejarah"], ["/datahub", "▤", "Data Hub"]]],
   ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/compare", "⇔", "Bandingkan"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"]]],

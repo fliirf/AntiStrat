@@ -19,6 +19,7 @@ import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, openQualifier } from "./opens";
 import { promisesDaily } from "./promises";
 import { travelDaily } from "./travel";
+import { socialAfterMatch, socialDaily, socialFinal } from "./social";
 import { seasonChurn, tier2Monthly } from "./orgs";
 import { enrichSeries } from "./boxscore";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
@@ -58,6 +59,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   enrichSeries(g, res, f.id);
   gprSeries(g, f);
   awardsSeries(g, f, res);
+  if (comp && comp.kind === "event" && (f.round === "Final" || f.round === "Grand Final")) socialFinal(g, f, comp.name);
   const level = comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
   res.maps.forEach((m) => {
     const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
@@ -111,6 +113,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
       if (wb) { g.teams[user].balance -= wb; ledger(g, "Bonus kemenangan", -wb, `${lu.length} pemain`); }
     }
     mediaAfterMatch(g, f.id, won);
+    socialAfterMatch(g, f, res);
     fansAfterMatch(g, won, !f.group);
     g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
     const opp = won ? loseTeam : winTeam;
@@ -905,7 +908,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   opensDaily(g, rng);
   if (!g.unemployed) { promisesDaily(g); travelDaily(g); }
   progressComps(g, rng);
-  if (!g.unemployed) mediaDaily(g, rng);
+  if (!g.unemployed) { mediaDaily(g, rng); socialDaily(g, rng); }
   careerDaily(g, rng);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
