@@ -42,7 +42,7 @@ export function jobsWeekly(g: GameState, rng: Rng) {
     if (f.length < 5 || losses < 4) continue;
     const hc = headCoach(g, t);
     if (!hc || (hc.joined && daysBetween(hc.joined, g.date) < 120)) continue;
-    if (!rng.chance(losses >= 5 ? 0.3 : 0.12)) continue;
+    if (!rng.chance(losses >= 5 ? 0.2 : 0.06)) continue;
     t.staffIds = t.staffIds.filter((id) => id !== hc.id);
     hc.teamId = null;
     s.vacancies.push({ teamId: t.id, since: g.date, was: hc.name, why: `${losses} kekalahan dari ${f.length} laga terakhir` });
