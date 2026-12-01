@@ -13,6 +13,7 @@ import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack, switchTo } f
 import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
 import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
+import { contentMonthly, contentWeekly } from "./content";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
@@ -410,6 +411,7 @@ function monthly(g: GameState, rng: Rng) {
   if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
+  contentMonthly(g);
   for (const t of Object.values(g.teams)) {
     if (t.tier) continue;
     const m = monthlyFlows(t, g);
@@ -919,6 +921,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   jobsWeekly(g, rng);
   leadershipWeekly(g, rng);
   wellbeingWeekly(g, rng);
+  if (weekday(g.date) === 1) contentWeekly(g);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));

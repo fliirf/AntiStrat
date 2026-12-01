@@ -8,10 +8,11 @@ import { money } from "../game/format";
 import { useG } from "../game/store";
 import { FIN, projectedYear } from "../game/finance";
 import { PageHead, Panel, Stat, Tabs } from "../components/ui";
+import { ContentPanel } from "../components/Content";
 
 export function Finances() {
   const g = useG();
-  const [tab, setTab] = useState<"summary" | "sponsor" | "ledger">("summary");
+  const [tab, setTab] = useState<"summary" | "sponsor" | "content" | "ledger">("summary");
   const answer = useGame((s) => s.answer);
   const team = g.teams[g.userTeamId];
   const from = `${g.season - 1}-12-01`;
@@ -43,7 +44,8 @@ export function Finances() {
         <Stat k="Gaji pemain" v={money(wages)} d="per tahun" />
         <Stat k="Gaji staf" v={money(staffW)} d="per tahun" />
       </div>
-      <Tabs tabs={[["summary", "Ringkasan"], ["sponsor", "Sponsor"], ["ledger", "Buku besar"]]} value={tab} onChange={setTab} />
+      <Tabs tabs={[["summary", "Ringkasan"], ["sponsor", "Sponsor"], ["content", "Streaming & konten"], ["ledger", "Buku besar"]]} value={tab} onChange={setTab} />
+      {tab === "content" && <ContentPanel />}
       {tab === "sponsor" && (
         <div className="grid g-side">
           <Panel title={`Sponsor aktif (${deals(g).filter((d) => d.status === "aktif").length}/${MAX_DEALS})`} right={<span className="faint" style={{ fontSize: 12 }}>Total {money(userSponsorYearly(g))}/thn termasuk sponsor lokal</span>} tight>
@@ -81,7 +83,7 @@ export function Finances() {
           </div>
         </div>
       )}
-      {tab === "sponsor" ? null : tab === "summary" ? (
+      {tab === "sponsor" || tab === "content" ? null : tab === "summary" ? (
         <div className="grid g-side">
           <Panel title="Arus kas bulanan">
             {mlist.length === 0 ? <div className="empty">Belum ada transaksi.</div> : (
