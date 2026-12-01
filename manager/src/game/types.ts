@@ -178,6 +178,8 @@ export interface Team {
   country?: string;             // home country (ISO-2), real world only
   city?: string;
   history?: string[];           // recent real results, newest first
+  igl?: string;                 // chosen in-game leader (leadership.ts)
+  captain?: string;             // chosen captain (leadership.ts)
 }
 
 export type CompKind = "league" | "event";
@@ -375,7 +377,8 @@ export interface GameState {
   press?: import("./press").PressState;
   travel?: import("./travel").TravelState;
   social?: import("./social").SocialState;
-  jobs?: import("./jobs").JobsState;           // manager job market (jobs.ts)     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
+  jobs?: import("./jobs").JobsState;
+  mentors?: import("./leadership").Mentorship[]; // mentoring pairs in the user team           // manager job market (jobs.ts)     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
   promises?: import("./promises").PlayerPromise[];   // promises to players (promises.ts)   // press conferences (press.ts)
   compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition
   seasonAwards?: Record<number, import("./awards").SeasonAwards>;  // Global Power Ranking (gpr.ts) // Open Qualifier / Open Playoffs brackets per season

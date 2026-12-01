@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
-import { ageOn } from "../game/dates";
 import { LANG_NAMES } from "../game/data/countries";
 import { personality, ROLE_LABEL } from "../game/player";
 import { teamChemistry } from "../game/sim";
@@ -8,6 +7,8 @@ import { useG } from "../game/store";
 import { pairKey } from "../game/world";
 import { Meter, PageHead, Panel, Stat } from "../components/ui";
 import { PromiseList } from "../components/Promises";
+import { LeadershipPanel } from "../components/Leadership";
+import { captainOf, iglOf, influence as infl } from "../game/leadership";
 
 function chemColor(v: number) {
   const t = Math.max(0, Math.min(1, (v - 20) / 70));
@@ -18,7 +19,8 @@ export function Dynamics() {
   const g = useG();
   const team = g.teams[g.userTeamId];
   const ps = team.playerIds.map((id) => g.players[id]);
-  const influence = (id: string) => { const p = g.players[id]; return p.reputation + ageOn(p.birth, g.date) * 2 + (p.primaryRole === "igl" ? 20 : 0); };
+  const influence = (id: string) => infl(g, g.players[id]);
+  const iglP = iglOf(g, team), capP = captainOf(g, team);
   const hier = [...ps].sort((a, b) => influence(b.id) - influence(a.id));
   const core = hier.slice(0, 2);
   const igl = ps.find((p) => p.primaryRole === "igl" && team.starters.includes(p.id));
@@ -57,12 +59,15 @@ export function Dynamics() {
           <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Naik dari scrim dan match bersama; lebih lambat bila tidak berbagi bahasa. Chemistry 80 vs 30 kira-kira setara +3 CA per pemain.</div>
         </Panel>
         <div className="col" style={{ gap: 14 }}>
+          <LeadershipPanel />
           <PromiseList />
           <Panel title="Hierarki" tight>
             {hier.map((p, i) => (
               <div key={p.id} className="list-item">
                 <span className="faint mono">{i + 1}</span>
                 <Link to={`/player/${p.id}`} className="grow"><b>{p.handle}</b> <span className="faint" style={{ fontSize: 12 }}>{ROLE_LABEL[p.primaryRole]} · {personality(p)}</span></Link>
+                {capP?.id === p.id && <span className="badge good" title="Kapten">C</span>}
+                {iglP?.id === p.id && <span className="badge" title="In-game leader">IGL</span>}
                 {core.includes(p) && <span className="badge accent">Lingkaran inti</span>}
                 <Meter v={p.morale} width={50} />
               </div>

@@ -11,6 +11,7 @@ import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack, switchTo } from "./career";
 import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
+import { leadershipWeekly } from "./leadership";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
@@ -915,6 +916,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   careerDaily(g, rng);
   jobsDaily(g, rng);
   jobsWeekly(g, rng);
+  leadershipWeekly(g, rng);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
