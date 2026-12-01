@@ -35,7 +35,7 @@ export function Rankings() {
   const all = gprRanking(g);
   const rows = all.map((r, i) => ({ ...r, rank: i + 1 })).filter((r) => region === "all" || r.team.region === region);
   const snaps = s.snaps;
-  const prev = snapRanks(snaps[Math.max(0, snaps.length - 5)]);
+  const prev = snaps.length >= 2 ? snapRanks(snaps[Math.max(0, snaps.length - 5)]) : {};
   const regions = [...REGIONS].sort((a, b) => s.region[b] - s.region[a]);
   const mine = g.teams[g.userTeamId];
   const myHist = snaps.map((sn) => snapRanks(sn)[g.userTeamId]);

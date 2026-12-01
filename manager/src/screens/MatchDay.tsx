@@ -11,6 +11,7 @@ import {
   aiVetoChoice, engineOnline, lineupFor, MapSim, mapStrength, modifiers, pickAgents, simTeam, simulateSeriesLocal, simulateSeriesRemote, teamChemistry, VETO_ORDER,
 } from "../game/sim";
 import { PLAN_GROUPS, playParams, ROUND_PLANS, styleBias, withPlan } from "../game/style";
+import { APPROACHES, SETUPS, tendencies, type Approach, type Setup } from "../game/gameplan";
 import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
@@ -387,6 +388,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
   const maps = useMemo(() => veto.filter((v) => v.action !== "ban").map((v) => v.map), [veto]);
   const lineups = useMemo<[string[], string[]]>(() => [lineupFor(g, teams[0]), lineupFor(g, teams[1])], [g, teams]);
   const rng = useRef(new Rng(g.rngSeed ^ 0x2c1b3c6d));
+  const [, setGpTick] = useState(0);   // re-render after a live game-plan change
   const [plans, setPlans] = useState<string[]>(() => {
     const rep = oppReport(g, teams[us], teams[1 - us]);
     return rep ? [rep.attackPlan, rep.defensePlan, "identitas"] : ["identitas", "identitas", "identitas"];
@@ -488,6 +490,27 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                 ))}
               </div>
               <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
+              {sim.teams[us].plan && (() => {
+                const mine = sim.teams[us].plan!, theirs = tendencies(sim.rounds, opp);
+                return (
+                  <div className="grid g2" style={{ gap: 10, marginTop: 10 }}>
+                    <label className="f">Game plan attack
+                      <select value={mine.atk.approach} onChange={(e) => { mine.atk.approach = e.target.value as Approach; setGpTick((x) => x + 1); }}>
+                        {(Object.keys(APPROACHES) as Approach[]).map((k) => <option key={k} value={k}>{APPROACHES[k].label}</option>)}
+                      </select>
+                    </label>
+                    <label className="f">Setup defense
+                      <select value={mine.def.setup} onChange={(e) => { mine.def.setup = e.target.value as Setup; setGpTick((x) => x + 1); }}>
+                        {(Object.keys(SETUPS) as Setup[]).map((k) => <option key={k} value={k}>{SETUPS[k].label}</option>)}
+                      </select>
+                    </label>
+                    <div className="faint" style={{ fontSize: 12, gridColumn: "1 / -1" }}>
+                      {theirs.n >= 3 ? `Kebiasaan attack ${teams[opp].short}: ${theirs.sites.map(([s, n]) => `site ${s} ${Math.round(100 * n / theirs.n)}%`).join(", ")} · ${theirs.approaches.map(([a, n]) => `${APPROACHES[a as Approach]?.label ?? a} ${n}x`).join(", ")}.` : "Kebiasaan lawan terbaca setelah beberapa ronde attack mereka."}
+                      {sim.planLog.filter((x) => x.team === opp).slice(-1).map((x, i) => <span key={i} className="warn"> {teams[opp].short} ganti rencana di R{x.round}.</span>)}
+                    </div>
+                  </div>
+                );
+              })()}
               <div className="kv" style={{ marginTop: 8 }}>
                 <span>Keunggulan gaya saat kita attack</span><span className={`mono ${edge >= 0 ? "good" : "bad"}`}>{edge >= 0 ? "+" : ""}{edge.toFixed(1)}% round</span>
                 <span>Keunggulan gaya saat lawan attack</span><span className={`mono ${edgeOpp <= 0 ? "good" : "bad"}`}>{edgeOpp >= 0 ? "+" : ""}{edgeOpp.toFixed(1)}% round</span>
@@ -503,7 +526,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                   <b>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
                   {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
                   {sim.timeoutLog.filter((t) => t.round === r.no).map((t, i) => <span key={i} className="faint"> · timeout {teams[t.team].short}</span>)}
-                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}</div>
+                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.site ? ` · ${teams[r.attacker].short} ke site ${r.site} (${APPROACHES[r.plan![0] as Approach]?.label ?? r.plan![0]} vs ${SETUPS[r.plan![1] as Setup]?.label ?? r.plan![1]})${r.read ? " · defense sudah stack di sana" : ""}` : ""}</div>
                 </span>
               </div>
             ))}

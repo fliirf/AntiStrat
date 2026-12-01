@@ -145,6 +145,8 @@ export interface Tactics {
   playbook?: Record<string, { atk?: string; def?: string }>; // mapId -> default round plan per side
   instructions?: Record<string, Instruction>;      // playerId -> individual instruction
   liveOver?: Partial<Record<SliderKey, number>>;   // transient: plans called during a live match
+  plans?: Record<string, import("./gameplan").MapPlan>; // mapId -> attack and defense game plan (gameplan.ts)
+  buy?: import("./gameplan").BuyRules;
 }
 
 export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
@@ -285,6 +287,9 @@ export interface RoundLog {
   kills: Record<string, number>;
   feed?: [string, string][];      // [killer, victim] in order (for the 2D replay)
   plantAfter?: number | null;     // kills before the plant
+  site?: string;                  // site the attackers went for (gameplan.ts)
+  plan?: [string, string];        // [attack approach, defense setup]
+  read?: boolean;                 // the defense was stacked on that site
 }
 
 export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }

@@ -1,3 +1,4 @@
+import { answerPress } from "./press";
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
@@ -25,6 +26,7 @@ describe("a full season", () => {
       if (g.date === "2027-10-30") lastComps = structuredClone(g.comps);
       // a manager who signs every sponsor and answers every press question with the first option
       for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
+      if (g.press?.open) g.press.open.questions.forEach((_q, i) => answerPress(g, i, 0));
       if (r.stop === "match") {
         const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
         const h = g.teams[f.home], a = g.teams[f.away];
@@ -70,7 +72,7 @@ describe("a full season", () => {
     expect(deals(g).length).toBeGreaterThanOrEqual(2);
     expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake
     expect(scrimLog(g).length).toBeGreaterThan(5);
-    expect(g.inbox.some((m) => m.action?.type === "press" && m.resolved)).toBe(true);
+    expect(g.press!.log.some((c) => c.status === "done")).toBe(true);
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
     // development is slow: nobody gains more than ~25 CA in a season

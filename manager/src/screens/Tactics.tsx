@@ -6,6 +6,7 @@ import { useG, useGame } from "../game/store";
 import { autoComp, SLIDERS } from "../game/tactics";
 import { Attr, Bar, PageHead, Panel, Tabs } from "../components/ui";
 import { StyleMatchup } from "../components/StyleMatchup";
+import { GamePlanEditor } from "../components/GamePlan";
 import { INSTRUCTIONS, PLAN_GROUPS, ROUND_PLANS } from "../game/style";
 import { oppReport, planLabel } from "../game/talks";
 import type { Instruction } from "../game/types";
@@ -14,7 +15,7 @@ import { nextUserFixture } from "../game/competition";
 export function Tactics() {
   const g = useG();
   const act = useGame((s) => s.act);
-  const [tab, setTab] = useState<"comp" | "veto" | "identity" | "playbook">("comp");
+  const [tab, setTab] = useState<"comp" | "gameplan" | "veto" | "identity" | "playbook">("comp");
   const team = g.teams[g.userTeamId];
   const t = team.tactics;
   const [map, setMap] = useState(t.mapPriority[0]);
@@ -26,7 +27,15 @@ export function Tactics() {
   return (
     <>
       <PageHead title="Strategi" sub="Komposisi agent per map, prioritas pick-ban, dan identitas tim" />
-      <Tabs tabs={[["comp", "Komposisi agent"], ["veto", "Pick-ban & map pool"], ["identity", "Identitas tim"], ["playbook", "Playbook & instruksi"]]} value={tab} onChange={setTab} />
+      <Tabs tabs={[["comp", "Komposisi agent"], ["gameplan", "Game plan"], ["veto", "Pick-ban & map pool"], ["identity", "Identitas tim"], ["playbook", "Playbook & instruksi"]]} value={tab} onChange={setTab} />
+      {tab === "gameplan" && (
+        <>
+          <div className="row" style={{ gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
+            {t.mapPriority.map((m) => <button key={m} className={`btn sm ${m === map ? "primary" : "ghost"}`} onClick={() => setMap(m)}>{MAP_NAMES[m]}</button>)}
+          </div>
+          <GamePlanEditor map={map} />
+        </>
+      )}
       {tab === "comp" && (
         <div className="grid g-side">
           <Panel title={
