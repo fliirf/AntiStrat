@@ -6,9 +6,10 @@ import type { ArchiveEntry, RegionId } from "../game/types";
 import { PageHead, Panel } from "../components/ui";
 import { Link, useParams } from "react-router-dom";
 import type { AwardPick } from "../game/awards";
+import { HALL_THRESHOLD } from "../game/legends";
 
-type Filter = "intl" | "league" | "tier2" | "all" | "awards";
-const FILTERS: [Filter, string][] = [["intl", "Masters & Champions"], ["league", "Liga VCT"], ["tier2", "Challengers & Ascension"], ["all", "Semua"], ["awards", "Penghargaan"]];
+type Filter = "intl" | "league" | "tier2" | "all" | "awards" | "hall";
+const FILTERS: [Filter, string][] = [["intl", "Masters & Champions"], ["league", "Liga VCT"], ["tier2", "Challengers & Ascension"], ["all", "Semua"], ["awards", "Penghargaan"], ["hall", "Hall of Fame"]];
 
 function TeamName({ e, id }: { e: ArchiveEntry; id?: string }) {
   const g = useG();
@@ -24,7 +25,7 @@ const place = (c: string) => `${c}${COUNTRIES[c] ? ` ${COUNTRIES[c].flag}` : ""}
 export function History() {
   const g = useG();
   const { tab } = useParams();
-  const [f, setF] = useState<Filter>(tab === "awards" ? "awards" : "intl");
+  const [f, setF] = useState<Filter>(tab === "awards" ? "awards" : tab === "hall" ? "hall" : "intl");
   const [region, setRegion] = useState<RegionId | "all">("all");
   const arc = (g.archive ?? []).filter((e) =>
     (f === "all" || (f === "intl" && e.kind === "event") || (f === "league" && e.kind === "league") || (f === "tier2" && (e.kind === "challengers" || e.kind === "ascension"))) &&
@@ -42,7 +43,7 @@ export function History() {
             {(["americas", "emea", "pacific", "china"] as RegionId[]).map((r) => <option key={r} value={r}>{REGION_NAMES[r]}</option>)}
           </select>
         </div>} />
-      {f === "awards" ? <AwardsView region={region} /> : (
+      {f === "hall" ? <HallView /> : f === "awards" ? <AwardsView region={region} /> : (
       <div className="grid g-side">
         <div className="col" style={{ gap: 14 }}>
           {seasons.length === 0 && <div className="empty">Belum ada kompetisi yang selesai di kategori ini.</div>}
@@ -143,6 +144,23 @@ function AwardsView({ region }: { region: RegionId | "all" }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function HallView() {
+  const g = useG();
+  const hall = g.hallOfFame ?? [];
+  if (!hall.length) return <Panel title="Hall of Fame"><div className="empty">Belum ada yang masuk. Pemain yang pensiun dengan gelar, penghargaan, dan karier panjang dilantik di akhir musim (skor warisan {HALL_THRESHOLD}+).</div></Panel>;
+  return (
+    <div className="grid g2">
+      {hall.map((e) => (
+        <Panel key={e.id + e.inducted} title={`${e.handle} · dilantik ${e.inducted}`} right={<span className="badge accent">Skor {e.score}</span>}>
+          <div className="faint" style={{ fontSize: 12 }}>{e.name} {COUNTRIES[e.nationality]?.flag ?? ""} · {e.role} · {e.titles} gelar · {e.maps} map · CA puncak {e.peakCA}</div>
+          {e.teams.length > 0 && <div style={{ fontSize: 13, marginTop: 6 }}><span className="faint">Klub:</span> {e.teams.join(", ")}</div>}
+          <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 13 }}>{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+        </Panel>
+      ))}
     </div>
   );
 }

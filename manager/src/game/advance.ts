@@ -15,6 +15,7 @@ import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
 import { contentMonthly, contentWeekly } from "./content";
 import { previewDaily, previewSeasonEnd } from "./preview";
+import { foldCareerMaps } from "./legends";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
@@ -874,6 +875,7 @@ function newSeason(g: GameState, rng: Rng) {
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
   ensureWorldLeagues(g, rng);
   applyHosts(g);
+  foldCareerMaps(g);
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0, a: 0, dmg: 0, acs: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
