@@ -1,4 +1,5 @@
 import { Challengers } from "./screens/Challengers";
+import { History } from "./screens/History";
 import { Compare } from "./screens/Compare";
 import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -47,6 +48,8 @@ export function App() {
           <Route path="/competitions/:id" element={<Competitions />} />
           <Route path="/datahub" element={<DataHub />} />
           <Route path="/challengers" element={<Challengers />} />
+          <Route path="/challengers/:tab" element={<Challengers />} />
+          <Route path="/history" element={<History />} />
           <Route path="/scouting" element={<Scouting />} />
           <Route path="/transfers" element={<Transfers />} />
           <Route path="/compare" element={<Compare />} />

@@ -149,6 +149,7 @@ export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
 
 export interface Team {
   id: string;
+  academyOf?: string;           // academy side of this organisation (never promoted)
   name: string;
   short: string;
   region: RegionId;
@@ -196,7 +197,18 @@ export interface Competition {
   gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
+  host?: { city: string; country: string }; // host city (hosts.ts)
   status: "upcoming" | "running" | "done";
+}
+
+/** A finished competition, kept across seasons (history.ts). Team names are frozen at the time. */
+export interface ArchiveEntry {
+  season: number; compId: string; name: string; short: string;
+  kind: "league" | "event" | "challengers" | "ascension";
+  region?: RegionId; host?: string;
+  champion: string; runnerUp?: string;
+  top: [string, string][];              // [teamId, placing label], champion first
+  names: Record<string, string>;
 }
 
 export interface MapResultSummary { map: string; score: [number, number] }
@@ -340,6 +352,8 @@ export interface GameState {
   idCounter: number;
   world?: "asli" | "fiksi";     // real 2027 database or the fictional world
   challengers?: ChallengersState;
+  hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
+  archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
 }
 
 // ---------------------------------------------------------------- tier 2
@@ -357,7 +371,7 @@ export interface ChLeague {
 export interface ChallengersState {
   season: number;
   leagues: ChLeague[];
-  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string }>>;
+  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string; via?: Record<string, string> }>>;
   promoted?: Partial<Record<RegionId, string>>;
   history?: string[];                    // promotion/relegation log, newest first
 }

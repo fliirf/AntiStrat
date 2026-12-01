@@ -37,7 +37,20 @@ describe("a full season", () => {
     }
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
     // all three internationals were played as brackets with guests from other regions
-    for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    for (const ev of ["Masters Seoul 2027", "Masters Valencia 2027", "VCT Champions Austin 2027"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    // every finished competition was archived, the next season has its own hosts, honours were written
+    const arc = g.archive ?? [];
+    for (const id of ["masters1-2027", "masters2-2027", "champions-2027", "kickoff-2027", "stage2-2027"]) expect(arc.some((e) => e.compId === id && e.season === 2027)).toBe(true);
+    expect(arc.filter((e) => e.season === 2027 && e.kind === "league").length).toBeGreaterThanOrEqual(12);
+    const champ = arc.find((e) => e.compId === "champions-2027")!;
+    expect(g.teams[champ.champion].history?.[0]).toContain("Champions Austin 2027");
+    expect(Object.values(g.players).some((p) => p.honours?.some((h) => h.startsWith("Juara VCT Champions Austin 2027")))).toBe(true);
+    if (!g.gameOver) {
+      const m1 = g.comps.find((c) => c.id === "masters1-2028")!;
+      expect(m1.name).not.toContain("Seoul");
+      expect(m1.host?.city).toBeTruthy();
+      expect(["KR", "JP", "TH", "PH", "ID", "SG", "VN"]).toContain(g.comps.find((c) => c.id === "champions-2028")!.host?.country);
+    }
     expect(Object.values(g.teams).filter((t) => !t.tier && t.region !== g.region)).toHaveLength(36);
     // the other three leagues were played in full and fed the events
     const otherLeagues = lastComps.filter((c) => c.region);

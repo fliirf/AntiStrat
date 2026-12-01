@@ -6,6 +6,7 @@
 // Ascension winner comes up.
 import { COUNTRIES, REGION_NAMES } from "./data/countries";
 import { addXp, LEVEL, recordSeries } from "./growth";
+import { recordResult } from "./history";
 import { addMsg } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
@@ -29,6 +30,10 @@ export function chDates(y: number) {
 
 const emptyRow = (): ChRow => ({ w: 0, l: 0, mw: 0, ml: 0 });
 const tier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2);
+
+/** Academy sides play Challengers but can never be promoted (Riot rule: an organisation has one
+ * team in the VCT league; academies are also barred from the promotion path). */
+export const isAcademyTeam = (t: Team | undefined) => !!t && (!!t.academyOf || /\bAcadem(y|ia|ie)\b/i.test(t.name));
 
 function roundRobin(ids: string[]): [string, string][][] {
   const t = [...ids];
@@ -141,6 +146,8 @@ export function challengersDaily(g: GameState, rng: Rng) {
           const loser = s.winner === s.a ? s.b : s.a;
           const order = [s.winner!, loser, ...semis.map((x) => (x.winner === x.a ? x.b : x.a))];
           order.forEach((id, i) => { lg.points[id] = (lg.points[id] ?? 0) + SPLIT_POINTS[i]; });
+          recordResult(g, { season: g.season, compId: `ch-${lg.id}-s${split + 1}`, name: `Challengers ${lg.name} ${g.season} ${tag}`, short: `Challengers ${tag}`, kind: "challengers", region: lg.region },
+            order, (_id, i) => ["Juara", "Runner-up", "Semifinal", "Semifinal"][i]);
           lg.split = 2;
           if (lg.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${g.teams[s.winner!]?.name} juara Challengers ${lg.name} ${tag}`,
             body: `${g.teams[s.winner!]?.name} mengalahkan ${g.teams[loser]?.name} ${Math.max(...s.score!)}-${Math.min(...s.score!)} di final. Poin Ascension bertambah.`, link: "/challengers" });
@@ -159,8 +166,9 @@ function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {
     if (g.date === d.ascQf && !ch.ascension[r]) {
       // each league's best team by points, then the best remaining by points, up to eight
       const pts = (l: ChLeague, id: string) => (l.points[id] ?? 0) * 100 + (l.tables[0][id]?.w ?? 0) + (l.tables[1][id]?.w ?? 0);
-      const best = lgs.map((l) => [...l.teams].sort((a, b) => pts(l, b) - pts(l, a))[0]).filter(Boolean);
-      const rest = lgs.flatMap((l) => l.teams.filter((id) => !best.includes(id)).map((id) => ({ id, p: pts(l, id) }))).sort((a, b) => b.p - a.p).map((x) => x.id);
+      const eligible = (id: string) => !isAcademyTeam(g.teams[id]);
+      const best = lgs.map((l) => [...l.teams].filter(eligible).sort((a, b) => pts(l, b) - pts(l, a))[0]).filter(Boolean);
+      const rest = lgs.flatMap((l) => l.teams.filter((id) => eligible(id) && !best.includes(id)).map((id) => ({ id, p: pts(l, id) }))).sort((a, b) => b.p - a.p).map((x) => x.id);
       const teams = [...best.sort((a, b) => strength(g, g.teams[b]) - strength(g, g.teams[a])), ...rest].slice(0, 8);
       const series: ChSeries[] = [];
       if (teams.length >= 2) {
@@ -170,7 +178,12 @@ function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {
         const date = n === 8 ? d.ascQf : n === 4 ? d.ascSf : d.ascF;
         for (let i = 0; i < n / 2; i++) { const s: ChSeries = { a: seeded[i], b: seeded[n - 1 - i], date, round }; series.push(s); }
       }
-      ch.ascension[r] = { teams, series };
+      const via: Record<string, string> = {};
+      for (const id of teams) {
+        const l = lgs.find((x) => x.teams.includes(id));
+        via[id] = l ? `${best.includes(id) ? "Terbaik" : "Poin"} ${l.name} (${l.points[id] ?? 0} poin)` : "-";
+      }
+      ch.ascension[r] = { teams, series, via };
       if (r === g.region && teams.length) addMsg(g, { from: "Riot Games", kind: "riot", subject: `Ascension ${REGION_NAMES[r]} ${g.season} dimulai`,
         body: `${teams.length} tim tier 2 berebut satu tiket ke liga VCT: ${teams.map((id) => g.teams[id]?.name).join(", ")}.`, link: "/challengers" });
     }
@@ -186,9 +199,14 @@ function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {
     const fin = asc.series.find((s) => s.round === "Final" && s.winner);
     if (fin && !asc.champion) {
       asc.champion = fin.winner;
+      const runner = fin.winner === fin.a ? fin.b : fin.a;
+      const semis = asc.series.filter((x) => x.round === "Semifinal" && x.winner).map((x) => (x.winner === x.a ? x.b : x.a));
+      const qfs = asc.series.filter((x) => x.round === "Perempat final" && x.winner).map((x) => (x.winner === x.a ? x.b : x.a));
+      recordResult(g, { season: g.season, compId: `ascension-${r}`, name: `Ascension ${REGION_NAMES[r]} ${g.season}`, short: "Ascension", kind: "ascension", region: r },
+        [fin.winner!, runner, ...semis, ...qfs], (_id, i) => (i === 0 ? "Juara" : i === 1 ? "Runner-up" : i < 4 ? "3-4" : "5-8"));
       ch.promoted = { ...(ch.promoted ?? {}), [r]: fin.winner };
       addMsg(g, { from: "Riot Games", kind: "riot", important: r === g.region, subject: `${g.teams[fin.winner!]?.name} juara Ascension ${REGION_NAMES[r]}`,
-        body: `${g.teams[fin.winner!]?.name} promosi ke liga VCT ${REGION_NAMES[r]} musim ${g.season + 1}. Tim non-partner terlemah di liga akan turun ke Challengers.`, link: "/challengers" });
+        body: `${g.teams[fin.winner!]?.name} promosi ke liga VCT ${REGION_NAMES[r]} musim ${g.season + 1}. Tim non-partner terlemah di liga akan turun ke Challengers.`, link: "/challengers/ascension" });
     }
   }
 }
@@ -204,7 +222,7 @@ export function promoteRelegate(g: GameState) {
   for (const r of REGIONS) {
     const upId = ch.promoted[r];
     const up = upId ? g.teams[upId] : undefined;
-    if (!up || !up.tier) continue;
+    if (!up || !up.tier || isAcademyTeam(up)) continue;
     const league = Object.values(g.teams).filter((t) => !t.tier && t.region === r);
     const down = league.filter((t) => !t.partner && t.id !== g.userTeamId).sort((a, b) => a.champPoints - b.champPoints || a.reputation - b.reputation)[0];
     if (!down && league.length >= 12) continue;

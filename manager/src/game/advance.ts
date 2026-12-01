@@ -13,6 +13,7 @@ import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./car
 import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
+import { applyHosts, recordComp } from "./history";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
@@ -470,6 +471,7 @@ function placeStage(g: GameState, c: Competition) {
     if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
   });
   c.status = "done";
+  recordComp(g, c);
   const next = c.short === "Kickoff" ? "masters1" : c.short === "Stage 1" ? "masters2" : "champions";
   const ev = g.comps.find((x) => x.id === `${next}-${g.season}`);
   const region = c.region ?? g.region;
@@ -719,6 +721,7 @@ function finishEvent(g: GameState, c: Competition, order: string[], final: Fixtu
     if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
   });
   c.status = "done";
+  recordComp(g, c);
   const ours = order.filter((id) => g.teams[id].region === g.region);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[order[0]].name} juara ${c.name}`,
     body: `${g.teams[order[0]].name} mengalahkan ${g.teams[order[1]].name} ${final.result!.score.join("-")} di final.\n` +
@@ -744,6 +747,7 @@ function progressKickoff(g: GameState, c: Competition) {
     if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
   });
   c.status = "done";
+  recordComp(g, c);
   const mine = !c.region || c.region === g.region;
   const ev = g.comps.find((x) => x.id === `masters1-${g.season}`);
   const region = c.region ?? g.region;
@@ -834,6 +838,7 @@ function newSeason(g: GameState, rng: Rng) {
   g.comps = comps;
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
   ensureWorldLeagues(g, rng);
+  applyHosts(g);
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);

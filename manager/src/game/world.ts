@@ -1,4 +1,6 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { applyHosts } from "./history";
+import { SAVE_VERSION } from "./migrate";
 import { seedTraits } from "./traits";
 import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
@@ -305,7 +307,7 @@ export function newGame(o: NewGameOpts): GameState {
   const rank = seedOrder.indexOf(userTeamId);
   const now = new Date().toISOString();
   const g: GameState = {
-    version: 1, saveId: `save-${Date.now().toString(36)}`, saveName: o.saveName || `${o.managerName} · ${teams[userTeamId].name}`,
+    version: SAVE_VERSION, saveId: `save-${Date.now().toString(36)}`, saveName: o.saveName || `${o.managerName} · ${teams[userTeamId].name}`,
     createdAt: now, updatedAt: now,
     manager: { name: o.managerName, nationality: o.nationality, reputation: 30, joined: date, style: "Belum terbentuk" },
     date, season: FIRST_SEASON, region: o.region, userTeamId, players, teams, staff, fixtures, comps,
@@ -316,6 +318,7 @@ export function newGame(o: NewGameOpts): GameState {
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
   ensureWorldLeagues(g, rng);
+  applyHosts(g);
   if (world === "asli") ensureChallengers(g);
   g.rngSeed = rng.seed;
   return g;

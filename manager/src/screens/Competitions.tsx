@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { compFixtures, currentComp, isMine, standings } from "../game/competition";
 import { swissRecord } from "../game/advance";
-import { REGION_NAMES } from "../game/data/countries";
+import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
@@ -97,7 +97,7 @@ export function Competitions() {
   const rounds = (["Babak 16 besar", "Perempat final", "Semifinal", "Final"] as const).filter((r) => r !== "Babak 16 besar" || po.some((f) => f.round.startsWith(r)));
   return (
     <>
-      <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
+      <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)}${comp.host ? ` · ${comp.host.city}, ${COUNTRIES[comp.host.country]?.name ?? comp.host.country}` : ""} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
         <select value={comp.id} onChange={(e) => nav(`/competitions/${e.target.value}`)}>
           <optgroup label="Liga kamu dan event internasional">
             {g.comps.filter((c) => isMine(g, c)).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
