@@ -17,6 +17,7 @@ import { applyHosts, recordComp } from "./history";
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, openQualifier } from "./opens";
+import { promisesDaily } from "./promises";
 import { seasonChurn, tier2Monthly } from "./orgs";
 import { enrichSeries } from "./boxscore";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
@@ -901,6 +902,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); }
   if (g.date.endsWith("-01")) monthly(g, rng);
   opensDaily(g, rng);
+  if (!g.unemployed) promisesDaily(g);
   progressComps(g, rng);
   if (!g.unemployed) mediaDaily(g, rng);
   careerDaily(g, rng);

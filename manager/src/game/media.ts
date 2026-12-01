@@ -3,6 +3,7 @@
 // remembered and judged against the result.
 import { addMsg } from "./inbox";
 import { pressAfterMatch, pressDaily } from "./press";
+import { makePromise, promiseOptions } from "./promises";
 import { clamp, Rng } from "./rng";
 import type { GameState, Player } from "./types";
 
@@ -50,7 +51,7 @@ export function resolvePress(g: GameState, _rng: Rng, msgId: string, choice: num
       break;
     case "bench":
       if (!p || p.teamId !== t.id) { out = "Pemain itu sudah tidak di tim."; break; }
-      if (choice === 0) { p.morale = clamp(p.morale + 7, 0, 100); out = `${p.handle} lega. Ia akan menagih janji itu.`; }
+      if (choice === 0) { p.morale = clamp(p.morale + 3, 0, 100); const k = promiseOptions(g, p).find((x) => x === "starter" || x === "minutes"); if (k) makePromise(g, p.id, k); out = `${p.handle} lega. Ia akan menagih janji itu (tercatat di Janji pemain).`; }
       else if (choice === 1) { p.morale = clamp(p.morale - 4, 0, 100); moraleAll(g, 0, (x) => (x.id !== p.id && x.hidden.profesionalisme >= 13 ? 1 : 0)); out = "Pesan kompetisi internal diterima tim, tapi tidak oleh dia."; }
       else { p.morale = clamp(p.morale - 10, 0, 100); p.transferListed = true; out = `${p.handle} masuk daftar jual. Klub lain mulai menelepon.`; }
       break;

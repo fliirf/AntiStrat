@@ -1,3 +1,4 @@
+import { PromisePanel } from "../components/Promises";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ageOn, fmtDate } from "../game/dates";
@@ -192,6 +193,7 @@ export function PlayerProfile() {
               </div>
             </Panel>
           )}
+          {own && <PromisePanel p={p} />}
           {own && <SkillTrainingPanel p={p} />}
           <Panel title="Kontrak">
             {p.contract ? (

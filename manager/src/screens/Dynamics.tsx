@@ -7,6 +7,7 @@ import { teamChemistry } from "../game/sim";
 import { useG } from "../game/store";
 import { pairKey } from "../game/world";
 import { Meter, PageHead, Panel, Stat } from "../components/ui";
+import { PromiseList } from "../components/Promises";
 
 function chemColor(v: number) {
   const t = Math.max(0, Math.min(1, (v - 20) / 70));
@@ -56,6 +57,7 @@ export function Dynamics() {
           <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Naik dari scrim dan match bersama; lebih lambat bila tidak berbagi bahasa. Chemistry 80 vs 30 kira-kira setara +3 CA per pemain.</div>
         </Panel>
         <div className="col" style={{ gap: 14 }}>
+          <PromiseList />
           <Panel title="Hierarki" tight>
             {hier.map((p, i) => (
               <div key={p.id} className="list-item">

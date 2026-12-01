@@ -371,7 +371,8 @@ export interface GameState {
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
   opens?: Record<number, import("./opens").OpenBracket[]>;
   gpr?: import("./gpr").GprState;
-  press?: import("./press").PressState;   // press conferences (press.ts)
+  press?: import("./press").PressState;
+  promises?: import("./promises").PlayerPromise[];   // promises to players (promises.ts)   // press conferences (press.ts)
   compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition
   seasonAwards?: Record<number, import("./awards").SeasonAwards>;  // Global Power Ranking (gpr.ts) // Open Qualifier / Open Playoffs brackets per season
 }
