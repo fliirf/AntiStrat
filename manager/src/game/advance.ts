@@ -9,7 +9,8 @@ import { addMsg, ledger, newId } from "./inbox";
 import { FIN, monthlyFlows } from "./finance";
 import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
-import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
+import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack, switchTo } from "./career";
+import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
@@ -853,6 +854,8 @@ function newSeason(g: GameState, rng: Rng) {
   rotateMapPool(g, rng);
   const retired = seasonRetirements(g, rng);
   if (g.ruleset !== "2027") promoteRelegate(g);
+  const move = takePendingMove(g);
+  if (move) switchTo(g, g.teams[move]);
   g.season++;
   g.compStats = {};
   // VCT 2027: non-partner places are decided again every offseason by the Open Qualifier
@@ -910,6 +913,8 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   progressComps(g, rng);
   if (!g.unemployed) { mediaDaily(g, rng); socialDaily(g, rng); }
   careerDaily(g, rng);
+  jobsDaily(g, rng);
+  jobsWeekly(g, rng);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));

@@ -209,3 +209,10 @@ export function trending(g: GameState) {
   for (const p of posts(g)) if (p.date >= from) for (const t of p.tags ?? []) n[t] = (n[t] ?? 0) + p.likes;
   return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 5);
 }
+
+/** The manager walks out for another club. */
+export function socialTransferManager(g: GameState, from: { id: string; name: string; short: string }, to: { name: string; short: string }) {
+  const r = new Rng(saltOf(from.id + g.date + "mgr"));
+  push(g, { kind: "media", ...r.pick(MEDIA), text: `RESMI: ${g.manager.name} meninggalkan ${from.name} untuk melatih ${to.name}.`, mood: 0, likes: r.int(1500, 9000), tags: [`#${to.short}`], about: from.id });
+  push(g, { kind: "fan", ...fan(r), text: r.pick([`Ditinggal pas lagi butuh-butuhnya. Makasih buat semuanya, ${g.manager.name}.`, `${to.short} dapet manajer bagus. Kita? Mulai dari nol lagi.`, "Loyalitas itu cuma mitos di esports."]), mood: -1, likes: fanLikes(g, r, 2), about: from.id });
+}

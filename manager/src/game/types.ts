@@ -117,6 +117,7 @@ export interface Staff {
   wage: number;
   contractEnd: string;
   teamId: string | null;
+  joined?: string;              // date this staff member joined his club (jobs.ts)
   reputation: number;
   scoutFocus?: string;          // scouting pool key for scouts
   negoBlockUntil?: string;      // walked out of talks with the user club
@@ -373,7 +374,8 @@ export interface GameState {
   gpr?: import("./gpr").GprState;
   press?: import("./press").PressState;
   travel?: import("./travel").TravelState;
-  social?: import("./social").SocialState;     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
+  social?: import("./social").SocialState;
+  jobs?: import("./jobs").JobsState;           // manager job market (jobs.ts)     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
   promises?: import("./promises").PlayerPromise[];   // promises to players (promises.ts)   // press conferences (press.ts)
   compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition
   seasonAwards?: Record<number, import("./awards").SeasonAwards>;  // Global Power Ranking (gpr.ts) // Open Qualifier / Open Playoffs brackets per season
