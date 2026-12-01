@@ -3,10 +3,11 @@
 import { ensureAcademyTeam } from "./academy";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { stageWeeks } from "./calendar";
+import { ensureGpr, gprSeries, gprWeekly } from "./gpr";
 import { applyHosts, archiveOf, recordComp } from "./history";
 import type { GameState } from "./types";
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export function migrate(g: GameState): GameState {
   // v2: host cities, competition archive, academy sides marked
@@ -62,6 +63,15 @@ export function migrate(g: GameState): GameState {
       }
     }
     g.version = 4;
+  }
+  // v5: Global Power Ranking, warmed up with this season's results
+  if (g.version < 5) {
+    if (!g.gpr) {
+      ensureGpr(g);
+      for (const f of [...g.fixtures].filter((x) => x.result).sort((a, b) => a.date.localeCompare(b.date))) gprSeries(g, f);
+      gprWeekly(g);
+    }
+    g.version = 5;
   }
   return g;
 }

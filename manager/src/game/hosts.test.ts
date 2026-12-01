@@ -28,9 +28,9 @@ describe("host cities", () => {
 
   it("migrates an old save: renames fixed Masters names and archives finished competitions", () => {
     const g = {
-      version: 1, season: 2029, region: "pacific", saveId: "save-x", userTeamId: "t1",
+      version: 1, season: 2029, date: "2029-02-25", region: "pacific", saveId: "save-x", userTeamId: "t1",
       teams: { t1: { id: "t1", name: "A", region: "pacific", starters: [], playerIds: [] }, t2: { id: "t2", name: "B", region: "pacific", starters: [], playerIds: [] }, t3: { id: "t3", name: "A Academy", region: "pacific", starters: [], playerIds: [], tier: 2 } },
-      players: {},
+      players: {}, fixtures: [], inbox: [],
       comps: [
         { id: "kickoff-2029", name: "VCT 2029 Kickoff", short: "Kickoff", kind: "league", start: "2029-01-14", end: "2029-02-05", status: "done", champion: "t1", placings: { t1: "Juara", t2: "Runner-up" } },
         { id: "masters1-2029", name: "Masters Santiago 2029", short: "Masters 1", kind: "event", start: "2029-02-20", end: "2029-03-08", status: "running" },

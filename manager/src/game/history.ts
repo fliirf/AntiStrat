@@ -2,6 +2,7 @@
 // regions, Masters, Champions, Challengers splits and Ascension) leaves an archive entry with team
 // names frozen at the time, a line in each placed team's history and an honour for its players, so
 // past winners and careers survive season rollovers (FM-style "past winners" and trophy cabinet).
+import { compAwards } from "./awards";
 import { ensureHosts } from "./hosts";
 import type { ArchiveEntry, Competition, GameState, RegionId } from "./types";
 
@@ -52,6 +53,7 @@ export function recordComp(g: GameState, c: Competition) {
   const order = Object.keys(c.placings);
   recordResult(g, { season: g.season, compId: c.id, name: c.name, short: c.short, kind: c.kind === "event" ? "event" : "league", region: c.region ?? (c.kind === "league" ? g.region : undefined), host: c.host?.city },
     order, (id) => c.placings![id]);
+  compAwards(g, c);
 }
 
 const COMP_ID = /^(?:(americas|emea|pacific|china)-)?(kickoff|stage1|stage2|masters1|masters2|champions)-(\d{4})$/;

@@ -65,5 +65,16 @@ describe("Challengers and the VCT 2027 Opens", () => {
     for (const t of fresh) expect(t.playerIds.length).toBeGreaterThanOrEqual(5);
     for (const l of g.challengers!.leagues) for (const id of l.teams) expect(g.teams[id].tier).toBe(2);
     expect(g.challengers!.leagues.some((l) => l.teams.includes(side.id))).toBe(true);
+    // awards: every finished VCT competition has an MVP; finals with one decider have a Final MVP
+    const vctArc = g.archive!.filter((e) => e.season === 2027 && (e.kind === "event" || e.kind === "league"));
+    expect(vctArc.length).toBeGreaterThanOrEqual(15);
+    for (const e of vctArc) expect(e.awards?.mvp).toBeTruthy();
+    expect(vctArc.filter((e) => e.awards?.finalMvp).length).toBeGreaterThanOrEqual(10);
+    const sa = g.seasonAwards![2027];
+    expect(sa.mvp).toBeTruthy();
+    expect(sa.allPro).toHaveLength(5);
+    expect(new Set(sa.allPro.map((a) => a.id)).size).toBe(5);
+    expect(g.players[sa.mvp!.id].honours![0]).toBeTruthy();
+    console.log("awards", sa.mvp?.name, sa.allPro.map((a) => a.name + ":" + a.note).join(","), sa.rookie?.name, vctArc.map((e) => e.short + "=" + e.awards?.mvp?.name + "/" + (e.awards?.finalMvp?.name ?? "-")).join(" "));
   }, 90_000);
 });

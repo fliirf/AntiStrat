@@ -4,6 +4,7 @@ import { SAVE_VERSION } from "./migrate";
 import { seedTraits } from "./traits";
 import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
+import { gprWeekly } from "./gpr";
 import { addDays } from "./dates";
 import { AGENTS, ALL_AGENTS, DEFAULT_MAP_POOL, MAP_POOL } from "./data/agents";
 import { COUNTRIES, HANDLE_PARTS, STAFF_FIRST, STAFF_LAST, TALENT_MAP, TEAM_NAMES } from "./data/countries";
@@ -321,6 +322,7 @@ export function newGame(o: NewGameOpts): GameState {
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
   ensureWorldLeagues(g, rng);
   applyHosts(g);
+  gprWeekly(g);
   if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
   g.rngSeed = rng.seed;
   return g;

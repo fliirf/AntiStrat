@@ -4,10 +4,11 @@ import { generateHosts, saltOf } from "../game/hosts";
 import { useG } from "../game/store";
 import type { ArchiveEntry, RegionId } from "../game/types";
 import { PageHead, Panel } from "../components/ui";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import type { AwardPick } from "../game/awards";
 
-type Filter = "intl" | "league" | "tier2" | "all";
-const FILTERS: [Filter, string][] = [["intl", "Masters & Champions"], ["league", "Liga VCT"], ["tier2", "Challengers & Ascension"], ["all", "Semua"]];
+type Filter = "intl" | "league" | "tier2" | "all" | "awards";
+const FILTERS: [Filter, string][] = [["intl", "Masters & Champions"], ["league", "Liga VCT"], ["tier2", "Challengers & Ascension"], ["all", "Semua"], ["awards", "Penghargaan"]];
 
 function TeamName({ e, id }: { e: ArchiveEntry; id?: string }) {
   const g = useG();
@@ -22,7 +23,8 @@ const place = (c: string) => `${c}${COUNTRIES[c] ? ` ${COUNTRIES[c].flag}` : ""}
 /** Past winners of every competition, frozen at the time (FM "history" screen). */
 export function History() {
   const g = useG();
-  const [f, setF] = useState<Filter>("intl");
+  const { tab } = useParams();
+  const [f, setF] = useState<Filter>(tab === "awards" ? "awards" : "intl");
   const [region, setRegion] = useState<RegionId | "all">("all");
   const arc = (g.archive ?? []).filter((e) =>
     (f === "all" || (f === "intl" && e.kind === "event") || (f === "league" && e.kind === "league") || (f === "tier2" && (e.kind === "challengers" || e.kind === "ascension"))) &&
@@ -40,13 +42,14 @@ export function History() {
             {(["americas", "emea", "pacific", "china"] as RegionId[]).map((r) => <option key={r} value={r}>{REGION_NAMES[r]}</option>)}
           </select>
         </div>} />
+      {f === "awards" ? <AwardsView region={region} /> : (
       <div className="grid g-side">
         <div className="col" style={{ gap: 14 }}>
           {seasons.length === 0 && <div className="empty">Belum ada kompetisi yang selesai di kategori ini.</div>}
           {seasons.map((s) => (
             <Panel key={s} title={`Musim ${s}`} tight>
               <table className="t">
-                <thead><tr><th>Kompetisi</th><th>Tuan rumah</th><th>Juara</th><th>Runner-up</th></tr></thead>
+                <thead><tr><th>Kompetisi</th><th>Tuan rumah</th><th>Juara</th><th>Runner-up</th><th>MVP</th></tr></thead>
                 <tbody>
                   {arc.filter((e) => e.season === s).map((e) => (
                     <tr key={e.compId} className={e.champion === g.userTeamId ? "me" : ""}>
@@ -54,6 +57,7 @@ export function History() {
                       <td className="faint">{e.host ?? "-"}</td>
                       <td style={{ fontWeight: 600 }}>🏆 <TeamName e={e} id={e.champion} /></td>
                       <td><TeamName e={e} id={e.runnerUp} /></td>
+                      <td>{e.awards?.mvp ? (g.players[e.awards.mvp.id] ? <Link to={`/player/${e.awards.mvp.id}`}>{e.awards.mvp.name}</Link> : e.awards.mvp.name) : <span className="faint">-</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -69,7 +73,7 @@ export function History() {
                 <div>Masters 2: <b>{place(cur.masters2.city)}</b></div>
                 <div>Champions: <b>{place(cur.champions.city)}</b></div>
                 {(["americas", "emea", "pacific", "china"] as RegionId[]).map((r) => (
-                  <div key={r} className="muted">{REGION_NAMES[r]}: Kickoff {cur.kickoff[r].city} · Stage 1 {cur.stage1[r].city} · Stage 2 {cur.stage2[r].city}</div>
+                  <div key={r} className="muted">{REGION_NAMES[r]}: Kickoff {cur.kickoff[r].city} · {g.ruleset === "2027" ? "Cup 1" : "Stage 1"} {cur.stage1[r].city} · {g.ruleset === "2027" ? "Cup 2" : "Stage 2"} {cur.stage2[r].city}</div>
                 ))}
               </div>
             </Panel>
@@ -89,6 +93,56 @@ export function History() {
           </Panel>
         </div>
       </div>
+      )}
     </>
+  );
+}
+
+function Who({ a }: { a?: AwardPick }) {
+  const g = useG();
+  if (!a) return <span className="faint">-</span>;
+  return (
+    <span className={a.team === g.userTeamId ? "accent" : ""}>
+      {g.players[a.id] ? <Link to={`/player/${a.id}`}><b>{a.name}</b></Link> : <b>{a.name}</b>} <span className="faint" style={{ fontSize: 12 }}>{a.teamName} · {a.rating.toFixed(2)}{a.note ? ` · ${a.note}` : ""}</span>
+    </span>
+  );
+}
+
+/** Season awards and every event MVP. */
+function AwardsView({ region }: { region: RegionId | "all" }) {
+  const g = useG();
+  const seasons = Object.keys(g.seasonAwards ?? {}).map(Number).sort((a, b) => b - a);
+  const ev = (g.archive ?? []).filter((e) => e.awards?.mvp && (e.kind === "event" || e.kind === "league") && (region === "all" || !e.region || e.kind === "event" || e.region === region));
+  const evSeasons = [...new Set(ev.map((e) => e.season))].sort((a, b) => b - a);
+  return (
+    <div className="grid g-side">
+      <div className="col" style={{ gap: 14 }}>
+        {evSeasons.length === 0 && <div className="empty">Belum ada event yang selesai dengan MVP tercatat.</div>}
+        {evSeasons.map((s) => (
+          <Panel key={s} title={`MVP event ${s}`} tight>
+            <table className="t"><thead><tr><th>Kompetisi</th><th>MVP</th><th>MVP final</th></tr></thead><tbody>
+              {ev.filter((e) => e.season === s).map((e) => (
+                <tr key={e.compId}><td>{e.name}</td><td><Who a={e.awards!.mvp} /></td><td><Who a={e.awards!.finalMvp} /></td></tr>
+              ))}
+            </tbody></table>
+          </Panel>
+        ))}
+      </div>
+      <div className="col" style={{ gap: 14 }}>
+        {seasons.length === 0 && <Panel title="Penghargaan musim"><div className="empty">Diumumkan di akhir musim {g.season} (31 Oktober): MVP musim, tim All-Pro (duelist, initiator, controller, sentinel, flex), dan Rookie of the Year.</div></Panel>}
+        {seasons.map((s) => {
+          const a = g.seasonAwards![s];
+          return (
+            <Panel key={s} title={`Penghargaan musim ${s}`}>
+              <div className="col" style={{ gap: 8, fontSize: 13 }}>
+                <div><div className="faint" style={{ fontSize: 11 }}>MVP MUSIM</div><Who a={a.mvp} /></div>
+                <div><div className="faint" style={{ fontSize: 11 }}>ALL-PRO</div>{a.allPro.map((x) => <div key={x.id}><Who a={x} /></div>)}</div>
+                <div><div className="faint" style={{ fontSize: 11 }}>ROOKIE OF THE YEAR</div><Who a={a.rookie} /></div>
+              </div>
+            </Panel>
+          );
+        })}
+      </div>
+    </div>
   );
 }

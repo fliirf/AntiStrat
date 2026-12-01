@@ -14,6 +14,8 @@ import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensure
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
+import { awardsSeries, seasonAwards } from "./awards";
+import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, openQualifier } from "./opens";
 import { seasonChurn, tier2Monthly } from "./orgs";
 import { enrichSeries } from "./boxscore";
@@ -52,6 +54,8 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   f.result = { score: res.score, winner: winTeam.id, maps: res.maps.map((m) => ({ map: m.map, score: m.score })), engine: res.engine };
   const comp = g.comps.find((c) => c.id === f.compId);
   enrichSeries(g, res, f.id);
+  gprSeries(g, f);
+  awardsSeries(g, f, res);
   const level = comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
   res.maps.forEach((m) => {
     const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
@@ -833,6 +837,7 @@ function newSeason(g: GameState, rng: Rng) {
   if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
   else careerSeasonEnd(g, rng);
   if (!g.unemployed) sponsorsSeasonEnd(g, rng);
+  seasonAwards(g);
   for (const t of Object.values(g.teams)) {
     const bonus = t.champPoints * FIN.bonusPerCP;
     if (!bonus) continue;
@@ -844,6 +849,7 @@ function newSeason(g: GameState, rng: Rng) {
   const retired = seasonRetirements(g, rng);
   if (g.ruleset !== "2027") promoteRelegate(g);
   g.season++;
+  g.compStats = {};
   // VCT 2027: non-partner places are decided again every offseason by the Open Qualifier
   const missed = g.ruleset === "2027" ? openQualifier(g, rng) : [];
   const ids = leagueTeams(g).map((t) => t.id).filter((id) => !missed.includes(id));
@@ -892,7 +898,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   // within weeks of contracts running out
   if (g.date.slice(5, 7) === "12") { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && t.playerIds.length < 5) aiRoster(g, rng, t, win.open); }
   staffContractsDaily(g);
-  if (weekday(g.date) === 1) weekly(g, rng);
+  if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); }
   if (g.date.endsWith("-01")) monthly(g, rng);
   opensDaily(g, rng);
   progressComps(g, rng);

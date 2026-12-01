@@ -87,6 +87,7 @@ export interface Player {
   career?: { rating: number | null; acs: number; kast: number | null; kpr: number | null; dpr: number | null; maps: number }; // real pooled stats (vlr)
   mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
   honours?: string[];           // real Masters/Champions placings
+  vctDebut?: number;            // season of the first VCT map (0 = before the save began)
   traits?: { id: string; name: string }[];
   photo?: [string, string | null];   // Liquipedia Commons image URL and its file page (credit); loaded at runtime
   skillFocus?: SkillFocus;      // individual agent / map / trait training (one at a time)
@@ -201,7 +202,8 @@ export interface Competition {
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
   host?: { city: string; country: string }; // host city (hosts.ts)
-  pending?: boolean;            // Cup whose field is drawn a week before it starts (opens.ts)
+  pending?: boolean;
+  awards?: { mvp?: import("./awards").AwardPick; finalMvp?: import("./awards").AwardPick };            // Cup whose field is drawn a week before it starts (opens.ts)
   status: "upcoming" | "running" | "done";
 }
 
@@ -213,6 +215,7 @@ export interface ArchiveEntry {
   champion: string; runnerUp?: string;
   top: [string, string][];              // [teamId, placing label], champion first
   names: Record<string, string>;
+  awards?: { mvp?: import("./awards").AwardPick; finalMvp?: import("./awards").AwardPick };
 }
 
 export interface MapResultSummary { map: string; score: [number, number] }
@@ -227,6 +230,7 @@ export interface Fixture {
   away: string;
   bestOf: number;
   result?: { score: [number, number]; winner: string; maps: MapResultSummary[]; engine: string };
+  mvp?: string;                 // player of the match in a final (awards.ts)
 }
 
 export type InboxKind = "board" | "transfer" | "player" | "staff" | "riot" | "match" | "scout" | "finance" | "news";
@@ -360,7 +364,10 @@ export interface GameState {
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
-  opens?: Record<number, import("./opens").OpenBracket[]>; // Open Qualifier / Open Playoffs brackets per season
+  opens?: Record<number, import("./opens").OpenBracket[]>;
+  gpr?: import("./gpr").GprState;
+  compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition
+  seasonAwards?: Record<number, import("./awards").SeasonAwards>;  // Global Power Ranking (gpr.ts) // Open Qualifier / Open Playoffs brackets per season
 }
 
 // ---------------------------------------------------------------- tier 2

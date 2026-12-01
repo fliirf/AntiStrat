@@ -84,6 +84,17 @@ function BracketView({ comp, nodes, base, title = true, minCol }: { comp: Compet
   );
 }
 
+function AwardBadges({ comp }: { comp: Competition }) {
+  const a = comp.awards;
+  if (!a) return null;
+  return (
+    <>
+      {a.mvp && <Link to={`/player/${a.mvp.id}`} className="badge">⭐ MVP: {a.mvp.name} ({a.mvp.rating.toFixed(2)})</Link>}
+      {a.finalMvp && <Link to={`/player/${a.finalMvp.id}`} className="badge">MVP final: {a.finalMvp.name}</Link>}
+    </>
+  );
+}
+
 export function Competitions() {
   const g = useG();
   const nav = useNavigate();
@@ -114,7 +125,7 @@ export function Competitions() {
         <div className="col" style={{ gap: 14 }}>
           <Panel title="Triple elimination" tight right={<span className="faint" style={{ fontSize: 12 }}>Juara upper, middle, dan lower lolos ke Masters · kalah 3 kali gugur</span>}>
             <BracketView comp={comp} nodes={KICKOFF} />
-            {comp.placings && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}>{Object.entries(comp.placings).slice(0, 3).map(([id, l]) => <span key={id} className="badge accent">{l}: {g.teams[id]?.name}</span>)}</div>}
+            {comp.placings && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}>{Object.entries(comp.placings).slice(0, 3).map(([id, l]) => <span key={id} className="badge accent">{l}: {g.teams[id]?.name}</span>)}<AwardBadges comp={comp} /></div>}
           </Panel>
           <div className="grid g2">
             <Panel title="Unggulan" tight>
@@ -174,7 +185,7 @@ export function Competitions() {
                     {po.map((f) => <Fragment key={f.id}><tr><td colSpan={5} className="faint" style={{ fontSize: 12 }}>{f.round}</td></tr><FixtureRow f={f} /></Fragment>)}
                   </tbody></table>
                 )}
-                {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+                {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
               </Panel>
               <Panel title="Hadiah & poin" tight>
                 <table className="t"><tbody>
@@ -240,7 +251,7 @@ export function Competitions() {
           {comp.format === "double" ? (
             <Panel title="Playoff (double elimination)" tight right={<span className="faint" style={{ fontSize: 12 }}>Kalah sekali turun ke lower bracket · grand final Bo5</span>}>
               {!comp.seeds ? <div className="empty">{comp.gsl ? `Dua teratas tiap grup lolos. Playoff mulai ${fmtDate(comp.playoff!.qf!)}: juara grup lawan runner-up grup lain di upper bracket.` : comp.id.startsWith("champions") ? `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 16 tim: empat dari tiap liga, dibagi ke empat grup GSL (satu tim per liga di tiap grup). Dua teratas tiap grup lolos ke playoff double elimination.` : comp.swiss ? "Juara tiap liga menunggu di perempat final upper, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage.`}</div> : <BracketView comp={comp} nodes={DOUBLE8} base={comp.playoff?.qf} />}
-              {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+              {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
             </Panel>
           ) : (
           <Panel title="Playoff" tight>
@@ -255,7 +266,7 @@ export function Competitions() {
                 ))}
               </div>
             )}
-            {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+            {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
           </Panel>
           )}
           <div className="grid g2">
