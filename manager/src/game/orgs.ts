@@ -119,9 +119,11 @@ export function seasonChurn(g: GameState, rng: Rng) {
     const made: string[] = [];
     for (let i = 0; i < want; i++) {
       let t: Team;
+      // a squad whose players were already taken by another new org no longer counts
+      while (squads.length && squads[0][1].filter((p) => !p.teamId).length < 5) squads.shift();
       if (squads.length && rng.chance(0.7)) {
         const [name, ms] = squads.shift()!;
-        t = foundOrg(g, rng, r, ms.slice(0, 5), name);
+        t = foundOrg(g, rng, r, ms.filter((p) => !p.teamId).slice(0, 5), name);
         made.push(`${t.name} (skuad open qualifier)`);
       } else {
         const pool = free.filter((p) => !p.teamId).sort((a, b) => computeCA(b) - computeCA(a));
