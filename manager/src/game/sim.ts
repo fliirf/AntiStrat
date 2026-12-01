@@ -7,6 +7,7 @@ import { Rng, clamp, sigmoid } from "./rng";
 import { pairKey } from "./world";
 import { instructionDelta, playParams, styleBias } from "./style";
 import { traitFx } from "./skills";
+import { jetlagMod } from "./travel";
 import { buyOf, counterApproach, expectedEdge, counterSetup, pickSite, planOf, roundEdge, type BuyRules, type MapPlan, type Site } from "./gameplan";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
@@ -41,7 +42,7 @@ export function teamChemistry(g: GameState, ids: string[]): number {
   return n ? s / n : 30;
 }
 
-export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; total: number }
+export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; jetlag: number; total: number }
 
 export function modifiers(g: GameState, team: Team, p: Player, mapId: string, agent: string, chem: number): Modifiers {
   const morale = ((p.morale - 60) / 40) * 0.5;
@@ -54,8 +55,9 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
   const familiarity = (((team.tactics.familiarity[mapId] ?? 50) - 50) / 50) * 0.4;
   const hc = team.staffIds.map((id) => g.staff[id]).find((s) => s?.role === "headCoach");
   const coach = hc ? ((hc.attrs.taktik ?? 10) - 10) * 0.03 : -0.2;
-  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach, -2.5, 1.5);
-  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, total };
+  const jetlag = jetlagMod(g, team);
+  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach + jetlag, -2.5, 1.5);
+  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, jetlag, total };
 }
 
 /** `big`: Masters or Champions (the big-match trait kicks in). */

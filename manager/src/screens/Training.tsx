@@ -9,6 +9,7 @@ import { scrimLog, scrimSettings } from "../game/scrims";
 import { MAP_NAMES, MAP_POOL } from "../game/data/agents";
 import type { SessionKind, TrainingFocus } from "../game/types";
 import { Meter, PageHead, Panel, Spark } from "../components/ui";
+import { TravelPanel } from "../components/Travel";
 
 const SESSIONS = Object.keys(SESSION_LABEL) as SessionKind[];
 const FOCUS: Record<TrainingFocus, string> = { umum: "Umum", aim: "Mekanik", utility: "Utility & taktik", komunikasi: "Komunikasi", peran: "Peran", istirahat: "Istirahat" };
@@ -94,6 +95,7 @@ export function Training() {
           </label>
           <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Menang scrim menaikkan familiaritas map lebih banyak. Partner ikut mendapat familiaritas di map itu, jadi scrim melawan lawan resmi ada untung-ruginya. Tim yang jauh lebih kuat bisa menolak.</div>
         </Panel>
+        <TravelPanel />
       </div>
       <div className="sp" />
       <Panel title="Pemain" tight>
