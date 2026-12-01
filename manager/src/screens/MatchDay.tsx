@@ -1,3 +1,4 @@
+import { enrichSeries } from "../game/boxscore";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { compById } from "../game/competition";
@@ -328,6 +329,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   const m = res?.maps[mi];
   const rows = useMemo(() => {
     if (!m || !res) return [];
+    enrichSeries(g, res, f.id);
     return res.lineups.map((lu) => lu.map((id) => ({ id, b: m.box[id], agent: m.agents[id] })).sort((a, b) => (b.b?.k ?? 0) - (a.b?.k ?? 0)));
   }, [m, res]);
   return (
@@ -348,14 +350,16 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
             {rows.map((r, t) => (
               <Panel key={t} title={<span className="row"><Crest team={teams[t]} size="sm" />{teams[t].name}</span>} tight>
                 <table className="t">
-                  <thead><tr><th>Pemain</th><th>Agent</th><th className="num">K</th><th className="num">D</th><th className="num">ACS*</th><th className="num">KAST*</th><th className="num">FK</th><th className="num">FD</th></tr></thead>
+                  <thead><tr><th>Pemain</th><th>Agent</th><th className="num">K</th><th className="num">D</th><th className="num">A</th><th className="num">ACS</th><th className="num">ADR</th><th className="num">KAST</th><th className="num">FK</th><th className="num">FD</th></tr></thead>
                   <tbody>
                     {r.map(({ id, b, agent }) => (
                       <tr key={id}>
                         <td><Link to={`/player/${id}`}><b>{g.players[id]?.handle ?? "?"}</b></Link></td>
                         <td className="muted">{agent}</td>
                         <td className="num">{b?.k ?? 0}</td><td className="num">{b?.d ?? 0}</td>
-                        <td className="num mono">{Math.round(70 + 175 * (b?.k ?? 0) / m.rounds.length)}</td>
+                        <td className="num">{b?.a ?? 0}</td>
+                        <td className="num mono">{Math.round((b?.acs ?? 0) / m.rounds.length)}</td>
+                        <td className="num mono">{Math.round((b?.dmg ?? 0) / m.rounds.length)}</td>
                         <td className="num mono">{Math.round(100 * (b?.kast ?? 0) / m.rounds.length)}%</td>
                         <td className="num">{b?.fk ?? 0}</td><td className="num">{b?.fd ?? 0}</td>
                       </tr>

@@ -36,6 +36,7 @@ export interface Contract {
 export interface SeasonStats {
   maps: number; rounds: number; k: number; d: number; fk: number; fd: number;
   kast: number; clutchWon: number; mapsWon: number;
+  a?: number; dmg?: number; acs?: number;   // assists, damage and combat score (boxscore.ts)
 }
 
 export interface Player {
@@ -281,7 +282,7 @@ export interface RoundLog {
   plantAfter?: number | null;     // kills before the plant
 }
 
-export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number }
+export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }
 
 export interface MapPlay {
   map: string;
@@ -290,6 +291,7 @@ export interface MapPlay {
   rounds: RoundLog[];
   box: Record<string, BoxLine>;
   agents: Record<string, string>;
+  enriched?: boolean;           // assists, KAST, damage and ACS derived (boxscore.ts)
 }
 
 export interface SeriesResult {

@@ -138,8 +138,10 @@ export function PlayerProfile() {
               <div className="grid g4">
                 <div><h3>Map</h3><div className="mono" style={{ fontSize: 18 }}>{s.maps} <span className="faint" style={{ fontSize: 13 }}>({s.mapsWon} menang)</span></div></div>
                 <div><h3>K / D</h3><div className="mono" style={{ fontSize: 18 }}>{s.k} / {s.d} <span className="faint" style={{ fontSize: 13 }}>{(s.k / Math.max(1, s.d)).toFixed(2)}</span></div></div>
-                <div><h3>ACS (perk.)</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round(70 + 175 * kpr)}</div></div>
-                <div><h3>KAST (K/S)</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round((s.kast / Math.max(1, s.rounds)) * 100)}%</div></div>
+                <div><h3>ACS</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round(s.acs ? s.acs / Math.max(1, s.rounds) : 70 + 175 * kpr)}</div></div>
+                <div><h3>ADR</h3><div className="mono" style={{ fontSize: 18 }}>{s.dmg ? Math.round(s.dmg / Math.max(1, s.rounds)) : "-"}</div></div>
+                <div><h3>APR</h3><div className="mono" style={{ fontSize: 18 }}>{s.a ? (s.a / Math.max(1, s.rounds)).toFixed(2) : "-"}</div></div>
+                <div><h3>KAST</h3><div className="mono" style={{ fontSize: 18 }}>{Math.round((s.kast / Math.max(1, s.rounds)) * 100)}%</div></div>
                 <div><h3>FK / FD</h3><div className="mono" style={{ fontSize: 18 }}>{s.fk} / {s.fd}</div></div>
                 <div><h3>Clutch menang</h3><div className="mono" style={{ fontSize: 18 }}>{s.clutchWon}</div></div>
                 <div><h3>KPR</h3><div className="mono" style={{ fontSize: 18 }}>{kpr.toFixed(2)}</div></div>

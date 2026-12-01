@@ -7,7 +7,7 @@ import { useG } from "../game/store";
 import type { Player } from "../game/types";
 import { PageHead, Panel, Stat, Tabs, TeamLink, useSort } from "../components/ui";
 
-const acs = (p: Player) => (p.stats.rounds ? 70 + 175 * (p.stats.k / p.stats.rounds) : 0);
+const acs = (p: Player) => (p.stats.rounds ? (p.stats.acs ? p.stats.acs / p.stats.rounds : 70 + 175 * (p.stats.k / p.stats.rounds)) : 0);
 
 export function DataHub() {
   const g = useG();
@@ -89,7 +89,7 @@ export function DataHub() {
       {tab === "players" && (
         <Panel tight right={null} title={<span className="row"><select value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}><option value="league">Seluruh liga</option><option value="us">Tim kita</option></select></span>}>
           <div className="table-wrap"><table className="t">
-            <thead><tr><th>#</th>{th("name", "Pemain")}<th>Tim</th>{th("maps", "Map", "num")}{th("acs", "ACS*", "num")}{th("kd", "K/D", "num")}{th("kpr", "KPR", "num")}{th("kast", "KAST*", "num")}{th("fk", "FK-FD", "num")}{th("cl", "Clutch", "num")}</tr></thead>
+            <thead><tr><th>#</th>{th("name", "Pemain")}<th>Tim</th>{th("maps", "Map", "num")}{th("acs", "ACS", "num")}{th("kd", "K/D", "num")}{th("kpr", "KPR", "num")}{th("kast", "KAST", "num")}{th("fk", "FK-FD", "num")}{th("cl", "Clutch", "num")}</tr></thead>
             <tbody>
               {sorted.slice(0, 100).map((p, i) => (
                 <tr key={p.id} className={`click ${p.teamId === team.id ? "me" : ""}`} onClick={() => nav(`/player/${p.id}`)}>
@@ -105,7 +105,7 @@ export function DataHub() {
             </tbody>
           </table></div>
           {!sorted.length && <div className="empty">Belum ada match dimainkan.</div>}
-          <div className="panel-b faint" style={{ fontSize: 12 }}>*ACS diperkirakan dari kill per round; KAST dihitung dari kill atau selamat (assist dan trade belum dicatat engine mode Cepat).</div>
+          <div className="panel-b faint" style={{ fontSize: 12 }}>KAST = kill, assist, selamat, atau di-trade. Assist, damage, dan ACS diturunkan dari kill feed tiap round (match lama sebelum update ini memakai perkiraan).</div>
         </Panel>
       )}
       {tab === "teams" && (

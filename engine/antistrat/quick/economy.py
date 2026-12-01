@@ -23,6 +23,7 @@ WEAPON_COST = {PISTOL: 0, SMG: 1600, RIFLE: 2900}
 ARMOR_COST = {NO_ARMOR: 0, LIGHT: 400, HEAVY: 1000}
 
 FULL, FORCE, ECO, PISTOL_ROUND = "full", "force", "eco", "pistol"
+BONUS = "bonus"
 
 
 @dataclass
@@ -56,10 +57,11 @@ def _apply(kits: list[Kit], tier: int, armor: int) -> None:
         k.tier, k.armor = max(k.tier, tier), max(k.armor, armor)
 
 
-def decide_and_buy(kits: list[Kit], loss_streak: int, pistol: bool, must_force: bool = False) -> str:
+def decide_and_buy(kits: list[Kit], loss_streak: int, pistol: bool, must_force: bool = False, bonus: bool = False) -> str:
     """Choose a buy type, buy, and return it.
 
     - pistol round: light armor + pistol for everyone.
+    - bonus: the round after a won pistol round, SMG + heavy shields.
     - full: rifle + heavy for all five, if the pooled credits cover it.
     - eco: after a loss, if saving now still gives a full buy next round even after losing
       again (a team that just won bonus-buys SMGs instead).
@@ -71,6 +73,12 @@ def decide_and_buy(kits: list[Kit], loss_streak: int, pistol: bool, must_force: 
             k.tier, k.armor = PISTOL, LIGHT
             k.credits -= ARMOR_COST[LIGHT]
         return PISTOL_ROUND
+    if bonus:
+        # round after a won pistol: SMGs and heavy shields on top of the pistol-round kit, keeping
+        # money for a full rifle buy in round three (what pro teams do; a round-2 "full buy" is
+        # not affordable for most players in VALORANT's economy)
+        _apply(kits, SMG, HEAVY)
+        return BONUS
     total = sum(k.credits for k in kits)
     if total >= sum(_upgrade_cost(k, RIFLE, HEAVY) for k in kits):
         _apply(kits, RIFLE, HEAVY)

@@ -15,6 +15,7 @@ import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
 import { seasonChurn, tier2Monthly } from "./orgs";
+import { enrichSeries } from "./boxscore";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
@@ -49,6 +50,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   const loseTeam = res.winner === 0 ? away : home;
   f.result = { score: res.score, winner: winTeam.id, maps: res.maps.map((m) => ({ map: m.map, score: m.score })), engine: res.engine };
   const comp = g.comps.find((c) => c.id === f.compId);
+  enrichSeries(g, res, f.id);
   const level = comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
   res.maps.forEach((m) => {
     const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
@@ -58,7 +60,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
         const b = m.box[id];
         if (!p || !b) continue;
         const s = p.stats;
-        s.maps++; s.rounds += m.rounds.length; s.k += b.k; s.d += b.d; s.fk += b.fk; s.fd += b.fd; s.kast += b.kast; s.clutchWon += b.clutchWon;
+        s.maps++; s.rounds += m.rounds.length; s.k += b.k; s.d += b.d; s.fk += b.fk; s.fd += b.fd; s.kast += b.kast; s.clutchWon += b.clutchWon; s.a = (s.a ?? 0) + (b.a ?? 0); s.dmg = (s.dmg ?? 0) + (b.dmg ?? 0); s.acs = (s.acs ?? 0) + (b.acs ?? 0);
         if (side === mapWinner) s.mapsWon++;
         recordMap(p, b, m.rounds.length, level);
         p.maps[m.map] = clamp((p.maps[m.map] ?? 8) + 0.15, 1, 20);
@@ -379,6 +381,8 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
       const fee = p.teamId ? Math.round(mv * 0.6 / 5000) * 5000 : p.tier === "challengers" && !t.tier ? Math.round(mv * 0.3 / 5000) * 5000 : 0;
       const from = p.teamId ? g.teams[p.teamId] : null;
       signPlayer(g, rng, p, t, fee, offer);
+      // an incomplete roster keeps shopping the same day (offseason rebuilds take days, not months)
+      if (t.playerIds.length < 5) { const left = pool.filter((x) => x !== p && !x.teamId); if (left.length) { aiRoster(g, rng, t, windowOpen); } }
       if (!t.tier && t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.short} merekrut ${p.handle}`, body: `${p.handle} (${COUNTRIES[p.nationality]?.name}) bergabung dengan ${t.name}${from ? ` dari ${from.name}` : ""}.` });
       else if (g.shortlist.includes(p.id)) addMsg(g, { from: "Scout", kind: "news", subject: `${p.handle} gabung ${t.name}`, body: `Pemain di shortlist-mu, ${p.handle}, dikontrak ${t.name}${t.tier ? " (Challengers)" : ""}.`, link: `/player/${p.id}` });
       return;
@@ -792,7 +796,12 @@ function contracts(g: GameState, rng: Rng) {
       addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Kontrak ${p.handle} habis dalam 3 bulan`, body: "Tawarkan kontrak baru dari profil pemain, atau ia pergi sebagai agen bebas.", link: `/player/${p.id}` });
     }
     if (p.contract.end <= g.date) {
-      if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && rng.chance(0.75)) {
+      // AI clubs keep the players they rely on: a starter at or above the team's level is almost
+      // always renewed; fringe and ageing players are let go more often.
+      const own = p.teamId ? g.teams[p.teamId] : null;
+      const avg = own ? own.playerIds.map((id) => computeCA(g.players[id])).sort((a, b) => b - a).slice(0, 5).reduce((s, x, _i, arr) => s + x / arr.length, 0) : 0;
+      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - (ageOn(p.birth, g.date) >= 30 ? 0.15 : 0), 0.3, 0.96);
+      if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && !own?.academyOf && rng.chance(keep)) {
         p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
         p.contract.wage = Math.max(50000, Math.round(p.contract.wage * rng.range(1, 1.2) / 1000) * 1000);
         continue;
@@ -842,7 +851,7 @@ function newSeason(g: GameState, rng: Rng) {
   g.fixtures = fixtures.map((f) => ({ ...f, id: newId(g, "fx") }));
   ensureWorldLeagues(g, rng);
   applyHosts(g);
-  for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
+  for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0, a: 0, dmg: 0, acs: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
   if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); }
@@ -876,6 +885,9 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (g.world === "asli") challengersDaily(g, rng);
   loansDaily(g, rng);
   contracts(g, rng);
+  // offseason (December): VCT clubs with holes in the roster sign daily, as real rosters are set
+  // within weeks of contracts running out
+  if (g.date.slice(5, 7) === "12") { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && t.playerIds.length < 5) aiRoster(g, rng, t, win.open); }
   staffContractsDaily(g);
   if (weekday(g.date) === 1) weekly(g, rng);
   if (g.date.endsWith("-01")) monthly(g, rng);
