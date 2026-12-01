@@ -9,6 +9,7 @@ import { instructionDelta, playParams, styleBias } from "./style";
 import { traitFx } from "./skills";
 import { jetlagMod } from "./travel";
 import { iglMod } from "./leadership";
+import { stressMod } from "./wellbeing";
 import { buyOf, counterApproach, expectedEdge, counterSetup, pickSite, planOf, roundEdge, type BuyRules, type MapPlan, type Site } from "./gameplan";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
@@ -43,7 +44,7 @@ export function teamChemistry(g: GameState, ids: string[]): number {
   return n ? s / n : 30;
 }
 
-export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; jetlag: number; igl: number; total: number }
+export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; jetlag: number; igl: number; mental: number; total: number }
 
 export function modifiers(g: GameState, team: Team, p: Player, mapId: string, agent: string, chem: number): Modifiers {
   const morale = ((p.morale - 60) / 40) * 0.5;
@@ -58,8 +59,9 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
   const coach = hc ? ((hc.attrs.taktik ?? 10) - 10) * 0.03 : -0.2;
   const jetlag = jetlagMod(g, team);
   const igl = iglMod(g, team, p);
-  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach + jetlag + igl, -2.5, 1.5);
-  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, jetlag, igl, total };
+  const mental = stressMod(p);
+  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach + jetlag + igl + mental, -2.5, 1.5);
+  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, jetlag, igl, mental, total };
 }
 
 /** `big`: Masters or Champions (the big-match trait kicks in). */

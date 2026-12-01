@@ -81,6 +81,8 @@ describe("a full season", () => {
     console.log("max gain", Math.max(...gains), "avg", (gains.reduce((s, x) => s + x, 0) / gains.length).toFixed(2), "balance", Math.round(g.teams[g.userTeamId].balance), "trust", g.owner.trust, "inbox", g.inbox.length);
     const json = compactJson(g);
     console.log("save size KB", Math.round(json.length / 1024));
+    const st = Object.values(g.players).filter((p) => p.teamId && !g.teams[p.teamId]?.tier).map((p) => p.stress ?? 20);
+    console.log("stress avg", (st.reduce((a, b) => a + b, 0) / st.length).toFixed(1), "over70", st.filter((x) => x >= 70).length, "of", st.length, "burnout msgs", g.inbox.filter((m) => m.subject.includes("burnout")).length);
     expect(json.length).toBeLessThan(8_000_000);
   }, 60_000);
 
