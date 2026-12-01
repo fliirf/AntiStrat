@@ -5,6 +5,7 @@ import { ensureGpr, gprRanking, snapRanks } from "../game/gpr";
 import { useG } from "../game/store";
 import type { GameState, RegionId } from "../game/types";
 import { PageHead, Panel, TeamLink } from "../components/ui";
+import { PreviewPanel } from "../components/Preview";
 
 const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
 
@@ -71,6 +72,7 @@ export function Rankings() {
           </table>
         </Panel>
         <div className="col" style={{ gap: 14 }}>
+          <PreviewPanel />
           <Panel title="Kekuatan region" tight>
             <table className="t"><tbody>
               {regions.map((r, i) => <tr key={r}><td className="faint">{i + 1}</td><td>{REGION_NAMES[r]}</td><td className="num mono">{s.region[r].toFixed(1)}</td></tr>)}

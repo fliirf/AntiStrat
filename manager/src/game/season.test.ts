@@ -73,6 +73,8 @@ describe("a full season", () => {
     expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake
     expect(scrimLog(g).length).toBeGreaterThan(5);
     expect(g.press!.log.some((c) => c.status === "done")).toBe(true);
+    // the media previewed the season and judged it at the end
+    if (!g.gameOver) { expect(g.inbox.some((m) => m.subject.includes("(diprediksi #"))).toBe(true); expect(g.preview?.season).toBe(2028); }
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
     // development is slow: nobody gains more than ~25 CA in a season

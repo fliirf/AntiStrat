@@ -382,7 +382,8 @@ export interface GameState {
   social?: import("./social").SocialState;
   jobs?: import("./jobs").JobsState;
   wellbeing?: { teamOff?: string };
-  content?: import("./content").ContentState;   // streaming hours and club content team
+  content?: import("./content").ContentState;
+  preview?: import("./preview").Preview;        // media season preview (preview.ts)   // streaming hours and club content team
   mentors?: import("./leadership").Mentorship[]; // mentoring pairs in the user team           // manager job market (jobs.ts)     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
   promises?: import("./promises").PlayerPromise[];   // promises to players (promises.ts)   // press conferences (press.ts)
   compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition

@@ -14,6 +14,7 @@ import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
 import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
 import { contentMonthly, contentWeekly } from "./content";
+import { previewDaily, previewSeasonEnd } from "./preview";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
@@ -839,6 +840,7 @@ function contracts(g: GameState, rng: Rng) {
 }
 
 function newSeason(g: GameState, rng: Rng) {
+  previewSeasonEnd(g);
   // final owner review of the season just finished
   const wajibGagal = g.owner.targets.filter((t) => t.level === "wajib" && t.status === "gagal").length;
   for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > -500000 ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
@@ -922,6 +924,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   leadershipWeekly(g, rng);
   wellbeingWeekly(g, rng);
   if (weekday(g.date) === 1) contentWeekly(g);
+  previewDaily(g);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
