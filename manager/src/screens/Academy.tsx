@@ -52,7 +52,7 @@ export function Academy() {
           <thead><tr><th>Pemain</th><th className="num">Umur</th><th>Kelas</th><th>Kemampuan</th><th>Potensi</th><th></th><th></th></tr></thead>
           <tbody>{squad.map((p) => row(p, <span className="row" style={{ justifyContent: "flex-end" }}>
             <button className="btn sm primary" onClick={() => say((dg, rng) => promote(dg, rng, dg.players[p.id]))}>Promosikan</button>
-            <button className="btn sm" onClick={() => run((dg) => releaseFromAcademy(dg.players[p.id]))}>Lepas</button>
+            <button className="btn sm" onClick={() => run((dg) => releaseFromAcademy(dg, dg.players[p.id]))}>Lepas</button>
           </span>))}</tbody>
         </table>
         {!squad.length && <div className="empty">Akademi kosong. Rekrut remaja di bawah, dan tiap musim baru ada intake otomatis.</div>}

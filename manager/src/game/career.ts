@@ -45,7 +45,7 @@ export function acceptJob(g: GameState, msgId: string, accept: boolean) {
   const t = g.teams[m.action.fromTeamId];
   const prev = g.teams[g.userTeamId];
   for (const d of activeDeals(g)) d.status = "selesai";
-  for (const p of academyPlayers(g)) releaseFromAcademy(p);
+  for (const p of academyPlayers(g)) releaseFromAcademy(g, p);
   g.userTeamId = t.id;
   g.unemployed = undefined;
   g.manager.joined = g.date;

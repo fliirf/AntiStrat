@@ -10,10 +10,11 @@ import { FIN, monthlyFlows } from "./finance";
 import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack } from "./career";
-import { academyAttention, academyIntake, academyMonthly, academyPlayers } from "./academy";
+import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
+import { seasonChurn, tier2Monthly } from "./orgs";
 import { challengersDaily, ensureChallengers, promoteRelegate } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
@@ -253,7 +254,7 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
 function weekly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   emergencyFill(g, rng);
-  for (const t of Object.values(g.teams)) weeklyTraining(g, rng, t);
+  for (const t of Object.values(g.teams)) if (t.academyOf !== g.userTeamId && t.tier !== 3) weeklyTraining(g, rng, t);
   openCircuitWeekly(g);
   for (const p of Object.values(g.players)) if (isProspect(p)) developPlayer(g, rng, p, null, null, 0.6);
   for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
@@ -349,6 +350,7 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
 /** Any team left with fewer than five players (retirements, releases) signs a stand-in so it can play. */
 function emergencyFill(g: GameState, rng: Rng) {
   for (const t of Object.values(g.teams)) {
+    if (t.tier === 3 || t.academyOf === g.userTeamId) continue;
     while (t.playerIds.length < 5) {
       const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && ageOn(p.birth, g.date) >= 17);
       const local = pool.filter((p) => p.residency === t.region);
@@ -362,7 +364,7 @@ function emergencyFill(g: GameState, rng: Rng) {
 }
 
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
-  if (!windowOpen) return;
+  if (!windowOpen || t.tier === 3 || t.academyOf === g.userTeamId) return;
   if (t.playerIds.length >= 6) return;
   const age = (p: Player) => ageOn(p.birth, g.date);
   // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
@@ -388,6 +390,7 @@ function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
   openCircuitMonthly(g, rng);
+  if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
   for (const t of Object.values(g.teams)) {
@@ -842,7 +845,7 @@ function newSeason(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
-  if (g.world === "asli") ensureChallengers(g);
+  if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); }
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = ownerTargets(Math.max(0, rank - 1));

@@ -1,10 +1,11 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
-import { isAcademyTeam } from "./challengers";
+import { ensureAcademyTeam } from "./academy";
+import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { applyHosts, archiveOf, recordComp } from "./history";
 import type { GameState } from "./types";
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export function migrate(g: GameState): GameState {
   // v2: host cities, competition archive, academy sides marked
@@ -22,6 +23,16 @@ export function migrate(g: GameState): GameState {
       t.academyOf = parent?.id ?? "?";
     }
     g.version = 2;
+  }
+  // v3: the academy is a real Challengers side. If this season's Challengers has not started yet it is
+  // redrawn with the academy in it; otherwise the side joins from next season.
+  if (g.version < 3) {
+    if (g.world === "asli") {
+      ensureAcademyTeam(g);
+      const ch = g.challengers;
+      if (ch && ch.season === g.season && g.date < chDates(g.season).split1[0]) { ch.season = -1; ensureChallengers(g); }
+    }
+    g.version = 3;
   }
   return g;
 }

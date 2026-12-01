@@ -15,6 +15,7 @@ import type { ChLeague, ChRow, ChSeries, GameState, RegionId, Team } from "./typ
 const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
 const MAX_TEAMS = 10;
 const SPLIT_POINTS = [4, 3, 2, 2];
+const SPLIT_PRIZE = [40000, 20000, 10000, 10000];
 
 /** Season dates. Split 1 Jan-Mar, Split 2 May-Jun, Ascension late Aug-Sep. */
 export function chDates(y: number) {
@@ -77,7 +78,9 @@ export function ensureChallengers(g: GameState) {
   const d = chDates(g.season);
   const leagues: ChLeague[] = [];
   for (const [id, grp] of leagueGroups(g)) {
-    const teams = [...grp.teams].sort((a, b) => b.reputation - a.reputation).slice(0, MAX_TEAMS).map((t) => t.id);
+    // the user's academy side always gets a place (it replaces the lowest-reputation club)
+    const sorted = [...grp.teams].sort((a, b) => Number(b.academyOf === g.userTeamId) - Number(a.academyOf === g.userTeamId) || b.reputation - a.reputation);
+    const teams = sorted.slice(0, MAX_TEAMS).map((t) => t.id);
     const series: ChSeries[] = [];
     for (const [split, dates] of [[1, d.split1], [2, d.split2]] as const) {
       roundRobin(teams).forEach((pairs, wi) => { for (const [a, b] of pairs) series.push({ a, b, date: dates[wi], round: `Split ${split} · Pekan ${wi + 1}` }); });
@@ -145,7 +148,7 @@ export function challengersDaily(g: GameState, rng: Rng) {
           lg.champions[split] = s.winner;
           const loser = s.winner === s.a ? s.b : s.a;
           const order = [s.winner!, loser, ...semis.map((x) => (x.winner === x.a ? x.b : x.a))];
-          order.forEach((id, i) => { lg.points[id] = (lg.points[id] ?? 0) + SPLIT_POINTS[i]; });
+          order.forEach((id, i) => { lg.points[id] = (lg.points[id] ?? 0) + SPLIT_POINTS[i]; const t = g.teams[id]; if (t && t.id !== g.userTeamId) t.balance += SPLIT_PRIZE[i]; });
           recordResult(g, { season: g.season, compId: `ch-${lg.id}-s${split + 1}`, name: `Challengers ${lg.name} ${g.season} ${tag}`, short: `Challengers ${tag}`, kind: "challengers", region: lg.region },
             order, (_id, i) => ["Juara", "Runner-up", "Semifinal", "Semifinal"][i]);
           lg.split = 2;
@@ -199,6 +202,7 @@ function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {
     const fin = asc.series.find((s) => s.round === "Final" && s.winner);
     if (fin && !asc.champion) {
       asc.champion = fin.winner;
+      if (g.teams[fin.winner!]) g.teams[fin.winner!].balance += 150000;
       const runner = fin.winner === fin.a ? fin.b : fin.a;
       const semis = asc.series.filter((x) => x.round === "Semifinal" && x.winner).map((x) => (x.winner === x.a ? x.b : x.a));
       const qfs = asc.series.filter((x) => x.round === "Perempat final" && x.winner).map((x) => (x.winner === x.a ? x.b : x.a));

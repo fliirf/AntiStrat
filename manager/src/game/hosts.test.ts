@@ -38,7 +38,7 @@ describe("host cities", () => {
       ],
     } as unknown as GameState;
     migrate(g);
-    expect(g.version).toBe(2);
+    expect(g.version).toBe(3);
     expect(g.comps[1].name).toBe(`Masters ${g.comps[1].host!.city} 2029`);
     expect(g.comps[2].name).toMatch(/^VCT Champions \S/);
     expect(g.comps[2].host).toBeTruthy();
