@@ -356,3 +356,14 @@ label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; colo
   .m2d-center { grid-column: 1 / -1; order: -1; }
 }
 @media (max-width: 560px) { .m2d, .m2d.compact { grid-template-columns: 1fr; } }
+
+/* real-map miniature view */
+.m2d-mapwrap.real { background: #0d1116; perspective: 1500px; }
+.m2d-mapwrap.real .m2d-map { transition: transform .5s ease; transform-origin: 50% 60%; }
+.m2d-mapwrap.tilt .m2d-map { transform: rotateX(24deg) scale(0.97); }
+.m2d-sitetag { fill: #1b2129; stroke: rgba(255,255,255,0.75); stroke-width: 0.3; }
+.m2d-sitetag.on { fill: var(--bad); stroke: #fff; }
+.m2d-sitetagl { font-size: 3.2px; font-weight: 900; fill: #fff; }
+.rp-callout.real { font-size: 1.75px; font-weight: 700; fill: #2a2622; opacity: 0.8; paint-order: stroke; stroke: rgba(255,250,240,0.7); stroke-width: 0.35px; letter-spacing: 0.02px; }
+.m2d-name.real { font-size: 2px; stroke-width: 0.6px; }
+.rp-mollyr { mix-blend-mode: screen; }

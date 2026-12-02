@@ -1,5 +1,5 @@
-// 2D match viewer. The round is drawn on the real map layout (useMapGeo: the real floor plan,
-// painted in the game's own style, callouts where they really are, movement along real corridors)
+// 2D match viewer. The round is drawn on the real map (useMapGeo: the official minimap rendered as a
+// miniature diorama, callouts where they really are, movement along real corridors, optional tilt)
 // with the schematic layout as fallback. Around it a broadcast-style HUD: score, round clock and
 // players alive on top, each team's players at the sides (health, shield, gun, credits, K/D,
 // utility left), a kill feed, and playback controls (play, speed, round by round, fog of war).
@@ -30,6 +30,8 @@ const KIT: Record<string, UtilKind[]> = {
   Phoenix: ["flash", "molly"], Reyna: ["flash"], Yoru: ["flash"], Raze: ["molly"], Jett: ["smoke"], Neon: ["wall"], Iso: ["wall"], Waylay: [],
   Killjoy: ["turret", "molly"], Cypher: ["trip", "smoke"], Sage: ["wall", "molly"], Chamber: ["trip"], Deadlock: ["trip", "wall"], Vyse: ["trip", "wall"], Veto: ["trip"],
 };
+// smoke colour by agent, so a controller's smokes read at a glance
+const SMOKE_TINT: Record<string, string> = { Omen: "#5b4a8f", Brimstone: "#b9773f", Astra: "#6d4bb3", Viper: "#3d9a62", Clove: "#b77ccc", Harbor: "#2f86ae", Jett: "#c9d6e2", Cypher: "#b5bcc6" };
 const kitOf = (agent?: string): UtilKind[] => (agent ? KIT[agent] ?? (agentClass(agent) === "controller" ? ["smoke", "smoke"] : agentClass(agent) === "initiator" ? ["flash"] : []) : []);
 
 /** Points along a path, timed from t0 to t1 by distance. */
@@ -207,6 +209,8 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   const [playing, setPlaying] = useState(autoplay);
   const [speed, setSpeed] = useState(1);
   const [pov, setPov] = useState<-1 | 0 | 1>(-1);
+  const [tilt, setTilt] = useState(() => { try { return localStorage.getItem("vm26-replay-tilt") !== "0"; } catch { return true; } });
+  const toggleTilt = () => setTilt((v) => { try { localStorage.setItem("vm26-replay-tilt", v ? "0" : "1"); } catch { /* fine */ } return !v; });
   const raf = useRef<number | null>(null);
   useEffect(() => { setT(autoplay ? 0 : 1); setPlaying(autoplay); }, [cur, autoplay]);
   useEffect(() => {
@@ -229,7 +233,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   const alive = (id: string) => deathT[id] === undefined || t < deathT[id];
   const pos = (id: string) => posAt(way[id], alive(id) ? t : deathT[id]);
   const smokesNow = util.filter((u) => u.kind === "smoke" && t >= u.t0 && t <= u.t1).map((u) => u.at);
-  const SM = real ? 3.2 : 4.2, SEE = real ? 24 : 30;
+  const SM = real ? 4 : 4.2, SEE = real ? 24 : 30;
   const facing = (id: string) => {
     const p = pos(id), q = posAt(way[id], Math.min(1, t + 0.02));
     if (dist(p, q) > 0.3) return Math.atan2(q[1] - p[1], q[0] - p[0]);
@@ -250,7 +254,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   const shots = feed.map((f, i) => ({ f, dt: t - killT[i] })).filter((x) => x.dt >= 0 && x.dt < 0.025);
   const defused = cur.how === "defuse" && t > 0.96;
   const boom = cur.how === "detonate" && cur.planted && t > 0.97;
-  const R = real ? 1.9 : 2.2;
+  const R = real ? 2.1 : 2.2;
   const cone = (id: string) => {
     const p = pos(id), f = facing(id), r = real ? 8 : 11, w = 0.6;
     const a1: Pt = [p[0] + r * Math.cos(f - w), p[1] + r * Math.sin(f - w)], a2: Pt = [p[0] + r * Math.cos(f + w), p[1] + r * Math.sin(f + w)];
@@ -305,8 +309,14 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
           <span className="m2d-num">{scoreNow[1]}</span>
           <span className="m2d-crest" style={{ background: teams[1].colors[0] }}>{teams[1].short}</span>
         </div>
-        <div className="m2d-mapwrap">
+        <div className={`m2d-mapwrap ${real ? "real" : ""} ${real && tilt ? "tilt" : ""}`}>
           <svg viewBox="0 0 100 100" className="m2d-map" role="img" aria-label={`Replay round ${cur.no} di ${MAP_NAMES[mapId] ?? mapId}`}>
+            <defs>
+              <radialGradient id="m2d-smoke" cx="38%" cy="34%" r="70%"><stop offset="0%" stopColor="#ffffff" stopOpacity={0.75} /><stop offset="55%" stopColor="#ffffff" stopOpacity={0.12} /><stop offset="100%" stopColor="#000000" stopOpacity={0.25} /></radialGradient>
+              <radialGradient id="m2d-molly"><stop offset="0%" stopColor="#fff1a8" stopOpacity={0.95} /><stop offset="45%" stopColor="#ff9a3c" stopOpacity={0.85} /><stop offset="100%" stopColor="#d9381e" stopOpacity={0.15} /></radialGradient>
+              <radialGradient id="m2d-flash"><stop offset="0%" stopColor="#ffffff" stopOpacity={1} /><stop offset="60%" stopColor="#fffbe0" stopOpacity={0.6} /><stop offset="100%" stopColor="#fffbe0" stopOpacity={0} /></radialGradient>
+              <filter id="m2d-drop" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx={0.35} dy={0.5} stdDeviation={0.35} floodColor="#000" floodOpacity={0.55} /></filter>
+            </defs>
             {real ? <image href={geo!.art} x={0} y={0} width={100} height={100} preserveAspectRatio="none" /> : (
               <g>
                 <rect x={0} y={0} width={100} height={100} rx={3} className="rp-bg" />
@@ -319,20 +329,34 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
             )}
             {Object.entries(L.sites).map(([k, s]) => (
               <g key={k}>
-                <circle cx={s.plant[0]} cy={s.plant[1]} r={real ? 5 : 7} className={`m2d-site ${k === site ? "on" : ""}`} />
-                <text x={s.plant[0]} y={s.plant[1] + 1.6} textAnchor="middle" className={`m2d-sitelab ${k === site ? "on" : ""}`}>{k}</text>
+                {real ? (
+                  <g filter="url(#m2d-drop)">
+                    <rect x={s.plant[0] - 2.2} y={s.plant[1] - 2.2} width={4.4} height={4.4} rx={0.6} className={`m2d-sitetag ${k === site ? "on" : ""}`} />
+                    <text x={s.plant[0]} y={s.plant[1] + 1.15} textAnchor="middle" className="m2d-sitetagl">{k}</text>
+                  </g>
+                ) : (<>
+                  <circle cx={s.plant[0]} cy={s.plant[1]} r={7} className={`m2d-site ${k === site ? "on" : ""}`} />
+                  <text x={s.plant[0]} y={s.plant[1] + 1.6} textAnchor="middle" className={`m2d-sitelab ${k === site ? "on" : ""}`}>{k}</text>
+                </>)}
               </g>
             ))}
-            {!compact && Object.entries(L.labels).map(([nn, lab]) => <text key={nn} x={L.nodes[nn][0]} y={L.nodes[nn][1] + (real ? 3.4 : 4.6)} textAnchor="middle" className="rp-callout">{lab}</text>)}
+            {!compact && Object.entries(L.labels).map(([nn, lab]) => <text key={nn} x={L.nodes[nn][0]} y={L.nodes[nn][1] + (real ? 3.4 : 4.6)} textAnchor="middle" className={real ? "rp-callout real" : "rp-callout"}>{lab}</text>)}
             {/* utility */}
             {util.filter((u) => t >= u.t0 && t <= u.t1).map((u, i) => {
               const c = teams[u.side].colors[0];
               const k = (t - u.t0) / Math.max(0.001, u.t1 - u.t0);
-              if (u.kind === "smoke") return <circle key={i} cx={u.at[0]} cy={u.at[1]} r={SM} className="rp-smoke" />;
-              if (u.kind === "flash") return <circle key={i} cx={u.at[0]} cy={u.at[1]} r={2 + 5 * k} className="rp-flash" />;
-              if (u.kind === "recon") return <circle key={i} cx={u.at[0]} cy={u.at[1]} r={2 + 10 * k} className="rp-recon" stroke={c} />;
-              if (u.kind === "molly") return <circle key={i} cx={u.at[0]} cy={u.at[1]} r={real ? 2.2 : 3} className="rp-molly" />;
-              if (u.kind === "wall") return <line key={i} x1={u.at[0]} y1={u.at[1]} x2={u.to![0]} y2={u.to![1]} className="rp-wallu" stroke={c} />;
+              if (u.kind === "smoke") {
+                // pops in, holds, thins out at the end
+                const a = Math.min(1, k * 8) * (k > 0.85 ? (1 - k) / 0.15 : 1);
+                const rr = SM * (0.6 + 0.4 * Math.min(1, k * 6)), tint = SMOKE_TINT[agents[u.by] ?? ""] ?? "#8e9bab";
+                return real ? <g key={i} opacity={0.4 + 0.6 * a} filter="url(#m2d-drop)"><circle cx={u.at[0]} cy={u.at[1]} r={rr} fill={tint} fillOpacity={0.82} /><circle cx={u.at[0]} cy={u.at[1]} r={rr} fill="url(#m2d-smoke)" /><circle cx={u.at[0]} cy={u.at[1]} r={rr} fill="none" stroke={c} strokeOpacity={0.8} strokeWidth={0.3} /></g>
+                  : <circle key={i} cx={u.at[0]} cy={u.at[1]} r={SM} className="rp-smoke" />;
+              }
+              if (u.kind === "flash") return real ? <circle key={i} cx={u.at[0]} cy={u.at[1]} r={1.5 + 6 * k} fill="url(#m2d-flash)" opacity={1 - k * 0.6} /> : <circle key={i} cx={u.at[0]} cy={u.at[1]} r={2 + 5 * k} className="rp-flash" />;
+              if (u.kind === "recon") return <g key={i}><circle cx={u.at[0]} cy={u.at[1]} r={2 + 10 * k} className="rp-recon" stroke={c} /><circle cx={u.at[0]} cy={u.at[1]} r={0.6} fill={c} /></g>;
+              if (u.kind === "molly") return real ? <circle key={i} cx={u.at[0]} cy={u.at[1]} r={2.1 + 0.25 * Math.sin(t * 900 + i)} fill="url(#m2d-molly)" className="rp-mollyr" /> : <circle key={i} cx={u.at[0]} cy={u.at[1]} r={3} className="rp-molly" />;
+              if (u.kind === "wall") return real ? <g key={i} filter="url(#m2d-drop)"><line x1={u.at[0]} y1={u.at[1]} x2={u.to![0]} y2={u.to![1]} stroke={c} strokeWidth={1.3} strokeLinecap="round" opacity={0.55} /><line x1={u.at[0]} y1={u.at[1]} x2={u.to![0]} y2={u.to![1]} stroke="#fff" strokeWidth={0.35} strokeLinecap="round" opacity={0.8} /></g>
+                : <line key={i} x1={u.at[0]} y1={u.at[1]} x2={u.to![0]} y2={u.to![1]} className="rp-wallu" stroke={c} />;
               if (u.kind === "turret") return (pov === -1 || u.side === pov) ? <rect key={i} x={u.at[0] - 0.9} y={u.at[1] - 0.9} width={1.8} height={1.8} className="rp-turret" fill={c} /> : null;
               if (u.kind === "trip") return (pov === -1 || u.side === pov) ? <line key={i} x1={u.at[0]} y1={u.at[1]} x2={u.to![0]} y2={u.to![1]} className="rp-trip" stroke={c} /> : null;
               return null;
@@ -350,11 +374,11 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
               const p = pos(id);
               if (!alive(id)) return <g key={id} opacity={0.75}><path d={`M${p[0] - 1.2} ${p[1] - 1.2} L${p[0] + 1.2} ${p[1] + 1.2} M${p[0] + 1.2} ${p[1] - 1.2} L${p[0] - 1.2} ${p[1] + 1.2}`} stroke={color(id)} strokeWidth={0.6} /></g>;
               return (
-                <g key={id} transform={`translate(${p[0]} ${p[1]})`}>
+                <g key={id} transform={`translate(${p[0]} ${p[1]})`} filter={real ? "url(#m2d-drop)" : undefined}>
                   <circle r={R + 0.45} fill={color(id)} className={atk.includes(id) ? "m2d-ring atk" : "m2d-ring"} />
                   {photos[id] ? <image href={photos[id]} x={-R} y={-R} width={R * 2} height={R * 2} clipPath={`url(#m2dc-${id})`} preserveAspectRatio="xMidYMin slice" />
                     : <text y={0.7} textAnchor="middle" className="m2d-ini">{initials(names[id] ?? "?")}</text>}
-                  {!compact && <text y={R + 2.6} textAnchor="middle" className="m2d-name">{names[id]}</text>}
+                  {!compact && <text y={R + 2.6} textAnchor="middle" className={real ? "m2d-name real" : "m2d-name"}>{names[id]}</text>}
                 </g>
               );
             })}
@@ -378,6 +402,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
             {killT.map((k, i) => <span key={i} className="rp-mark" style={{ left: `${k * 100}%`, background: color(feed[i][0]) }} title={`${names[feed[i][0]]} ⌖ ${names[feed[i][1]]}`} />)}
             {plantT !== null && <span className="rp-mark plant" style={{ left: `${plantT * 100}%` }} title="Plant" />}
           </div>
+          {real && <button className={`btn sm ${tilt ? "" : "ghost"}`} onClick={toggleTilt} title="Miringkan map seperti miniatur">{tilt ? "3D" : "2D"}</button>}
           <select value={pov} onChange={(e) => setPov(Number(e.target.value) as -1 | 0 | 1)} aria-label="Sudut pandang">
             <option value={-1}>Semua terlihat</option>
             <option value={0}>Mata {teams[0].short}</option>
