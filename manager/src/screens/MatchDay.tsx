@@ -274,7 +274,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
       <Header g={g} f={f} score={seriesScore} />
       <div className="grid g-side">
         <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{sc[0]} : {sc[1]}</span></span>}>
-          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.9} /></div>}
+          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.9} /></div>}
           <Timeline m={cur} teams={teams} />
         </Panel>
         <Panel title="Jalannya round" tight>
@@ -325,6 +325,7 @@ const agentMap = (teams: Team[], lineups: [string[], string[]], mapId: string, g
   for (const [id, a] of Object.entries(given ?? {})) if (a && a !== "?") out[id] = a;
   return out;
 };
+const photoMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].flatMap((id) => { const u = g.players[id]?.photo?.[0]; return u ? [[id, u]] : []; }));
 const nameMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].map((id) => [id, g.players[id]?.handle ?? "?"]));
 
 // ------------------------------------------------------------------ result
@@ -350,7 +351,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
           <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
           <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 12 }}>Klik round untuk replay 2D</span>}>
             <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
-            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay mapId={m.map} round={m.rounds[pick - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
+            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay key={`${mi}-${pick}`} mapId={m.map} round={m.rounds[pick - 1]} rounds={m.rounds} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
           </Panel>
           <div className="sp" />
           <div className="grid g2">
@@ -465,7 +466,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
           <div className="col" style={{ gap: 14 }}>
             <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
               right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
-              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={lineups} teams={teams} names={nameMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
+              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={lineups} teams={teams} names={nameMap(g, lineups)} photos={photoMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
               <Timeline m={cur} teams={teams} />
               <div className="sp" />
               <div className="row wrap">
