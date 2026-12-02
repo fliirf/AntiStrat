@@ -102,7 +102,8 @@ def play_map(a: Team, b: Team, map_id: str | None = None, p: Params | None = Non
         buys = []
         for t in (0, 1):
             must = reg and (n in (HALF, 2 * HALF) or score[1 - t] == TARGET - 1)
-            buys.append(eco.decide_and_buy(kits[t], streak[t], pistol, must))
+            bonus = reg and n in (2, HALF + 2) and streak[t] == 0
+            buys.append(eco.decide_and_buy(kits[t], streak[t], pistol, must, bonus))
         att, dfn = attacker, 1 - attacker
         rs = play_round(Side(teams[att].players, kits[att], form[att]),
                         Side(teams[dfn].players, kits[dfn], form[dfn]), p, rng,

@@ -36,6 +36,7 @@ export interface Contract {
 export interface SeasonStats {
   maps: number; rounds: number; k: number; d: number; fk: number; fd: number;
   kast: number; clutchWon: number; mapsWon: number;
+  a?: number; dmg?: number; acs?: number;   // assists, damage and combat score (boxscore.ts)
 }
 
 export interface Player {
@@ -61,6 +62,10 @@ export interface Player {
   morale: number;               // 0-100
   fatigue: number;              // 0-100
   injuryUntil?: string;
+  stress?: number;
+  followers?: number;
+  careerMaps?: number;          // maps in earlier seasons (legends.ts)           // social following (content.ts)              // mental load 0-100 (wellbeing.ts)
+  stressWarn?: string; lastBreak?: string; lastPsych?: string;
   injuryNote?: string;
   visaUntil?: string;
   reputation: number;           // 0-100
@@ -86,6 +91,7 @@ export interface Player {
   career?: { rating: number | null; acs: number; kast: number | null; kpr: number | null; dpr: number | null; maps: number }; // real pooled stats (vlr)
   mapStats?: Record<string, [number, number | null]>; // real rounds and rating per map
   honours?: string[];           // real Masters/Champions placings
+  vctDebut?: number;            // season of the first VCT map (0 = before the save began)
   traits?: { id: string; name: string }[];
   photo?: [string, string | null];   // Liquipedia Commons image URL and its file page (credit); loaded at runtime
   skillFocus?: SkillFocus;      // individual agent / map / trait training (one at a time)
@@ -115,6 +121,7 @@ export interface Staff {
   wage: number;
   contractEnd: string;
   teamId: string | null;
+  joined?: string;              // date this staff member joined his club (jobs.ts)
   reputation: number;
   scoutFocus?: string;          // scouting pool key for scouts
   negoBlockUntil?: string;      // walked out of talks with the user club
@@ -143,12 +150,15 @@ export interface Tactics {
   playbook?: Record<string, { atk?: string; def?: string }>; // mapId -> default round plan per side
   instructions?: Record<string, Instruction>;      // playerId -> individual instruction
   liveOver?: Partial<Record<SliderKey, number>>;   // transient: plans called during a live match
+  plans?: Record<string, import("./gameplan").MapPlan>; // mapId -> attack and defense game plan (gameplan.ts)
+  buy?: import("./gameplan").BuyRules;
 }
 
 export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
 
 export interface Team {
   id: string;
+  academyOf?: string;           // academy side of this organisation (never promoted)
   name: string;
   short: string;
   region: RegionId;
@@ -165,11 +175,15 @@ export interface Team {
   tactics: Tactics;
   aiStyle: "agresif" | "hemat" | "pengembang";
   champPoints: number;
-  tier?: 2;                     // Challengers / tier-2 club (absent = VCT league team)
+  tier?: 2 | 3;                 // 2 = Challengers / tier-2 club, 3 = folded (absent = VCT league team)
+  defunct?: string;             // date the organisation folded
+  founded?: string;             // date a new organisation was founded in-game
   subregion?: string;           // tier 2: Challengers league ("Indonesia", "North America", ...)
   country?: string;             // home country (ISO-2), real world only
   city?: string;
   history?: string[];           // recent real results, newest first
+  igl?: string;                 // chosen in-game leader (leadership.ts)
+  captain?: string;             // chosen captain (leadership.ts)
 }
 
 export type CompKind = "league" | "event";
@@ -196,7 +210,21 @@ export interface Competition {
   gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
+  host?: { city: string; country: string }; // host city (hosts.ts)
+  pending?: boolean;
+  awards?: { mvp?: import("./awards").AwardPick; finalMvp?: import("./awards").AwardPick };            // Cup whose field is drawn a week before it starts (opens.ts)
   status: "upcoming" | "running" | "done";
+}
+
+/** A finished competition, kept across seasons (history.ts). Team names are frozen at the time. */
+export interface ArchiveEntry {
+  season: number; compId: string; name: string; short: string;
+  kind: "league" | "event" | "challengers" | "ascension";
+  region?: RegionId; host?: string;
+  champion: string; runnerUp?: string;
+  top: [string, string][];              // [teamId, placing label], champion first
+  names: Record<string, string>;
+  awards?: { mvp?: import("./awards").AwardPick; finalMvp?: import("./awards").AwardPick };
 }
 
 export interface MapResultSummary { map: string; score: [number, number] }
@@ -211,6 +239,7 @@ export interface Fixture {
   away: string;
   bestOf: number;
   result?: { score: [number, number]; winner: string; maps: MapResultSummary[]; engine: string };
+  mvp?: string;                 // player of the match in a final (awards.ts)
 }
 
 export type InboxKind = "board" | "transfer" | "player" | "staff" | "riot" | "match" | "scout" | "finance" | "news";
@@ -265,9 +294,12 @@ export interface RoundLog {
   kills: Record<string, number>;
   feed?: [string, string][];      // [killer, victim] in order (for the 2D replay)
   plantAfter?: number | null;     // kills before the plant
+  site?: string;                  // site the attackers went for (gameplan.ts)
+  plan?: [string, string];        // [attack approach, defense setup]
+  read?: boolean;                 // the defense was stacked on that site
 }
 
-export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number }
+export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }
 
 export interface MapPlay {
   map: string;
@@ -276,6 +308,7 @@ export interface MapPlay {
   rounds: RoundLog[];
   box: Record<string, BoxLine>;
   agents: Record<string, string>;
+  enriched?: boolean;           // assists, KAST, damage and ACS derived (boxscore.ts)
 }
 
 export interface SeriesResult {
@@ -340,6 +373,23 @@ export interface GameState {
   idCounter: number;
   world?: "asli" | "fiksi";     // real 2027 database or the fictional world
   challengers?: ChallengersState;
+  hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
+  archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
+  ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
+  opens?: Record<number, import("./opens").OpenBracket[]>;
+  gpr?: import("./gpr").GprState;
+  press?: import("./press").PressState;
+  travel?: import("./travel").TravelState;
+  social?: import("./social").SocialState;
+  jobs?: import("./jobs").JobsState;
+  wellbeing?: { teamOff?: string };
+  content?: import("./content").ContentState;
+  preview?: import("./preview").Preview;
+  hallOfFame?: import("./legends").HallEntry[]; // retired greats, newest first        // media season preview (preview.ts)   // streaming hours and club content team
+  mentors?: import("./leadership").Mentorship[]; // mentoring pairs in the user team           // manager job market (jobs.ts)     // social feed (social.ts)   // trip plans and bootcamps (travel.ts)
+  promises?: import("./promises").PlayerPromise[];   // promises to players (promises.ts)   // press conferences (press.ts)
+  compStats?: Record<string, Record<string, import("./awards").CompLine>>; // this season's player lines per competition
+  seasonAwards?: Record<number, import("./awards").SeasonAwards>;  // Global Power Ranking (gpr.ts) // Open Qualifier / Open Playoffs brackets per season
 }
 
 // ---------------------------------------------------------------- tier 2
@@ -357,7 +407,7 @@ export interface ChLeague {
 export interface ChallengersState {
   season: number;
   leagues: ChLeague[];
-  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string }>>;
+  ascension: Partial<Record<RegionId, { teams: string[]; series: ChSeries[]; champion?: string; via?: Record<string, string> }>>;
   promoted?: Partial<Record<RegionId, string>>;
   history?: string[];                    // promotion/relegation log, newest first
 }

@@ -7,6 +7,7 @@ import { CLASS_LABEL, computeCA, knowledgeOf, ROLE_LABEL, stars } from "../game/
 import { mapStrength, teamChemistry } from "../game/sim";
 import { useG } from "../game/store";
 import { STAFF_ROLE_LABEL } from "../game/world";
+import { clubLegends } from "../game/legends";
 import { Bar, Crest, Flag, PageHead, Panel, Stars, Stat } from "../components/ui";
 
 export function TeamView() {
@@ -58,6 +59,11 @@ export function TeamView() {
               </div>
             )}
           </Panel>
+          {clubLegends(g, t).length > 0 && (
+            <Panel title="Legenda klub" tight>
+              {clubLegends(g, t).map((e) => <div key={e.id} className="list-item"><Link to="/history/hall" className="grow"><b>{e.handle}</b></Link><span className="faint" style={{ fontSize: 12 }}>{e.titles} gelar · Hall of Fame {e.inducted}</span></div>)}
+            </Panel>
+          )}
           <Panel title="Staf" tight>
             {t.staffIds.map((sid) => g.staff[sid]).map((s) => <div key={s.id} className="list-item"><span className="grow">{s.name}</span><span className="muted">{STAFF_ROLE_LABEL[s.role]}</span></div>)}
           </Panel>

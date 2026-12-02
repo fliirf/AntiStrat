@@ -1,3 +1,4 @@
+import { enrichSeries } from "../game/boxscore";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { compById } from "../game/competition";
@@ -10,6 +11,7 @@ import {
   aiVetoChoice, engineOnline, lineupFor, MapSim, mapStrength, modifiers, pickAgents, simTeam, simulateSeriesLocal, simulateSeriesRemote, teamChemistry, VETO_ORDER,
 } from "../game/sim";
 import { PLAN_GROUPS, playParams, ROUND_PLANS, styleBias, withPlan } from "../game/style";
+import { APPROACHES, SETUPS, tendencies, type Approach, type Setup } from "../game/gameplan";
 import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
@@ -272,7 +274,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
       <Header g={g} f={f} score={seriesScore} />
       <div className="grid g-side">
         <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{sc[0]} : {sc[1]}</span></span>}>
-          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} duration={speed * 0.9} /></div>}
+          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.9} /></div>}
           <Timeline m={cur} teams={teams} />
         </Panel>
         <Panel title="Jalannya round" tight>
@@ -317,6 +319,13 @@ function Timeline({ m, teams, onPick, picked }: { m: MapPlay; teams: Team[]; onP
   );
 }
 
+/** Agents per player for the 2D replay: the map's own record, else each team's comp for that map. */
+const agentMap = (teams: Team[], lineups: [string[], string[]], mapId: string, given?: Record<string, string>) => {
+  const out: Record<string, string> = { ...pickAgents(teams[0], mapId, lineups[0]), ...pickAgents(teams[1], mapId, lineups[1]) };
+  for (const [id, a] of Object.entries(given ?? {})) if (a && a !== "?") out[id] = a;
+  return out;
+};
+const photoMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].flatMap((id) => { const u = g.players[id]?.photo?.[0]; return u ? [[id, u]] : []; }));
 const nameMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].map((id) => [id, g.players[id]?.handle ?? "?"]));
 
 // ------------------------------------------------------------------ result
@@ -328,6 +337,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   const m = res?.maps[mi];
   const rows = useMemo(() => {
     if (!m || !res) return [];
+    enrichSeries(g, res, f.id);
     return res.lineups.map((lu) => lu.map((id) => ({ id, b: m.box[id], agent: m.agents[id] })).sort((a, b) => (b.b?.k ?? 0) - (a.b?.k ?? 0)));
   }, [m, res]);
   return (
@@ -341,21 +351,23 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
           <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
           <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 12 }}>Klik round untuk replay 2D</span>}>
             <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
-            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay mapId={m.map} round={m.rounds[pick - 1]} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} /></div>}
+            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay key={`${mi}-${pick}`} mapId={m.map} round={m.rounds[pick - 1]} rounds={m.rounds} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
           </Panel>
           <div className="sp" />
           <div className="grid g2">
             {rows.map((r, t) => (
               <Panel key={t} title={<span className="row"><Crest team={teams[t]} size="sm" />{teams[t].name}</span>} tight>
                 <table className="t">
-                  <thead><tr><th>Pemain</th><th>Agent</th><th className="num">K</th><th className="num">D</th><th className="num">ACS*</th><th className="num">KAST*</th><th className="num">FK</th><th className="num">FD</th></tr></thead>
+                  <thead><tr><th>Pemain</th><th>Agent</th><th className="num">K</th><th className="num">D</th><th className="num">A</th><th className="num">ACS</th><th className="num">ADR</th><th className="num">KAST</th><th className="num">FK</th><th className="num">FD</th></tr></thead>
                   <tbody>
                     {r.map(({ id, b, agent }) => (
                       <tr key={id}>
                         <td><Link to={`/player/${id}`}><b>{g.players[id]?.handle ?? "?"}</b></Link></td>
                         <td className="muted">{agent}</td>
                         <td className="num">{b?.k ?? 0}</td><td className="num">{b?.d ?? 0}</td>
-                        <td className="num mono">{Math.round(70 + 175 * (b?.k ?? 0) / m.rounds.length)}</td>
+                        <td className="num">{b?.a ?? 0}</td>
+                        <td className="num mono">{Math.round((b?.acs ?? 0) / m.rounds.length)}</td>
+                        <td className="num mono">{Math.round((b?.dmg ?? 0) / m.rounds.length)}</td>
                         <td className="num mono">{Math.round(100 * (b?.kast ?? 0) / m.rounds.length)}%</td>
                         <td className="num">{b?.fk ?? 0}</td><td className="num">{b?.fd ?? 0}</td>
                       </tr>
@@ -383,6 +395,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
   const maps = useMemo(() => veto.filter((v) => v.action !== "ban").map((v) => v.map), [veto]);
   const lineups = useMemo<[string[], string[]]>(() => [lineupFor(g, teams[0]), lineupFor(g, teams[1])], [g, teams]);
   const rng = useRef(new Rng(g.rngSeed ^ 0x2c1b3c6d));
+  const [, setGpTick] = useState(0);   // re-render after a live game-plan change
   const [plans, setPlans] = useState<string[]>(() => {
     const rep = oppReport(g, teams[us], teams[1 - us]);
     return rep ? [rep.attackPlan, rep.defensePlan, "identitas"] : ["identitas", "identitas", "identitas"];
@@ -453,7 +466,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
           <div className="col" style={{ gap: 14 }}>
             <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
               right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
-              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} lineups={lineups} teams={teams} names={nameMap(g, lineups)} duration={2200} /></div>}
+              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={lineups} teams={teams} names={nameMap(g, lineups)} photos={photoMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
               <Timeline m={cur} teams={teams} />
               <div className="sp" />
               <div className="row wrap">
@@ -484,6 +497,27 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                 ))}
               </div>
               <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
+              {sim.teams[us].plan && (() => {
+                const mine = sim.teams[us].plan!, theirs = tendencies(sim.rounds, opp);
+                return (
+                  <div className="grid g2" style={{ gap: 10, marginTop: 10 }}>
+                    <label className="f">Game plan attack
+                      <select value={mine.atk.approach} onChange={(e) => { mine.atk.approach = e.target.value as Approach; setGpTick((x) => x + 1); }}>
+                        {(Object.keys(APPROACHES) as Approach[]).map((k) => <option key={k} value={k}>{APPROACHES[k].label}</option>)}
+                      </select>
+                    </label>
+                    <label className="f">Setup defense
+                      <select value={mine.def.setup} onChange={(e) => { mine.def.setup = e.target.value as Setup; setGpTick((x) => x + 1); }}>
+                        {(Object.keys(SETUPS) as Setup[]).map((k) => <option key={k} value={k}>{SETUPS[k].label}</option>)}
+                      </select>
+                    </label>
+                    <div className="faint" style={{ fontSize: 12, gridColumn: "1 / -1" }}>
+                      {theirs.n >= 3 ? `Kebiasaan attack ${teams[opp].short}: ${theirs.sites.map(([s, n]) => `site ${s} ${Math.round(100 * n / theirs.n)}%`).join(", ")} · ${theirs.approaches.map(([a, n]) => `${APPROACHES[a as Approach]?.label ?? a} ${n}x`).join(", ")}.` : "Kebiasaan lawan terbaca setelah beberapa ronde attack mereka."}
+                      {sim.planLog.filter((x) => x.team === opp).slice(-1).map((x, i) => <span key={i} className="warn"> {teams[opp].short} ganti rencana di R{x.round}.</span>)}
+                    </div>
+                  </div>
+                );
+              })()}
               <div className="kv" style={{ marginTop: 8 }}>
                 <span>Keunggulan gaya saat kita attack</span><span className={`mono ${edge >= 0 ? "good" : "bad"}`}>{edge >= 0 ? "+" : ""}{edge.toFixed(1)}% round</span>
                 <span>Keunggulan gaya saat lawan attack</span><span className={`mono ${edgeOpp <= 0 ? "good" : "bad"}`}>{edgeOpp >= 0 ? "+" : ""}{edgeOpp.toFixed(1)}% round</span>
@@ -499,7 +533,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                   <b>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
                   {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
                   {sim.timeoutLog.filter((t) => t.round === r.no).map((t, i) => <span key={i} className="faint"> · timeout {teams[t.team].short}</span>)}
-                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}</div>
+                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.site ? ` · ${teams[r.attacker].short} ke site ${r.site} (${APPROACHES[r.plan![0] as Approach]?.label ?? r.plan![0]} vs ${SETUPS[r.plan![1] as Setup]?.label ?? r.plan![1]})${r.read ? " · defense sudah stack di sana" : ""}` : ""}</div>
                 </span>
               </div>
             ))}

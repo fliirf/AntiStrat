@@ -1,0 +1,79 @@
+// Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
+// older files. Each step is idempotent and safe to run on a save that already has the field.
+import { ensureAcademyTeam } from "./academy";
+import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
+import { stageWeeks } from "./calendar";
+import { ensureGpr, gprSeries, gprWeekly } from "./gpr";
+import { applyHosts, archiveOf, recordComp } from "./history";
+import type { GameState } from "./types";
+
+export const SAVE_VERSION = 5;
+
+export function migrate(g: GameState): GameState {
+  // v2: host cities, competition archive, academy sides marked
+  if ((g.version ?? 1) < 2) {
+    applyHosts(g);
+    // finished competitions of the current season had no archive entry and gave no honours
+    const arc = archiveOf(g);
+    for (const c of g.comps) if (c.status === "done" && c.placings && !arc.some((a) => a.compId === c.id && a.season === g.season)) recordComp(g, c);
+    // keep the old promotion log readable next to the new archive
+    for (const t of Object.values(g.teams)) if (isAcademyTeam(t) && !t.academyOf) {
+      const key = (n: string) => n.toLowerCase().replace(/\b(academy|academia|academie|global|esports|e-sports|gaming|team|club)\b/g, "").replace(/[^a-z0-9]+/g, "");
+      const base = key(t.name);
+      const parent = Object.values(g.teams).find((x) => x.id !== t.id && !isAcademyTeam(x) && key(x.name) === base)
+        ?? Object.values(g.teams).find((x) => x.id !== t.id && !isAcademyTeam(x) && base.length >= 2 && key(x.name).startsWith(base));
+      t.academyOf = parent?.id ?? "?";
+    }
+    g.version = 2;
+  }
+  // v3: the academy is a real Challengers side. If this season's Challengers has not started yet it is
+  // redrawn with the academy in it; otherwise the side joins from next season.
+  if (g.version < 3) {
+    if (g.world === "asli") {
+      ensureAcademyTeam(g);
+      const ch = g.challengers;
+      if (ch && ch.season === g.season && g.date < chDates(g.season).split1[0]) { ch.season = -1; ensureChallengers(g); }
+    }
+    g.version = 3;
+  }
+  // v4: the real world plays the VCT 2027 format. Stage 1 / Stage 2 of the current season that have
+  // not started yet become Cups: their fixtures go, the field is decided by the Open Playoffs.
+  if (g.version < 4) {
+    if (g.world === "asli") {
+      g.ruleset = "2027";
+      const y = g.season;
+      for (const c of g.comps) {
+        const m = /^(?:(?:americas|emea|pacific|china)-)?(stage1|stage2)-(\d{4})$/.exec(c.id);
+        if (!m || Number(m[2]) !== y || c.status !== "upcoming") continue;
+        const n = m[1] === "stage1" ? 1 : 2;
+        const start = n === 1 ? `${y}-04-29` : `${y}-08-05`;
+        if (c.start <= g.date || start <= addDaysIso(g.date, 7)) continue;
+        c.name = c.name.replace(/Stage \d/, `Cup ${n}`);
+        c.short = `Cup ${n}`;
+        const weeks = stageWeeks(c);
+        const sf = n === 1 ? `${y}-05-20` : `${y}-08-26`, fin = n === 1 ? `${y}-05-23` : `${y}-08-29`;
+        g.fixtures = g.fixtures.filter((f) => f.compId !== c.id);
+        Object.assign(c, { start: weeks[0], end: fin, groups: { A: [], B: [] }, pending: true, playoff: { sf, final: fin },
+          rosterLock: n === 1 ? [`${y}-05-09`, fin] : [`${y}-08-15`, fin] });
+      }
+      for (const c of g.comps) if (/^masters[12]-|^champions-/.test(c.id) && c.status === "upcoming") {
+        if (c.id.startsWith("masters1")) Object.assign(c, { end: `${y}-03-07` });
+        if (c.id.startsWith("masters2")) Object.assign(c, { start: `${y}-06-05`, end: `${y}-06-20` });
+        if (c.id.startsWith("champions")) Object.assign(c, { start: `${y}-09-16`, end: `${y}-10-10`, rosterLock: [`${y}-08-30`, `${y}-10-10`] });
+      }
+    }
+    g.version = 4;
+  }
+  // v5: Global Power Ranking, warmed up with this season's results
+  if (g.version < 5) {
+    if (!g.gpr) {
+      ensureGpr(g);
+      for (const f of [...g.fixtures].filter((x) => x.result).sort((a, b) => a.date.localeCompare(b.date))) gprSeries(g, f);
+      gprWeekly(g);
+    }
+    g.version = 5;
+  }
+  return g;
+}
+
+const addDaysIso = (d: string, n: number) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };

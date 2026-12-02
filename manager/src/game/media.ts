@@ -1,8 +1,9 @@
 // Media and press conferences (GDD "Media & interaksi"). Questions arrive in the inbox with a few
 // answers; each answer moves player morale, owner trust and fans. A bold pre-match claim is
 // remembered and judged against the result.
-import { addDays } from "./dates";
 import { addMsg } from "./inbox";
+import { pressAfterMatch, pressDaily } from "./press";
+import { makePromise, promiseOptions } from "./promises";
 import { clamp, Rng } from "./rng";
 import type { GameState, Player } from "./types";
 
@@ -50,7 +51,7 @@ export function resolvePress(g: GameState, _rng: Rng, msgId: string, choice: num
       break;
     case "bench":
       if (!p || p.teamId !== t.id) { out = "Pemain itu sudah tidak di tim."; break; }
-      if (choice === 0) { p.morale = clamp(p.morale + 7, 0, 100); out = `${p.handle} lega. Ia akan menagih janji itu.`; }
+      if (choice === 0) { p.morale = clamp(p.morale + 3, 0, 100); const k = promiseOptions(g, p).find((x) => x === "starter" || x === "minutes"); if (k) makePromise(g, p.id, k); out = `${p.handle} lega. Ia akan menagih janji itu (tercatat di Janji pemain).`; }
       else if (choice === 1) { p.morale = clamp(p.morale - 4, 0, 100); moraleAll(g, 0, (x) => (x.id !== p.id && x.hidden.profesionalisme >= 13 ? 1 : 0)); out = "Pesan kompetisi internal diterima tim, tapi tidak oleh dia."; }
       else { p.morale = clamp(p.morale - 10, 0, 100); p.transferListed = true; out = `${p.handle} masuk daftar jual. Klub lain mulai menelepon.`; }
       break;
@@ -68,31 +69,17 @@ export function mediaAfterMatch(g: GameState, fixtureId: string, won: boolean) {
     s.stance = undefined;
   }
   s.pending = fixtureId;
+  const f = g.fixtures.find((x) => x.id === fixtureId);
+  if (f) pressAfterMatch(g, f, won);
 }
 
 export function mediaDaily(g: GameState, rng: Rng) {
   const s = ms(g);
   const u = g.userTeamId;
-  // pre-match questions two days before a playoff or international match
-  const soon = g.fixtures.find((f) => !f.result && !f.group && f.date === addDays(g.date, 2) && (f.home === u || f.away === u));
-  if (soon && rng.chance(0.85)) {
-    const opp = g.teams[soon.home === u ? soon.away : soon.home];
-    ask(g, "prematch", `Konferensi pers jelang ${soon.round} melawan ${opp.name}`, `Wartawan bertanya bagaimana peluang timmu menghadapi ${opp.name}.`, undefined, soon.id);
-  }
-  if (s.pending) {
-    const id = s.pending;
-    s.pending = undefined;
-    const mine = g.fixtures.filter((f) => f.result && (f.home === u || f.away === u)).sort((a, b) => a.date.localeCompare(b.date));
-    const last3 = mine.slice(-3);
-    const res = g.reports[id];
-    if (last3.length === 3 && last3.every((f) => f.result!.winner !== u) && rng.chance(0.8)) {
-      ask(g, "slump", "Media mempertanyakan performa tim", "Tiga kekalahan beruntun. Wartawan bertanya apa yang salah.");
-    } else if (res && mine.at(-1)?.result?.winner === u && rng.chance(0.4)) {
-      const us = res.teams[0] === u ? 0 : 1;
-      const best = res.lineups[us].map((pid) => ({ pid, k: res.maps.reduce((sum, m) => sum + (m.box[pid]?.k ?? 0), 0) })).sort((a, b) => b.k - a.k)[0];
-      if (best) ask(g, "star", `${g.players[best.pid].handle} jadi sorotan`, `${g.players[best.pid].handle} mencetak ${best.k} kill. Media ingin komentarmu.`, best.pid);
-    }
-  }
+  // pre- and post-match press conferences (press.ts)
+  const just = s.pending;
+  s.pending = undefined;
+  pressDaily(g, rng, just);
   // rumours about unhappy benched players, at most every few weeks
   if (rng.chance(0.03)) {
     const t = g.teams[u];

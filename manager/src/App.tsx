@@ -1,4 +1,9 @@
 import { Challengers } from "./screens/Challengers";
+import { History } from "./screens/History";
+import { Rankings } from "./screens/Rankings";
+import { Press } from "./screens/Press";
+import { Social } from "./screens/Social";
+import { Career } from "./screens/Career";
 import { Compare } from "./screens/Compare";
 import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -47,6 +52,13 @@ export function App() {
           <Route path="/competitions/:id" element={<Competitions />} />
           <Route path="/datahub" element={<DataHub />} />
           <Route path="/challengers" element={<Challengers />} />
+          <Route path="/challengers/:tab" element={<Challengers />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/history/:tab" element={<History />} />
+          <Route path="/rankings" element={<Rankings />} />
+          <Route path="/press" element={<Press />} />
+          <Route path="/social" element={<Social />} />
+          <Route path="/career" element={<Career />} />
           <Route path="/scouting" element={<Scouting />} />
           <Route path="/transfers" element={<Transfers />} />
           <Route path="/compare" element={<Compare />} />

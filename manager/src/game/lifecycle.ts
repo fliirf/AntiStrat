@@ -5,6 +5,7 @@
 // leaders/IGLs can join the staff market; popular players become streamers; a few take a break and
 // come back. Regens: every region, topping up retirements so the world keeps its size, from several
 // sources (ranked/Premier, club academies incl. AI teams, Game Changers, converts from other FPS).
+import { considerHall } from "./legends";
 import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
 import { addXp, LEVEL } from "./growth";
@@ -105,6 +106,7 @@ export function seasonRetirements(g: GameState, rng: Rng): Record<RegionId, numb
         g.staff[s.id] = s;
         after = `Ia beralih jadi ${role === "analyst" ? "analis" : "coach"} dan masuk pasar staf.`;
       } else if (p.reputation >= 55) after = "Ia jadi streamer penuh waktu.";
+      considerHall(g, p, team);
       delete g.players[p.id];
       g.shortlist = g.shortlist.filter((x) => x !== p.id);
     }

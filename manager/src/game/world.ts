@@ -1,7 +1,10 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { applyHosts } from "./history";
+import { SAVE_VERSION } from "./migrate";
 import { seedTraits } from "./traits";
 import { randomSliders } from "./style";
 import { buildSeason } from "./calendar";
+import { gprWeekly } from "./gpr";
 import { addDays } from "./dates";
 import { AGENTS, ALL_AGENTS, DEFAULT_MAP_POOL, MAP_POOL } from "./data/agents";
 import { COUNTRIES, HANDLE_PARTS, STAFF_FIRST, STAFF_LAST, TALENT_MAP, TEAM_NAMES } from "./data/countries";
@@ -11,6 +14,7 @@ import { defaultTactics } from "./tactics";
 import { buildRealWorld } from "./realworld";
 import { addMsg } from "./inbox";
 import { ensureChallengers } from "./challengers";
+import { ensureAcademyTeam } from "./academy";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
 } from "./types";
@@ -298,25 +302,28 @@ export function newGame(o: NewGameOpts): GameState {
   const teamIds = leagueIds;
   const userTeamId = teamIds[clamp(o.teamIndex, 0, teamIds.length - 1)];
   const seedOrder = [...teamIds].sort((a, b) => teams[b].reputation - teams[a].reputation);
-  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder);
+  const ruleset = world === "asli" ? "2027" : "2026";
+  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
   const knowledge: Record<string, number> = {};
   for (const p of Object.values(players)) knowledge[p.id] = p.tier === "tier1" ? 40 : p.tier === "free" ? 30 : p.teamId ? 15 : 8;
 
   const rank = seedOrder.indexOf(userTeamId);
   const now = new Date().toISOString();
   const g: GameState = {
-    version: 1, saveId: `save-${Date.now().toString(36)}`, saveName: o.saveName || `${o.managerName} · ${teams[userTeamId].name}`,
+    version: SAVE_VERSION, saveId: `save-${Date.now().toString(36)}`, saveName: o.saveName || `${o.managerName} · ${teams[userTeamId].name}`,
     createdAt: now, updatedAt: now,
     manager: { name: o.managerName, nationality: o.nationality, reputation: 30, joined: date, style: "Belum terbentuk" },
     date, season: FIRST_SEASON, region: o.region, userTeamId, players, teams, staff, fixtures, comps,
     inbox: [], ledger: [], knowledge, shortlist: [], chemistry, reports: {},
     owner: { trust: 60, targets: ownerTargets(rank), personality: rng.pick(["Sabar", "Ingin hasil instan", "Mengejar untung", "Mengejar gelar"]) },
-    rngSeed: rng.seed, idCounter: ids.n, world, mapPool: [...DEFAULT_MAP_POOL],
+    rngSeed: rng.seed, idCounter: ids.n, world, ruleset, mapPool: [...DEFAULT_MAP_POOL],
   };
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
   ensureWorldLeagues(g, rng);
-  if (world === "asli") ensureChallengers(g);
+  applyHosts(g);
+  gprWeekly(g);
+  if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
   g.rngSeed = rng.seed;
   return g;
 }
@@ -351,7 +358,7 @@ export function ensureWorldLeagues(g: GameState, rng: Rng) {
     if (g.comps.some((c) => c.region === r)) continue;
     const ts = regionTeams(g, r);
     const seed = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
-    const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false });
+    const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false, ruleset: g.ruleset });
     g.comps.push(...comps);
     g.fixtures.push(...fixtures);
   }
@@ -363,7 +370,7 @@ export const leagueTeams = (g: GameState) => vctTeams(g).filter((t) => t.region 
 
 export function ownerTargets(rank: number): OwnerTarget[] {
   if (rank <= 2) return [
-    { key: "playoff", label: "Lolos playoff di setiap Stage", level: "wajib", status: "berjalan" },
+    { key: "playoff", label: "Lolos playoff di setiap Stage/Cup", level: "wajib", status: "berjalan" },
     { key: "masters", label: "Lolos ke minimal satu Masters", level: "diharapkan", status: "berjalan" },
     { key: "champions", label: "Lolos ke Champions", level: "bonus", status: "berjalan" },
     { key: "profit", label: "Jangan rugi lebih dari $500rb", level: "wajib", status: "berjalan" },

@@ -1,8 +1,9 @@
 import { Fragment } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { compFixtures, currentComp, isMine, standings } from "../game/competition";
 import { swissRecord } from "../game/advance";
-import { REGION_NAMES } from "../game/data/countries";
+import { cupDrawDate } from "../game/calendar";
+import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useG } from "../game/store";
@@ -83,6 +84,17 @@ function BracketView({ comp, nodes, base, title = true, minCol }: { comp: Compet
   );
 }
 
+function AwardBadges({ comp }: { comp: Competition }) {
+  const a = comp.awards;
+  if (!a) return null;
+  return (
+    <>
+      {a.mvp && <Link to={`/player/${a.mvp.id}`} className="badge">⭐ MVP: {a.mvp.name} ({a.mvp.rating.toFixed(2)})</Link>}
+      {a.finalMvp && <Link to={`/player/${a.finalMvp.id}`} className="badge">MVP final: {a.finalMvp.name}</Link>}
+    </>
+  );
+}
+
 export function Competitions() {
   const g = useG();
   const nav = useNavigate();
@@ -97,7 +109,7 @@ export function Competitions() {
   const rounds = (["Babak 16 besar", "Perempat final", "Semifinal", "Final"] as const).filter((r) => r !== "Babak 16 besar" || po.some((f) => f.round.startsWith(r)));
   return (
     <>
-      <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
+      <PageHead title={comp.name} sub={`${fmtDate(comp.start)} – ${fmtDate(comp.end)}${comp.host ? ` · ${comp.host.city}, ${COUNTRIES[comp.host.country]?.name ?? comp.host.country}` : ""} · ${comp.status === "done" ? "selesai" : comp.status === "running" ? "berjalan" : "akan datang"}`} right={
         <select value={comp.id} onChange={(e) => nav(`/competitions/${e.target.value}`)}>
           <optgroup label="Liga kamu dan event internasional">
             {g.comps.filter((c) => isMine(g, c)).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -113,7 +125,7 @@ export function Competitions() {
         <div className="col" style={{ gap: 14 }}>
           <Panel title="Triple elimination" tight right={<span className="faint" style={{ fontSize: 12 }}>Juara upper, middle, dan lower lolos ke Masters · kalah 3 kali gugur</span>}>
             <BracketView comp={comp} nodes={KICKOFF} />
-            {comp.placings && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}>{Object.entries(comp.placings).slice(0, 3).map(([id, l]) => <span key={id} className="badge accent">{l}: {g.teams[id]?.name}</span>)}</div>}
+            {comp.placings && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}>{Object.entries(comp.placings).slice(0, 3).map(([id, l]) => <span key={id} className="badge accent">{l}: {g.teams[id]?.name}</span>)}<AwardBadges comp={comp} /></div>}
           </Panel>
           <div className="grid g2">
             <Panel title="Unggulan" tight>
@@ -126,6 +138,13 @@ export function Competitions() {
             </Panel>
           </div>
         </div>
+      ) : comp.kind === "league" && comp.pending ? (
+        <Panel title="Peserta belum ditentukan">
+          <div className="muted" style={{ lineHeight: 1.6 }}>
+            Delapan besar event sebelumnya langsung masuk. Empat kursi sisanya diperebutkan di Open Playoffs pada {fmtDate(cupDrawDate(comp))}: empat tim terbawah event sebelumnya melawan klub tier 2 terbaik.
+            Grup dan jadwal diundi setelah Open Playoffs selesai. <Link to="/challengers/opens">Lihat Opens →</Link>
+          </div>
+        </Panel>
       ) : comp.kind === "league" ? (
         <div className="col" style={{ gap: 14 }}>
           <div className="grid g2">
@@ -166,7 +185,7 @@ export function Competitions() {
                     {po.map((f) => <Fragment key={f.id}><tr><td colSpan={5} className="faint" style={{ fontSize: 12 }}>{f.round}</td></tr><FixtureRow f={f} /></Fragment>)}
                   </tbody></table>
                 )}
-                {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+                {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
               </Panel>
               <Panel title="Hadiah & poin" tight>
                 <table className="t"><tbody>
@@ -232,7 +251,7 @@ export function Competitions() {
           {comp.format === "double" ? (
             <Panel title="Playoff (double elimination)" tight right={<span className="faint" style={{ fontSize: 12 }}>Kalah sekali turun ke lower bracket · grand final Bo5</span>}>
               {!comp.seeds ? <div className="empty">{comp.gsl ? `Dua teratas tiap grup lolos. Playoff mulai ${fmtDate(comp.playoff!.qf!)}: juara grup lawan runner-up grup lain di upper bracket.` : comp.id.startsWith("champions") ? `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 16 tim: empat dari tiap liga, dibagi ke empat grup GSL (satu tim per liga di tiap grup). Dua teratas tiap grup lolos ke playoff double elimination.` : comp.swiss ? "Juara tiap liga menunggu di perempat final upper, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). 12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage.`}</div> : <BracketView comp={comp} nodes={DOUBLE8} base={comp.playoff?.qf} />}
-              {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+              {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
             </Panel>
           ) : (
           <Panel title="Playoff" tight>
@@ -247,7 +266,7 @@ export function Competitions() {
                 ))}
               </div>
             )}
-            {comp.champion && <div className="panel-b"><span className="badge accent">🏆 {g.teams[comp.champion].name}</span></div>}
+            {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
           </Panel>
           )}
           <div className="grid g2">
@@ -257,7 +276,7 @@ export function Competitions() {
                   <span className="grow">{comp.qualifiedBy![r]!.map((id) => g.teams[id].short).join(", ")}</span></div>
               ))}
               <div className="faint" style={{ fontSize: 12, margin: "6px 0 2px" }}>Liga kamu</div>
-              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? "Stage 1" : "Stage 2 dan Championship Points"}.</div>}
+              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? (g.ruleset === "2027" ? "Cup 1" : "Stage 1") : (g.ruleset === "2027" ? "Cup 2" : "Stage 2") + " dan Championship Points"}.</div>}
               {(comp.qualified ?? []).map((tid) => (
                 <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
               ))}

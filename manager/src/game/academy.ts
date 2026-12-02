@@ -9,7 +9,8 @@ import { addMsg, ledger } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, Rng, sigmoid } from "./rng";
 import { MAX_ROSTER, MIN_WAGE, signPlayer, transferWindowOpen } from "./transfers";
-import type { GameState, Player } from "./types";
+import type { GameState, Player, Team } from "./types";
+import { defaultTactics } from "./tactics";
 import { IdGen, makePlayer } from "./world";
 
 type AcademyState = NonNullable<GameState["academy"]>;
@@ -21,6 +22,45 @@ export const upgradeCost = (level: number) => (level === 1 ? 150000 : level === 
 export const monthlyCost = (g: GameState) => academy(g).level * 8000 + academyPlayers(g).length * 1500;
 export const academyAttention = (g: GameState) => 0.45 + academy(g).level * 0.1;
 
+/**
+ * The academy's Challengers side. In the real world (with tier 2) the academy is a club of its own:
+ * "<Team> Academy", tier 2, in the parent's subregional Challengers league, never promotable. Academy
+ * players carry teamId = this side (still marked academyOf) so they play real Challengers series.
+ */
+export const academyTeamId = (g: GameState) => `${g.userTeamId}__academy`;
+export const academyTeam = (g: GameState): Team | undefined => g.teams[academyTeamId(g)];
+
+export function ensureAcademyTeam(g: GameState): Team | undefined {
+  if (g.world !== "asli" || g.unemployed) return academyTeam(g);
+  const parent = g.teams[g.userTeamId];
+  let t = academyTeam(g);
+  if (!t) {
+    t = {
+      id: academyTeamId(g), name: `${parent.name} Academy`, short: `${parent.short}A`.slice(0, 5), region: parent.region,
+      colors: parent.colors, reputation: Math.round(Math.max(900, parent.reputation * 0.15)), partner: false, balance: 0, fans: Math.round(parent.fans * 0.05),
+      facilities: parent.facilities, playerIds: [], starters: [], staffIds: [], tactics: defaultTactics([]), aiStyle: "pengembang", champPoints: 0,
+      country: parent.country, tier: 2, academyOf: parent.id,
+      ...(parent.subregion ? { subregion: parent.subregion } : {}), ...(parent.logo ? { logo: parent.logo } : {}),
+    } as Team;
+    g.teams[t.id] = t;
+  }
+  syncAcademyTeam(g);
+  return t;
+}
+
+/** Academy roster = players marked academyOf the user team; starters = the five best. */
+export function syncAcademyTeam(g: GameState) {
+  const t = academyTeam(g);
+  if (!t) return;
+  const squad = academyPlayers(g).sort((a, b) => computeCA(b) - computeCA(a));
+  for (const p of squad) p.teamId = t.id;
+  // anyone who left the academy is no longer on the side
+  for (const id of t.playerIds) { const p = g.players[id]; if (p && p.teamId === t.id && p.academyOf !== g.userTeamId) p.teamId = null; }
+  t.playerIds = squad.map((p) => p.id);
+  t.starters = squad.slice(0, 5).map((p) => p.id);
+  t.tactics = defaultTactics(t.starters.map((id) => g.players[id]));
+}
+
 /** Unsigned teenagers the user could bring into the academy. */
 export const academyCandidates = (g: GameState) => Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) <= 20);
 
@@ -31,12 +71,15 @@ export function joinAcademy(g: GameState, p: Player): string {
   p.academyOf = g.userTeamId;
   p.club = `${g.teams[g.userTeamId].short} Academy`;
   g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 25, 0, 95);
+  syncAcademyTeam(g);
   return `${p.handle} bergabung dengan akademi.`;
 }
 
-export function releaseFromAcademy(p: Player) {
+export function releaseFromAcademy(g: GameState, p: Player) {
   p.academyOf = undefined;
+  if (p.teamId === academyTeamId(g)) p.teamId = null;
   p.club = "Tanpa tim (Premier)";
+  syncAcademyTeam(g);
 }
 
 export function promote(g: GameState, rng: Rng, p: Player): string {
@@ -46,6 +89,8 @@ export function promote(g: GameState, rng: Rng, p: Player): string {
   const w = transferWindowOpen(g);
   if (!w.open) return w.reason!;
   p.academyOf = undefined;
+  syncAcademyTeam(g);
+  if (p.teamId === academyTeamId(g)) p.teamId = null;
   signPlayer(g, rng, p, t, 0, { wage: MIN_WAGE, years: 3, signingBonus: 0, buyout: 500000, starter: false, streaming: false });
   addMsg(g, { from: "Akademi", kind: "player", subject: `${p.handle} naik ke tim utama`, body: `Kontrak 3 musim dengan gaji minimum liga. Dari akademi ke panggung VCT.`, link: `/player/${p.id}` });
   return `${p.handle} dipromosikan.`;
@@ -71,6 +116,20 @@ export function academyMonthly(g: GameState, rng: Rng) {
   t.balance -= cost;
   ledger(g, "Akademi", -cost, "Operasional dan uang saku pemain akademi");
   const squad = academyPlayers(g).sort((x, y) => computeCA(y) - computeCA(x));
+  const side = academyTeam(g);
+  const lg = side && g.challengers?.leagues.find((l) => l.teams.includes(side.id));
+  if (side && lg) {
+    // real Challengers results of last month (series are played in challengers.ts)
+    const from = new Date(`${g.date}T00:00:00Z`); from.setUTCMonth(from.getUTCMonth() - 1);
+    const since = from.toISOString().slice(0, 10);
+    const ss = lg.series.filter((x) => x.winner && x.date >= since && x.date < g.date && (x.a === side.id || x.b === side.id));
+    const w = ss.filter((x) => x.winner === side.id).length;
+    const all = lg.series.filter((x) => x.winner && (x.a === side.id || x.b === side.id));
+    a.season = { w: all.filter((x) => x.winner === side.id).length, l: all.filter((x) => x.winner !== side.id).length };
+    a.lastMonth = ss.length ? `Challengers ${lg.name} bulan ini: ${w}-${ss.length - w}.${squad.length < 5 ? " Skuad kurang dari 5, main dengan pemain pinjaman Premier." : ""}` : `Tidak ada jadwal Challengers ${lg.name} bulan ini.`;
+    if (ss.length >= 3 && w === ss.length) addMsg(g, { from: "Akademi", kind: "staff", subject: `Akademi menyapu bersih Challengers bulan ini`, body: `${side.name} menang ${w}-0 di ${lg.name}. Cek siapa yang siap naik ke tim utama.`, link: "/academy" });
+    return;
+  }
   if (squad.length < 5) { a.lastMonth = "Kurang dari 5 pemain: tim Challengers tidak bisa bertanding."; return; }
   const top = squad.slice(0, 5);
   const str = top.reduce((s, p) => s + computeCA(p), 0) / 5;
@@ -104,5 +163,6 @@ export function academyIntake(g: GameState, rng: Rng) {
     names.push(p.handle);
   }
   g.idCounter = gen.n;
+  syncAcademyTeam(g);
   addMsg(g, { from: "Akademi", kind: "staff", important: true, subject: `Intake akademi: ${names.length} pemain baru`, body: `${names.join(", ")} bergabung lewat seleksi musim ini.`, link: "/academy" });
 }

@@ -2,6 +2,7 @@
 import { create } from "zustand";
 import { syncPatch } from "./meta";
 import { syncMapPool } from "./maps";
+import { migrate } from "./migrate";
 import { advanceDay, answerMsg, applySeries, resolveBid, welcome } from "./advance";
 import { Rng } from "./rng";
 import type { GameState, SeriesResult } from "./types";
@@ -67,6 +68,7 @@ export async function importSaveText(text: string): Promise<{ id?: string; error
   const d = data as { format?: string; game?: GameState } & Partial<GameState>;
   const g = (d.format === FILE_FORMAT ? d.game : d.teams && d.players ? d as GameState : undefined);
   if (!g || !g.teams || !g.players || !g.userTeamId || !g.teams[g.userTeamId] || !g.date) return { error: "File ini bukan save VM26 yang lengkap." };
+  migrate(g);
   if (readIndex().some((m) => m.id === g.saveId)) { g.saveId = `${g.saveId}-imp${Date.now().toString(36).slice(-4)}`; g.saveName = `${g.saveName} (impor)`; }
   const err = await persist(g);
   return err ? { error: err } : { id: g.saveId };
@@ -114,7 +116,7 @@ export const useGame = create<Store>((set, get) => ({
     try {
       const raw = await getSave(id);
       if (!raw) return false;
-      const g = JSON.parse(raw) as GameState;
+      const g = migrate(JSON.parse(raw) as GameState);
       syncPatch(g);
       syncMapPool(g);
       set({ game: g, version: get().version + 1 });

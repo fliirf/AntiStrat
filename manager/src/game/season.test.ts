@@ -1,3 +1,4 @@
+import { answerPress } from "./press";
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
@@ -25,6 +26,7 @@ describe("a full season", () => {
       if (g.date === "2027-10-30") lastComps = structuredClone(g.comps);
       // a manager who signs every sponsor and answers every press question with the first option
       for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
+      if (g.press?.open) g.press.open.questions.forEach((_q, i) => answerPress(g, i, 0));
       if (r.stop === "match") {
         const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
         const h = g.teams[f.home], a = g.teams[f.away];
@@ -37,7 +39,20 @@ describe("a full season", () => {
     }
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
     // all three internationals were played as brackets with guests from other regions
-    for (const ev of ["Masters Santiago", "Masters London", "VCT Champions"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    for (const ev of ["Masters Seoul 2027", "Masters Valencia 2027", "VCT Champions Austin 2027"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    // every finished competition was archived, the next season has its own hosts, honours were written
+    const arc = g.archive ?? [];
+    for (const id of ["masters1-2027", "masters2-2027", "champions-2027", "kickoff-2027", "stage2-2027"]) expect(arc.some((e) => e.compId === id && e.season === 2027)).toBe(true);
+    expect(arc.filter((e) => e.season === 2027 && e.kind === "league").length).toBeGreaterThanOrEqual(12);
+    const champ = arc.find((e) => e.compId === "champions-2027")!;
+    expect(g.teams[champ.champion].history?.[0]).toContain("Champions Austin 2027");
+    expect(Object.values(g.players).some((p) => p.honours?.some((h) => h.startsWith("Juara VCT Champions Austin 2027")))).toBe(true);
+    if (!g.gameOver) {
+      const m1 = g.comps.find((c) => c.id === "masters1-2028")!;
+      expect(m1.name).not.toContain("Seoul");
+      expect(m1.host?.city).toBeTruthy();
+      expect(["KR", "JP", "TH", "PH", "ID", "SG", "VN"]).toContain(g.comps.find((c) => c.id === "champions-2028")!.host?.country);
+    }
     expect(Object.values(g.teams).filter((t) => !t.tier && t.region !== g.region)).toHaveLength(36);
     // the other three leagues were played in full and fed the events
     const otherLeagues = lastComps.filter((c) => c.region);
@@ -57,7 +72,9 @@ describe("a full season", () => {
     expect(deals(g).length).toBeGreaterThanOrEqual(2);
     expect(academyPlayers(g).length).toBeGreaterThan(joined);   // season intake
     expect(scrimLog(g).length).toBeGreaterThan(5);
-    expect(g.inbox.some((m) => m.action?.type === "press" && m.resolved)).toBe(true);
+    expect(g.press!.log.some((c) => c.status === "done")).toBe(true);
+    // the media previewed the season and judged it at the end
+    if (!g.gameOver) { expect(g.inbox.some((m) => m.subject.includes("(diprediksi #"))).toBe(true); expect(g.preview?.season).toBe(2028); }
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
     // development is slow: nobody gains more than ~25 CA in a season
@@ -66,11 +83,13 @@ describe("a full season", () => {
     console.log("max gain", Math.max(...gains), "avg", (gains.reduce((s, x) => s + x, 0) / gains.length).toFixed(2), "balance", Math.round(g.teams[g.userTeamId].balance), "trust", g.owner.trust, "inbox", g.inbox.length);
     const json = compactJson(g);
     console.log("save size KB", Math.round(json.length / 1024));
+    const st = Object.values(g.players).filter((p) => p.teamId && !g.teams[p.teamId]?.tier).map((p) => p.stress ?? 20);
+    console.log("hall", (g.hallOfFame ?? []).length, "stress avg", (st.reduce((a, b) => a + b, 0) / st.length).toFixed(1), "over70", st.filter((x) => x >= 70).length, "of", st.length, "burnout msgs", g.inbox.filter((m) => m.subject.includes("burnout")).length);
     expect(json.length).toBeLessThan(8_000_000);
   }, 60_000);
 
   it("standings rank by wins", () => {
-    const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 7 });
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 7, world: "fiksi" });
     const c = g.comps.find((x) => x.kind === "league" && x.groups)!;
     expect(standings(g, c, "A")).toHaveLength(6);
   });
