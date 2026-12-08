@@ -383,16 +383,21 @@ function emergencyFill(g: GameState, rng: Rng) {
 
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   if (!windowOpen || t.tier === 3 || t.academyOf === g.userTeamId) return;
-  if (t.playerIds.length >= 6) return;
   const age = (p: Player) => ageOn(p.birth, g.date);
+  // a VCT club needs five players old enough for the active roster, not just six names
+  const adults = t.playerIds.filter((id) => age(g.players[id]) >= 18).length;
+  if (t.playerIds.length >= 10 || (t.playerIds.length >= 6 && (t.tier || adults >= 5))) return;
+  const imports = t.playerIds.filter((id) => g.players[id].residency !== t.region).length;
   // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
-  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (
+  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (t.tier || (age(p) >= 18 && (p.residency === t.region || imports < 2))) && (
     !p.teamId ? age(p) >= (t.tier ? 17 : 18) && (p.residency === t.region || rng.chance(t.tier ? 0.05 : 0.3))
-      : !t.tier && g.teams[p.teamId]?.tier === 2 && g.teams[p.teamId].region === t.region && g.teams[p.teamId].playerIds.length > 3));
+      : !t.tier && t.balance >= 0 && g.teams[p.teamId]?.tier === 2 && g.teams[p.teamId].region === t.region && g.teams[p.teamId].playerIds.length > 3));
   pool.sort((a, b) => computeCA(b) - computeCA(a));
   for (const p of pool.slice(0, 6)) {
     const mv = marketValue(p, g.date);
-    const offer = { wage: Math.max(t.tier ? 12000 : 50000, Math.round(mv * (t.tier ? 0.15 : 0.25) / 1000) * 1000), years: 2, signingBonus: 0, buyout: mv * 2, starter: false, streaming: false };
+    // a club in debt fills the roster on cheap one-year deals
+    const broke = !t.tier && t.balance < 0;
+    const offer = { wage: Math.max(t.tier ? 12000 : 50000, Math.round(mv * (t.tier ? 0.15 : broke ? 0.12 : 0.25) / 1000) * 1000), years: broke ? 1 : 2, signingBonus: 0, buyout: mv * 2, starter: false, streaming: false };
     if (playerDecision(g, p, t, offer).ok || rng.chance(0.5)) {
       const fee = p.teamId ? Math.round(mv * 0.6 / 5000) * 5000 : p.tier === "challengers" && !t.tier ? Math.round(mv * 0.3 / 5000) * 5000 : 0;
       const from = p.teamId ? g.teams[p.teamId] : null;
@@ -430,7 +435,11 @@ function monthly(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) {
     const ca = computeCA(p);
     p.caHistory.push({ date: g.date, ca });
-    if (p.caHistory.length > 24) p.caHistory.shift();
+    p.peakCA = Math.max(p.peakCA ?? 0, ca);
+    // two years of monthly history for the user's own people, one year (what retirement and
+    // dropout checks read) for everyone else: the history is the biggest part of a save
+    const keep = p.teamId === user.id || p.academyOf === user.id || g.shortlist.includes(p.id) || (p.loan?.from === user.id) ? 24 : 13;
+    if (p.caHistory.length > keep) p.caHistory.splice(0, p.caHistory.length - keep);
     const a = ageOn(p.birth, g.date);
     if (a <= 21 && p.hidden.ambisi >= 14 && rng.chance(0.03) && ca < p.pa - 5) {
       const jump = rng.int(3, 6);
@@ -817,10 +826,13 @@ function contracts(g: GameState, rng: Rng) {
       // always renewed; fringe and ageing players are let go more often.
       const own = p.teamId ? g.teams[p.teamId] : null;
       const avg = own ? own.playerIds.map((id) => computeCA(g.players[id])).sort((a, b) => b - a).slice(0, 5).reduce((s, x, _i, arr) => s + x / arr.length, 0) : 0;
-      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - (ageOn(p.birth, g.date) >= 30 ? 0.15 : 0), 0.3, 0.96);
+      // a club in debt only keeps its core, and on flat or lower wages
+      const broke = !!own && !own.tier && own.balance < 0;
+      const core = !!own && own.starters.includes(p.id);
+      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - (ageOn(p.birth, g.date) >= 30 ? 0.15 : 0) - (broke && !core ? 0.3 : 0), 0.2, 0.96);
       if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && !own?.academyOf && rng.chance(keep)) {
         p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
-        p.contract.wage = Math.max(50000, Math.round(p.contract.wage * rng.range(1, 1.2) / 1000) * 1000);
+        p.contract.wage = Math.max(50000, Math.round(p.contract.wage * (broke ? rng.range(0.8, 1) : rng.range(1, 1.2)) / 1000) * 1000);
         continue;
       }
       const t = p.teamId ? g.teams[p.teamId] : null;
@@ -838,6 +850,21 @@ function contracts(g: GameState, rng: Rng) {
       if (p.teamId === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", subject: `Visa ${p.handle} disetujui`, body: "Pemain impor ini sekarang bisa didaftarkan untuk match LAN." });
     }
   }
+}
+
+/**
+ * Season end: forget what no screen or rule reads any more, so saves do not grow without limit.
+ * Chemistry of pairs who are no longer teammates fades toward the default anyway, so only strong
+ * old partnerships are kept; scouting knowledge of players who left the game goes.
+ */
+export function pruneSave(g: GameState) {
+  const mate = new Set<string>();
+  for (const t of Object.values(g.teams)) for (let i = 0; i < t.playerIds.length; i++) for (let j = i + 1; j < t.playerIds.length; j++) mate.add(pairKey(t.playerIds[i], t.playerIds[j]));
+  for (const [k, v] of Object.entries(g.chemistry)) {
+    const [a, b] = k.split("|");
+    if (!g.players[a] || !g.players[b] || (!mate.has(k) && v < 60)) delete g.chemistry[k];
+  }
+  for (const id of Object.keys(g.knowledge)) if (!g.players[id]) delete g.knowledge[id];
 }
 
 function newSeason(g: GameState, rng: Rng) {
@@ -879,6 +906,7 @@ function newSeason(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) p.stats = { maps: 0, rounds: 0, k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0, mapsWon: 0, a: 0, dmg: 0, acs: 0 };
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
+  pruneSave(g);
   if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); }
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
@@ -942,7 +970,7 @@ export function welcome(g: GameState) {
       g.owner.targets.map((x) => `• [${x.level}] ${x.label}`).join("\n") +
       `\n\nAnggaran awal: $${Math.round(t.balance).toLocaleString("id-ID")}. Jendela transfer terbuka sampai roster lock.`, link: "/club" });
   addMsg(g, { from: "Riot Games", kind: "riot", subject: "Aturan musim (Ruleset A)",
-    body: "• Minimal 4 pemain lokal (residensi region liga) di starting lineup\n• Umur minimal 18 untuk liga internasional\n• Kontrak 1–4 musim, gaji minimum ~$50rb/tahun\n• Pemain impor butuh 2–8 minggu proses visa\n• Roster lock menjelang playoff dan Champions" });
+    body: "• Minimal 3 pemain lokal (residensi region liga) di starting lineup, jadi maksimal 2 impor\n• Umur minimal 18 untuk roster aktif (17 tahun boleh di cadangan)\n• Kontrak 1–4 musim, gaji minimum ~$50rb/tahun\n• Pemain impor butuh 2–8 minggu proses visa\n• Roster lock menjelang playoff dan Champions" });
   addMsg(g, { from: "Asisten manajer", kind: "staff", subject: "Langkah pertama yang disarankan",
     body: "1. Cek Roster dan tentukan 5 starter.\n2. Atur Strategi: komposisi agent per map dan prioritas pick-ban.\n3. Lihat Training untuk jadwal mingguan.\n4. Tekan Lanjut untuk memajukan waktu." });
   const rng = new Rng(g.rngSeed);

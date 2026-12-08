@@ -72,7 +72,8 @@ export interface Player {
   story: string[];
   club?: string;                // Challengers / Premier club for unsigned talent
   stats: SeasonStats;
-  caHistory: { date: string; ca: number }[];
+  caHistory: { date: string; ca: number }[];   // monthly; 24 months for the user's people, 13 for others
+  peakCA?: number;              // highest monthly CA (kept when the history is trimmed)
   transferListed?: boolean;
   focus?: TrainingFocus;
   promisedStarter?: boolean;

@@ -28,7 +28,7 @@ function honourPoints(h: string): number {
 }
 
 export const careerMaps = (p: Player) => (p.careerMaps ?? p.career?.maps ?? 0) + p.stats.maps;
-export const peakCA = (p: Player) => Math.max(computeCA(p), ...p.caHistory.map((x) => x.ca));
+export const peakCA = (p: Player) => Math.max(computeCA(p), p.peakCA ?? 0, ...p.caHistory.map((x) => x.ca));
 
 export function legacyScore(p: Player) {
   const hon = (p.honours ?? []).reduce((s, h) => s + honourPoints(h), 0);

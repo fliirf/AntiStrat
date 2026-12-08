@@ -11,6 +11,8 @@ import { jetlagMod } from "./travel";
 import { iglMod } from "./leadership";
 import { stressMod } from "./wellbeing";
 import { buyOf, counterApproach, expectedEdge, counterSetup, pickSite, planOf, roundEdge, type BuyRules, type MapPlan, type Site } from "./gameplan";
+import { ageOn } from "./dates";
+import { RULES } from "./rules";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
 export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
@@ -354,9 +356,21 @@ export function lineupFor(g: GameState, team: Team): string[] {
     const p = g.players[id];
     return p && !(p.injuryUntil && p.injuryUntil > g.date) && !(p.visaUntil && p.visaUntil > g.date);
   };
-  const out = team.starters.filter(avail);
-  for (const id of team.playerIds) if (out.length < 5 && !out.includes(id) && avail(id)) out.push(id);
-  for (const id of team.playerIds) if (out.length < 5 && !out.includes(id)) out.push(id);
+  // league rules (rules.ts): 18+ and at most two imports; a rule is only broken when the roster
+  // leaves no legal five (then the club fields whoever it has, as before)
+  const adult = (id: string) => ageOn(g.players[id].birth, g.date) >= RULES.minAge;
+  const imp = (id: string) => g.players[id].residency !== team.region;
+  const maxImports = 5 - RULES.minLocals;
+  const out: string[] = [];
+  const add = (id: string, strict: boolean) => {
+    if (out.length >= 5 || out.includes(id) || !g.players[id]) return;
+    if (strict && (!avail(id) || !adult(id) || (imp(id) && out.filter(imp).length >= maxImports))) return;
+    out.push(id);
+  };
+  for (const id of team.starters) add(id, true);
+  for (const id of team.playerIds) add(id, true);
+  for (const id of team.playerIds) if (avail(id)) add(id, false);
+  for (const id of team.playerIds) add(id, false);
   return out.slice(0, 5);
 }
 

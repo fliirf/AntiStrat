@@ -14,7 +14,8 @@ import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
 import { addMsg, newId } from "./inbox";
 import { computeCA } from "./player";
-import type { Rng } from "./rng";
+import { clamp, type Rng } from "./rng";
+import { IdGen, makeStaff } from "./world";
 import type { ChSeries, Competition, Fixture, GameState, RegionId, Team } from "./types";
 
 export const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
@@ -28,9 +29,28 @@ const strength = (g: GameState, t: Team) => {
   return cas.length ? cas.reduce((s, x) => s + x, 0) / 5 : 0;
 };
 
-function setVct(g: GameState, t: Team, vct: boolean) {
+function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
   if (vct) delete t.tier; else t.tier = 2;
   for (const id of t.playerIds) { const p = g.players[id]; if (p) p.tier = vct ? "tier1" : "challengers"; }
+  if (vct && t.id !== g.userTeamId) leagueStaff(g, rng, t);
+}
+
+/** League rules require a head coach and a general manager: a club that qualifies hires the ones it lacks. */
+export function leagueStaff(g: GameState, rng: Rng, t: Team) {
+  for (const role of ["headCoach", "gm"] as const) {
+    if (t.staffIds.some((id) => g.staff[id]?.role === role)) continue;
+    const free = Object.values(g.staff).filter((s) => s.role === role && !s.teamId).sort((a, b) => b.reputation - a.reputation);
+    let s = free.find((x) => x.reputation <= t.reputation / 100 + 20);
+    if (!s) {
+      const gen = new IdGen(g.idCounter);
+      s = makeStaff(rng, gen, role, clamp(Math.round(7 + t.reputation / 1200 + rng.int(-1, 1)), 6, 15), t.region, g.date);
+      g.idCounter = gen.n;
+      g.staff[s.id] = s;
+    }
+    s.teamId = t.id; s.joined = g.date;
+    s.contractEnd = `${Number(g.date.slice(0, 4)) + 1}-11-30`;
+    t.staffIds.push(s.id);
+  }
 }
 
 /** Best tier-2 clubs of a region (Challengers points this season, then squad strength). */
@@ -81,14 +101,14 @@ export function openQualifier(g: GameState, rng: Rng): string[] {
     const slots = Math.max(0, FIELD - partners.length);
     const outgoing = vct.filter((t) => !t.partner);
     // the user's club is never sent to tier 2 (no tier-2 career mode); it still has to qualify
-    for (const t of outgoing) if (t.id !== g.userTeamId) setVct(g, t, false);
+    for (const t of outgoing) if (t.id !== g.userTeamId) setVct(g, rng, t, false);
     if (!slots) continue;
     const ex = new Set(outgoing.map((t) => t.id));
     const seeds = [...outgoing].sort((a, b) => b.reputation - a.reputation).map((t) => t.id);
     const entrants = [...seeds, ...tier2Contenders(g, r, 16 - seeds.length, ex)].slice(0, 16);
     const b: OpenBracket = { id: `oq-${r}-${g.season}`, name: `Open Qualifier ${REGION_NAMES[r]} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
     const q = runBracket(g, rng, b, slots);
-    for (const id of q) setVct(g, g.teams[id], true);
+    for (const id of q) setVct(g, rng, g.teams[id], true);
     const userOut = entrants.includes(g.userTeamId) && !q.includes(g.userTeamId);
     if (userOut) missed.push(g.userTeamId);
     store(g, b);
@@ -132,8 +152,8 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   const entrants = [...drop, ...tier2Contenders(g, r, 16 - drop.length, ex)];
   const b: OpenBracket = { id: `op-${cup.id}`, name: `Open Playoffs ${REGION_NAMES[r]} · ${cup.short} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
   const q = runBracket(g, rng, b, FIELD - keep.length);
-  for (const id of q) setVct(g, g.teams[id], true);
-  for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner && t.id !== g.userTeamId) setVct(g, t, false); }
+  for (const id of q) setVct(g, rng, g.teams[id], true);
+  for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner && t.id !== g.userTeamId) setVct(g, rng, t, false); }
   store(g, b);
   const field = [...keep, ...q];
   const fx: Fixture[] = drawGroups(cup, field, rng, stageWeeks(cup)).map((f) => ({ ...f, id: newId(g, "fx") }));

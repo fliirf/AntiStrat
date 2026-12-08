@@ -51,6 +51,9 @@ export function jobsWeekly(g: GameState, rng: Rng) {
       body: `Setelah ${losses} kekalahan dari ${f.length} laga terakhir, ${t.name} berpisah dengan head coach ${hc.name}. Posisinya kini lowong.`, link: "/career" });
     approach(g, rng, t);
   }
+  // a club that lost its head coach some other way (or never had one) opens a vacancy too
+  for (const t of vctTeams(g)) if (t.id !== g.userTeamId && !headCoach(g, t) && !s.vacancies.some((v) => v.teamId === t.id))
+    s.vacancies.push({ teamId: t.id, since: g.date, was: "", why: "posisi kosong" });
   // fill vacancies nobody (or not the user) is in line for
   for (const v of [...s.vacancies]) {
     const app = s.apps.find((a) => a.teamId === v.teamId && (a.status === "menunggu" || a.status === "wawancara" || a.status === "ditawari"));
