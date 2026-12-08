@@ -55,3 +55,18 @@ market values, reputation and career thresholds were tuned on the old scale, so 
 
 - The fit is to the season-weighted average, not to per-map or per-agent splits.
 - Saves made before this change keep their old attributes (only the engine constants change for them).
+
+## Dynamics vs real history (form.ts)
+
+Player-level fit alone still let the same teams win year after year. Real VCT 2024-2026 (database
+`results.json`): 9 Masters/Champions, 9 different winners; the same team won back-to-back regional events
+in 5 of 24 cases (21%); over three years the top team of a region won 3-5 of its 9 events.
+Team level now also carries: weekly form (random walk pulled toward morale), form on the day (one draw per
+team per match day), a season-long meta fit redrawn every season, and a "target on their back" penalty
+for recent VCT champions. Measured with the PR #10 playtest (4 x 6 seasons):
+
+| | before | after | real 2024-26 |
+|---|---|---|---|
+| top team's share of international titles | 22% | 12% | 11% (1 of 9) |
+| regional back-to-back champion | 24-28% | 22% | 21% |
+| favourite (by CA) wins a series | 63-68% | ~62% | |

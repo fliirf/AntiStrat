@@ -40,6 +40,7 @@ describe("playbook and instructions", () => {
     const { simTeam } = await import("./sim");
     const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
     const t = g.teams[g.userTeamId];
+    for (const id of t.starters) g.players[id].attrs.trading = Math.min(g.players[id].attrs.trading, 15);   // room below the cap
     const before = simTeam(g, t, t.starters, "haven").attrs[0];
     t.tactics.instructions = { [t.starters[0]]: "aman" };
     const after = simTeam(g, t, t.starters, "haven").attrs[0];

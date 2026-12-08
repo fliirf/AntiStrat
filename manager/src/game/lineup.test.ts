@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { computeCA } from "./player";
 import { Rng } from "./rng";
-import { formWeekly, teamForm } from "./form";
+import { FORM, formWeekly, teamForm } from "./form";
 import { newGame } from "./world";
 import CAL from "./data/calibration.json";
 
@@ -31,7 +31,7 @@ describe("calibrated real world", () => {
     const rng = new Rng(5);
     const t = Object.values(g.teams).find((x) => !x.tier)!;
     const seen = new Set<number>();
-    for (let w = 0; w < 30; w++) { formWeekly(g, rng); seen.add(Math.round(teamForm(g, t) * 10)); expect(Math.abs(teamForm(g, t))).toBeLessThanOrEqual(2.2); }
+    for (let w = 0; w < 30; w++) { formWeekly(g, rng); seen.add(Math.round(teamForm(g, t) * 10)); expect(Math.abs(g.teamForm![t.id])).toBeLessThanOrEqual(FORM.MAX); }
     expect(seen.size).toBeGreaterThan(5);
   });
 });
