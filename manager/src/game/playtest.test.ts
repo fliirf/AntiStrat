@@ -97,4 +97,43 @@ describe("living world", () => {
     expect((g.archive ?? []).filter((e) => e.kind === "offseason").length).toBe(tp.length);
     expect(g.fixtures.filter((f) => f.compId.startsWith("tp-") && !f.result)).toHaveLength(0);
   });
+
+  it("tier-2 clubs play third-party cups in the gaps and earn prize money", async () => {
+    const { advanceDay } = await import("./advance");
+    const { circuitDates, circuitEarnings } = await import("./circuit");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 2, seed: 11 });
+    const rng = new Rng(g.rngSeed);
+    // official tier 2 does not run Aug-Oct, the circuit does
+    expect(circuitDates(g.season).filter((d) => d.slice(5, 7) >= "08" && d.slice(5, 7) <= "10").length).toBeGreaterThanOrEqual(3);
+    const before = Object.fromEntries(Object.values(g.teams).filter((t) => t.tier === 2).map((t) => [t.id, t.balance]));
+    while (g.date < `${g.season - 1}-12-14`) { advanceDay(g, rng); g.pendingMatch = undefined; }
+    const cups = g.circuit?.cups ?? [];
+    expect(cups.length).toBeGreaterThanOrEqual(4);   // the December LAN in every region
+    for (const c of cups) {
+      expect(new Set(c.top).size).toBe(c.top.length);
+      for (const id of c.top) expect(g.teams[id].tier).toBe(2);
+    }
+    const w = cups[0].top[0];
+    expect(circuitEarnings(g, w)).toBeGreaterThan(0);
+    expect(g.teams[w].balance).toBeGreaterThan(before[w] - 50000);
+  });
+
+  it("time stops the day before the user's match for preparation", async () => {
+    const { advanceDay } = await import("./advance");
+    const { applyPrep } = await import("./prep");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 2, seed: 3 });
+    const rng = new Rng(g.rngSeed);
+    let stop: string | null | undefined;
+    for (let i = 0; i < 120 && stop !== "prep"; i++) { stop = advanceDay(g, rng).stop; if (stop === "match") g.pendingMatch = undefined; }
+    expect(stop).toBe("prep");
+    const f = g.fixtures.find((x) => x.id === g.prep!.fixture)!;
+    expect(f.date).toBe(addDays(g.date, 1));
+    const st = g.teams[g.userTeamId].starters[0];
+    g.players[st].fatigue = 40;
+    applyPrep(g, f, "istirahat");
+    applyPrep(g, f, "istirahat");   // once per fixture
+    expect(g.players[st].fatigue).toBe(28);
+    // the next day is the match, not a second prep stop
+    expect(advanceDay(g, rng).stop).toBe("match");
+  });
 });

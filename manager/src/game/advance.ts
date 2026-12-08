@@ -21,8 +21,11 @@ import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensure
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
-import { aiLineups } from "./lineups";
+import { RULES } from "./rules";
+import { circuitDaily } from "./circuit";
+import { aiLineups, aiMatchdayLineup } from "./lineups";
 import { aiMarketDay } from "./market";
+import { analystReport, prepDaily } from "./prep";
 import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdparty";
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
@@ -53,7 +56,7 @@ const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "oper
 const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
 const MENT: AttrKey[] = ["composure", "clutch", "teamwork", "komunikasi", "leadership"];
 
-export interface DayResult { stop: null | "match" | "inbox" | "gameover" }
+export interface DayResult { stop: null | "match" | "inbox" | "prep" | "gameover" }
 
 const teamStaff = (g: GameState, t: Team) => t.staffIds.map((id) => g.staff[id]).filter(Boolean) as Staff[];
 const staffOf = (g: GameState, t: Team, role: Staff["role"]) => teamStaff(g, t).filter((s) => s.role === role);
@@ -371,6 +374,14 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
 }
 
 /** Any team left with fewer than five players (retirements, releases) signs a stand-in so it can play. */
+/** Five fit adults with at least the minimum residents among them (VCT active roster rules); an
+ * injury or a visa wait on a thin roster also sends a club to sign a stand-in. */
+function eligibleFive(g: GameState, t: Team) {
+  const ad = t.playerIds.map((id) => g.players[id]).filter((p) => p && ageOn(p.birth, g.date) >= RULES.minAge
+    && !(p.injuryUntil && p.injuryUntil > g.date) && !(p.visaUntil && p.visaUntil > g.date));
+  return ad.length >= 5 && ad.filter((p) => p.residency === t.region).length >= RULES.minLocals;
+}
+
 function emergencyFill(g: GameState, rng: Rng) {
   for (const t of Object.values(g.teams)) {
     if (t.tier === 3 || t.academyOf === g.userTeamId) continue;
@@ -389,9 +400,8 @@ function emergencyFill(g: GameState, rng: Rng) {
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   if (!windowOpen || t.tier === 3 || t.academyOf === g.userTeamId) return;
   const age = (p: Player) => ageOn(p.birth, g.date);
-  // a VCT club needs five players old enough for the active roster, not just six names
-  const adults = t.playerIds.filter((id) => age(g.players[id]) >= 18).length;
-  if (t.playerIds.length >= 10 || (t.playerIds.length >= 6 && (t.tier || adults >= 5))) return;
+  // a VCT club needs a legal five for the active roster, not just six names
+  if (t.playerIds.length >= 10 || (t.playerIds.length >= 6 && (t.tier || eligibleFive(g, t)))) return;
   const imports = t.playerIds.filter((id) => g.players[id].residency !== t.region).length;
   // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
   const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (t.tier || (age(p) >= 18 && (p.residency === t.region || imports < 2))) && (
@@ -941,17 +951,20 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     if (f.date !== g.date || f.result) continue;
     if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
     const h = g.teams[f.home], a = g.teams[f.away];
+    aiMatchdayLineup(g, h); aiMatchdayLineup(g, a);
     const veto = autoVeto(g, h, a, f.bestOf);
     const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)], /^(masters|champions)/.test(f.compId));
     applySeries(g, f, res);
   }
-  if (g.world === "asli") challengersDaily(g, rng);
+  if (g.world === "asli") { challengersDaily(g, rng); circuitDaily(g, rng); }
   loansDaily(g, rng);
   contracts(g, rng);
   aiMarketDay(g, rng);
   // offseason (December): VCT clubs with holes in the roster sign daily, as real rosters are set
   // within weeks of contracts running out
-  if (g.date.slice(5, 7) === "12") { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && t.playerIds.length < 5) aiRoster(g, rng, t, win.open); }
+  // Any time of year, a VCT club without a legal five (a club that just came through the Opens with
+  // an under-18 or too few residents) signs at once
+  { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && !eligibleFive(g, t)) aiRoster(g, rng, t, win.open); }
   staffContractsDaily(g);
   if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); formWeekly(g, rng); }
   if (g.date.endsWith("-01")) monthly(g, rng);
@@ -968,8 +981,11 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   previewDaily(g);
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
+  analystReport(g);
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
   if (uf) { g.pendingMatch = uf.id; return { stop: "match" }; }
+  // the day before a match: stop for preparation (report, lineup, plan, last session)
+  if (prepDaily(g) === "prep") return { stop: "prep" };
   const after = g.inbox.filter((m) => m.important && !m.read).length;
   return { stop: after > before ? "inbox" : null };
 }

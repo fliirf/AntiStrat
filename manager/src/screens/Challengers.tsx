@@ -4,6 +4,7 @@ import { isAcademyTeam } from "../game/challengers";
 import { chDates, leagueRank } from "../game/challengers";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { cupDrawDate } from "../game/calendar";
+import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
 import type { OpenBracket } from "../game/opens";
 import { computeCA } from "../game/player";
@@ -48,7 +49,7 @@ export function Challengers() {
   };
   const tabs = (
     <div className="row" style={{ gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
-      {(g.ruleset === "2027" ? [["", "Liga"], ["opens", "Opens"], ["arsip", "Arsip"]] as const : [["", "Liga"], ["ascension", "Ascension"], ["arsip", "Arsip"]] as const).map(([k, l]) => (
+      {(g.ruleset === "2027" ? [["", "Liga"], ["opens", "Opens"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const : [["", "Liga"], ["ascension", "Ascension"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const).map(([k, l]) => (
         <button key={k} className={`btn sm ${(tab ?? "") === k ? "primary" : "ghost"}`} onClick={() => nav(k ? `/challengers/${k}` : "/challengers")}>{l}</button>
       ))}
     </div>
@@ -62,6 +63,7 @@ export function Challengers() {
   if (tab === "ascension") return (<>{head}{tabs}<AscensionView region={region} /></>);
   if (tab === "opens") return (<>{head}{tabs}<OpensView region={region} /></>);
   if (tab === "arsip") return (<>{head}{tabs}<ArchiveView region={region} /></>);
+  if (tab === "sirkuit") return (<>{head}{tabs}<CircuitView region={region} /></>);
   return (
     <>
       {head}
@@ -266,6 +268,74 @@ function ArchiveView({ region }: { region: RegionId }) {
         {(g.challengers?.history ?? []).length === 0 ? <div className="empty">Belum ada.</div> :
           <div className="col" style={{ gap: 4 }}>{g.challengers!.history!.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}</div>}
       </Panel>
+    </div>
+  );
+}
+
+/** Tier-2 year at a glance: when the official path runs, when tier 1 plays, and the third-party
+ * circuit that fills the rest. */
+function CircuitView({ region }: { region: RegionId }) {
+  const g = useG();
+  const y = g.season;
+  const d = chDates(y);
+  const is27 = g.ruleset === "2027";
+  const tier1 = g.comps.filter((c) => !c.thirdParty && (!c.region || c.region === g.region)).map((c) => ({ label: c.short, from: c.start, to: c.end }));
+  const official = [
+    ...(is27 ? [{ label: "Open Qualifier (Kickoff)", from: `${y - 1}-11-01`, to: `${y - 1}-11-30` }] : []),
+    { label: is27 ? "Opens Play-In 1" : "Challengers Split 1", from: d.split1[0], to: d.split1F },
+    ...g.comps.filter((c) => c.short.startsWith("Cup") && (!c.region || c.region === g.region)).map((c) => ({ label: `Open Playoffs ${c.short}`, from: cupDrawDate(c), to: cupDrawDate(c) })),
+    { label: is27 ? "Opens Play-In 2" : "Challengers Split 2", from: d.split2[0], to: d.split2F },
+    ...(is27 ? [] : [{ label: "Ascension", from: d.ascQf, to: d.ascF }]),
+  ];
+  const months = Array.from({ length: 12 }, (_, i) => { const m = (10 + i) % 12; return { y: m >= 10 ? y - 1 : y, m: m + 1 }; });
+  const inMonth = (from: string, to: string, mo: { y: number; m: number }) => { const k = `${mo.y}-${String(mo.m).padStart(2, "0")}`; return from.slice(0, 7) <= k && to.slice(0, 7) >= k; };
+  const cups = [...(g.circuit?.cups ?? [])].filter((c) => c.region === region).reverse();
+  const upcoming = circuitDates(y).filter((x) => x > g.date);
+  const MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const bar = (on: boolean, color: string) => <td style={{ padding: 2 }}><div style={{ height: 10, borderRadius: 3, background: on ? color : "var(--line, #2a2f3a)" }} /></td>;
+  return (
+    <div className="grid g-side">
+      <div className="col" style={{ gap: 14 }}>
+        <Panel title={`Kalender tier 1 vs tier 2 · musim ${y}`} tight>
+          <table className="tbl" style={{ fontSize: 12 }}>
+            <thead><tr><th></th>{months.map((mo) => <th key={`${mo.y}-${mo.m}`} style={{ textAlign: "center" }}>{MON[mo.m - 1]}</th>)}</tr></thead>
+            <tbody>
+              <tr><td className="muted">Tier 1 (VCT)</td>{months.map((mo) => bar(tier1.some((e) => inMonth(e.from, e.to, mo)), "var(--accent, #ff4655)"))}</tr>
+              <tr><td className="muted">Tier 2 resmi</td>{months.map((mo) => bar(official.some((e) => inMonth(e.from, e.to, mo)), "#3a86ff"))}</tr>
+              <tr><td className="muted">Sirkuit pihak ketiga</td>{months.map((mo) => bar(circuitDates(y).some((x) => inMonth(x, x, mo)), "#2a9d8f"))}</tr>
+            </tbody>
+          </table>
+          <div className="note" style={{ margin: 10 }}>
+            {is27 ? "Jalur resmi tier 2 (VCT 2027 Opens) cuma jalan Nov, Jan-Apr dan Mei-Jul. Agustus sampai Oktober, saat tier 1 main Cup 2 dan Champions, tier 2 hidup dari turnamen pihak ketiga."
+              : "Challengers berhenti setelah Split 2, Ascension hanya untuk tim terbaik. Sisanya hidup dari turnamen pihak ketiga."}
+          </div>
+        </Panel>
+        <Panel title={`Sirkuit ${REGION_NAMES[region]} ${y}`} tight>
+          {cups.length === 0 ? <div className="empty">Belum ada cup musim ini. Berikutnya: {upcoming[0] ? fmtShort(upcoming[0]) : "musim depan"}.</div> : (
+            <table className="tbl">
+              <thead><tr><th>Tanggal</th><th>Turnamen</th><th className="num">Tim</th><th className="num">Hadiah</th><th>Juara</th><th>Runner-up</th></tr></thead>
+              <tbody>{cups.map((c: CircuitCup) => (
+                <tr key={c.id}>
+                  <td className="muted">{fmtShort(c.date)}</td>
+                  <td>{c.name}{c.lan ? <span className="faint"> · LAN</span> : null}</td>
+                  <td className="num">{c.entrants}</td>
+                  <td className="num">${Math.round(c.prize / 1000)}k</td>
+                  <td>{g.teams[c.top[0]] ? <TeamLink team={g.teams[c.top[0]]} /> : "-"}{c.final ? <span className="faint"> {c.final.join("-")}</span> : null}</td>
+                  <td>{g.teams[c.top[1]] ? <TeamLink team={g.teams[c.top[1]]} /> : "-"}</td>
+                </tr>))}</tbody>
+            </table>)}
+        </Panel>
+      </div>
+      <div className="col" style={{ gap: 14 }}>
+        <Panel title="Kenapa ini penting">
+          <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
+            Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: liga resmi, Opens, dan cup pihak ketiga.
+            Klub yang tidak dapat tempat di liga resmi lebih sering ikut cup, dan klub yang terus rugi bisa bubar di offseason.
+            LAN Finals (Desember dan Agustus) mengundang nama besar; cup terbuka di tengah musim untuk klub tanpa jadwal resmi.
+          </div>
+        </Panel>
+        {upcoming.length > 0 && <Panel title="Jadwal cup berikutnya"><div className="muted" style={{ fontSize: 12 }}>{upcoming.slice(0, 5).map(fmtShort).join(" · ")}</div></Panel>}
+      </div>
     </div>
   );
 }

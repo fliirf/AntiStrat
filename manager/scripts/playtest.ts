@@ -1,6 +1,7 @@
 // Playtest: plays whole seasons with an autopilot manager and reports bugs and unrealistic results.
 // Run from manager/: npm run playtest -- [seasons] [config...]
 //   configs: asli-pacific asli-emea asli-americas asli-china fiksi-emea (default: all)
+import { circuitEarnings } from "../src/game/circuit";
 import { advanceDay, answerMsg, applySeries, welcome } from "../src/game/advance";
 import { answerPress } from "../src/game/press";
 import { isRosterLocked } from "../src/game/calendar";
@@ -100,7 +101,7 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
       for (const iss of lineupIssues(g, t, lu)) {
         const key = iss.replace(/\(sekarang \d+\)/, "").replace(/^\S+ (belum|cedera|masih)/, "X $1");
         lineupProblems.set(key, (lineupProblems.get(key) ?? 0) + 1);
-        if (lineupProblems.get(key)! <= 3) issues.push({ kind: "illegal-lineup", date: g.date, msg: `${t.name}: ${iss}` });
+        if (lineupProblems.get(key)! <= 3) issues.push({ kind: "illegal-lineup", date: g.date, msg: `${t.name}: ${iss}` + (process.env.PT_DEBUG ? ` [bal ${t.balance} roster ${t.playerIds.map((id) => `${g.players[id].handle}:${ageOn(g.players[id].birth, g.date)}:${g.players[id].residency}`).join(" ")}]` : "") });
       }
     }
     // roster moves during a roster lock (VCT teams, their own region's lock)
@@ -202,6 +203,15 @@ function seasonReport(g: GameState, _from: number): string {
   const med = q(starters, .5);
   const fa = Object.values(g.players).filter((p) => !p.teamId && !p.inactiveUntil && !p.academyOf && computeCA(p) > med);
   out.push(`free agents above median VCT starter (${med.toFixed(0)}): ${fa.length} ${fa.slice(0, 5).map((p) => `${p.handle}(${computeCA(p).toFixed(0)},${ageOn(p.birth, g.date)})`).join(" ")}`);
+  // tier 2: money and the third-party circuit
+  const t2 = Object.values(g.teams).filter((t) => t.tier === 2);
+  const b2 = t2.map((t) => t.balance).sort((a, b) => a - b);
+  const folded = Object.values(g.teams).filter((t) => t.defunct && t.defunct >= `${g.season - 1}-10-31`).length;
+  const cups = g.circuit?.cups ?? [];
+  const months = [...new Set(cups.map((c) => c.date.slice(5, 7)))].join(",");
+  const earn = t2.map((t) => [t, circuitEarnings(g, t.id)] as const).sort((a, b) => b[1] - a[1]);
+  if (t2.length) out.push(`tier2 clubs ${t2.length}  balance med ${Math.round(q(b2, .5) / 1000)}k [${Math.round(q(b2, .1) / 1000)}k..${Math.round(q(b2, .9) / 1000)}k]  negative ${b2.filter((b) => b < 0).length}  folded (since last Oct) ${folded}`);
+  if (t2.length) out.push(`circuit cups ${cups.length} in months ${months}  prize ${Math.round(cups.reduce((x, c) => x + c.prize, 0) / 1000)}k  distinct winners ${new Set(cups.map((c) => c.top[0])).size}  top earners ${earn.slice(0, 4).map(([t, e]) => `${t.short}:${Math.round(e / 1000)}k`).join(" ")}`);
   const nP = Object.keys(g.players).length, nFree = Object.values(g.players).filter((p) => !p.teamId).length;
   const active = Object.values(g.teams).filter((t) => t.tier !== 3).length;
   out.push(`world: players ${nP} (unsigned ${nFree}), teams active ${active}/${Object.keys(g.teams).length}, staff ${Object.keys(g.staff).length}, save ${Math.round(compactJson(g).length / 1024)}KB`);

@@ -3,7 +3,7 @@
 // initiator and sentinel duty); a club keeps its regulars unless someone is clearly better.
 import { ageOn } from "./dates";
 import { computeCA } from "./player";
-import { RULES } from "./rules";
+import { lineupIssues, RULES } from "./rules";
 import { balancedFive } from "./lineup";
 import { repairComps } from "./tactics";
 import type { GameState, Player, Team } from "./types";
@@ -66,4 +66,14 @@ export function aiLineups(g: GameState, includeUser = false) {
     t.starters = next;
     repairComps(t.tactics, t.starters.map((id) => g.players[id]).filter(Boolean));
   }
+}
+
+/** Matchday check: an AI side whose five became illegal since the weekly pick (a club that just
+ * qualified with an under-18 starter, an injury, a sale) re-picks before it plays. */
+export function aiMatchdayLineup(g: GameState, t: Team) {
+  if (t.id === g.userTeamId || t.playerIds.length < 5 || !lineupIssues(g, t, t.starters).length) return;
+  const next = aiPickStarters(g, t);
+  if (lineupIssues(g, t, next).length > lineupIssues(g, t, t.starters).length) return;
+  t.starters = next;
+  repairComps(t.tactics, t.starters.map((id) => g.players[id]).filter(Boolean));
 }

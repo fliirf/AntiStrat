@@ -24,8 +24,9 @@ export function tier2Monthly(g: GameState, rng: Rng) {
   for (const t of activeTier2(g)) {
     if (isUserSide(g, t)) continue;
     const wages = wageBill(g, t) / 12;
-    // a top Challengers brand covers its costs; a small one loses a fifth of them
-    const cover = 0.72 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.4 + rng.gauss(0, 0.05);
+    // sponsors and backers cover most of the wages, not all: a top brand about breaks even, a small
+    // one needs prize money from the official path and the third-party circuit (circuit.ts)
+    const cover = 0.64 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.4 + rng.gauss(0, 0.05);
     t.balance += Math.round(wages * cover - wages + 2000);
   }
 }

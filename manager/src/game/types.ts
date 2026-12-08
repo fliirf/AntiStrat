@@ -373,10 +373,12 @@ export interface GameState {
   owner: { trust: number; targets: OwnerTarget[]; personality: string };
   rngSeed: number;
   pendingMatch?: string;
+  prep?: { fixture: string; focus?: import("./prep").PrepFocus }; // match preparation (prep.ts)
   gameOver?: string;
   idCounter: number;
   world?: "asli" | "fiksi";     // real 2027 database or the fictional world
   challengers?: ChallengersState;
+  circuit?: import("./circuit").CircuitState; // tier-2 third-party cups (circuit.ts)
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027

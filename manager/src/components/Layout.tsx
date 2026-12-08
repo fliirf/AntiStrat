@@ -53,6 +53,7 @@ export function Layout() {
     if (g.pendingMatch) { nav(`/match/${g.pendingMatch}`); return; }
     const stop = advance();
     if (stop === "match") nav(`/match/${useGame.getState().game!.pendingMatch}`);
+    else if (stop === "prep") nav(`/match/${useGame.getState().game!.prep!.fixture}`);
     else if (stop === "inbox") nav("/inbox");
   };
 
