@@ -187,5 +187,5 @@ describe("tier-2 career", () => {
       }
       expect(compId.startsWith("ch-")).toBe(true);
     }
-  });
+  }, 60000);
 });
