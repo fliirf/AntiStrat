@@ -7,7 +7,7 @@
 import { clamp, type Rng } from "./rng";
 import type { GameState, Team } from "./types";
 
-export const FORM = { RHO: 0.85, SD: 0.42, MORALE: 0.25, MAX: 2.2, DAY: 0.8 };
+export const FORM = { RHO: 0.85, SD: 0.42, MORALE: 0.25, MAX: 2.2, DAY: 1.0, SEASON: 0.6 };
 
 /** Form on the day: one draw per team per match day (a Bo3 shares it), from a hash so every engine
  * and the live match screen see the same value without storing it. A team can just have an off day. */
@@ -20,8 +20,17 @@ export function dayForm(g: GameState, t: Team): number {
   return FORM.DAY * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
 }
 
-/** Weekly form plus form on the day, in attribute points. */
-export const teamForm = (g: GameState, t: Team) => (g.teamForm?.[t.id] ?? 0) + dayForm(g, t);
+/** Weekly form, form on the day and how well the team fits this season's meta, in attribute points. */
+export const teamForm = (g: GameState, t: Team) => (g.teamForm?.[t.id] ?? 0) + (g.teamSeason?.[t.id] ?? 0) + dayForm(g, t);
+
+/** New season: every team's fit with the new patch cycle and its own preseason is redrawn. Last
+ * season's fit does not carry over, which breaks up dynasties: in 2024-2026 no team won two of the
+ * nine Masters/Champions events. */
+export function formSeason(g: GameState, rng: Rng) {
+  const s: Record<string, number> = {};
+  for (const t of Object.values(g.teams)) s[t.id] = clamp(rng.gauss(0, FORM.SEASON), -1.5, 1.5);
+  g.teamSeason = s;
+}
 
 /** Monday update for every club. */
 export function formWeekly(g: GameState, rng: Rng) {
