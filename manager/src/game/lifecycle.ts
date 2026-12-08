@@ -10,7 +10,7 @@ import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
 import { addXp, LEVEL } from "./growth";
 import { addMsg } from "./inbox";
-import { computeCA } from "./player";
+import { caFromDesign, computeCA, designCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { releasePlayer } from "./transfers";
 import type { GameState, Player, RegionId, StaffRole } from "./types";
@@ -152,9 +152,9 @@ export function prospectDropouts(g: GameState, rng: Rng) {
     let c = age >= 23 ? 0.35 : age >= 21 ? 0.22 : age >= 19 ? 0.12 : 0.04;
     if (seasons >= 1 && gain < 4) c += 0.2 + 0.15 * (seasons - 1);
     if (seasons >= 3) c += 0.1;
-    if (age >= 24 && ca < 115) c += 0.35;
+    if (age >= 24 && designCA(ca) < 115) c += 0.35;
     if (age >= 26) c += 0.3;
-    if (p.pa - ca < 5 && ca < 110) c += 0.15;
+    if (p.pa - ca < 5 && designCA(ca) < 110) c += 0.15;
     if (!p.oqTeam) c += 0.05;
     c += (crowd[p.residency] ?? 0) * (age >= 19 ? 1.2 : 0.6);
     c *= 1.25 - p.hidden.ambisi / 40;
@@ -250,7 +250,7 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
       const ca = Math.round(clamp(rng.gauss(src === "convert" ? 100 : 94, 13), 68, 135));
       const star = rng.chance(1 / 14);
       const pa = Math.round(clamp(star ? rng.gauss(162, 10) : rng.gauss(123, 15), ca + 4, 195));
-      const p = makePlayer(rng, gen, used, { region: r, ca, age, tier: "challengers", pa, date: g.date });
+      const p = makePlayer(rng, gen, used, { region: r, ca: caFromDesign(ca), age, tier: "challengers", pa: caFromDesign(pa), date: g.date });
       const c = COUNTRIES[p.nationality]?.name ?? "";
       if (src === "convert") {
         for (const k of ["aim", "reaksi", "headshot", "spray"] as const) p.attrs[k] = clamp(p.attrs[k] + 2.5, 1, 20);
