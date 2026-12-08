@@ -74,7 +74,7 @@ export function resolveSponsor(g: GameState, msgId: string, accept: boolean) {
 const seasonReached = (g: GameState, key: SponsorDeal["target"]["key"]) => {
   const u = g.userTeamId;
   if (key === "none") return true;
-  if (key === "playoff") return g.fixtures.some((f) => f.round.startsWith("Semifinal") && g.comps.find((c) => c.id === f.compId)?.kind === "league" && (f.home === u || f.away === u));
+  if (key === "playoff") return g.fixtures.some((f) => f.round.includes("Semifinal") && g.comps.find((c) => c.id === f.compId)?.kind === "league" && (f.home === u || f.away === u));
   return g.comps.some((c) => c.id.startsWith(key) && c.qualified?.includes(u));
 };
 

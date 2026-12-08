@@ -8,7 +8,7 @@
 //   goes back to tier 2, a tier-2 club that qualifies becomes a VCT team while it keeps its place.
 // Matches use the light tier-2 model (challengers.ts). Riot has not published bracket sizes; 16 is
 // the GDD's estimate.
-import { cupDrawDate, drawGroups, stageWeeks } from "./calendar";
+import { CUP_POINTS, CUP_PRIZE, cupDrawDate, drawGroups, stageWeeks } from "./calendar";
 import { isAcademyTeam, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
@@ -132,7 +132,7 @@ export function openQualifier(g: GameState, rng: Rng): string[] {
 
 /** Final ranking of a finished stage / Cup: playoff placings, then group positions. */
 function stageOrder(g: GameState, c: Competition): string[] {
-  if (c.format === "triple" && c.placings) return Object.keys(c.placings);
+  if ((c.format === "triple" || c.format === "cup") && c.placings) return Object.keys(c.placings);
   const top = Object.keys(c.placings ?? {});
   const rest: string[] = [];
   const rows = (grp: "A" | "B") => {
@@ -169,16 +169,28 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   for (const id of q) setVct(g, rng, g.teams[id], true);
   for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner) setVct(g, rng, t, false); }
   store(g, b);
-  const field = [...keep, ...q];
-  const fx: Fixture[] = drawGroups(cup, field, rng, stageWeeks(cup)).map((f) => ({ ...f, id: newId(g, "fx") }));
-  g.fixtures.push(...fx);
+  // seeds: the kept eight by this season's Championship Points (previous-event rank breaks ties),
+  // then the Open Playoffs qualifiers; seeds 1-4 skip upper round 1
+  const rank = (id: string) => keep.indexOf(id);
+  const seeded = [...keep].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || rank(a) - rank(b));
+  const field = [...seeded, ...q];
   cup.pending = false;
   cup.field = field;
+  if (is2027(g)) {
+    cup.format = "cup";
+    cup.seeds = field;
+    cup.prize = CUP_PRIZE;
+    cup.champPoints = CUP_POINTS;
+    delete cup.groups;
+  } else {
+    const fx: Fixture[] = drawGroups(cup, field, rng, stageWeeks(cup)).map((f) => ({ ...f, id: newId(g, "fx") }));
+    g.fixtures.push(...fx);
+  }
   if (r !== g.region) return;
   const userOut = !field.includes(g.userTeamId);
   if (userOut) for (const tg of g.owner.targets) if (tg.key === "playoff" && tg.label.includes("setiap") && tg.status === "berjalan") tg.status = "gagal";
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${cup.name}: peserta lengkap`,
-    body: `Delapan besar ${prev?.short ?? "event sebelumnya"} langsung masuk. Lolos dari Open Playoffs: ${q.map((id) => g.teams[id].name).join(", ")}.` +
+    body: `Delapan besar ${prev?.short ?? "event sebelumnya"} langsung masuk. Format: double elimination 12 tim, empat unggulan teratas (Championship Points) langsung ke perempat final upper.\nUnggulan: ${field.map((id, i) => `${i + 1}. ${g.teams[id].short}`).join(", ")}. Lolos dari Open Playoffs: ${q.map((id) => g.teams[id].name).join(", ")}.` +
       (drop.length ? `\nTersingkir ke Open Playoffs: ${drop.map((id) => g.teams[id].name).join(", ")}.` : "") +
       (userOut ? "\nTim kamu tidak lolos ke Cup ini." : ""), link: `/competitions/${cup.id}` });
 }

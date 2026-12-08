@@ -4,11 +4,11 @@
 // - "2027" (real world, Riot's VCT 2027): Open Qualifier -> Kickoff (partners + Open Qualifier teams)
 //   -> Masters Seoul -> Cup 1 -> Masters Valencia -> Cup 2 -> Champions Austin. A Cup's field is only
 //   known a week before it starts: the top eight of the previous event plus four Open Playoffs
-//   qualifiers (opens.ts), so the Cup's groups and fixtures are drawn then (drawCup).
+//   qualifiers (opens.ts), so the Cup's bracket is seeded then.
 // Kickoff is a 12-team triple-elimination bracket (upper, middle and lower bracket winners go to
-// Masters). Stages / Cups use two groups of six with single round robin (Bo3) and a four-team
-// playoff (Bo3 semifinals, Bo5 final). Riot has not published the Cup format; this is the 2026
-// stage format compressed into a Cup window, the best public guess.
+// Masters). A 2027 Cup is a 12-team double-elimination bracket, top four seeds skip the first round
+// (Riot's 2027 format article; brackets.ts CUP12). 2026 Stages use two groups of six with single
+// round robin (Bo3) and a four-team playoff (Bo3 semifinals, Bo5 final).
 import { REGION_NAMES } from "./data/countries";
 import type { Competition, Fixture, RegionId } from "./types";
 import type { Rng } from "./rng";
@@ -20,6 +20,10 @@ interface StageDef {
 }
 
 export type Ruleset = "2026" | "2027";
+
+/** VCT 2027 Cup prize money and Championship Points by final placing (12 places). */
+export const CUP_PRIZE = [150000, 75000, 40000, 30000, 20000, 20000, 12000, 12000, 8000, 8000, 8000, 8000];
+export const CUP_POINTS = [4, 3, 2, 1, 1, 1];
 
 function stageDefs(y: number, ruleset: Ruleset = "2026"): StageDef[] {
   if (ruleset === "2027") return [
@@ -116,8 +120,8 @@ export function buildSeason(year: number, teamIds: string[], rng: Rng, seedOrder
     if (ruleset === "2027") {
       // Cup: the field is decided by the previous event and the Open Playoffs (opens.ts)
       comps.push({ id: st.id, name: st.name, short: st.short, kind: "league", start: st.weeks[0], end: st.final,
-        groups: { A: [], B: [] }, pending: true, rosterLock: st.lock, playoff: { sf: st.sf, final: st.final }, prize: st.prize,
-        champPoints: st.points, status: "upcoming", ...(o.region ? { region: o.region } : {}) });
+        format: "cup", pending: true, rosterLock: st.lock, playoff: { sf: st.sf, final: st.final }, prize: CUP_PRIZE,
+        champPoints: CUP_POINTS, status: "upcoming", ...(o.region ? { region: o.region } : {}) });
       continue;
     }
     // snake draw by seed order so both groups are balanced, with a little shuffle inside pots

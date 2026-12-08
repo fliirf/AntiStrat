@@ -9,7 +9,7 @@ import { money } from "../game/format";
 import { useG, useGame } from "../game/store";
 import { inviteStatus, requestInvite } from "../game/thirdparty";
 import type { Competition, Fixture } from "../game/types";
-import { type BNode, DOUBLE8, GSL_GROUPS, gslNodes, gslPlacing, KICKOFF } from "../game/brackets";
+import { type BNode, CUP12, DOUBLE8, GSL_GROUPS, gslNodes, gslPlacing, KICKOFF } from "../game/brackets";
 import { addDays } from "../game/dates";
 import { leagueTeams } from "../game/world";
 import { Crest, PageHead, Panel, TeamLink } from "../components/ui";
@@ -139,11 +139,35 @@ export function Competitions() {
             </Panel>
           </div>
         </div>
+      ) : comp.format === "cup" && !comp.pending ? (
+        <div className="col" style={{ gap: 14 }}>
+          <Panel title="Double elimination" tight right={<span className="faint" style={{ fontSize: 12 }}>Kalah sekali turun ke lower bracket · kalah 2 kali gugur · {comp.id.includes("stage1") ? "3 teratas lolos ke Masters" : "2 finalis lolos ke Champions"}</span>}>
+            <BracketView comp={comp} nodes={CUP12} />
+            {comp.champion && <div className="panel-b row" style={{ flexWrap: "wrap", gap: 6 }}><span className="badge accent">🏆 {g.teams[comp.champion].name}</span><AwardBadges comp={comp} /></div>}
+          </Panel>
+          <div className="grid g2">
+            <Panel title="Unggulan" tight>
+              <table className="t"><tbody>{(comp.seeds ?? []).map((id, i) => <tr key={id} className={id === g.userTeamId ? "me" : ""}><td className="faint">{i + 1}</td><td><TeamLink team={g.teams[id]} /></td><td className="faint" style={{ fontSize: 12 }}>{i < 4 ? "langsung ke perempat final upper" : i >= 8 ? "dari Open Playoffs" : ""}</td><td>{comp.placings?.[id] && <span className="badge">{comp.placings[id]}</span>}</td></tr>)}</tbody></table>
+            </Panel>
+            <div className="col" style={{ gap: 14 }}>
+              <Panel title="Hadiah & poin" tight>
+                <table className="t"><tbody>
+                  {["Juara", "Runner-up", "3", "4", "5-6", "7-8", "9-12"].map((l, i) => { const k = [0, 1, 2, 3, 4, 6, 8][i]; return <tr key={l}><td>{l}</td><td className="num mono">{money(comp.prize?.[k] ?? 0)}</td><td className="num mono">{comp.champPoints?.[k] ?? 0} CP</td></tr>; })}
+                </tbody></table>
+              </Panel>
+              <Panel title="Championship Points" tight>
+                <table className="t"><tbody>
+                  {cpTable.map((t, i) => <tr key={t.id} className={t.id === g.userTeamId ? "me" : ""}><td className="faint">{i + 1}</td><td><TeamLink team={t} short /></td><td className="num mono">{t.champPoints}</td></tr>)}
+                </tbody></table>
+              </Panel>
+            </div>
+          </div>
+        </div>
       ) : comp.kind === "league" && comp.pending ? (
         <Panel title="Peserta belum ditentukan">
           <div className="muted" style={{ lineHeight: 1.6 }}>
             Delapan besar event sebelumnya langsung masuk. Empat kursi sisanya diperebutkan di Open Playoffs pada {fmtDate(cupDrawDate(comp))}: empat tim terbawah event sebelumnya melawan klub tier 2 terbaik.
-            Grup dan jadwal diundi setelah Open Playoffs selesai. <Link to="/challengers/opens">Lihat Opens →</Link>
+            {comp.format === "cup" ? "Format: double elimination 12 tim, empat unggulan teratas (Championship Points) langsung ke perempat final upper. Bracket dibuat setelah Open Playoffs selesai." : "Grup dan jadwal diundi setelah Open Playoffs selesai."} <Link to="/challengers/opens">Lihat Opens →</Link>
           </div>
         </Panel>
       ) : comp.kind === "league" ? (

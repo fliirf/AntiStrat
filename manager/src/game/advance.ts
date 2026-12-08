@@ -19,7 +19,7 @@ import { formSeason, formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
-import { bracketOrder, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
+import { bracketOrder, CUP12, CUP12_LABELS, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
 import { RULES } from "./rules";
 import { circuitDaily } from "./circuit";
@@ -823,6 +823,56 @@ function progressKickoff(g: GameState, c: Competition) {
       (pos >= 0 ? `\nTim kamu: ${c.placings[g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
 }
 
+/** VCT 2027 Cup: 12-team double elimination; the top three go to Masters 2 (Cup 1), Cup 2 feeds Champions. */
+function progressCup(g: GameState, c: Competition) {
+  const seeds = c.seeds ?? [];
+  const done = progressBracket(g, c, CUP12, seeds, c.start, (round, date, h, a, bo) => pushFx(g, c, round, date, h, a, bo));
+  if (!done || c.status === "done") return;
+  const gf = fxOf(g, c, "Grand Final")[0];
+  const order = bracketOrder(g, c, CUP12, [gf.result!.winner]);
+  const champ = order[0];
+  c.champion = champ;
+  c.placings = Object.fromEntries(order.map((id, i) => [id, CUP12_LABELS[i] ?? "9-12"]));
+  const mine = !c.region || c.region === g.region;
+  if (mine && !g.unemployed && champ === g.userTeamId) { managerRep(g, 8); fansEvent(g, 12, `${g.teams[champ].name} juara ${c.name}!`); }
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    const prize = c.prize?.[i] ?? 0;
+    t.balance += prize;
+    t.champPoints += c.champPoints?.[i] ?? 0;
+    t.reputation = clamp(t.reputation + ([300, 180, 110, 90, 50, 50, 30, 30][i] ?? 0) - (i >= 8 ? 40 : 0), 500, 10000);
+    t.fans += [40000, 20000, 10000, 8000, 4000, 4000, 2000, 2000][i] ?? 0;
+    if (id === g.userTeamId && prize) ledger(g, "Hadiah turnamen", prize, `${c.name}: ${c.placings![id]}`);
+  });
+  c.status = "done";
+  recordComp(g, c);
+  const next = /stage1-/.test(c.id) ? "masters2" : "champions";
+  const ev = g.comps.find((x) => x.id === `${next}-${g.season}`);
+  const region = c.region ?? g.region;
+  if (ev) {
+    // Masters: the Cup's top three. Champions: the Cup 2 finalists plus the top two by Championship Points.
+    let q = order.slice(0, 3);
+    if (next === "champions") {
+      q = order.slice(0, 2);
+      const rest = Object.values(g.teams).filter((t) => !t.tier && t.region === region && !q.includes(t.id)).sort((a, b) => b.champPoints - a.champPoints);
+      q = [...q, ...rest.slice(0, 2).map((t) => t.id)];
+    }
+    ev.qualifiedBy = { ...(ev.qualifiedBy ?? {}), [region]: q };
+    if (mine) ev.qualified = q;
+  }
+  if (!mine) return;
+  const pos = order.indexOf(g.userTeamId);
+  for (const tg of g.owner.targets) {
+    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 8) tg.status = "gagal";
+    if (tg.key === "playoff" && tg.status === "berjalan" && pos >= 0 && pos < 4 && !tg.label.includes("setiap")) tg.status = "tercapai";
+  }
+  if (pos >= 0) g.owner.trust = clamp(g.owner.trust + (pos < 4 ? 4 : pos >= 8 ? -3 : 0), 0, 100);
+  addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[champ].name} juara ${c.name}`,
+    body: `${g.teams[champ].name} mengalahkan ${g.teams[order[1]].name} ${gf.result!.score.join("-")} di grand final.` +
+      (ev ? `\nLolos ke ${ev.name}: ${(ev.qualified ?? []).map((id) => g.teams[id].name).join(", ")}.` : "") +
+      (pos >= 0 ? `\nTim kamu: ${c.placings[g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
+}
+
 function progressComps(g: GameState, rng: Rng) {
   for (const c of g.comps) {
     if (c.status === "upcoming" && g.date >= c.start) {
@@ -831,12 +881,14 @@ function progressComps(g: GameState, rng: Rng) {
       else if (c.kind === "league") addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.name} dimulai`,
         body: c.format === "triple"
           ? "Triple elimination 12 tim: kalah di upper turun ke middle, kalah di middle turun ke lower, kalah di lower gugur. Juara upper, middle, dan lower lolos ke Masters. Empat unggulan teratas langsung ke perempat final upper."
+          : c.format === "cup"
+          ? `Double elimination 12 tim: kalah sekali turun ke lower bracket, kalah dua kali gugur. Empat unggulan teratas langsung ke perempat final upper. Upper final, lower final, dan grand final Bo5. ${/stage1-/.test(c.id) ? "Tiga teratas lolos ke Masters." : "Dua finalis lolos ke Champions, dua kursi lagi lewat Championship Points."} Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`
           : `Fase grup Bo3, dua grup isi enam. Dua teratas tiap grup ke playoff. Roster lock: ${c.rosterLock?.[0]} sampai ${c.rosterLock?.[1]}.`, link: `/competitions/${c.id}` });
       else if (c.thirdParty) startThirdParty(g, rng, c);
       else startEvent(g, rng, c);
       if (!c.thirdParty) milestonePay(g, c);
     }
-    if (c.kind === "league" && c.status === "running") { if (c.format === "triple") progressKickoff(g, c); else makePlayoffs(g, c); }
+    if (c.kind === "league" && c.status === "running") { if (c.format === "triple") progressKickoff(g, c); else if (c.format === "cup") progressCup(g, c); else makePlayoffs(g, c); }
     if (c.kind === "event" && c.status === "running") { if (c.thirdParty) progressThirdParty(g, c); else progressEvent(g, c); }
   }
 }

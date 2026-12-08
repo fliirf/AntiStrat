@@ -10,6 +10,7 @@ describe("manager career", () => {
     const rng = new Rng(1);
     const old = g.userTeamId;
     g.owner.trust = 5;
+    g.manager.reputation = 50; // enough for some club to want him whatever the draw
     for (const t of g.owner.targets) t.status = "gagal";
     g.date = `${g.season}-10-30`;
     advanceDay(g, rng);

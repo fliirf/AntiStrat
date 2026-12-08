@@ -209,7 +209,7 @@ export interface Competition {
   rosterLock?: [string, string];
   playoff?: { r16?: string; qf?: string; sf: string; final: string };
   field?: string[];             // events: the 8 teams in seed order
-  format?: "triple" | "double" | "single"; // Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
+  format?: "triple" | "double" | "single" | "cup"; // cup = VCT 2027 Cup, 12-team double elimination; Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
   thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
   requested?: string[];         // clubs whose request for a place the organiser accepted
   declined?: string[];          // ... and turned down

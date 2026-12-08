@@ -222,3 +222,40 @@ describe("money trouble and third-party requests", () => {
     expect(r.ok).toBe(fac > 1);
   }, 60000);
 });
+
+describe("VCT 2027 Cup format", () => {
+  it("a Cup is a 12-team double-elimination bracket, top four seeds skip round 1, top three go to Masters", async () => {
+    const { advanceDay, applySeries } = await import("./advance");
+    const { autoVeto, simulateSeriesLocal } = await import("./sim");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 0, seed: 7 });
+    expect(g.ruleset).toBe("2027");
+    const rng = new Rng(g.rngSeed);
+    const id = `stage1-${g.season}`;
+    const cup = () => g.comps.find((c) => c.id === id)!;
+    for (let i = 0; i < 400 && cup().status !== "done"; i++) {
+      if (advanceDay(g, rng).stop === "match") {
+        const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
+        const h = g.teams[f.home], a = g.teams[f.away];
+        applySeries(g, f, simulateSeriesLocal(g, rng, h, a, f.bestOf, autoVeto(g, h, a, f.bestOf), [lineupFor(g, h), lineupFor(g, a)]));
+        g.pendingMatch = undefined;
+      }
+    }
+    const c = cup();
+    expect(c.status).toBe("done");
+    expect(c.format).toBe("cup");
+    expect(c.seeds).toHaveLength(12);
+    const fx = g.fixtures.filter((f) => f.compId === id);
+    expect(fx).toHaveLength(22);
+    // the top four seeds start in the upper quarterfinals, nobody plays twice in round 1
+    const r1 = fx.filter((f) => f.round.startsWith("Upper Babak 1")).flatMap((f) => [f.home, f.away]);
+    expect(r1).toHaveLength(8);
+    for (const s of c.seeds!.slice(0, 4)) expect(r1).not.toContain(s);
+    // every team loses twice before it is out (except the champion and the grand-final loser)
+    const losses = (t: string) => fx.filter((f) => f.result && f.result.winner !== t && (f.home === t || f.away === t)).length;
+    const gfLoser = Object.keys(c.placings!)[1];
+    for (const t of c.seeds!) if (t !== c.champion && t !== gfLoser) expect(losses(t)).toBe(2);
+    expect(Object.keys(c.placings!)).toHaveLength(12);
+    const m2 = g.comps.find((x) => x.id === `masters2-${g.season}`)!;
+    expect(m2.qualified).toEqual(Object.keys(c.placings!).slice(0, 3));
+  }, 120000);
+});
