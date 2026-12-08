@@ -103,14 +103,28 @@ export function loadGeoView(mapId: string): Promise<GeoView | null> {
   return p;
 }
 
-/** The real-map view for a map, or null while loading / when unavailable (schematic fallback). */
+/** The real-map view for a map, or null while loading / when unavailable (schematic fallback),
+ * and whether it is still loading. */
 export function useMapGeo(mapId: string): GeoView | null {
-  const [v, setV] = useState<GeoView | null>(null);
+  return useMapGeoState(mapId).geo;
+}
+
+export function useMapGeoState(mapId: string): { geo: GeoView | null; loading: boolean } {
+  const [st, setSt] = useState<{ id: string; geo: GeoView | null; loading: boolean }>({ id: mapId, geo: null, loading: true });
   useEffect(() => {
     let live = true;
-    setV(null);
-    loadGeoView(mapId).then((x) => { if (live) setV(x); });
+    setSt({ id: mapId, geo: null, loading: true });
+    loadGeoView(mapId).then((x) => { if (live) setSt({ id: mapId, geo: x, loading: false }); });
     return () => { live = false; };
   }, [mapId]);
-  return v;
+  return st.id === mapId ? st : { geo: null, loading: true };
+}
+
+/** Warm the cache for the map pool in the background (one map at a time), so the first replay of a
+ * map does not wait for the download and the miniature render. */
+export function prefetchMaps(ids: string[]) {
+  if (typeof window === "undefined") return;
+  const run = async () => { for (const id of ids) await loadGeoView(id).catch(() => null); };
+  const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback;
+  if (idle) idle(() => { void run(); }); else setTimeout(() => { void run(); }, 3000);
 }

@@ -11,7 +11,7 @@ import { route } from "../game/data/mapgeo";
 import { layoutOf, path, siteNode, type MapLayout, type Pt } from "../game/data/maplayouts";
 import { hudAt, scoreBefore, type HudLine } from "../game/replayhud";
 import type { RoundLog, Team } from "../game/types";
-import { useMapGeo } from "./useMapGeo";
+import { useMapGeoState } from "./useMapGeo";
 
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -195,7 +195,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   // live view follows the newest round; a picked round resets the viewer
   useEffect(() => { setIdx(startIdx); }, [round.no, startIdx, follow]);
   const cur = all[Math.min(idx, all.length - 1)] ?? round;
-  const geo = useMapGeo(mapId);
+  const { geo, loading: geoLoading } = useMapGeoState(mapId);
   const L = geo?.layout ?? layoutOf(mapId);
   const rt: Router = useMemo(() => {
     if (!geo?.geo.grid) return null;
@@ -390,7 +390,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
             {plantT !== null && t >= plantT && <div className="faint">Spike ditanam di {site}</div>}
             {t >= 1 && <div><b style={{ color: teams[cur.winner].colors[0] }}>{teams[cur.winner].short}</b> menang round</div>}
           </div>
-          {!real && <div className="m2d-note faint">Layout skematis (data map asli belum termuat)</div>}
+          {!real && <div className="m2d-note faint">{geoLoading ? "Memuat map asli… (pertama kali sekitar 5 detik, setelah itu tersimpan)" : "Layout skematis: map asli tidak bisa dimuat (offline?)"}</div>}
         </div>
         <div className="m2d-controls">
           {all.length > 1 && <button className="btn sm ghost" disabled={idx <= 0} onClick={() => setIdx((i) => Math.max(0, i - 1))} aria-label="Round sebelumnya">⏮</button>}

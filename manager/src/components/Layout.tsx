@@ -9,6 +9,7 @@ import { fmtLong, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { useGame } from "../game/store";
 import { Crest } from "./ui";
+import { prefetchMaps } from "./useMapGeo";
 
 const NAV: [string, [string, string, string][]][] = [
   ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"], ["/press", "🎙", "Pers"], ["/social", "#", "Linimasa"]]],
@@ -28,6 +29,9 @@ export function Layout() {
   const nav = useNavigate();
 
   useEffect(() => { if (!g) nav("/"); }, [g, nav]);
+  // real minimaps for the current map pool are downloaded and rendered in the background once
+  const pool = g?.mapPool?.join(",") ?? "";
+  useEffect(() => { if (pool) prefetchMaps(pool.split(",")); }, [pool]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 3500);
