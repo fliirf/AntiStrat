@@ -15,7 +15,7 @@ import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
 import { contentMonthly, contentWeekly } from "./content";
 import { previewDaily, previewSeasonEnd } from "./preview";
-import { formWeekly } from "./form";
+import { formSeason, formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
@@ -889,6 +889,7 @@ export function pruneSave(g: GameState) {
 
 function newSeason(g: GameState, rng: Rng) {
   previewSeasonEnd(g);
+  formSeason(g, rng);
   // final owner review of the season just finished
   const wajibGagal = g.owner.targets.filter((t) => t.level === "wajib" && t.status === "gagal").length;
   for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > -500000 ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
