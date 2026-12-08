@@ -7,9 +7,21 @@
 import { clamp, type Rng } from "./rng";
 import type { GameState, Team } from "./types";
 
-export const FORM = { RHO: 0.85, SD: 0.42, MORALE: 0.25, MAX: 2.2 };
+export const FORM = { RHO: 0.85, SD: 0.42, MORALE: 0.25, MAX: 2.2, DAY: 0.8 };
 
-export const teamForm = (g: GameState, t: Team) => g.teamForm?.[t.id] ?? 0;
+/** Form on the day: one draw per team per match day (a Bo3 shares it), from a hash so every engine
+ * and the live match screen see the same value without storing it. A team can just have an off day. */
+export function dayForm(g: GameState, t: Team): number {
+  let h = 2166136261;
+  for (const c of `${t.id}|${g.date}|${g.saveId}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const u1 = ((h >>> 0) % 1000003 + 0.5) / 1000003;
+  h = Math.imul(h ^ (h >>> 13), 2246822507);
+  const u2 = ((h >>> 0) % 999983 + 0.5) / 999983;
+  return FORM.DAY * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+/** Weekly form plus form on the day, in attribute points. */
+export const teamForm = (g: GameState, t: Team) => (g.teamForm?.[t.id] ?? 0) + dayForm(g, t);
 
 /** Monday update for every club. */
 export function formWeekly(g: GameState, rng: Rng) {
