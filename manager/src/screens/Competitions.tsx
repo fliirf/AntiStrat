@@ -255,7 +255,7 @@ export function Competitions() {
             </Panel>
           ) : (
           <Panel title="Playoff" tight>
-            {po.length === 0 ? <div className="empty">{comp.swiss ? "Juara tiap liga menunggu di perempat final, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). ${comp.id.startsWith("champions") ? "16 tim: empat dari tiap liga, sistem gugur." : "12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage."}`}</div> : (
+            {po.length === 0 ? <div className="empty">{comp.thirdParty ? `Turnamen undangan offseason (single elimination). Undangan dikirim saat event dimulai (${fmtDate(comp.start)}).` : comp.swiss ? "Juara tiap liga menunggu di perempat final, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). ${comp.id.startsWith("champions") ? "16 tim: empat dari tiap liga, sistem gugur." : "12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage."}`}</div> : (
               <div className="bracket">
                 {rounds.map((r) => (
                   <div key={r} className="col" style={{ gap: 10, justifyContent: "space-around" }}>
@@ -275,8 +275,9 @@ export function Competitions() {
                 <div key={r} className="list-item"><span className="faint" style={{ width: 80 }}>{REGION_NAMES[r]}</span>
                   <span className="grow">{comp.qualifiedBy![r]!.map((id) => g.teams[id].short).join(", ")}</span></div>
               ))}
-              <div className="faint" style={{ fontSize: 12, margin: "6px 0 2px" }}>Liga kamu</div>
-              {(comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? (g.ruleset === "2027" ? "Cup 1" : "Stage 1") : (g.ruleset === "2027" ? "Cup 2" : "Stage 2") + " dan Championship Points"}.</div>}
+              {comp.thirdParty && (comp.seeds ?? []).map((tid) => <div key={tid} className="list-item"><span className="faint" style={{ width: 80 }}>{REGION_NAMES[g.teams[tid].region]}</span><span className="grow">{g.teams[tid].name}</span></div>)}
+              {!comp.thirdParty && <div className="faint" style={{ fontSize: 12, margin: "6px 0 2px" }}>Liga kamu</div>}
+              {!comp.thirdParty && (comp.qualified ?? []).length === 0 && <div className="empty">Belum ditentukan. Lolos lewat {comp.id.startsWith("masters1") ? "Kickoff" : comp.id.startsWith("masters2") ? (g.ruleset === "2027" ? "Cup 1" : "Stage 1") : (g.ruleset === "2027" ? "Cup 2" : "Stage 2") + " dan Championship Points"}.</div>}
               {(comp.qualified ?? []).map((tid) => (
                 <div key={tid} className="list-item"><TeamLink team={g.teams[tid]} /><span className="grow" />{comp.placings?.[tid] && <span className="badge accent">{comp.placings[tid]}</span>}</div>
               ))}

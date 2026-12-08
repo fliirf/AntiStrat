@@ -1,4 +1,6 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { aiLineups } from "./lineups";
+import { thirdPartyComps } from "./thirdparty";
 import { applyHosts } from "./history";
 import { SAVE_VERSION } from "./migrate";
 import { seedTraits } from "./traits";
@@ -303,7 +305,9 @@ export function newGame(o: NewGameOpts): GameState {
   const userTeamId = teamIds[clamp(o.teamIndex, 0, teamIds.length - 1)];
   const seedOrder = [...teamIds].sort((a, b) => teams[b].reputation - teams[a].reputation);
   const ruleset = world === "asli" ? "2027" : "2026";
-  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
+  const built = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
+  const fixtures = built.fixtures;
+  const comps = [...thirdPartyComps(FIRST_SEASON, START_DATE), ...built.comps];
   const knowledge: Record<string, number> = {};
   for (const p of Object.values(players)) knowledge[p.id] = p.tier === "tier1" ? 40 : p.tier === "free" ? 30 : p.teamId ? 15 : 8;
 
@@ -324,6 +328,8 @@ export function newGame(o: NewGameOpts): GameState {
   applyHosts(g);
   gprWeekly(g);
   if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
+  // opening lineups: the best five as a team (an inactive-listed IGL is not left on the bench)
+  aiLineups(g, true);
   g.rngSeed = rng.seed;
   return g;
 }

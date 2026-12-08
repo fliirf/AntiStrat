@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loansDaily, loanIn, loanOut, loanTargets, preContractOpen, staffRespond } from "./loans";
+import { loanBlock, loansDaily, loanIn, loanOut, loanTargets, preContractOpen, staffRespond } from "./loans";
 import { clubResponse, signPlayer, staffDemand } from "./transfers";
 import { Rng } from "./rng";
 import { computeCA } from "./player";
@@ -27,15 +27,28 @@ describe("loans, pre-contracts, sell-on and staff talks", () => {
     expect(sub.loan).toBeUndefined();
   });
 
-  it("borrows a bench player for a fee", () => {
+  it("borrows a young bench player for a fee, but a club keeps its first sub and won't arm a rival", () => {
     const g = fresh();
-    const other = Object.values(g.teams).find((t) => t.region === g.region && t.id !== g.userTeamId)!;
-    const bench = g.players[other.playerIds.find((id) => !other.starters.includes(id))!];
-    const before = g.teams[g.userTeamId].balance;
-    loanIn(g, bench);
-    expect(bench.teamId).toBe(g.userTeamId);
-    expect(bench.loan?.from).toBe(other.id);
-    expect(g.teams[g.userTeamId].balance).toBeLessThanOrEqual(before);
+    const user = g.teams[g.userTeamId];
+    const other = Object.values(g.teams).find((t) => t.region === g.region && t.id !== g.userTeamId && !t.tier)!;
+    const bench = () => other.playerIds.filter((id) => !other.starters.includes(id)).map((id) => g.players[id]);
+    // a roster of six: the club needs every player
+    expect(loanBlock(g, bench()[0], "in")).toContain("enam pemain");
+    // give the club a seventh player (a 20-year-old who is not the first sub)
+    const free = Object.values(g.players).find((p) => !p.teamId && !p.academyOf)!;
+    signPlayer(g, new Rng(4), free, other, 0, { wage: 60000, years: 2, signingBonus: 0, buyout: 1e6, starter: false, streaming: false });
+    const [first, second] = bench().sort((a, b) => computeCA(b) - computeCA(a));
+    first.birth = "2000-01-01"; second.birth = "2006-05-01"; second.transferListed = false;
+    expect(loanBlock(g, first, "in")).toBeTruthy();
+    expect(loanBlock(g, second, "in")).toBeNull();
+    const before = user.balance;
+    loanIn(g, second);
+    expect(second.teamId).toBe(g.userTeamId);
+    expect(second.loan?.from).toBe(other.id);
+    expect(user.balance).toBeLessThan(before);
+    // only one loanee at a time
+    const third = Object.values(g.teams).find((t) => t.id !== other.id && t.id !== user.id && t.playerIds.length > 6);
+    if (third) expect(loanBlock(g, g.players[third.playerIds.find((id) => !third.starters.includes(id))!], "in")).toContain("satu pemain pinjaman");
   });
 
   it("a pre-contract moves the player for free when his contract ends", () => {

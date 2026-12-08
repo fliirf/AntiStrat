@@ -185,6 +185,7 @@ export interface Team {
   history?: string[];           // recent real results, newest first
   igl?: string;                 // chosen in-game leader (leadership.ts)
   captain?: string;             // chosen captain (leadership.ts)
+  lastBuy?: string;             // date of the club's last AI market signing (market.ts)
 }
 
 export type CompKind = "league" | "event";
@@ -207,7 +208,8 @@ export interface Competition {
   rosterLock?: [string, string];
   playoff?: { r16?: string; qf?: string; sf: string; final: string };
   field?: string[];             // events: the 8 teams in seed order
-  format?: "triple" | "double"; // Kickoff triple elimination / Masters double-elimination playoffs
+  format?: "triple" | "double" | "single"; // Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
+  thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
   gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
@@ -220,7 +222,7 @@ export interface Competition {
 /** A finished competition, kept across seasons (history.ts). Team names are frozen at the time. */
 export interface ArchiveEntry {
   season: number; compId: string; name: string; short: string;
-  kind: "league" | "event" | "challengers" | "ascension";
+  kind: "league" | "event" | "challengers" | "ascension" | "offseason";
   region?: RegionId; host?: string;
   champion: string; runnerUp?: string;
   top: [string, string][];              // [teamId, placing label], champion first

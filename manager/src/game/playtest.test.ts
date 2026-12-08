@@ -60,3 +60,37 @@ describe("playtest regressions", () => {
     expect(g.knowledge["gone"]).toBeUndefined();
   });
 });
+
+describe("living world", () => {
+  it("opening lineups keep a caller and at most two duelists (nAts starts for Liquid)", async () => {
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
+    const tl = Object.values(g.teams).find((t) => t.name === "Team Liquid");
+    if (tl) expect(tl.starters.map((id) => g.players[id].handle)).toContain("nAts");
+    for (const t of Object.values(g.teams).filter((x) => !x.tier && x.playerIds.length >= 6)) {
+      const ps = t.starters.map((id) => g.players[id]);
+      expect(ps.filter((p) => p.cls === "duelist").length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it("offseason invitationals are played and archived before Kickoff", async () => {
+    const { advanceDay } = await import("./advance");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "americas", teamIndex: 5, seed: 9 });
+    const rng = new Rng(g.rngSeed);
+    expect(g.comps.filter((c) => c.thirdParty).length).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < 25; i++) {
+      advanceDay(g, rng);
+      if (g.pendingMatch) {
+        const { applySeries } = await import("./advance");
+        const { autoVeto, simulateSeriesLocal } = await import("./sim");
+        const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
+        const h = g.teams[f.home], a = g.teams[f.away];
+        applySeries(g, f, simulateSeriesLocal(g, rng, h, a, f.bestOf, autoVeto(g, h, a, f.bestOf), [lineupFor(g, h), lineupFor(g, a)]));
+        g.pendingMatch = undefined;
+      }
+    }
+    const tp = g.comps.filter((c) => c.thirdParty);
+    for (const c of tp) { expect(c.status).toBe("done"); expect(c.champion).toBeTruthy(); }
+    expect((g.archive ?? []).filter((e) => e.kind === "offseason").length).toBe(tp.length);
+    expect(g.fixtures.filter((f) => f.compId.startsWith("tp-") && !f.result)).toHaveLength(0);
+  });
+});

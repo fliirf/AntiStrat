@@ -71,6 +71,8 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
   const lineupProblems = new Map<string, number>();
   const report: string[] = [];
   let seasonStartIdx = 0;
+  let moves: Record<string, number> = {};
+  const starMoves: string[] = [];
   const short6 = new Map<string, number>(), noHc = new Map<string, number>(), noGm = new Map<string, number>();
   const streak = (m: Map<string, number>, id: string, _g: GameState) => m.set(id, (m.get(id) ?? 0) + 1);
   for (let day = 0; day < 366 * seasons + 5; day++) {
@@ -103,6 +105,13 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
     }
     // roster moves during a roster lock (VCT teams, their own region's lock)
     const cur = snap(g);
+    for (const [tid, ids] of Object.entries(cur.rosters)) for (const id of ids) {
+      if ((prev.rosters[tid] ?? []).includes(id)) continue;
+      const fromT = Object.entries(prev.rosters).find(([, xs]) => xs.includes(id))?.[0];
+      const kind = fromT ? "vct->vct" : g.players[id]?.loan ? "loan" : "other->vct";
+      moves[kind] = (moves[kind] ?? 0) + 1;
+      if (kind === "vct->vct" && g.players[id] && computeCA(g.players[id]) >= 170) starMoves.push(`${g.date} ${g.players[id].handle} ${g.teams[fromT!].short}->${g.teams[tid].short}`);
+    }
     const locked = isRosterLocked(g.comps, g.date);
     for (const [tid, ids] of Object.entries(cur.rosters)) {
       const before = prev.rosters[tid] ?? [];
@@ -123,7 +132,7 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
     for (const [m, label, max] of [[short6, "short-roster", 45], [noHc, "no-head-coach", 60], [noGm, "no-gm", 30]] as const)
       for (const [tid, n] of m) if (n === max) issues.push({ kind: label, date: g.date, msg: `${g.teams[tid].name} for ${max} days (${g.teams[tid].playerIds.length} players)` });
     checkDaily(g, issues, seen);
-    if (g.date === `${g.season}-10-30`) report.push(seasonReport(g, seasonStartIdx));
+    if (g.date === `${g.season}-10-30`) { report.push(seasonReport(g, seasonStartIdx) + `\nmoves into VCT rosters (Nov-Oct): ${JSON.stringify(moves)}  star moves: ${starMoves.splice(0).slice(0, 6).join(", ")}`); moves = {}; }
     if (r.stop === "gameover") { issues.push({ kind: "gameover", date: g.date, msg: g.gameOver ?? "" }); break; }
     if (g.season >= startSeason + seasons) break;
   }
@@ -181,6 +190,8 @@ function seasonReport(g: GameState, _from: number): string {
   // finances
   const vct = Object.values(g.teams).filter((t) => !t.tier);
   const bal = vct.map((t) => t.balance).sort((a, b) => a - b);
+  const negs = vct.filter((t) => t.balance < 0).map((t) => `${t.short}${t.partner ? "" : "(np)"}:${Math.round(t.balance / 1000)}k`);
+  out.push(`negative clubs: ${negs.join(" ")}`);
   out.push(`VCT balances: min ${Math.round(bal[0] / 1000)}k  med ${Math.round(q(bal, .5) / 1000)}k  max ${Math.round(bal[bal.length - 1] / 1000)}k  negative ${bal.filter((b) => b < 0).length}/${bal.length}  user ${Math.round(g.teams[g.userTeamId].balance / 1000)}k`);
   // rosters
   const sizes = vct.map((t) => t.playerIds.length);

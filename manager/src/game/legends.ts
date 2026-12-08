@@ -1,6 +1,7 @@
 // Hall of Fame. When a player retires his career is scored from titles, awards, peak ability,
 // reputation and maps played. Enough and he is inducted, with the highlights of his career and the
 // clubs he won with. Clubs keep their own legends: inductees who won something in their colours.
+import { THIRD_PARTY_RE } from "./thirdparty";
 import { addMsg } from "./inbox";
 import { computeCA } from "./player";
 import type { GameState, Player, Team } from "./types";
@@ -20,6 +21,7 @@ function honourPoints(h: string): number {
   if (l.startsWith("mvp")) return l.includes("champions") ? 12 : l.includes("masters") ? 8 : 4;
   if (l.startsWith("all-pro")) return 5;
   if (l.startsWith("rookie")) return 2;
+  if (THIRD_PARTY_RE.test(h)) return l.startsWith("juara") ? 2 : 0;
   const intlChamp = l.includes("champions"), masters = l.includes("masters");
   if (l.startsWith("juara")) return intlChamp ? 30 : masters ? 15 : l.includes("challengers") || l.includes("ascension") ? 2 : 6;
   if (l.startsWith("runner-up") || l.startsWith("peringkat 2")) return intlChamp ? 10 : masters ? 5 : 2;

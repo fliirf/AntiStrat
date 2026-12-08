@@ -2,7 +2,7 @@
 // A loan moves a player to another roster until the end of the season while the parent club keeps
 // the contract; the borrowing club pays the wage. A pre-contract lets a club sign a player whose
 // contract runs out this year for free; he joins on the day it ends.
-import { addDays } from "./dates";
+import { addDays, ageOn } from "./dates";
 import { addMsg, ledger } from "./inbox";
 import { computeCA, marketValue } from "./player";
 import { clamp, type Rng } from "./rng";
@@ -31,8 +31,21 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
   const user = g.teams[g.userTeamId];
   if (dir === "in") {
     if (!p.teamId || p.teamId === user.id) return "Hanya pemain klub lain yang bisa dipinjam.";
-    if (g.teams[p.teamId].starters.includes(p.id)) return `${g.teams[p.teamId].name} tidak meminjamkan starter.`;
+    const from = g.teams[p.teamId];
+    if (from.starters.includes(p.id)) return `${from.name} tidak meminjamkan starter.`;
     if (user.playerIds.length >= MAX_ROSTER) return "Roster sudah penuh.";
+    if (user.playerIds.some((id) => g.players[id]?.loan && g.players[id].loan!.from !== user.id)) return "Aturan klub: hanya satu pemain pinjaman di roster dalam satu waktu.";
+    const age = ageOn(p.birth, g.date);
+    // the parent club keeps six players and its first sub; young players go out for minutes,
+    // and an out-of-favour player is easier to get
+    if (from.playerIds.length <= 6) return `${from.name} butuh ${p.handle} untuk menjaga roster tetap enam pemain.`;
+    const bench = from.playerIds.filter((id) => !from.starters.includes(id)).sort((a, b) => computeCA(g.players[b]) - computeCA(g.players[a]));
+    if (bench[0] === p.id && age > 21 && !p.transferListed) return `${p.handle} cadangan utama ${from.name}; mereka tidak mau melepasnya.`;
+    // clubs do not strengthen a direct rival with an established pro
+    if (!from.tier && from.region === user.region && age > 21 && !p.transferListed) return `${from.name} tidak meminjamkan pemain senior ke rival satu liga.`;
+    // the player wants minutes: he says yes to a starting place, or when he is young or unhappy
+    const weakest = Math.min(...user.starters.map((id) => computeCA(g.players[id])));
+    if (computeCA(p) < weakest - 3 && age > 21 && p.morale >= 50) return `${p.handle} tidak mau pindah hanya untuk jadi cadangan lagi.`;
   } else {
     if (p.teamId !== user.id) return "Bukan pemain kita.";
     if (user.playerIds.length <= 5) return "Roster terlalu tipis untuk meminjamkan pemain.";
@@ -67,9 +80,16 @@ export function loanOut(g: GameState, p: Player, to: Team) {
     body: `Sampai ${p.loan.until}. ${to.name} menanggung gaji. ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
 }
 
-export const loanFee = (g: GameState, p: Player) => Math.round(marketValue(p, g.date) * 0.06 / 5000) * 5000;
+/** A season's loan costs 10-15% of the player's value (more when he stays in the same league). */
+export const loanFee = (g: GameState, p: Player) => {
+  const from = p.teamId ? g.teams[p.teamId] : null;
+  const same = from && !from.tier && from.region === g.teams[g.userTeamId]?.region;
+  return Math.round(marketValue(p, g.date) * (same ? 0.15 : 0.1) / 5000) * 5000;
+};
 
 export function loanIn(g: GameState, p: Player): string {
+  const block = loanBlock(g, p, "in");
+  if (block) return block;
   const user = g.teams[g.userTeamId];
   const from = g.teams[p.teamId!];
   const fee = loanFee(g, p);

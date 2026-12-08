@@ -45,7 +45,7 @@ describe("a full season", () => {
     for (const id of ["masters1-2027", "masters2-2027", "champions-2027", "kickoff-2027", "stage2-2027"]) expect(arc.some((e) => e.compId === id && e.season === 2027)).toBe(true);
     expect(arc.filter((e) => e.season === 2027 && e.kind === "league").length).toBeGreaterThanOrEqual(12);
     const champ = arc.find((e) => e.compId === "champions-2027")!;
-    expect(g.teams[champ.champion].history?.[0]).toContain("Champions Austin 2027");
+    expect(g.teams[champ.champion].history?.some((h) => h.includes("Champions Austin 2027"))).toBe(true);
     expect(Object.values(g.players).some((p) => p.honours?.some((h) => h.startsWith("Juara VCT Champions Austin 2027")))).toBe(true);
     if (!g.gameOver) {
       const m1 = g.comps.find((c) => c.id === "masters1-2028")!;
