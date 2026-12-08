@@ -19,7 +19,7 @@ from dataclasses import asdict, dataclass, field, replace
 @dataclass(frozen=True)
 class Params:
     # --- duel -----------------------------------------------------------------------
-    skill_scale: float = 0.06
+    skill_scale: float = 0.045        # logit per duel-skill point; matches the TS engine after the stat calibration (manager/scripts/calibrate)
     hold_bonus: float = 0.28          # defender holding an angle vs an attacker before the plant
     postplant_bonus: float = 0.10     # attacker holding the planted spike vs a retaker
     trade_bonus: float = 0.60         # the trader in a trade duel

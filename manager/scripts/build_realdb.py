@@ -31,6 +31,9 @@ meta = T["meta"]
 def r1(x):
     return None if x is None else round(x, 2)
 
+def r3(x):
+    return None if x is None else round(x, 3)
+
 def media(m):
     return [m["url"], m.get("halaman_file")] if m and m.get("url") else None
 
@@ -70,7 +73,11 @@ for p in P["players"]:
         "mp": {m.lower(): v for m, v in (p.get("map") or {}).items()}, "mpe": [e[4:].lower() for e in p.get("estimasi", []) if e.startswith("map:")],
         "end": (p.get("kontrak") or {}).get("habis"), "w": (p.get("kontrak") or {}).get("gaji_tahunan"),
         "bo": (p.get("kontrak") or {}).get("buyout"),
-        "s": None if not s else [r1(s.get("rating")), round(s.get("acs") or 0), r1(s.get("kast")), r1(s.get("kpr")), r1(s.get("dpr")), s.get("maps_karier") or s.get("maps") or 0],
+        # s: [rating, acs, kast, kpr, dpr, maps, fkpr, fdpr, apr, adr, clutches won, clutches played, effective rounds, VCT rounds]
+        # on the VCT-league scale (event- and region-weighted in attributes.py); scripts/calibrate.ts fits attributes to them.
+        "s": None if not s else [r1(s.get("rating")), round(s.get("acs") or 0), r1(s.get("kast")), r3(s.get("kpr")), r3(s.get("dpr")), s.get("maps_karier") or s.get("maps") or 0,
+                                 r3(s.get("fkpr")), r3(s.get("fdpr")), r3(s.get("apr")), r1(s.get("adr")), r1(s.get("cl_won")), r1(s.get("cl_played")),
+                                 s.get("rnd_efektif") or 0, s.get("rnd_vct") or 0],
         "pm": {m.lower(): [v.get("rnd", 0), r1(v.get("rating"))] for m, v in pm.items()},
         "pr": [[x["event"], x["tim"], x["tempat"]] for x in p.get("prestasi", [])[:4]],
         "tr": [[x.get("id"), x.get("nama")] for x in p.get("trait", [])] if p.get("trait") else [],

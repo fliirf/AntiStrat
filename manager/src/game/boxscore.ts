@@ -7,7 +7,8 @@
 // ADR ~135, ACS ~200.
 import type { BoxLine, GameState, MapPlay } from "./types";
 
-const ASSIST_P = 0.46;                 // chance a kill gets an assist from a living teammate
+/** Chance a kill gets an assist from a living teammate (fitted by scripts/calibrate.ts to the VCT assist rate). */
+export const BOX = { ASSIST_P: 0.43 };
 const KILL_BONUS = [60, 70, 80, 90, 100]; // combat score for a kill with n enemies alive (1..5), scaled to pro ACS
 const MULTI_BONUS = 25;                // per extra kill in the same round
 
@@ -44,7 +45,7 @@ export function enrichMap(g: GameState, m: MapPlay, lineups: [string[], string[]
       // damage: the killer does most of the 150 hp, an assister the rest
       const mates = all.filter((x) => x !== k && side(x) === side(k) && alive.has(x));
       let killerDmg = 150;
-      if (mates.length && rnd() < ASSIST_P) {
+      if (mates.length && rnd() < BOX.ASSIST_P) {
         const w = mates.map(util), tot = w.reduce((s, x) => s + x, 0);
         let pick = rnd() * tot, j = 0;
         while (pick > w[j] && j < w.length - 1) pick -= w[j++];

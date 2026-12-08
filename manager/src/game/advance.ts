@@ -15,6 +15,7 @@ import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
 import { contentMonthly, contentWeekly } from "./content";
 import { previewDaily, previewSeasonEnd } from "./preview";
+import { formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
 import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { loansDaily, staffContractsDaily } from "./loans";
@@ -952,7 +953,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   // within weeks of contracts running out
   if (g.date.slice(5, 7) === "12") { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && t.playerIds.length < 5) aiRoster(g, rng, t, win.open); }
   staffContractsDaily(g);
-  if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); }
+  if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); formWeekly(g, rng); }
   if (g.date.endsWith("-01")) monthly(g, rng);
   opensDaily(g, rng);
   if (!g.unemployed) { promisesDaily(g); travelDaily(g); }

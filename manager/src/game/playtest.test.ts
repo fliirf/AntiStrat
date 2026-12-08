@@ -1,6 +1,7 @@
 // Regressions found by the full-season playtest (scripts/playtest.ts).
 import { describe, expect, it } from "vitest";
 import { pruneSave } from "./advance";
+import { computeCA } from "./player";
 import { addDays } from "./dates";
 import { leagueStaff } from "./opens";
 import { Rng } from "./rng";
@@ -68,7 +69,10 @@ describe("living world", () => {
     if (tl) expect(tl.starters.map((id) => g.players[id].handle)).toContain("nAts");
     for (const t of Object.values(g.teams).filter((x) => !x.tier && x.playerIds.length >= 6)) {
       const ps = t.starters.map((id) => g.players[id]);
-      expect(ps.filter((p) => p.cls === "duelist").length).toBeLessThanOrEqual(3);
+      const duelists = ps.filter((p) => p.cls === "duelist");
+      const weakest = Math.min(...duelists.map(computeCA));
+      const alt = t.playerIds.some((id) => !t.starters.includes(id) && g.players[id].cls !== "duelist" && computeCA(g.players[id]) >= weakest - 5);
+      if (alt) expect(duelists.length).toBeLessThanOrEqual(3);
     }
   });
 

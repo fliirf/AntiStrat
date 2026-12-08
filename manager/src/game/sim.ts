@@ -10,6 +10,7 @@ import { traitFx } from "./skills";
 import { jetlagMod } from "./travel";
 import { iglMod } from "./leadership";
 import { stressMod } from "./wellbeing";
+import { teamForm } from "./form";
 import { buyOf, counterApproach, expectedEdge, counterSetup, pickSite, planOf, roundEdge, type BuyRules, type MapPlan, type Site } from "./gameplan";
 import { ageOn } from "./dates";
 import { RULES } from "./rules";
@@ -27,8 +28,9 @@ interface RoundFx { pre: number; post: number; plant: number; entry: number; lur
 const NO_FX: RoundFx = { pre: 0, post: 0, plant: 1, entry: -1, lurker: -1, carrier: -1, op: -1 };
 
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
+// SKILL and AGG are fitted to real pro stat spreads by scripts/calibrate.ts (see scripts/calibrate/README.md).
 export const K = {
-  SKILL: 0.07, SKILL_MULT: 1.8, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1,
+  SKILL: 0.025, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.4, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1,
   PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.1, BONUS_ARMOR: 0.5,
 };
 const EDGE = (a: number, d: number) => {
@@ -46,7 +48,7 @@ export function teamChemistry(g: GameState, ids: string[]): number {
   return n ? s / n : 30;
 }
 
-export interface Modifiers { morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; jetlag: number; igl: number; mental: number; total: number }
+export interface Modifiers { form: number; morale: number; map: number; agent: number; chemistry: number; fatigue: number; familiarity: number; coach: number; jetlag: number; igl: number; mental: number; total: number }
 
 export function modifiers(g: GameState, team: Team, p: Player, mapId: string, agent: string, chem: number): Modifiers {
   const morale = ((p.morale - 60) / 40) * 0.5;
@@ -62,8 +64,9 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
   const jetlag = jetlagMod(g, team);
   const igl = iglMod(g, team, p);
   const mental = stressMod(p);
-  const total = clamp(morale + map + agent_ + chemistry + fatigue + familiarity + coach + jetlag + igl + mental, -2.5, 1.5);
-  return { morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, jetlag, igl, mental, total };
+  const form = teamForm(g, team);
+  const total = clamp(form + morale + map + agent_ + chemistry + fatigue + familiarity + coach + jetlag + igl + mental, -3.5, 2.5);
+  return { form, morale, map, agent: agent_, chemistry, fatigue, familiarity, coach, jetlag, igl, mental, total };
 }
 
 /** `big`: Masters or Champions (the big-match trait kicks in). */
@@ -94,6 +97,8 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
 }
 
 // ---------- TS quick engine ----------
+
+const aggW = (agresi: number) => Math.exp(K.AGG * (agresi - 10));
 
 const duelSkill = (a: EngineAttrs) => 0.35 * a.aim + 0.2 * a.reaksi + 0.15 * a.headshot + 0.1 * a.spray + 0.1 * a.movement + 0.1 * a.positioning;
 
@@ -131,8 +136,10 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   };
   while (alive.a.length && alive.d.length) {
     // the entry takes the first duel more often; an Operator holds the first angle on a full buy
-    const ai = rng.weighted(alive.a.map((i) => [i, 4 + att.attrs[i].agresi + (!fb && i === ph.entry ? 14 : 0)] as [number, number]));
-    const di: number = !fb && tierD === 3 && alive.d.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.pick(alive.d);
+    // Aggressive players take more duels on both sides, most of all the opening one (vlr first-duel share
+    // runs from ~12% for passive controllers to ~33% for entry duelists; scripts/calibrate.ts fits AGG).
+    const ai = rng.weighted(alive.a.map((i) => [i, aggW(att.attrs[i].agresi) * (!fb && i === ph.entry ? K.ENTRY : 1)] as [number, number]));
+    const di: number = !fb && tierD === 3 && alive.d.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(alive.d.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
     let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
     z += planted ? K.HOLD_POST + ph.post : -K.HOLD_PRE + ph.pre;
     if (!fb && di === ph.op && tierD === 3) z -= 0.08;
@@ -140,8 +147,8 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20) * (att.pp?.tradeMul ?? 1);
     if (lastDeath === "d") z -= K.TRADE * (def.attrs[di].trading / 20) * (def.pp?.tradeMul ?? 1);
     if (!fb) z += (att.pp?.openWide ?? 0) - (def.pp?.openWide ?? 0) - (def.pp?.opDef ?? 0);
-    if (alive.a.length === 1) z += K.CLUTCH * ((att.attrs[ai].clutch + att.attrs[ai].composure) / 2 - 10);
-    if (alive.d.length === 1) z -= K.CLUTCH * ((def.attrs[di].clutch + def.attrs[di].composure) / 2 - 10);
+    if (alive.a.length === 1) z += K.CLUTCH * ((att.attrs[ai].clutch + att.attrs[ai].composure) / 2 - 10) - K.CLUTCH_BASE;
+    if (alive.d.length === 1) z -= K.CLUTCH * ((def.attrs[di].clutch + def.attrs[di].composure) / 2 - 10) - K.CLUTCH_BASE;
     const aWins = rng.next() < sigmoid(z);
     const [kSide, kIdx, dSide, dIdx] = aWins ? (["a", ai, "d", di] as const) : (["d", di, "a", ai] as const);
     const kid = (kSide === "a" ? att : def).ids[kIdx];

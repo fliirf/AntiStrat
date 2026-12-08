@@ -337,6 +337,7 @@ export interface Manager {
 }
 
 export interface GameState {
+  teamForm?: Record<string, number>;   // team form random walk in attribute points (form.ts)
   version: number;
   mapPool?: string[];           // active competitive map pool (maps.ts)
   mapHistory?: Record<string, string>; // map -> date it last entered or left the pool

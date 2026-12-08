@@ -4,6 +4,7 @@
 import { ageOn } from "./dates";
 import { computeCA } from "./player";
 import { RULES } from "./rules";
+import { balancedFive } from "./lineup";
 import { repairComps } from "./tactics";
 import type { GameState, Player, Team } from "./types";
 
@@ -43,7 +44,7 @@ export function aiPickStarters(g: GameState, t: Team): string[] {
     return !!p && ageOn(p.birth, g.date) >= RULES.minAge && !(p.injuryUntil && p.injuryUntil > g.date) && !(p.visaUntil && p.visaUntil > g.date);
   };
   const pool = t.playerIds.filter(ok);
-  if (pool.length <= 5) return t.starters.length ? t.starters : t.playerIds.slice(0, 5);
+  if (pool.length <= 5) return balancedFive(t.playerIds.map((id) => g.players[id]).filter(Boolean));
   const inc = new Set(t.starters);
   const maxImp = 5 - RULES.minLocals;
   let best: string[] | null = null, bestS = -Infinity;

@@ -1,4 +1,5 @@
 // Transfers, contracts and staff hiring (GDD "Transfer, kontrak, agen, dan visa", "Staf").
+import { aiStarters } from "./lineup";
 import { contractStarterPromise } from "./promises";
 import { socialTransfer } from "./social";
 import { isRosterLocked } from "./calendar";
@@ -35,11 +36,14 @@ export function agentOf(p: Player): { name: string; style: AgentStyle; patience:
 export interface AgentReply { accept: boolean; walked: boolean; text: string; counter?: Partial<ContractOffer>; patienceCost: number }
 
 /** One round of talks: the agent accepts, counters with a wage and a clause, or walks away. */
+/** What the player asks from this club: a partner team pays at least the league minimum. */
+const demandFor = (g: GameState, p: Player, team: Team) => Math.max(wageDemand(p, g.date, team.reputation), team.tier ? 0 : MIN_WAGE);
+
 export function agentRespond(g: GameState, p: Player, team: Team, o: ContractOffer, patienceLeft: number): AgentReply {
   const ag = agentOf(p);
   const d = playerDecision(g, p, team, o);
   if (d.ok) return { accept: true, walked: false, text: `${ag.name}: "Deal. Klien saya siap tanda tangan."`, patienceCost: 0 };
-  const demand = wageDemand(p, g.date, team.reputation);
+  const demand = demandFor(g, p, team);
   const lowball = d.score < 0.5 || o.wage + o.signingBonus / Math.max(1, o.years) < demand * 0.75;
   const cost = lowball ? 2 : 1;
   if (patienceLeft - cost <= 0) return { accept: false, walked: true, patienceCost: cost,
@@ -74,7 +78,7 @@ function squadRankIfJoins(g: GameState, team: Team, p: Player): number {
 
 /** Player's view of an offer: Skor = 0.35 Uang + 0.25 Ambisi x Reputasi + 0.15 MenitMain + 0.15 Lokasi + 0.10 Loyalitas. */
 export function playerDecision(g: GameState, p: Player, team: Team, o: ContractOffer): Decision {
-  const demand = wageDemand(p, g.date, team.reputation);
+  const demand = demandFor(g, p, team);
   const reasons: string[] = [];
   // a win bonus is worth roughly ten series wins a year to the player, discounted for uncertainty
   const pay = o.wage + o.signingBonus / Math.max(1, o.years) + (o.winBonus ?? 0) * 8;
@@ -170,7 +174,9 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   to.playerIds.push(p.id);
   for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] = 30;
   if (p.residency !== to.region) p.visaUntil = addDays(g.date, rng.int(14, 56));
-  if (to.starters.length < 5) to.starters.push(p.id);
+  // AI clubs rebuild their five around the signing (best players, with an IGL and a controller); the user picks their own
+  if (to.id !== g.userTeamId) to.starters = aiStarters(g, to);
+  else if (to.starters.length < 5) to.starters.push(p.id);
   repairComps(to.tactics, to.starters.map((id) => g.players[id]));
   g.knowledge[p.id] = Math.max(g.knowledge[p.id] ?? 0, to.id === g.userTeamId ? 100 : 0);
   if (o.starter && to.id === g.userTeamId) contractStarterPromise(g, p);
@@ -179,6 +185,7 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
 }
 
 export function refillStarters(g: GameState, t: Team) {
+  if (t.id !== g.userTeamId) t.starters = aiStarters(g, t);
   for (const id of t.playerIds) if (t.starters.length < 5 && !t.starters.includes(id)) t.starters.push(id);
   repairComps(t.tactics, t.starters.map((id) => g.players[id]).filter(Boolean));
 }

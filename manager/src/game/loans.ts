@@ -7,6 +7,7 @@ import { addMsg, ledger } from "./inbox";
 import { computeCA, marketValue } from "./player";
 import { clamp, type Rng } from "./rng";
 import { lineupFor } from "./sim";
+import { aiStarters } from "./lineup";
 import { MAX_ROSTER, refillStarters, signPlayer, staffDemand, transferWindowOpen, type ContractOffer } from "./transfers";
 import type { GameState, Player, Staff, Team } from "./types";
 import { leagueTeams, pairKey } from "./world";
@@ -72,9 +73,9 @@ export function loanOut(g: GameState, p: Player, to: Team) {
   const user = g.teams[g.userTeamId];
   move(g, p, user, to);
   p.loan = { from: user.id, until: loanEnd(g) };
-  const weakest = [...to.starters].sort((a, b) => computeCA(g.players[a]) - computeCA(g.players[b]))[0];
-  const starts = weakest && computeCA(p) >= computeCA(g.players[weakest]) - 2;
-  if (starts) { to.starters = to.starters.filter((id) => id !== weakest); to.starters.push(p.id); }
+  // the borrowing club picks its five again (keeps its caller and controller)
+  to.starters = aiStarters(g, to);
+  const starts = to.starters.includes(p.id);
   p.morale = clamp(p.morale + (starts ? 6 : -4), 0, 100);
   addMsg(g, { from: "Manajemen", kind: "transfer", subject: `${p.handle} dipinjamkan ke ${to.name}`,
     body: `Sampai ${p.loan.until}. ${to.name} menanggung gaji. ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
