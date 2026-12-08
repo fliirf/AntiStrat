@@ -211,6 +211,8 @@ export interface Competition {
   field?: string[];             // events: the 8 teams in seed order
   format?: "triple" | "double" | "single"; // Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
   thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
+  requested?: string[];         // clubs whose request for a place the organiser accepted
+  declined?: string[];          // ... and turned down
   gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
   seeds?: string[];             // bracket seeds (Kickoff: 12 teams; Masters playoffs: 8)
   champPoints?: number[];       // points by placing index
@@ -384,6 +386,7 @@ export interface GameState {
   world?: "asli" | "fiksi";     // real 2027 database or the fictional world
   challengers?: ChallengersState;
   circuit?: import("./circuit").CircuitState; // tier-2 third-party cups (circuit.ts)
+  circuitOptIn?: boolean;               // a non-partner VCT user also plays the circuit cups
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027

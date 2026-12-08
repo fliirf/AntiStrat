@@ -79,7 +79,9 @@ export function circuitDaily(g: GameState, rng: Rng) {
   const busy = booked(g, addDays(g.date, -1), addDays(g.date, 2));
   const inLeague = new Set((g.challengers?.leagues ?? []).flatMap((l) => l.teams));
   for (const r of REGIONS) {
-    const pool = Object.values(g.teams).filter((t) => t.tier === 2 && t.region === r && !t.defunct && t.playerIds.length >= 5
+    // a non-partner VCT user can sign up too (g.circuitOptIn) when it has no VCT match that weekend
+    const userFree = !g.fixtures.some((f) => !f.result && !f.compId.startsWith("t2-") && (f.home === g.userTeamId || f.away === g.userTeamId) && f.date >= addDays(g.date, -1) && f.date <= addDays(g.date, 2));
+    const pool = Object.values(g.teams).filter((t) => (t.tier === 2 || (t.id === g.userTeamId && !t.tier && !t.partner && g.circuitOptIn && userFree)) && t.region === r && !t.defunct && t.playerIds.length >= 5
       && t.academyOf !== g.userTeamId && !busy.has(t.id));
     // a big region runs two cups on the same weekend in different areas
     const cups = pool.length >= 40 && sl.size === 8 ? 2 : 1;

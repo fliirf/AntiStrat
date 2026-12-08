@@ -50,9 +50,44 @@ function invite(g: GameState, rng: Rng, c: Competition, d: Def): string[] {
   const pick: string[] = [];
   const pool = (r: RegionId) => Object.values(g.teams).filter((t) => t.region === r && t.tier !== 3 && !t.academyOf && (d.tier2 ? !t.partner : !t.tier) && !busy.has(t.id) && !pick.includes(t.id) && ready(g, t))
     .map((t) => ({ t, s: t.reputation * rng.range(0.75, 1.25) })).sort((a, b) => b.s - a.s).map((x) => x.t.id);
-  for (const [r, n] of Object.entries(d.invites) as [RegionId, number][]) pick.push(...pool(r).slice(0, n));
+  // the user's club when the organiser accepted its request
+  if (c.requested?.includes(g.userTeamId) && !busy.has(g.userTeamId) && ready(g, g.teams[g.userTeamId])) pick.push(g.userTeamId);
+  for (const [r, n] of Object.entries(d.invites) as [RegionId, number][]) pick.push(...pool(r).slice(0, Math.max(0, n - pick.filter((id) => g.teams[id].region === r).length)));
   for (const r of d.fill) if (pick.length < d.size) pick.push(...pool(r).slice(0, d.size - pick.length));
   return pick.slice(0, d.size);
+}
+
+/** Can the user's club ask for a place (and why not)? */
+export function inviteStatus(g: GameState, c: Competition): { can: boolean; why: string } {
+  const t = g.teams[g.userTeamId];
+  const d = defOf(c);
+  if (c.status !== "upcoming" || c.seeds) return { can: false, why: "Peserta sudah ditentukan." };
+  if (c.requested?.includes(t.id)) return { can: false, why: "Tempat sudah dikonfirmasi." };
+  if (c.declined?.includes(t.id)) return { can: false, why: "Organiser menolak permintaan kita." };
+  if (d.tier2 && t.partner) return { can: false, why: "Khusus tim non-partner." };
+  const clash = g.comps.find((x) => x.thirdParty && x.id !== c.id && x.requested?.includes(t.id) && x.start <= c.end && x.end >= c.start);
+  if (clash) return { can: false, why: `Bentrok dengan ${clash.short}.` };
+  return { can: true, why: "" };
+}
+
+/** The manager asks the organiser for a place: big names are welcome, smaller clubs need luck. */
+export function requestInvite(g: GameState, rng: Rng, c: Competition): { ok: boolean; text: string } {
+  const st = inviteStatus(g, c);
+  if (!st.can) return { ok: false, text: st.why };
+  const d = defOf(c);
+  const t = g.teams[g.userTeamId];
+  // reputation against the clubs the organiser would invite anyway
+  const others = Object.values(g.teams).filter((x) => x.id !== t.id && x.tier !== 3 && !x.academyOf && (d.tier2 ? !x.partner : !x.tier) && (x.region in d.invites || d.fill.includes(x.region)))
+    .map((x) => x.reputation).sort((a, b) => b - a);
+  const bar = others[Math.min(others.length - 1, d.size - 1)] ?? 0;
+  const home = t.region in d.invites || d.fill.includes(t.region);
+  const p = clamp(0.3 + (t.reputation - bar) / 3000 + (home ? 0.15 : -0.15), 0.1, 0.95);
+  const ok = rng.chance(p);
+  if (ok) (c.requested ??= []).push(t.id); else (c.declined ??= []).push(t.id);
+  const text = ok ? `${d.name} menerima ${t.name}: tempat di ${c.name} (${c.start}) sudah dikonfirmasi.`
+    : `${d.name} menolak: slot undangan sudah penuh untuk tim dengan profil seperti kita.`;
+  addMsg(g, { from: d.name, kind: "riot", important: ok, subject: ok ? `Tempat di ${c.name} dikonfirmasi` : `Permintaan ke ${c.name} ditolak`, body: text, link: `/competitions/${c.id}` });
+  return { ok, text };
 }
 
 const roundName = (left: number) => (left <= 2 ? "Final" : left <= 4 ? "Semifinal" : left <= 8 ? "Perempat final" : `Babak ${left}`);

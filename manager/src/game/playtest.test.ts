@@ -189,3 +189,36 @@ describe("tier-2 career", () => {
     }
   }, 60000);
 });
+
+describe("money trouble and third-party requests", () => {
+  it("a club can ask for a third-party place, cut wages and downsize", async () => {
+    const { realLeagueTeams } = await import("./realworld");
+    const { requestInvite, inviteStatus } = await import("./thirdparty");
+    const { askBoard } = await import("./board");
+    const { advanceDay } = await import("./advance");
+    const i = realLeagueTeams("americas").findIndex((t) => t.short === "C9");
+    const g = newGame({ managerName: "Tes", nationality: "US", region: "americas", teamIndex: Math.max(0, i), seed: 8 });
+    const rng = new Rng(2);
+    const t = g.teams[g.userTeamId];
+    const rbhg = g.comps.find((c) => c.id.startsWith("tp-rbhg"))!;
+    expect(inviteStatus(g, rbhg).can).toBe(true);
+    let res = requestInvite(g, rng, rbhg);
+    for (let k = 0; k < 20 && !res.ok; k++) { rbhg.declined = []; res = requestInvite(g, rng, rbhg); }
+    expect(res.ok).toBe(true);
+    expect(inviteStatus(g, rbhg).can).toBe(false);
+    // the accepted club is in the field when the event starts, and plays its own match
+    while (g.date < rbhg.start) { advanceDay(g, rng); g.pendingMatch = undefined; }
+    advanceDay(g, rng);
+    expect(rbhg.seeds).toContain(t.id);
+    // wage cut and downsizing
+    const before = t.playerIds.reduce((x, id) => x + (g.players[id].contract?.wage ?? 0), 0);
+    t.balance = -300000;
+    askBoard(g, rng, "wagecut");
+    const after = t.playerIds.reduce((x, id) => x + (g.players[id].contract?.wage ?? 0), 0);
+    expect(after).toBeLessThanOrEqual(before);
+    const fac = t.facilities;
+    const r = askBoard(g, rng, "downsize");
+    expect(t.facilities).toBe(fac > 1 ? fac - 1 : fac);
+    expect(r.ok).toBe(fac > 1);
+  }, 60000);
+});

@@ -8,7 +8,7 @@ import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
 import type { OpenBracket } from "../game/opens";
 import { computeCA } from "../game/player";
-import { useG } from "../game/store";
+import { useG, useGame } from "../game/store";
 import type { ChLeague, ChSeries, GameState, RegionId } from "../game/types";
 import { PageHead, Panel, TeamLink } from "../components/ui";
 
@@ -276,6 +276,7 @@ function ArchiveView({ region }: { region: RegionId }) {
  * circuit that fills the rest. */
 function CircuitView({ region }: { region: RegionId }) {
   const g = useG();
+  const act = useGame((x) => x.act);
   const y = g.season;
   const d = chDates(y);
   const is27 = g.ruleset === "2027";
@@ -327,6 +328,14 @@ function CircuitView({ region }: { region: RegionId }) {
         </Panel>
       </div>
       <div className="col" style={{ gap: 14 }}>
+        {!g.teams[g.userTeamId]?.tier && !g.teams[g.userTeamId]?.partner && (
+          <Panel title="Ikut sirkuit">
+            <div className="col" style={{ gap: 8 }}>
+              <div className="muted" style={{ fontSize: 12 }}>Tim non-partner VCT boleh ikut cup terbuka di minggu tanpa jadwal VCT (LAN Finals tetap lewat undangan). Hadiahnya kecil, tapi menambal kas dan memberi jam terbang. Match dimainkan otomatis dengan engine penuh, hasil masuk inbox.</div>
+              <button className={`btn sm ${g.circuitOptIn ? "" : "primary"}`} onClick={() => act((d) => { d.circuitOptIn = !d.circuitOptIn; }, { save: true })}>{g.circuitOptIn ? "Berhenti ikut sirkuit" : "Daftar ke sirkuit"}</button>
+            </div>
+          </Panel>
+        )}
         <Panel title="Kenapa ini penting">
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
             Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: liga resmi, Opens, dan cup pihak ketiga.

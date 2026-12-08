@@ -6,7 +6,8 @@ import { cupDrawDate } from "../game/calendar";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
-import { useG } from "../game/store";
+import { useG, useGame } from "../game/store";
+import { inviteStatus, requestInvite } from "../game/thirdparty";
 import type { Competition, Fixture } from "../game/types";
 import { type BNode, DOUBLE8, GSL_GROUPS, gslNodes, gslPlacing, KICKOFF } from "../game/brackets";
 import { addDays } from "../game/dates";
@@ -255,6 +256,7 @@ export function Competitions() {
             </Panel>
           ) : (
           <Panel title="Playoff" tight>
+            {po.length === 0 && comp.thirdParty && <InviteBox comp={comp} />}
             {po.length === 0 ? <div className="empty">{comp.thirdParty ? `Turnamen undangan offseason (single elimination). Undangan dikirim saat event dimulai (${fmtDate(comp.start)}).` : comp.swiss ? "Juara tiap liga menunggu di perempat final, lawan empat tim yang lolos Swiss stage." : `Bracket dibuat saat event dimulai (${fmtDate(comp.start)}). ${comp.id.startsWith("champions") ? "16 tim: empat dari tiap liga, sistem gugur." : "12 tim: tiga dari tiap liga. Juara liga langsung ke playoff, delapan lainnya main Swiss stage."}`}</div> : (
               <div className="bracket">
                 {rounds.map((r) => (
@@ -291,5 +293,23 @@ export function Competitions() {
         </div>
       )}
     </>
+  );
+}
+
+/** Ask a third-party organiser for a place (before the invitations go out). */
+function InviteBox({ comp }: { comp: Competition }) {
+  const g = useG();
+  const act = useGame((x) => x.act);
+  const toast = useGame((x) => x.setToast);
+  const st = inviteStatus(g, comp);
+  const mine = comp.requested?.includes(g.userTeamId);
+  return (
+    <div className="panel-b row between" style={{ gap: 12 }}>
+      <div className="muted" style={{ fontSize: 12 }}>{mine ? "Tim kamu sudah dapat tempat di turnamen ini." : st.can
+        ? "Organiser mengundang nama besar dulu. Kamu bisa minta tempat: diterima atau tidak tergantung reputasi klub dan regionnya. Hadiah, reputasi dan fans buat pemenang; matchnya kamu mainkan sendiri."
+        : st.why}</div>
+      {!mine && <button className="btn sm primary" disabled={!st.can || !!g.unemployed}
+        onClick={() => { let msg = ""; act((d, rng) => { msg = requestInvite(d, rng, d.comps.find((x) => x.id === comp.id)!).text; }, { save: true }); toast(msg); }}>Minta undangan</button>}
+    </div>
   );
 }
