@@ -136,4 +136,28 @@ describe("living world", () => {
     // the next day is the match, not a second prep stop
     expect(advanceDay(g, rng).stop).toBe("match");
   });
+
+  it("a strong squad that finished at the bottom rebuilds in the offseason", async () => {
+    const { seasonVerdict, marketListings } = await import("./market");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 2, seed: 4 });
+    const rng = new Rng(1);
+    const vct = Object.values(g.teams).filter((t) => !t.tier && t.region === "emea");
+    const strength = (id: string) => g.teams[id].starters.reduce((x, p) => x + computeCA(g.players[p]), 0);
+    const best = [...vct].sort((a, b) => strength(b.id) - strength(a.id))[0];
+    // every other club scored points, the strongest squad none
+    vct.forEach((t, i) => { t.champPoints = t.id === best.id ? 0 : 3 + i; });
+    seasonVerdict(g);
+    expect(g.aiRebuild?.[best.id]).toBeGreaterThanOrEqual(2);
+    const hcBefore = best.staffIds.find((id) => g.staff[id]?.role === "headCoach");
+    let listed = 0, sacked = 0;
+    for (let i = 0; i < 20; i++) {
+      marketListings(g, rng);
+      listed += best.starters.filter((id) => g.players[id].transferListed).length;
+      const hc = best.staffIds.find((id) => g.staff[id]?.role === "headCoach");
+      if (hc !== hcBefore) sacked++;
+      expect(hc).toBeTruthy();   // a sacked coach is replaced at once
+    }
+    expect(listed).toBeGreaterThan(10);
+    expect(sacked).toBeGreaterThan(0);
+  });
 });

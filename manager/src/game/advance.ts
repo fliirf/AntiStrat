@@ -24,7 +24,7 @@ import { applyHosts, recordComp } from "./history";
 import { RULES } from "./rules";
 import { circuitDaily } from "./circuit";
 import { aiLineups, aiMatchdayLineup } from "./lineups";
-import { aiMarketDay } from "./market";
+import { aiMarketDay, seasonVerdict } from "./market";
 import { analystReport, prepDaily } from "./prep";
 import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdparty";
 import { awardsSeries, seasonAwards } from "./awards";
@@ -899,6 +899,7 @@ function newSeason(g: GameState, rng: Rng) {
   else careerSeasonEnd(g, rng);
   if (!g.unemployed) sponsorsSeasonEnd(g, rng);
   seasonAwards(g);
+  seasonVerdict(g);
   for (const t of Object.values(g.teams)) {
     const bonus = t.champPoints * FIN.bonusPerCP;
     if (!bonus) continue;

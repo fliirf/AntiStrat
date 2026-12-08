@@ -186,6 +186,7 @@ export interface Team {
   igl?: string;                 // chosen in-game leader (leadership.ts)
   captain?: string;             // chosen captain (leadership.ts)
   lastBuy?: string;             // date of the club's last AI market signing (market.ts)
+  lastFrom?: string;            // club it bought from then (market.ts: cores move together)
 }
 
 export type CompKind = "league" | "event";
@@ -338,6 +339,7 @@ export interface Manager {
 
 export interface GameState {
   teamForm?: Record<string, number>;   // team form random walk in attribute points (form.ts)
+  aiRebuild?: Record<string, number>;  // AI clubs' appetite for an offseason overhaul, 0-3 (market.ts)
   teamSeason?: Record<string, number>; // team fit with this season's meta, redrawn every season (form.ts)
   teamScouted?: Record<string, number>; // recent champions studied by every opponent (form.ts)
   formSalt?: number;                    // seed of the form-on-the-day hash (form.ts)

@@ -70,6 +70,7 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
   let prev = snap(g);
   const lockMoves: string[] = [];
   const lineupProblems = new Map<string, number>();
+  const regChamps: Record<string, string[]> = {};
   const report: string[] = [];
   let seasonStartIdx = 0;
   let moves: Record<string, number> = {};
@@ -133,13 +134,14 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
     for (const [m, label, max] of [[short6, "short-roster", 45], [noHc, "no-head-coach", 60], [noGm, "no-gm", 30]] as const)
       for (const [tid, n] of m) if (n === max) issues.push({ kind: label, date: g.date, msg: `${g.teams[tid].name} for ${max} days (${g.teams[tid].playerIds.length} players)` });
     checkDaily(g, issues, seen);
+    if (g.date === `${g.season}-10-30`) for (const c of g.comps) if (c.kind === "league" && c.champion) (regChamps[c.region ?? g.region] ??= []).push(c.champion);
     if (g.date === `${g.season}-10-30`) { report.push(seasonReport(g, seasonStartIdx) + `\nmoves into VCT rosters (Nov-Oct): ${JSON.stringify(moves)}  star moves: ${starMoves.splice(0).slice(0, 6).join(", ")}`); moves = {}; }
     if (r.stop === "gameover") { issues.push({ kind: "gameover", date: g.date, msg: g.gameOver ?? "" }); break; }
     if (g.season >= startSeason + seasons) break;
   }
   void seasonStartIdx;
   const json = compactJson(g);
-  return { g, issues, lockMoves, lineupProblems, report, caStart, caEnd: avgCA(g), kb: Math.round(json.length / 1024), secs: (Date.now() - t0) / 1000 };
+  return { g, issues, lockMoves, lineupProblems, regChamps, report, caStart, caEnd: avgCA(g), kb: Math.round(json.length / 1024), secs: (Date.now() - t0) / 1000 };
 }
 
 const addOne = (d: string) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
@@ -222,13 +224,15 @@ const all: [string, "asli" | "fiksi", RegionId][] = [["asli-pacific", "asli", "p
 const seasons = Number(process.argv[2] ?? 2);
 const pick = process.argv.slice(3);
 for (const [name, world, region] of all.filter(([n]) => !pick.length || pick.includes(n))) {
-  const r = run(world, region, seasons, 1234);
+  const r = run(world, region, seasons, Number(process.env.PT_SEED ?? 1234));
   console.log(`\n================ ${name}  (${r.secs.toFixed(0)}s, save ${r.kb}KB, season ${r.g.season})`);
   console.log("CA start", JSON.stringify(r.caStart), "\nCA end  ", JSON.stringify(r.caEnd));
   for (const s of r.report) console.log(s);
   const byKind = new Map<string, Issue[]>();
   for (const i of r.issues) byKind.set(i.kind, [...(byKind.get(i.kind) ?? []), i]);
   for (const [k, list] of byKind) { console.log(`ISSUE ${k} x${list.length}`); for (const i of list.slice(0, 4)) console.log(`   ${i.date} ${i.msg}`); }
+  const rc = Object.entries(r.regChamps).map(([k, v]) => [k, new Set(v).size, v.length] as const);
+  console.log(`distinct regional champions: ${rc.map(([k, d, n]) => `${k} ${d}/${n}`).join("  ")}  avg ${(rc.reduce((x, [, d]) => x + d, 0) / Math.max(1, rc.length)).toFixed(2)}`);
   console.log(`lineup problems: ${JSON.stringify(Object.fromEntries(r.lineupProblems))}`);
   console.log(`roster adds during lock: ${r.lockMoves.length}`); for (const m of r.lockMoves.slice(0, 8)) console.log("   " + m);
 }
