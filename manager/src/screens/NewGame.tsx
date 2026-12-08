@@ -4,7 +4,7 @@ import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { useGame } from "../game/store";
 import type { RegionId } from "../game/types";
 import { listTeams } from "../game/world";
-import { REAL_META, realLeagueTeams } from "../game/realworld";
+import { REAL_META, realLeagueTeams, realTier2Teams } from "../game/realworld";
 
 const REGIONS: RegionId[] = ["pacific", "emea", "americas", "china"];
 
@@ -16,7 +16,20 @@ export function NewGame() {
   const [region, setRegion] = useState<RegionId>("pacific");
   const [team, setTeam] = useState(0);
   const [world, setWorld] = useState<"asli" | "fiksi">("asli");
+  const [path, setPath] = useState<"vct" | "t2" | "baru">("vct");
+  const [t2, setT2] = useState<string | null>(null);
+  const [org, setOrg] = useState({ name: "", short: "", c1: "#e63946", c2: "#f1faee" });
   const teams = world === "asli" ? realLeagueTeams(region) : listTeams(region).map((t) => ({ ...t, partner: true }));
+  const t2teams = world === "asli" ? realTier2Teams(region) : [];
+  const mode = world === "asli" ? path : "vct";
+  const t2Pick = t2 && t2teams.some((t) => t.id === t2) ? t2 : t2teams[0]?.id ?? null;
+  const ready = !!name.trim() && (mode !== "baru" || (org.name.trim().length >= 3 && org.short.trim().length >= 2));
+  const go = () => {
+    start({ managerName: name.trim(), nationality: nat, region, teamIndex: team, world,
+      ...(mode === "t2" && t2Pick ? { tier2Team: t2Pick } : {}),
+      ...(mode === "baru" ? { newOrg: { name: org.name.trim(), short: org.short.trim(), colors: [org.c1, org.c2] as [string, string] } } : {}) });
+    nav("/home");
+  };
   return (
     <div className="start">
       <div className="start-card col" style={{ gap: 16 }}>
@@ -43,18 +56,52 @@ export function NewGame() {
           <div className="muted" style={{ fontSize: 12, padding: "0 16px" }}>{world === "asli"
             ? `Tim, pemain, staf, kontrak, dan keuangan dari database ${REAL_META.dibuat}. Sumber: ${REAL_META.atribusi.join("; ")}.`
             : "Organisasi fiktif. Kekuatan tim diacak tiap save."}</div>
-          <div className="panel-b team-pick">
+          {world === "asli" && (
+            <div className="seg" style={{ padding: "10px 16px 0" }}>
+              <button className={`btn sm ${mode === "vct" ? "primary" : "ghost"}`} onClick={() => setPath("vct")}>Tim VCT</button>
+              <button className={`btn sm ${mode === "t2" ? "primary" : "ghost"}`} onClick={() => setPath("t2")}>Tim tier 2</button>
+              <button className={`btn sm ${mode === "baru" ? "primary" : "ghost"}`} onClick={() => setPath("baru")}>Organisasi baru</button>
+            </div>
+          )}
+          {mode === "t2" && (
+            <>
+              <div className="muted" style={{ fontSize: 12, padding: "8px 16px 0" }}>Mulai dari bawah: liga Challengers, cup pihak ketiga, dan Opens untuk merebut tempat di VCT. Uang tipis, backer cuma menutup sekitar separuh gaji. Skuad yang kurang dari enam diisi agen bebas.</div>
+              <div className="panel-b team-pick">
+                {t2teams.map((t) => (
+                  <button key={t.id} className={`team-opt ${t.id === t2Pick ? "on" : ""}`} onClick={() => setT2(t.id)}>
+                    <span className="crest" style={{ background: t.colors[0], color: t.colors[1] }}>{t.short}</span>
+                    <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 12 }}>Tier 2{t.sub ? ` · ${t.sub}` : ""} · reputasi {Math.round(t.rep / 100)}</span></span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          {mode === "baru" && (
+            <div className="panel-b col" style={{ gap: 12 }}>
+              <div className="muted" style={{ fontSize: 12 }}>Organisasi baru tanpa sejarah: modal $250rb, fasilitas seadanya, skuad dari agen bebas dan talenta Premier di region ini. Mulai di tier 2.</div>
+              <div className="grid g3">
+                <label className="f">Nama organisasi<input value={org.name} maxLength={32} onChange={(e) => setOrg({ ...org, name: e.target.value })} placeholder="mis. Garuda Esports" /></label>
+                <label className="f">Singkatan (2-4 huruf)<input value={org.short} maxLength={4} onChange={(e) => setOrg({ ...org, short: e.target.value.toUpperCase() })} placeholder="GRD" /></label>
+                <label className="f">Warna<span className="row" style={{ gap: 8 }}>
+                  <input type="color" value={org.c1} onChange={(e) => setOrg({ ...org, c1: e.target.value })} />
+                  <input type="color" value={org.c2} onChange={(e) => setOrg({ ...org, c2: e.target.value })} />
+                  <span className="crest" style={{ background: org.c1, color: org.c2 }}>{org.short || "NEW"}</span>
+                </span></label>
+              </div>
+            </div>
+          )}
+          {mode === "vct" && <div className="panel-b team-pick">
             {teams.map((t) => (
               <button key={t.index} className={`team-opt ${t.index === team ? "on" : ""}`} onClick={() => setTeam(t.index)}>
                 <span className="crest" style={{ background: t.colors[0], color: t.colors[1] }}>{t.short}</span>
                 <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 12 }}>{t.partner ? `Tim partner VCT ${REGION_NAMES[region]}` : "Mengisi slot liga 2027"} · reputasi {Math.round(t.rep / 100)}</span></span>
               </button>
             ))}
-          </div>
+          </div>}
         </section>
         <div className="row between">
-          <span className="muted">Mulai 1 Desember 2026, pramusim musim 2027. Ruleset A (format 2026).</span>
-          <button className="btn primary lg" disabled={!name.trim()} onClick={() => { start({ managerName: name.trim(), nationality: nat, region, teamIndex: team, world }); nav("/home"); }}>
+          <span className="muted">Mulai 1 Desember 2026, pramusim musim 2027. {world === "asli" ? "Format VCT 2027." : "Format 2026."}</span>
+          <button className="btn primary lg" disabled={!ready} onClick={go}>
             Mulai karier ▶
           </button>
         </div>

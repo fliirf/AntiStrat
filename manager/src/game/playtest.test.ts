@@ -161,3 +161,31 @@ describe("living world", () => {
     expect(sacked).toBeGreaterThan(0);
   });
 });
+
+describe("tier-2 career", () => {
+  it("starts at a tier-2 club or a new organisation and plays the Challengers league as fixtures", async () => {
+    const { realTier2Teams } = await import("./realworld");
+    const { advanceDay } = await import("./advance");
+    const club = realTier2Teams("emea")[0];
+    for (const o of [{ tier2Team: club.id }, { newOrg: { name: "Garuda Esports", short: "GRD", colors: ["#000000", "#ffffff"] as [string, string] } }]) {
+      const g = newGame({ managerName: "Tes", nationality: "ID", region: "emea", teamIndex: 0, seed: 21, ...o });
+      const u = g.teams[g.userTeamId];
+      expect(u.tier).toBe(2);
+      expect(u.playerIds.length).toBeGreaterThanOrEqual(6);
+      expect(u.staffIds.some((id) => g.staff[id]?.role === "headCoach")).toBe(true);
+      expect(g.owner.targets.map((t) => t.key)).toContain("vct");
+      expect(g.challengers!.leagues.some((l) => l.teams.includes(u.id))).toBe(true);
+      const fx = g.fixtures.filter((f) => f.compId.startsWith("ch-") && (f.home === u.id || f.away === u.id));
+      expect(fx.length).toBeGreaterThanOrEqual(8);
+      // play to the first league match: it stops for the user like any match
+      const rng = new Rng(g.rngSeed);
+      let stop: string | null | undefined;
+      let compId = "";
+      for (let i = 0; i < 120 && !compId.startsWith("ch-"); i++) {
+        stop = advanceDay(g, rng).stop;
+        if (stop === "match") { compId = g.fixtures.find((f) => f.id === g.pendingMatch)!.compId; if (!compId.startsWith("ch-")) g.pendingMatch = undefined; }
+      }
+      expect(compId.startsWith("ch-")).toBe(true);
+    }
+  });
+});

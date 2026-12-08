@@ -406,7 +406,7 @@ export interface GameState {
 // ---------------------------------------------------------------- tier 2
 
 export interface ChRow { w: number; l: number; mw: number; ml: number }
-export interface ChSeries { a: string; b: string; date: string; round: string; score?: [number, number]; winner?: string }
+export interface ChSeries { a: string; b: string; date: string; round: string; score?: [number, number]; winner?: string; fx?: string }
 export interface ChLeague {
   id: string; region: RegionId; name: string; teams: string[];
   split: 1 | 2;

@@ -1,6 +1,7 @@
 // Playtest: plays whole seasons with an autopilot manager and reports bugs and unrealistic results.
 // Run from manager/: npm run playtest -- [seasons] [config...]
 //   configs: asli-pacific asli-emea asli-americas asli-china fiksi-emea (default: all)
+import { realTier2Teams } from "../src/game/realworld";
 import { circuitEarnings } from "../src/game/circuit";
 import { advanceDay, answerMsg, applySeries, welcome } from "../src/game/advance";
 import { answerPress } from "../src/game/press";
@@ -50,7 +51,7 @@ function checkDaily(g: GameState, issues: Issue[], seen: Set<string>) {
     if (f.date < g.date && !f.result) add("stale-fixture", `${f.compId} ${f.round} ${f.date} ${g.teams[f.home]?.short}-${g.teams[f.away]?.short} never played`);
     if (!g.teams[f.home] || !g.teams[f.away]) add("fixture-team", `${f.compId} ${f.round} has a missing team`);
     if (f.home === f.away) add("self-match", `${f.compId} ${f.round} ${f.home} vs itself`);
-    if (f.date === g.date) for (const id of [f.home, f.away]) day.set(id, (day.get(id) ?? 0) + 1);
+    if (f.date === g.date && !f.compId.startsWith("t2-")) for (const id of [f.home, f.away]) day.set(id, (day.get(id) ?? 0) + 1);
   }
   for (const [id, n] of day) if (n > 1) add("double-booked", `${g.teams[id]?.name} plays ${n} series on ${g.date}`);
 }
@@ -60,7 +61,10 @@ const snap = (g: GameState): Snap => ({ date: g.date, rosters: Object.fromEntrie
 
 function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: number) {
   const t0 = Date.now();
-  const g = newGame({ managerName: "Tes", nationality: "ID", region, teamIndex: 2, seed, world });
+  const t2 = process.env.PT_T2;   // "club" (strongest tier-2 club) or "new" (a new organisation)
+  const g = newGame({ managerName: "Tes", nationality: "ID", region, teamIndex: 2, seed, world,
+    ...(world === "asli" && t2 === "club" ? { tier2Team: realTier2Teams(region)[0].id } : {}),
+    ...(world === "asli" && t2 === "new" ? { newOrg: { name: "Tes Esports", short: "TES", colors: ["#123456", "#ffffff"] as [string, string] } } : {}) });
   welcome(g);
   const rng = new Rng(g.rngSeed);
   const issues: Issue[] = [];
@@ -214,6 +218,11 @@ function seasonReport(g: GameState, _from: number): string {
   const earn = t2.map((t) => [t, circuitEarnings(g, t.id)] as const).sort((a, b) => b[1] - a[1]);
   if (t2.length) out.push(`tier2 clubs ${t2.length}  balance med ${Math.round(q(b2, .5) / 1000)}k [${Math.round(q(b2, .1) / 1000)}k..${Math.round(q(b2, .9) / 1000)}k]  negative ${b2.filter((b) => b < 0).length}  folded (since last Oct) ${folded}`);
   if (t2.length) out.push(`circuit cups ${cups.length} in months ${months}  prize ${Math.round(cups.reduce((x, c) => x + c.prize, 0) / 1000)}k  distinct winners ${new Set(cups.map((c) => c.top[0])).size}  top earners ${earn.slice(0, 4).map(([t, e]) => `${t.short}:${Math.round(e / 1000)}k`).join(" ")}`);
+  if (process.env.PT_T2) {
+    const u = g.teams[g.userTeamId];
+    const ch = (g.archive ?? []).filter((e) => e.season === g.season && e.top.some(([id]) => id === u.id)).map((e) => `${e.short}:${e.top.find(([id]) => id === u.id)![1]}`);
+    out.push(`USER ${u.name} tier ${u.tier ?? 1} balance ${Math.round(u.balance / 1000)}k players ${u.playerIds.length} results ${ch.join(" ")} targets ${g.owner.targets.map((x) => `${x.key}:${x.status}`).join(" ")}`);
+  }
   const nP = Object.keys(g.players).length, nFree = Object.values(g.players).filter((p) => !p.teamId).length;
   const active = Object.values(g.teams).filter((t) => t.tier !== 3).length;
   out.push(`world: players ${nP} (unsigned ${nFree}), teams active ${active}/${Object.keys(g.teams).length}, staff ${Object.keys(g.staff).length}, save ${Math.round(compactJson(g).length / 1024)}KB`);

@@ -49,4 +49,12 @@ export function currentComp(g: GameState): Competition | undefined {
   return mine.find((c) => g.date >= c.start && g.date <= c.end) ?? mine.find((c) => c.start > g.date);
 }
 
-export const compById = (g: GameState, id: string) => g.comps.find((c) => c.id === id);
+export const compById = (g: GameState, id: string): Competition | undefined => g.comps.find((c) => c.id === id) ?? tier2Comp(g, id);
+
+/** Display stand-in for a tier-2 career's matches (Challengers league, Opens, circuit cups). */
+function tier2Comp(g: GameState, id: string): Competition | undefined {
+  if (!/^(ch|t2)-/.test(id)) return undefined;
+  const lg = id.startsWith("ch-") ? g.challengers?.leagues.find((l) => `ch-${l.id}` === id) : undefined;
+  const name = lg ? `Challengers ${lg.name} ${g.season}` : id.slice(3);
+  return { id, name, short: lg ? "Challengers" : "Tier 2", kind: "league", start: g.date, end: g.date, status: "running", region: g.teams[g.userTeamId]?.region } as unknown as Competition;
+}

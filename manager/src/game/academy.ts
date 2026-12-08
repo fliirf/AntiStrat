@@ -31,8 +31,9 @@ export const academyTeamId = (g: GameState) => `${g.userTeamId}__academy`;
 export const academyTeam = (g: GameState): Team | undefined => g.teams[academyTeamId(g)];
 
 export function ensureAcademyTeam(g: GameState): Team | undefined {
-  if (g.world !== "asli" || g.unemployed) return academyTeam(g);
   const parent = g.teams[g.userTeamId];
+  // a tier-2 club has no academy side of its own
+  if (g.world !== "asli" || g.unemployed || parent?.tier === 2) return academyTeam(g);
   let t = academyTeam(g);
   if (!t) {
     t = {

@@ -7,7 +7,7 @@
 import { COUNTRIES, REGION_NAMES } from "./data/countries";
 import { addXp, LEVEL, recordSeries } from "./growth";
 import { recordResult } from "./history";
-import { addMsg } from "./inbox";
+import { addMsg, ledger } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import type { ChLeague, ChRow, ChSeries, GameState, RegionId, Team } from "./types";
@@ -79,7 +79,8 @@ export function ensureChallengers(g: GameState) {
   const leagues: ChLeague[] = [];
   for (const [id, grp] of leagueGroups(g)) {
     // the user's academy side always gets a place (it replaces the lowest-reputation club)
-    const sorted = [...grp.teams].sort((a, b) => Number(b.academyOf === g.userTeamId) - Number(a.academyOf === g.userTeamId) || b.reputation - a.reputation);
+    const mine = (t: Team) => Number(t.id === g.userTeamId) * 2 + Number(t.academyOf === g.userTeamId);
+    const sorted = [...grp.teams].sort((a, b) => mine(b) - mine(a) || b.reputation - a.reputation);
     const teams = sorted.slice(0, MAX_TEAMS).map((t) => t.id);
     const series: ChSeries[] = [];
     for (const [split, dates] of [[1, d.split1], [2, d.split2]] as const) {
@@ -89,6 +90,52 @@ export function ensureChallengers(g: GameState) {
     for (const t of teams) { leagues[leagues.length - 1].tables[0][t] = emptyRow(); leagues[leagues.length - 1].tables[1][t] = emptyRow(); }
   }
   g.challengers = { season: g.season, leagues, ascension: {}, history: g.challengers?.history ?? [] };
+  userFixtures(g);
+}
+
+/** A tier-2 career: the user's Challengers league matches are real fixtures, played like any other. */
+export function userFixtures(g: GameState) {
+  const u = g.teams[g.userTeamId];
+  if (!u || u.tier !== 2 || !g.challengers) return;
+  for (const lg of g.challengers.leagues) {
+    if (!lg.teams.includes(u.id)) continue;
+    for (const s of lg.series) {
+      if (s.fx || s.winner || (s.a !== u.id && s.b !== u.id) || s.date <= g.date) continue;
+      const id = `fx-${lg.id}-${s.date}-${s.a}`.replace(/[^\w-]/g, "");
+      if (!g.fixtures.some((f) => f.id === id)) g.fixtures.push({ id, compId: `ch-${lg.id}`, round: s.round, date: s.date, home: s.a, away: s.b, bestOf: s.round.endsWith("Final") ? 5 : 3 });
+      s.fx = id;
+    }
+  }
+}
+
+/** Copy the result of a played user fixture into its series (and the table for league weeks). */
+function syncUserSeries(g: GameState, lg: ChLeague) {
+  for (const s of lg.series) {
+    if (!s.fx || s.winner) continue;
+    const f = g.fixtures.find((x) => x.id === s.fx);
+    if (!f?.result) continue;
+    s.winner = f.result.winner;
+    s.score = f.home === s.a ? f.result.score : [f.result.score[1], f.result.score[0]];
+    if (s.round.includes("Pekan")) tableAdd(lg, s);
+  }
+}
+
+function tableAdd(lg: ChLeague, s: ChSeries) {
+  const tab = lg.tables[s.round.startsWith("Split 2") ? 1 : 0];
+  tab[s.a] ??= emptyRow(); tab[s.b] ??= emptyRow();
+  const [x, y] = s.score!;
+  tab[s.a].mw += x; tab[s.a].ml += y; tab[s.b].mw += y; tab[s.b].ml += x;
+  if (s.winner === s.a) { tab[s.a].w++; tab[s.b].l++; } else { tab[s.b].w++; tab[s.a].l++; }
+}
+
+/** A playoff series: the user's is a fixture played today, everyone else's is resolved now. */
+function playoffSeries(g: GameState, rng: Rng, lg: ChLeague, s: ChSeries, bestOf: number) {
+  if (s.a === g.userTeamId || s.b === g.userTeamId) {
+    const id = `fx-${lg.id}-${s.date}-${s.round}`.replace(/[^\w-]/g, "");
+    g.fixtures.push({ id, compId: `ch-${lg.id}`, round: s.round, date: s.date, home: s.a, away: s.b, bestOf });
+    s.fx = id;
+  } else play(g, rng, s, bestOf);
+  lg.series.push(s);
 }
 
 function strength(g: GameState, t: Team) {
@@ -96,8 +143,16 @@ function strength(g: GameState, t: Team) {
   return cas.length ? cas.reduce((s, x) => s + x, 0) / 5 : 60;
 }
 
+/** Set by advance.ts: plays a user's tier-2 series with the full match engine (Opens, cups). */
+let userSeriesHook: ((g: GameState, rng: Rng, s: ChSeries, bestOf: number, label: string) => void) | null = null;
+export const setUserSeriesHook = (fn: typeof userSeriesHook) => { userSeriesHook = fn; };
+let seriesLabel = "";
+/** Name of the event the next series belong to (for the user's match record). */
+export const setSeriesLabel = (l: string) => { seriesLabel = l; };
+
 /** Light Bo3 (Bo5 for finals) between two tier-2 clubs. */
 export function play(g: GameState, rng: Rng, s: ChSeries, bestOf = 3) {
+  if (userSeriesHook && (s.a === g.userTeamId || s.b === g.userTeamId) && g.teams[s.a] && g.teams[s.b]) { userSeriesHook(g, rng, s, bestOf, seriesLabel); return; }
   const A = g.teams[s.a], B = g.teams[s.b];
   if (!A || !B) { s.winner = A ? s.a : s.b; s.score = [A ? 2 : 0, A ? 0 : 2]; return; }
   const p = 1 / (1 + Math.exp(-(strength(g, A) - strength(g, B)) / 9));
@@ -118,18 +173,12 @@ export function challengersDaily(g: GameState, rng: Rng) {
   const ch = g.challengers!;
   const d = chDates(g.season);
   for (const lg of ch.leagues) {
+    syncUserSeries(g, lg);
     for (const s of lg.series) {
-      if (s.date !== g.date || s.winner) continue;
+      if (s.date !== g.date || s.winner || s.fx) continue;
       const final = s.round.endsWith("Final");
       play(g, rng, s, final ? 5 : 3);
-      const split = s.round.startsWith("Split 2") ? 1 : 0;
-      if (s.round.includes("Pekan")) {
-        const tab = lg.tables[split];
-        tab[s.a] ??= emptyRow(); tab[s.b] ??= emptyRow();
-        const [x, y] = s.score!;
-        tab[s.a].mw += x; tab[s.a].ml += y; tab[s.b].mw += y; tab[s.b].ml += x;
-        if (s.winner === s.a) { tab[s.a].w++; tab[s.b].l++; } else { tab[s.b].w++; tab[s.a].l++; }
-      }
+      if (s.round.includes("Pekan")) tableAdd(lg, s);
     }
     // playoffs: top four, semifinal 1v4 2v3, final
     for (const [split, sf, f] of [[0, d.split1Sf, d.split1F], [1, d.split2Sf, d.split2F]] as const) {
@@ -137,18 +186,29 @@ export function challengersDaily(g: GameState, rng: Rng) {
       if (g.date === sf && !lg.series.some((s) => s.round === `${tag} · Semifinal`)) {
         const top = rank(lg.tables[split]).slice(0, 4);
         if (top.length === 4) {
-          for (const [a, b] of [[top[0], top[3]], [top[1], top[2]]]) { const s: ChSeries = { a, b, date: sf, round: `${tag} · Semifinal` }; play(g, rng, s); lg.series.push(s); }
+          for (const [a, b] of [[top[0], top[3]], [top[1], top[2]]]) playoffSeries(g, rng, lg, { a, b, date: sf, round: `${tag} · Semifinal` }, 3);
+          if (top.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") tg.status = "tercapai";
         }
       }
       if (g.date === f && !lg.series.some((s) => s.round === `${tag} · Final`)) {
         const semis = lg.series.filter((s) => s.round === `${tag} · Semifinal`);
-        if (semis.length === 2) {
-          const s: ChSeries = { a: semis[0].winner!, b: semis[1].winner!, date: f, round: `${tag} · Final` };
-          play(g, rng, s, 5); lg.series.push(s);
+        if (semis.length === 2 && semis.every((x) => x.winner)) playoffSeries(g, rng, lg, { a: semis[0].winner!, b: semis[1].winner!, date: f, round: `${tag} · Final` }, 5);
+      }
+      const fin = lg.series.find((s) => s.round === `${tag} · Final` && s.winner);
+      if (fin && !lg.champions[split]) {
+        const semis = lg.series.filter((s) => s.round === `${tag} · Semifinal`);
+        {
+          const s = fin;
           lg.champions[split] = s.winner;
           const loser = s.winner === s.a ? s.b : s.a;
           const order = [s.winner!, loser, ...semis.map((x) => (x.winner === x.a ? x.b : x.a))];
-          order.forEach((id, i) => { lg.points[id] = (lg.points[id] ?? 0) + SPLIT_POINTS[i]; const t = g.teams[id]; if (t && t.id !== g.userTeamId) t.balance += SPLIT_PRIZE[i]; });
+          order.forEach((id, i) => {
+            lg.points[id] = (lg.points[id] ?? 0) + SPLIT_POINTS[i];
+            const t = g.teams[id];
+            if (!t) return;
+            t.balance += SPLIT_PRIZE[i];
+            if (t.id === g.userTeamId) ledger(g, "Hadiah turnamen", SPLIT_PRIZE[i], `Challengers ${lg.name} ${tag}`);
+          });
           recordResult(g, { season: g.season, compId: `ch-${lg.id}-s${split + 1}`, name: `Challengers ${lg.name} ${g.season} ${tag}`, short: `Challengers ${tag}`, kind: "challengers", region: lg.region },
             order, (_id, i) => ["Juara", "Runner-up", "Semifinal", "Semifinal"][i]);
           lg.split = 2;

@@ -326,6 +326,16 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
 }
 
 /** Teams a new manager can pick in a region: the league, strongest first. */
+/** Tier-2 clubs of a region a career can start at (not in the league, a roster of four or more). */
+export function realTier2Teams(region: RegionId, n = 40) {
+  const league = new Set(realLeagueTeams(region).map((t) => t.id));
+  return db.teams.filter((t) => t.r === region && !league.has(t.id) && t.pl.length >= 4 && !/\bAcadem(y|ia|ie)\b/i.test(t.n))
+    .sort((a, b) => b.rep - a.rep).slice(0, n).map((t) => {
+      const [short, c1, c2] = LOOK[t.n] ?? [shortOf(t.n), PALETTE[hash(t.n) % PALETTE.length], "#f0f0f0"];
+      return { name: t.n, short, colors: [c1, c2] as [string, string], rep: t.rep, id: t.id, sub: t.sr ?? "", players: t.pl.length };
+    });
+}
+
 export function realLeagueTeams(region: RegionId) {
   const pool = db.teams.filter((t) => t.r === region);
   const partners = pool.filter((t) => t.p27).sort((a, b) => b.rep - a.rep);

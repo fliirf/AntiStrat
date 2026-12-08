@@ -9,7 +9,7 @@
 // Matches use the light tier-2 model (challengers.ts). Riot has not published bracket sizes; 16 is
 // the GDD's estimate.
 import { cupDrawDate, drawGroups, stageWeeks } from "./calendar";
-import { isAcademyTeam, play } from "./challengers";
+import { isAcademyTeam, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
 import { addMsg, newId } from "./inbox";
@@ -30,6 +30,12 @@ const strength = (g: GameState, t: Team) => {
 };
 
 function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
+  if (vct && t.id === g.userTeamId && t.tier === 2) {
+    for (const tg of g.owner.targets) if (tg.key === "vct" && tg.status === "berjalan") tg.status = "tercapai";
+    addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kita naik ke VCT!", body: `${t.name} lolos lewat Opens dan sekarang bertanding di liga VCT ${REGION_NAMES[t.region]}. Aturan liga (18+, minimal 3 lokal, pelatih kepala dan GM) berlaku penuh.`, link: "/competitions" });
+  }
+  if (!vct && t.id === g.userTeamId && !t.tier)
+    addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kembali ke tier 2", body: `${t.name} gagal mempertahankan tempat di VCT dan kembali ke tier 2: liga Challengers, cup pihak ketiga, dan Opens berikutnya. Pemasukan partner/milestone berhenti; backer menutup sebagian gaji.`, link: "/challengers" });
   if (vct) delete t.tier; else t.tier = 2;
   for (const id of t.playerIds) { const p = g.players[id]; if (p) p.tier = vct ? "tier1" : "challengers"; }
   if (vct && t.id !== g.userTeamId) leagueStaff(g, rng, t);
@@ -64,6 +70,7 @@ function tier2Contenders(g: GameState, r: RegionId, n: number, exclude: Set<stri
 /** 16 (or fewer) seeded teams, single elimination Bo3; returns the quarterfinal winners (or the
  * last `slots` standing). */
 function runBracket(g: GameState, rng: Rng, b: OpenBracket, slots: number) {
+  setSeriesLabel(b.name);
   let alive = [...b.entrants];
   const roundName = (n: number) => (n === 2 ? "Final" : n === 4 ? "Semifinal" : n === 8 ? "Perempat final" : `Babak ${n}`);
   while (alive.length > slots) {
@@ -100,12 +107,16 @@ export function openQualifier(g: GameState, rng: Rng): string[] {
     const partners = vct.filter((t) => t.partner);
     const slots = Math.max(0, FIELD - partners.length);
     const outgoing = vct.filter((t) => !t.partner);
-    // the user's club is never sent to tier 2 (no tier-2 career mode); it still has to qualify
-    for (const t of outgoing) if (t.id !== g.userTeamId) setVct(g, rng, t, false);
+    // every non-partner goes back to tier 2 and has to qualify again (the user's club too: it then
+    // plays the Challengers league and the circuit, t2career.ts)
+    for (const t of outgoing) setVct(g, rng, t, false);
     if (!slots) continue;
     const ex = new Set(outgoing.map((t) => t.id));
     const seeds = [...outgoing].sort((a, b) => b.reputation - a.reputation).map((t) => t.id);
-    const entrants = [...seeds, ...tier2Contenders(g, r, 16 - seeds.length, ex)].slice(0, 16);
+    const u = g.teams[g.userTeamId];
+    const userIn = u?.tier === 2 && u.region === r && !seeds.includes(u.id);
+    if (userIn) ex.add(u.id);
+    const entrants = [...seeds, ...(userIn ? [u.id] : []), ...tier2Contenders(g, r, 16 - seeds.length - (userIn ? 1 : 0), ex)].slice(0, 16);
     const b: OpenBracket = { id: `oq-${r}-${g.season}`, name: `Open Qualifier ${REGION_NAMES[r]} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
     const q = runBracket(g, rng, b, slots);
     for (const id of q) setVct(g, rng, g.teams[id], true);
@@ -149,11 +160,14 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   const absent = Object.values(g.teams).filter((t) => !t.tier && t.region === r && !order.includes(t.id)).map((t) => t.id);
   const drop = [...order.slice(8), ...absent];
   const ex = new Set([...keep, ...drop]);
-  const entrants = [...drop, ...tier2Contenders(g, r, 16 - drop.length, ex)];
+  const u = g.teams[g.userTeamId];
+  const userIn = u?.tier === 2 && u.region === r;
+  if (userIn) ex.add(u.id);
+  const entrants = [...drop, ...(userIn ? [u.id] : []), ...tier2Contenders(g, r, 16 - drop.length - (userIn ? 1 : 0), ex)];
   const b: OpenBracket = { id: `op-${cup.id}`, name: `Open Playoffs ${REGION_NAMES[r]} · ${cup.short} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
   const q = runBracket(g, rng, b, FIELD - keep.length);
   for (const id of q) setVct(g, rng, g.teams[id], true);
-  for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner && t.id !== g.userTeamId) setVct(g, rng, t, false); }
+  for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner) setVct(g, rng, t, false); }
   store(g, b);
   const field = [...keep, ...q];
   const fx: Fixture[] = drawGroups(cup, field, rng, stageWeeks(cup)).map((f) => ({ ...f, id: newId(g, "fx") }));

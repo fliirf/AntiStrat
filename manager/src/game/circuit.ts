@@ -7,9 +7,9 @@
 //
 // Cups are played in one weekend with the light tier-2 model (challengers.ts) and kept as a compact
 // log (bracket finals only) to spare the save.
-import { isAcademyTeam, play } from "./challengers";
+import { isAcademyTeam, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
-import { addMsg } from "./inbox";
+import { addMsg, ledger } from "./inbox";
 import { computeCA } from "./player";
 import type { Rng } from "./rng";
 import type { ChSeries, GameState, RegionId, Team } from "./types";
@@ -80,7 +80,7 @@ export function circuitDaily(g: GameState, rng: Rng) {
   const inLeague = new Set((g.challengers?.leagues ?? []).flatMap((l) => l.teams));
   for (const r of REGIONS) {
     const pool = Object.values(g.teams).filter((t) => t.tier === 2 && t.region === r && !t.defunct && t.playerIds.length >= 5
-      && t.id !== g.userTeamId && t.academyOf !== g.userTeamId && !busy.has(t.id));
+      && t.academyOf !== g.userTeamId && !busy.has(t.id));
     // a big region runs two cups on the same weekend in different areas
     const cups = pool.length >= 40 && sl.size === 8 ? 2 : 1;
     let left = pool;
@@ -89,6 +89,8 @@ export function circuitDaily(g: GameState, rng: Rng) {
       // official place are hungrier for the dates and the money
       const scored = left.map((t) => ({ t, w: (sl.lan ? strength(g, t) * 2 + t.reputation / 60 : 50 + strength(g, t) * 0.4)
         * (inLeague.has(t.id) ? 1 : 1.4) * (0.6 + rng.next() * 0.8) * (isAcademyTeam(t) ? 0.6 : 1) }));
+      // a tier-2 user signs up for every open cup; a LAN invite still has to be earned
+      for (const x of scored) if (x.t.id === g.userTeamId && !sl.lan) x.w = 1e9;
       scored.sort((a, b) => b.w - a.w);
       const field = scored.slice(0, sl.size).map((x) => x.t);
       if (field.length < 4) break;
@@ -102,6 +104,7 @@ export function circuitDaily(g: GameState, rng: Rng) {
 
 function runCup(g: GameState, rng: Rng, cup: CircuitCup, field: Team[]) {
   // seeded by strength, single elimination Bo3, Bo5 final
+  setSeriesLabel(cup.name);
   let alive = [...field].sort((a, b) => strength(g, b) - strength(g, a)).map((t) => t.id);
   const out: string[][] = [];
   let day = 0;
@@ -111,7 +114,7 @@ function runCup(g: GameState, rng: Rng, cup: CircuitCup, field: Team[]) {
     const rest = alive.slice(n - alive.length);
     const losers: string[] = [];
     for (let j = 0; j < rest.length / 2; j++) {
-      const s: ChSeries = { a: rest[j], b: rest[rest.length - 1 - j], date: addDays(cup.date, Math.min(day, 1)), round: "" };
+      const s: ChSeries = { a: rest[j], b: rest[rest.length - 1 - j], date: addDays(cup.date, Math.min(day, 1)), round: rest.length === 2 ? "Final" : rest.length === 4 ? "Semifinal" : rest.length === 8 ? "Perempat final" : `Babak ${rest.length}` };
       play(g, rng, s, rest.length === 2 ? 5 : 3);
       next.push(s.winner!);
       losers.push(s.winner === s.a ? s.b : s.a);
@@ -129,11 +132,17 @@ function runCup(g: GameState, rng: Rng, cup: CircuitCup, field: Team[]) {
     if (!t) return;
     const money = Math.round(cup.prize * (split[k] ?? 0) / 500) * 500;
     t.balance += money;
+    if (id === g.userTeamId && money) ledger(g, "Hadiah turnamen", money, cup.name);
     const rep = k === 0 ? (cup.lan ? 40 : 20) : k === 1 ? (cup.lan ? 20 : 10) : k < 4 ? 4 : 0;
     t.reputation += rep;
     if (k === 0) t.history = [`Juara ${cup.name}`, ...(t.history ?? [])].slice(0, 40);
   });
   g.circuit!.cups.push(cup);
+  if (field.some((t) => t.id === g.userTeamId)) {
+    const k = order.indexOf(g.userTeamId);
+    addMsg(g, { from: "Manajemen", kind: "match", subject: `${cup.name}: ${k === 0 ? "juara!" : k === 1 ? "runner-up" : k < 4 ? "semifinal" : "tersingkir"}`,
+      body: `Hasil ${cup.name} (${cup.entrants} tim, hadiah total $${Math.round(cup.prize / 1000)}k): ${k === 0 ? "kita juara" : `kita finis #${k + 1}`}. Juara: ${g.teams[order[0]]?.name}.`, link: "/challengers/sirkuit" });
+  }
   if (cup.region === g.region && cup.lan) {
     const w = g.teams[order[0]], ru = g.teams[order[1]];
     addMsg(g, { from: "Media", kind: "news", subject: `${w?.name} juara ${cup.name}`,

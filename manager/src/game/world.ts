@@ -17,6 +17,7 @@ import { buildRealWorld } from "./realworld";
 import { addMsg } from "./inbox";
 import { ensureChallengers } from "./challengers";
 import { ensureAcademyTeam } from "./academy";
+import { foundUserOrg, startTier2 } from "./t2career";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
 } from "./types";
@@ -184,6 +185,8 @@ function signTo(p: Player, t: Team, rng: Rng, date: string) {
 }
 
 export interface NewGameOpts { managerName: string; nationality: string; region: RegionId; teamIndex: number; seed?: number; saveName?: string;
+  /** tier-2 career (real world): a tier-2 club's id, or a new organisation */
+  tier2Team?: string; newOrg?: import("./t2career").NewOrg;
   world?: "asli" | "fiksi" }
 
 /** VCT league teams (tier-2 Challengers clubs excluded). */
@@ -327,6 +330,10 @@ export function newGame(o: NewGameOpts): GameState {
   ensureWorldLeagues(g, rng);
   applyHosts(g);
   gprWeekly(g);
+  if (world === "asli" && (o.newOrg || (o.tier2Team && teams[o.tier2Team]?.tier === 2))) {
+    const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
+    startTier2(g, rng, t);
+  }
   if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
   // opening lineups: the best five as a team (an inactive-listed IGL is not left on the bench)
   aiLineups(g, true);
