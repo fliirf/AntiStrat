@@ -337,7 +337,7 @@ label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; colo
 .m2d-mid .mono { font-size: 18px; font-weight: 700; }
 .m2d-alive { font-size: 12px; }
 .m2d-mapwrap { position: relative; border-radius: 10px; overflow: hidden; background: #121821; }
-.m2d-map { display: block; width: 100%; max-height: 640px; aspect-ratio: 1; margin: 0 auto; }
+.m2d-map { display: block; width: 100%; max-height: min(80vh, 900px); aspect-ratio: 1; margin: 0 auto; }
 .m2d-site { fill: rgba(255,255,255,0.03); stroke: rgba(220,230,240,0.35); stroke-width: 0.35; stroke-dasharray: 1.2 0.8; }
 .m2d-site.on { fill: color-mix(in srgb, var(--warn) 12%, transparent); stroke: var(--warn); stroke-dasharray: none; }
 .m2d-sitelab { font-size: 4.4px; font-weight: 800; fill: rgba(220,230,240,0.45); }

@@ -1,9 +1,9 @@
 // Miniature renderer for the 2D replay: turns a map's official top-down minimap (floor plan with its
-// own shading: sites, raised ground, boxes, wall lines) into a little diorama in the game's own style.
-// Floor keeps the minimap's real shapes and detail; the space around the corridors becomes blocks of
-// buildings with roofs and south-facing walls (an oblique view, the viewer standing to the south),
-// buildings cast shadows to the south-east, and open ground outside gets terrain and trees. Each map
-// has its own palette. Pure pixel work on RGBA arrays, so it runs in the browser and in tests.
+// own shading: sites, raised ground, boxes, wall lines) into a little lit diorama in the game's own style.
+// It builds a height field (floor relief, kerbs, crates from the minimap's boxes, buildings with hip or
+// flat roofs around the corridors, trees outside), lights it with a low sun (soft cast shadows, sky light,
+// ambient occlusion) and draws it in a slight oblique view. Each map has its own palette. Pure pixel work
+// on RGBA arrays, so it runs in the browser and in tests.
 
 export type RGB = [number, number, number];
 export interface Theme {
@@ -68,162 +68,262 @@ export function distanceTo(m: Uint8Array, n: number): Float32Array {
   return d;
 }
 
+/** Box blur (radius r) of a float field, two passes with running sums. */
+function blur(src: Float32Array, n: number, r: number): Float32Array {
+  r = Math.max(1, Math.round(r));
+  const tmp = new Float32Array(n * n), out = new Float32Array(n * n), w = 2 * r + 1;
+  for (let y = 0; y < n; y++) {
+    let s = 0; const o = y * n;
+    for (let x = -r; x <= r; x++) s += src[o + Math.min(n - 1, Math.max(0, x))];
+    for (let x = 0; x < n; x++) { tmp[o + x] = s / w; s += src[o + Math.min(n - 1, x + r + 1)] - src[o + Math.max(0, x - r)]; }
+  }
+  for (let x = 0; x < n; x++) {
+    let s = 0;
+    for (let y = -r; y <= r; y++) s += tmp[Math.min(n - 1, Math.max(0, y)) * n + x];
+    for (let y = 0; y < n; y++) { out[y * n + x] = s / w; s += tmp[Math.min(n - 1, y + r + 1) * n + x] - tmp[Math.max(0, y - r) * n + x]; }
+  }
+  return out;
+}
+
+// materials
+const FLOOR = 1, SITE = 2, KERB = 3, CRATE = 4, ROOF = 5, TREE = 6, ALLEY = 7;
+
 export interface Miniature { rgba: Uint8ClampedArray; floor: Uint8Array; building: Uint8Array }
 
-/** Render the diorama. src: the minimap as RGBA, n×n (square). */
+/**
+ * Render the diorama. src: the minimap as RGBA, n×n (square).
+ * Builds a height field (floor relief, kerbs, crates, buildings with hip or flat roofs, trees), lights it
+ * with a low sun from the west-south-west (soft cast shadows, sky light, ambient occlusion), then draws
+ * it in a slight oblique view so the south faces of walls show.
+ */
 export function renderMiniature(src: Uint8ClampedArray | Uint8Array, n: number, theme: Theme = DEFAULT_THEME, seed = 7): Miniature {
   const k = n / 1024;                                   // tuned at 1024 px
   const N = n * n;
-  const F = new Uint8Array(N), lum = new Float32Array(N), site = new Uint8Array(N), line = new Uint8Array(N);
-  // base grey of the floor = the most common floor luminance
+  const F = new Uint8Array(N), lum = new Float32Array(N), M = new Uint8Array(N), H = new Float32Array(N);
+  const id = new Int32Array(N).fill(-1);                // building lot / crate / tree id
+  // ---- read the minimap
   const hist = new Uint32Array(256);
   for (let i = 0; i < N; i++) {
     const o = i * 4;
-    if (src[o + 3] > 110) {
-      F[i] = 1;
-      const r = src[o], g = src[o + 1], bl = src[o + 2];
-      lum[i] = (r + g + bl) / 3;
-      if (r - bl > 18 && g - bl > 18) site[i] = 1;
-      else if (lum[i] > 228) line[i] = 1;
-      else hist[Math.round(lum[i])]++;
-    }
+    if (src[o + 3] <= 110) continue;
+    F[i] = 1;
+    const r = src[o], g = src[o + 1], b = src[o + 2];
+    lum[i] = (r + g + b) / 3;
+    if (r - b > 18 && g - b > 18) M[i] = SITE;
+    else if (lum[i] > 182) M[i] = KERB;
+    else { M[i] = FLOOR; hist[Math.round(lum[i])]++; }
   }
   let base = 118, best = 0;
   for (let v = 0; v < 256; v++) if (hist[v] > best) { best = hist[v]; base = v; }
-  // buildings: a band of solid blocks around the floor, open terrain beyond it
+  for (let i = 0; i < N; i++) if (F[i]) H[i] = M[i] === KERB ? 3.2 * k : Math.max(0, Math.min(1, (lum[i] - base) / 40)) * 3 * k;
+  // ---- crates: small compact pieces of floor fenced by the minimap's white lines
+  {
+    const seen = new Uint8Array(N), q = new Int32Array(N);
+    const maxSide = 46 * k, minArea = 30 * k * k;
+    for (let s = 0; s < N; s++) {
+      if (seen[s] || !F[s] || M[s] === KERB) continue;
+      let qh = 0, qt = 0, x0 = n, x1 = 0, y0 = n, y1 = 0, touchesOut = false;
+      q[qt++] = s; seen[s] = 1;
+      while (qh < qt) {
+        const i = q[qh++], x = i % n, y = (i / n) | 0;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (const j of [i - 1, i + 1, i - n, i + n]) {
+          if (j < 0 || j >= N || (j === i - 1 && x === 0) || (j === i + 1 && x === n - 1)) continue;
+          if (!F[j]) { touchesOut = true; continue; }
+          if (seen[j] || M[j] === KERB) continue;
+          seen[j] = 1; q[qt++] = j;
+        }
+      }
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, area = qt;
+      if (touchesOut || area < minArea || w > maxSide || h > maxSide || area / (w * h) < 0.55) continue;
+      const ch = (6 + 4 * h32(x0, y0, seed + 41)) * k;
+      for (let t = 0; t < qt; t++) { const i = q[t]; M[i] = CRATE; H[i] = ch; id[i] = s; }
+      // the white outline of the crate is its edge, not a kerb
+      for (let y = y0 - 2; y <= y1 + 2; y++) for (let x = x0 - 2; x <= x1 + 2; x++) {
+        if (x < 0 || y < 0 || x >= n || y >= n) continue;
+        const i = y * n + x;
+        if (M[i] === KERB) { const nb = [i - 1, i + 1, i - n, i + n].some((j) => j >= 0 && j < N && M[j] === CRATE && id[j] === s); if (nb) { M[i] = CRATE; H[i] = ch; id[i] = s; } }
+      }
+    }
+  }
+  // ---- buildings: lots in a band around the floor, alleys between some of them
   const dist = distanceTo(F, n);
-  const band = 58 * k;
-  const B = new Uint8Array(N), H = new Float32Array(N), blockId = new Int32Array(N).fill(-1);
-  const cw = Math.max(8, Math.round(54 * k)), ch = Math.max(8, Math.round(46 * k));
+  const band = 62 * k;
+  const B = new Uint8Array(N);
+  const cw = Math.max(8, Math.round(50 * k)), chh = Math.max(8, Math.round(42 * k)), alley = Math.max(1, Math.round(4 * k));
   for (let y = 0; y < n; y++) {
-    const row = Math.floor(y / ch), off = Math.floor(h32(row, 0, seed) * cw);
+    const row = Math.floor(y / chh), off = Math.floor(h32(row, 0, seed) * cw), ry = y - row * chh;
     for (let x = 0; x < n; x++) {
       const i = y * n + x;
       if (F[i]) continue;
-      // ragged outer edge so the town does not look like an offset outline
       const edge = band * (0.7 + 0.6 * noise(x, y, 70 * k, seed + 3));
       if (dist[i] > edge) continue;
-      B[i] = 1;
-      const col = Math.floor((x + off) / cw), id = row * 4096 + col;
-      blockId[i] = id;
-      H[i] = Math.round((12 + 16 * h32(col, row, seed + 11)) * k);
+      const col = Math.floor((x + off) / cw), rx = x + off - col * cw;
+      // lots split further in two along x on some cells
+      const split = h32(col, row, seed + 12) < 0.45 ? Math.round(cw * (0.35 + 0.3 * h32(col, row, seed + 13))) : -1;
+      const sub = split > 0 && rx >= split ? 1 : 0;
+      const lot = (row * 4096 + col) * 2 + sub;
+      // alleys on some lot borders, kept away from the corridor walls
+      if (dist[i] > 6 * k && ((ry < alley && h32(col, row, seed + 14) < 0.5) || (rx < alley && h32(col, row, seed + 15) < 0.4) || (split > 0 && Math.abs(rx - split) < alley / 2 + 0.5 && h32(col, row, seed + 16) < 0.3))) { M[i] = ALLEY; continue; }
+      B[i] = 1; M[i] = ROOF; id[i] = lot;
     }
   }
-  // terrain + floor base colours
-  const out = new Uint8ClampedArray(N * 4);
-  const put = (i: number, r: number, g: number, b: number) => { const o = i * 4; out[o] = clamp(r); out[o + 1] = clamp(g); out[o + 2] = clamp(b); out[o + 3] = 255; };
-  const tile = Math.max(4, Math.round(16 * k));
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const i = y * n + x;
-    if (F[i]) {
-      let c: RGB;
-      if (site[i]) c = theme.site;
-      else if (line[i]) c = theme.line;
-      else {
-        const t = Math.max(0, Math.min(1, (lum[i] - base) / 40));
-        c = [theme.floor[0] + (theme.floorHi[0] - theme.floor[0]) * t, theme.floor[1] + (theme.floorHi[1] - theme.floor[1]) * t, theme.floor[2] + (theme.floorHi[2] - theme.floor[2]) * t];
+  {
+    // roofs: distance to the lot's own edge gives hip roofs (sloped faces meeting at a ridge)
+    const edge = new Uint8Array(N);
+    for (let i = 0; i < N; i++) {
+      if (!B[i]) { edge[i] = 1; continue; }
+      const x = i % n;
+      if ((x > 0 && id[i - 1] !== id[i]) || (x < n - 1 && id[i + 1] !== id[i]) || (i >= n && id[i - n] !== id[i]) || (i < N - n && id[i + n] !== id[i])) edge[i] = 1;
+    }
+    const de = distanceTo(edge, n);
+    for (let i = 0; i < N; i++) {
+      if (!B[i]) continue;
+      const L = id[i];
+      const wall = (15 + 22 * h32(L, 1, seed + 21)) * k;
+      const flat = h32(L, 2, seed + 22) < 0.25;
+      const d = de[i];
+      H[i] = flat ? wall + (d < 2.2 * k ? 2 * k : 0) : wall + Math.min(d, 15 * k) * 0.62;
+      if (flat) {
+        // rooftop units on flat roofs
+        const u = h32(L, 3, seed + 23), cx = (u * 7) | 0, cy = ((u * 13) | 0) % 5;
+        if (d > 6 * k && ((((i % n) + cx * 3) / (7 * k)) | 0) % 3 === 0 && ((((i / n) | 0) + cy * 3) / (6 * k) | 0) % 3 === 0) H[i] += 4 * k;
       }
-      // paving: faint tiles, wear noise, and relief from the minimap's own shading (light from the north-west)
-      let v = ((((x / tile) | 0) + ((y / tile) | 0)) & 1 ? 4 : -2) + (noise(x, y, 9 * k + 1, seed + 5) - 0.5) * 14;
-      if (x % tile === 0 || y % tile === 0) v -= 6;
-      const a = y > 0 && x > 0 ? lum[i - n - 1] || base : base, b = y < n - 1 && x < n - 1 ? lum[i + n + 1] || base : base;
-      v += Math.max(-30, Math.min(30, (b - a) * 1.4)) * -1;
-      // floor next to the outside reads as kerb
-      if (!line[i] && dist[i] === 0) {
-        const near = (x > 0 && !F[i - 1]) || (x < n - 1 && !F[i + 1]) || (y > 0 && !F[i - n]) || (y < n - 1 && !F[i + n]);
-        if (near) v -= 22;
-      }
-      put(i, c[0] + v, c[1] + v, c[2] + v);
-    } else {
-      const m = noise(x, y, 90 * k, seed + 1) * 0.7 + noise(x, y, 23 * k, seed + 2) * 0.3;
-      const g = theme.ground, g2 = theme.ground2;
-      const v = (noise(x, y, 5 * k + 1, seed + 4) - 0.5) * 12;
-      // darken towards the image edge (out of the playable area)
-      const fade = Math.min(1, dist[i] / (260 * k));
-      const f = 1 - 0.28 * fade;
-      put(i, (g[0] + (g2[0] - g[0]) * m + v) * f, (g[1] + (g2[1] - g[1]) * m + v) * f, (g[2] + (g2[2] - g[2]) * m + v) * f);
     }
   }
-  // shadows cast to the south-east by buildings onto floor and terrain, and by wall lines onto floor
-  const maxH = Math.ceil(28 * k) + 1;
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const i = y * n + x;
-    if (B[i]) continue;
-    let s = 0;
-    for (let d = 1; d <= maxH; d++) {
-      const sx = x - d, sy = y - d;
-      if (sx < 0 || sy < 0) break;
-      const j = sy * n + sx;
-      if (B[j] && H[j] * 1.1 >= d) { s = 1 - d / (maxH * 1.4); break; }
-      if (F[i] && line[j] && d <= 3 * k + 1) { s = 0.35; break; }
-    }
-    if (s > 0) { const o = i * 4, f = 1 - 0.42 * s; out[o] *= f; out[o + 1] *= f; out[o + 2] *= f * 1.04; }
-  }
-  // trees on open terrain (drawn before buildings so near roofs cover them)
-  const trees: [number, number, number][] = [];
-  const step = Math.max(6, Math.round(26 * k));
+  // ---- terrain bumps and trees outside the town
+  for (let i = 0; i < N; i++) if (!F[i] && !B[i]) H[i] = M[i] === ALLEY ? 0 : noise(i % n, (i / n) | 0, 40 * k, seed + 30) * 2.5 * k;
+  const step = Math.max(6, Math.round(22 * k));
   for (let gy = 0; gy < n; gy += step) for (let gx = 0; gx < n; gx += step) {
-    const x = Math.floor(gx + h32(gx, gy, seed + 21) * step), y = Math.floor(gy + h32(gx, gy, seed + 22) * step);
-    if (x >= n || y >= n) continue;
-    const i = y * n + x;
-    if (F[i] || B[i] || dist[i] < band * 0.75) continue;
-    const want = theme.trees * (0.35 + 0.9 * noise(x, y, 120 * k, seed + 23));
-    if (h32(gx, gy, seed + 24) > want) continue;
-    trees.push([x, y, (7 + 8 * h32(gx, gy, seed + 25)) * k]);
-  }
-  for (const [cx, cy, r] of trees) {
-    // shadow
-    const sr = r * 1.05, so = r * 0.55;
-    for (let y = Math.floor(cy - sr + so); y <= cy + sr + so; y++) for (let x = Math.floor(cx - sr + so); x <= cx + sr + so; x++) {
+    const cx = Math.floor(gx + h32(gx, gy, seed + 31) * step), cy = Math.floor(gy + h32(gx, gy, seed + 32) * step);
+    if (cx >= n || cy >= n) continue;
+    const c = cy * n + cx;
+    if (F[c] || B[c] || M[c] === ALLEY || dist[c] < band * 0.72) continue;
+    if (h32(gx, gy, seed + 33) > theme.trees * (0.3 + 0.95 * noise(cx, cy, 120 * k, seed + 34))) continue;
+    const r = (7 + 9 * h32(gx, gy, seed + 35)) * k, top = (10 + 14 * h32(gx, gy, seed + 36)) * k;
+    for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
       if (x < 0 || y < 0 || x >= n || y >= n) continue;
       const i = y * n + x;
       if (F[i] || B[i]) continue;
-      if ((x - cx - so) ** 2 + (y - cy - so) ** 2 <= sr * sr) { const o = i * 4; out[o] *= 0.66; out[o + 1] *= 0.66; out[o + 2] *= 0.7; }
+      const dd = Math.hypot(x - cx, y - cy) / r;
+      const lobes = noise(x, y, 3.5 * k + 1, seed + 37);
+      if (dd > 0.82 + 0.3 * lobes) continue;
+      const h = top * Math.sqrt(Math.max(0, 1 - dd * dd)) * (0.8 + 0.4 * lobes) + top * 0.35;
+      if (h > H[i]) { H[i] = h; M[i] = TREE; id[i] = c; }
     }
   }
-  for (const [cx, cy, r] of trees) {
-    for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
-      if (x < 0 || y < 0 || x >= n || y >= n) continue;
-      const dd = Math.hypot(x - cx, y - cy);
-      if (dd > r) continue;
-      const i = y * n + x;
-      if (F[i]) continue;
-      const lit = ((cx - x) + (cy - y)) / (2 * r);   // light from the north-west
-      const lobes = noise(x, y, 3 * k + 1.2, seed + 26);
-      const c = lobes > 0.5 ? theme.tree2 : theme.tree;
-      const v = lit * 40 + (dd > r - 1.5 ? -25 : 0);
-      put(i, c[0] + v, c[1] + v, c[2] + v);
+  // ---- albedo
+  const A = new Float32Array(N * 3);
+  const tile = 13 * k;
+  const setA = (i: number, r: number, g: number, b: number) => { A[i * 3] = r; A[i * 3 + 1] = g; A[i * 3 + 2] = b; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, m = M[i];
+    if (m === FLOOR || m === SITE) {
+      // stone paving: per-stone tone, grout, wear
+      const row = Math.floor(y / tile), off = row & 1 ? tile / 2 : 0, col = Math.floor((x + off) / (tile * 1.4));
+      const tx = (x + off) - col * tile * 1.4, ty = y - row * tile;
+      const grout = tx < 1.2 * k + 0.4 || ty < 1.2 * k + 0.4;
+      const t = Math.max(0, Math.min(1, (lum[i] - base) / 40));
+      const c = m === SITE ? theme.site : [0, 1, 2].map((j) => theme.floor[j] + (theme.floorHi[j] - theme.floor[j]) * t);
+      let v = (h32(col, row, seed + 50) - 0.5) * 18 + (noise(x, y, 7 * k + 1, seed + 51) - 0.5) * 12 + (noise(x, y, 60 * k, seed + 52) - 0.5) * 16;
+      if (grout) v -= 16;
+      setA(i, c[0] + v, c[1] + v * 0.95, c[2] + v * 0.9);
+    } else if (m === KERB) {
+      const v = (noise(x, y, 5 * k + 1, seed + 53) - 0.5) * 10;
+      setA(i, theme.line[0] * 0.88 + v, theme.line[1] * 0.88 + v, theme.line[2] * 0.88 + v);
+    } else if (m === CRATE) {
+      const metal = h32(id[i], 4, seed + 54) < 0.35;
+      const plank = ((y / (3 * k + 0.6)) | 0) % 2 ? 8 : -6;
+      if (metal) setA(i, 92 + plank, 104 + plank, 116 + plank);
+      else setA(i, 156 + plank, 118 + plank, 76 + plank);
+    } else if (m === ROOF) {
+      const c = theme.roofs[Math.floor(h32(id[i], 7, seed + 31) * theme.roofs.length) % theme.roofs.length];
+      const v = (h32(id[i], 9, seed + 33) - 0.5) * 22 + (noise(x, y, 4 * k + 1, seed + 55) - 0.5) * 14 + (((x + y * 0.5) / (3 * k + 0.7)) % 2 < 1 ? 5 : -5);
+      setA(i, c[0] + v, c[1] + v, c[2] + v);
+    } else if (m === TREE) {
+      const c = noise(x, y, 3 * k + 1, seed + 56) > 0.5 ? theme.tree2 : theme.tree;
+      const v = (noise(x, y, 2 * k + 1, seed + 57) - 0.5) * 30;
+      setA(i, c[0] + v, c[1] + v, c[2] + v);
+    } else if (m === ALLEY) {
+      const v = (noise(x, y, 6 * k + 1, seed + 58) - 0.5) * 12;
+      setA(i, theme.floor[0] * 0.8 + v, theme.floor[1] * 0.8 + v, theme.floor[2] * 0.8 + v);
+    } else {
+      const mm = noise(x, y, 90 * k, seed + 1) * 0.7 + noise(x, y, 23 * k, seed + 2) * 0.3;
+      const v = (noise(x, y, 4 * k + 1, seed + 4) - 0.5) * 18;
+      const g = theme.ground, g2 = theme.ground2;
+      setA(i, g[0] + (g2[0] - g[0]) * mm + v, g[1] + (g2[1] - g[1]) * mm + v, g[2] + (g2[2] - g[2]) * mm + v);
     }
   }
-  // buildings, back to front: wall face from the footprint up, roof lifted by the block height
-  const roofs = theme.roofs, W = theme.wall;
+  // ---- light: sun from the west-south-west, soft shadows, sky light with ambient occlusion
+  let Lx = -0.62, Ly = 0.34, Lz = 0.7;
+  { const l = Math.hypot(Lx, Ly, Lz); Lx /= l; Ly /= l; Lz /= l; }
+  const lxy = Math.hypot(Lx, Ly), dx = Lx / lxy, dy = Ly / lxy, gain = Lz / lxy;
+  let maxH = 0; for (let i = 0; i < N; i++) if (H[i] > maxH) maxH = H[i];
+  const lit = new Float32Array(N);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, h = H[i];
+    let s = 1;
+    const steps = Math.ceil((maxH - h) / gain);
+    for (let t = 1; t <= steps; t++) {
+      const sx = Math.round(x + dx * t), sy = Math.round(y + dy * t);
+      if (sx < 0 || sy < 0 || sx >= n || sy >= n) break;
+      if (H[sy * n + sx] > h + t * gain + 0.4) { s = 0; break; }
+    }
+    lit[i] = s;
+  }
+  const soft = blur(blur(lit, n, 1.6 * k), n, 1.2 * k);
+  const aoWide = blur(H, n, 12 * k), aoNear = blur(H, n, 3.5 * k);
+  const top = new Uint8ClampedArray(N * 3);           // lit colour of each surface
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const i = y * n + x;
-    if (!B[i]) continue;
-    const h = H[i], id = blockId[i];
-    const top = y - h;
-    for (let yy = Math.max(0, Math.ceil(top) + 1); yy <= y; yy++) {
-      const f = 0.5 + 0.32 * ((y - yy) / Math.max(1, h));             // darker at the foot
-      const win = (x % Math.max(3, Math.round(9 * k)) < 2 && (y - yy) % Math.max(3, Math.round(6 * k)) === 2) ? -26 : 0;   // small windows
-      put(yy * n + x, W[0] * f + win, W[1] * f + win, W[2] * f + win);
+    const gx = (H[y * n + Math.min(n - 1, x + 1)] - H[y * n + Math.max(0, x - 1)]) / 2;
+    const gy = (H[Math.min(n - 1, y + 1) * n + x] - H[Math.max(0, y - 1) * n + x]) / 2;
+    const nl = Math.hypot(gx, gy, 1), nx = -gx / nl, ny = -gy / nl, nz = 1 / nl;
+    const dif = Math.max(0, nx * Lx + ny * Ly + nz * Lz) * soft[i];
+    const occ = Math.max(0, Math.min(1, (aoWide[i] - H[i]) / (14 * k))) * 0.5 + Math.max(0, Math.min(1, (aoNear[i] - H[i]) / (4 * k))) * 0.35;
+    const ao = 1 - Math.min(0.7, occ);
+    const sky = 0.62 * ao * (0.75 + 0.25 * nz);
+    // warm sun, cool sky
+    const r = A[i * 3] * (sky * 0.86 + dif * 0.86), g = A[i * 3 + 1] * (sky * 0.93 + dif * 0.8), b = A[i * 3 + 2] * (sky * 1.08 + dif * 0.68);
+    top[i * 3] = clamp(r * 1.06); top[i * 3 + 1] = clamp(g * 1.06); top[i * 3 + 2] = clamp(b * 1.06);
+  }
+  // ---- draw, back (north) to front (south): each column of a raised surface shows its south face
+  const ob = 0.55;                                      // screen px per unit of height
+  const out = new Uint8ClampedArray(N * 4);
+  const face = 0.62 + Math.max(0, Ly) * 0.5;           // south faces catch some sun
+  const W = theme.wall;
+  const win = Math.max(2, Math.round(8 * k)), winH = Math.max(2, Math.round(9 * k));
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, h = H[i];
+    const yt = Math.round(y - h * ob);
+    // south face: only where the ground in front is lower
+    const front = y < n - 1 ? H[i + n] : 0;
+    if (h - front > 1.2 * k) {
+      const yb = Math.min(n - 1, Math.round(y - front * ob));
+      for (let yy = Math.max(0, yt + 1); yy <= yb; yy++) {
+        const z = (y - yy) / ob + front;               // height of this face pixel
+        const foot = 0.7 + 0.3 * Math.min(1, z / (8 * k));
+        let r: number, g: number, b: number;
+        const m = M[i];
+        if (m === ROOF) {
+          const wallH = h - Math.min(15 * k, 15 * k) * 0.62;
+          const isWall = z < Math.max(front + 1, (15 + 22 * h32(id[i], 1, seed + 21)) * k);
+          const window = isWall && x % win < Math.max(1, win * 0.4) && ((z / winH) | 0) % 2 === 1 && z > 5 * k && z < wallH;
+          [r, g, b] = isWall ? (window ? [52, 60, 70] : W) : [A[i * 3] * 0.8, A[i * 3 + 1] * 0.8, A[i * 3 + 2] * 0.8];
+        } else { r = A[i * 3] * 0.85; g = A[i * 3 + 1] * 0.85; b = A[i * 3 + 2] * 0.85; }
+        const f = face * foot;
+        const o = (yy * n + x) * 4;
+        out[o] = clamp(r * f); out[o + 1] = clamp(g * f * 0.99); out[o + 2] = clamp(b * f * 0.98); out[o + 3] = 255;
+      }
     }
-    const ty = Math.round(top);
-    if (ty < 0) continue;
-    const c = roofs[Math.floor(h32(id, 7, seed + 31) * roofs.length) % roofs.length];
-    // roof: tile rows, ridge, and a dark rim where the block ends
-    const edge = (j: number) => j < 0 || j >= N || !B[j] || blockId[j] !== id;
-    const rim = (x > 0 && edge(i - 1)) || (x < n - 1 && edge(i + 1)) || edge(i - n) || edge(i + n);
-    // pitched roof: two slopes either side of a ridge, along x or y per block
-    const row = Math.floor(id / 4096), col = id - row * 4096, off = Math.floor(h32(row, 0, seed) * cw);
-    const alongX = h32(id, 5, seed + 34) < 0.5;
-    const u = alongX ? (y - row * ch) / ch : (x + off - col * cw) / cw;
-    let v = (u < 0.5 ? 14 : -16) + (Math.abs(u - 0.5) < 0.03 ? 22 : 0);
-    v += ((alongX ? x : y) % Math.max(2, Math.round(4 * k)) === 0 ? -12 : 0) + (noise(x, y, 6 * k + 1, seed + 32) - 0.5) * 12;
-    v += (h32(id, 9, seed + 33) - 0.5) * 24;
-    // a few flat roofs with rooftop units
-    if (h32(id, 13, seed + 35) < 0.22) { v = (h32(id, 9, seed + 33) - 0.5) * 20; const ux = (x + off - col * cw) / cw, uy = (y - row * ch) / ch; if (Math.abs(ux - 0.35) < 0.12 && Math.abs(uy - 0.4) < 0.14) v += 30; }
-    if (rim) v -= 40;
-    put(ty * n + x, c[0] + v, c[1] + v, c[2] + v);
+    if (yt >= 0) { const o = (yt * n + x) * 4; out[o] = top[i * 3]; out[o + 1] = top[i * 3 + 1]; out[o + 2] = top[i * 3 + 2]; out[o + 3] = 255; }
+  }
+  // holes left by the shift at the very top: fill with the pixel below
+  for (let y = n - 2; y >= 0; y--) for (let x = 0; x < n; x++) { const o = (y * n + x) * 4; if (!out[o + 3]) { const p = o + n * 4; out[o] = out[p]; out[o + 1] = out[p + 1]; out[o + 2] = out[p + 2]; out[o + 3] = 255; } }
+  // gentle vignette
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const d = Math.hypot(x / n - 0.5, y / n - 0.5) / 0.71, f = 1 - 0.28 * d * d;
+    const o = (y * n + x) * 4; out[o] *= f; out[o + 1] *= f; out[o + 2] *= f;
   }
   return { rgba: out, floor: F, building: B };
 }
