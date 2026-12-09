@@ -43,7 +43,7 @@ export function resolvePress(g: GameState, _rng: Rng, msgId: string, choice: num
     case "slump":
       if (choice === 0) { moraleAll(g, 5); trust(-2); out = "Pemain berterima kasih. Owner ingin melihat hasil, bukan pembelaan."; }
       else if (choice === 1) { moraleAll(g, 0, (x) => (x.hidden.profesionalisme >= 14 ? 3 : x.hidden.temperamen < 9 ? -6 : -2)); trust(2); out = "Owner suka ketegasanmu. Pemain yang mudah goyah merasa diserang."; }
-      else { t.fans -= 2000; out = "Media menilai kamu menghindar. Sedikit fans kecewa."; }
+      else { t.fans = Math.max(1000, t.fans - 2000); out = "Media menilai kamu menghindar. Sedikit fans kecewa."; }
       break;
     case "star":
       if (p && choice === 0) { moraleAll(g, -1); p.morale = clamp(p.morale + 9, 0, 100); p.reputation = clamp(p.reputation + 2, 0, 100); out = `${p.handle} senang. Rekan setim sedikit iri.`; }

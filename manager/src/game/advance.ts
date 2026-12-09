@@ -1,5 +1,6 @@
 // The game clock: one call = one day. Weekly training and development, monthly finances and
 // reports, competitions progressing into playoffs and international events, AI transfers.
+import { fanMerchMul } from "./board";
 import { buildSeason, seasonEnd } from "./calendar";
 import { standings } from "./competition";
 import { addDays, ageOn, toDate, weekday } from "./dates";
@@ -451,8 +452,11 @@ function monthly(g: GameState, rng: Rng) {
       const cover = 0.55 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.35;
       const backers = Math.round((wages * cover + t.fans * 0.15 + 2000) / 100) * 100;
       const house = -1500 * t.facilities;
-      t.balance += backers + house;
+      // jerseys and content sell too, at a smaller scale than for a VCT team
+      const merch = Math.round(t.fans * 0.25 * fanMerchMul(g.board?.fanMood ?? 60) / 12 / 100) * 100;
+      t.balance += backers + house + merch;
       ledger(g, "Backer & sponsor lokal", backers, "Investor dan sponsor lokal klub tier 2");
+      if (merch) ledger(g, "Merch & konten", merch, "Jersey, merchandise dan konten");
       ledger(g, "Fasilitas", house, "Gaming house dan peralatan");
       continue;
     }

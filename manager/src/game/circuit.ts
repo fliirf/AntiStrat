@@ -138,8 +138,14 @@ onTier2Done("circuit", (g, _rng, c, order) => {
   if (order.includes(g.userTeamId)) {
     const k = order.indexOf(g.userTeamId);
     const won = c.prize?.[k] ?? 0;
+    // sponsor contracts carry a performance clause, and a title brings new fans
+    const u = g.teams[g.userTeamId];
+    const bonus = k === 0 ? (lan ? 8000 : 3000) : k === 1 ? (lan ? 3000 : 1000) : 0;
+    const fans = k === 0 ? (lan ? 4000 : 1500) : k === 1 ? (lan ? 1500 : 500) : k < 4 ? 200 : 0;
+    if (bonus) { u.balance += bonus; ledger(g, "Bonus sponsor", bonus, `Bonus prestasi ${cup.name}`); }
+    u.fans += fans;
     addMsg(g, { from: "Manajemen", kind: "match", subject: `${cup.name}: ${k === 0 ? "juara!" : `finis ${c.placings?.[g.userTeamId]}`}`,
-      body: `Hasil ${cup.name} (${cup.entrants} tim, hadiah total $${Math.round(cup.prize / 1000)}k): ${k === 0 ? "kita juara" : `kita finis ${c.placings?.[g.userTeamId]}`}${won ? `, hadiah $${Math.round(won / 1000)}k` : ""}. Juara: ${g.teams[order[0]]?.name}.`, link: `/competitions/${c.id}` });
+      body: `Hasil ${cup.name} (${cup.entrants} tim, hadiah total $${Math.round(cup.prize / 1000)}k): ${k === 0 ? "kita juara" : `kita finis ${c.placings?.[g.userTeamId]}`}${won ? `, hadiah $${Math.round(won / 1000)}k` : ""}${bonus ? `, bonus sponsor $${Math.round(bonus / 1000)}k` : ""}${fans ? `, fans +${fans.toLocaleString("id-ID")}` : ""}. Juara: ${g.teams[order[0]]?.name}.`, link: `/competitions/${c.id}` });
   }
   if (cup.region === g.region && lan) {
     const w = g.teams[order[0]], ru = g.teams[order[1]];
