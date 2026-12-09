@@ -9,7 +9,7 @@ import { computeCA, marketValue, wageDemand } from "./player";
 import { Rng, clamp } from "./rng";
 import { repairComps } from "./tactics";
 import type { Contract, GameState, Player, Staff, StaffRole, Team } from "./types";
-import { pairKey, STAFF_ROLE_LABEL } from "./world";
+import { pairKey, STAFF_ROLE_LABEL, userClubId } from "./world";
 import { addMsg, ledger } from "./inbox";
 import { fansEvent } from "./board";
 
@@ -175,7 +175,7 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
   for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] = 30;
   if (p.residency !== to.region) p.visaUntil = addDays(g.date, rng.int(14, 56));
   // AI clubs rebuild their five around the signing (best players, with an IGL and a controller); the user picks their own
-  if (to.id !== g.userTeamId) to.starters = aiStarters(g, to);
+  if (to.id !== userClubId(g)) to.starters = aiStarters(g, to);
   else if (to.starters.length < 5) to.starters.push(p.id);
   repairComps(to.tactics, to.starters.map((id) => g.players[id]));
   g.knowledge[p.id] = Math.max(g.knowledge[p.id] ?? 0, to.id === g.userTeamId ? 100 : 0);
@@ -185,7 +185,7 @@ export function signPlayer(g: GameState, rng: Rng, p: Player, to: Team, fee: num
 }
 
 export function refillStarters(g: GameState, t: Team) {
-  if (t.id !== g.userTeamId) t.starters = aiStarters(g, t);
+  if (t.id !== userClubId(g)) t.starters = aiStarters(g, t);
   for (const id of t.playerIds) if (t.starters.length < 5 && !t.starters.includes(id)) t.starters.push(id);
   repairComps(t.tactics, t.starters.map((id) => g.players[id]).filter(Boolean));
 }
@@ -219,7 +219,7 @@ export function canHire(g: GameState, s: Staff): string | null {
   const lim = STAFF_LIMITS[s.role];
   if (lim && mine.filter((x) => x.role === s.role).length >= lim) return `Batas ${STAFF_ROLE_LABEL[s.role]} sudah penuh (${lim}).`;
   if (COACH_ROLES.includes(s.role) && mine.filter((x) => COACH_ROLES.includes(x.role)).length >= 3) return "Aturan liga: maksimal 3 coach resmi.";
-  if (s.reputation > t.reputation / 70 + 25) return `${s.name} merasa reputasi tim belum cukup besar.`;
+  if (s.reputation > t.reputation / 70 + 30) return `${s.name} merasa reputasi tim belum cukup besar (butuh reputasi klub sekitar ${Math.round((s.reputation - 30) * 70)}).`;
   return null;
 }
 

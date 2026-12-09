@@ -15,6 +15,7 @@ import { clubResponse, MAX_ROSTER, playerDecision, signPlayer, transferWindowOpe
 import { leagueStaff } from "./opens";
 import { teamChemistry } from "./sim";
 import type { GameState, Player, Team } from "./types";
+import { userClubId } from "./world";
 
 const isOffseason = (date: string) => { const m = date.slice(5, 7); return m === "11" || m === "12" || date.slice(5) <= "01-10"; };
 const formAvg = (p: Player) => (p.form?.length ? p.form.reduce((a, b) => a + b, 0) / p.form.length : 1);
@@ -36,7 +37,7 @@ export function seasonVerdict(g: GameState, endOfSeason = true) {
     const act = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
     const byRep = [...ts].sort((a, b) => b.reputation - a.reputation).map((t) => t.id);
     for (const t of ts) {
-      if (t.id === g.userTeamId) continue;
+      if (t.id === userClubId(g)) continue;
       const d = act.indexOf(t.id) - exp.indexOf(t.id);
       const bigNoTitle = endOfSeason && byRep.indexOf(t.id) < 3 && !g.comps.some((c) => c.champion === t.id && !c.thirdParty);
       const chem = teamChemistry(g, t.starters);
@@ -86,7 +87,7 @@ export function midSeasonReview(g: GameState, rng: Rng) {
  * rebuilding clubs list more of their five, sometimes the caller or the star, and change coach. */
 export function marketListings(g: GameState, rng: Rng) {
   for (const t of Object.values(g.teams)) {
-    if (t.tier || t.id === g.userTeamId) continue;
+    if (t.tier || t.id === userClubId(g)) continue;
     const lvl = g.aiRebuild?.[t.id] ?? 0;
     if (lvl) shakeUp(g, rng, t, lvl, true);
     for (const id of t.playerIds) {
@@ -179,7 +180,7 @@ export function aiMarketDay(g: GameState, rng: Rng) {
   const off = isOffseason(g.date);
   const y = new Date(`${g.date}T00:00:00Z`); y.setUTCDate(y.getUTCDate() - 1);
   if (!off && g.comps.some((c) => c.kind === "league" && !c.thirdParty && c.end === y.toISOString().slice(0, 10))) midSeasonReview(g, rng);
-  const teams = Object.values(g.teams).filter((t) => !t.tier && t.id !== g.userTeamId && t.playerIds.length >= 5 &&
+  const teams = Object.values(g.teams).filter((t) => !t.tier && t.id !== userClubId(g) && t.playerIds.length >= 5 &&
     (!t.lastBuy || daysBetween(t.lastBuy, g.date) > (off ? (g.aiRebuild?.[t.id] ? 6 : 20) : 60)));
   const reacting = !off && teams.some((t) => g.aiRebuild?.[t.id]);
   const tries = off ? (rng.chance(0.6) ? rng.int(1, 3) : 0) : rng.chance(reacting ? 0.3 : 0.05) ? 1 : 0;

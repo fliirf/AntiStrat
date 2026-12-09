@@ -15,7 +15,7 @@ import { recordResult } from "./history";
 import { addMsg, newId } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
-import { IdGen, makeStaff } from "./world";
+import { IdGen, makeStaff, userClubId } from "./world";
 import type { ChSeries, Competition, Fixture, GameState, RegionId, Team } from "./types";
 
 export const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
@@ -38,7 +38,7 @@ function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
     addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kembali ke tier 2", body: `${t.name} gagal mempertahankan tempat di VCT dan kembali ke tier 2: liga Challengers, cup pihak ketiga, dan Opens berikutnya. Pemasukan partner/milestone berhenti; backer menutup sebagian gaji.`, link: "/challengers" });
   if (vct) delete t.tier; else t.tier = 2;
   for (const id of t.playerIds) { const p = g.players[id]; if (p) p.tier = vct ? "tier1" : "challengers"; }
-  if (vct && t.id !== g.userTeamId) leagueStaff(g, rng, t);
+  if (vct && t.id !== userClubId(g)) leagueStaff(g, rng, t);
 }
 
 /** League rules require a head coach and a general manager: a club that qualifies hires the ones it lacks. */

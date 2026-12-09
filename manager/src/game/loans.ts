@@ -10,7 +10,7 @@ import { lineupFor } from "./sim";
 import { aiStarters } from "./lineup";
 import { MAX_ROSTER, refillStarters, signPlayer, staffDemand, transferWindowOpen, type ContractOffer } from "./transfers";
 import type { GameState, Player, Staff, Team } from "./types";
-import { leagueTeams, pairKey } from "./world";
+import { leagueTeams, pairKey, userClubId } from "./world";
 
 const loanEnd = (g: GameState) => `${g.season}-10-30`;
 
@@ -171,7 +171,7 @@ export function staffContractsDaily(g: GameState) {
     if (s.teamId === g.userTeamId && s.contractEnd === addDays(g.date, 60))
       addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `Kontrak ${s.name} habis dalam 2 bulan`, body: "Perpanjang dari layar Staf, atau ia pergi.", link: "/staff" });
     if (s.contractEnd <= g.date) {
-      if (s.teamId !== g.userTeamId) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
+      if (s.teamId !== userClubId(g)) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
       const t = g.teams[s.teamId];
       t.staffIds = t.staffIds.filter((id) => id !== s.id);
       s.teamId = null;

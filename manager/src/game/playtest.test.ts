@@ -259,3 +259,36 @@ describe("VCT 2027 Cup format", () => {
     expect(m2.qualified).toEqual(Object.keys(c.placings!).slice(0, 3));
   }, 120000);
 });
+
+describe("founded organisation and thin rosters", () => {
+  it("a founder is not sacked, a side without five loses by walkover, and the staff market refills", async () => {
+    const { advanceDay } = await import("./advance");
+    const { staffMarketTopUp } = await import("./staffmarket");
+    const { canHire } = await import("./transfers");
+    const g = newGame({ managerName: "Tes", nationality: "ID", region: "pacific", teamIndex: 0, seed: 31, newOrg: { name: "Garuda Esports", short: "GRD", colors: ["#000000", "#ffffff"] } });
+    const rng = new Rng(g.rngSeed);
+    // the backers lose faith: no sacking at a club the user founded
+    g.owner.trust = 5;
+    for (const t of g.owner.targets) t.status = "gagal";
+    g.date = `${g.season}-10-30`;
+    advanceDay(g, rng);
+    expect(g.unemployed).toBeUndefined();
+    expect(g.owner.trust).toBeGreaterThan(20);
+    // an AI side with four players forfeits instead of crashing the day
+    const [a, b] = Object.values(g.teams).filter((t) => t.tier === 2 && t.id !== g.userTeamId && t.playerIds.length >= 5).slice(0, 2);
+    for (const id of a.playerIds.slice(4)) g.players[id].teamId = null;
+    a.playerIds = a.playerIds.slice(0, 4); a.starters = a.starters.filter((id) => a.playerIds.includes(id));
+    const f = { id: "fx-wo", compId: "t2-test", round: "Test", date: addDays(g.date, 1), home: a.id, away: b.id, bestOf: 3 };
+    g.fixtures.push(f);
+    advanceDay(g, rng);
+    expect(g.fixtures.find((x) => x.id === "fx-wo")!.result).toMatchObject({ winner: b.id, score: [0, 2], engine: "wo" });
+    // the market keeps affordable staff of every role
+    for (const s of Object.values(g.staff)) if (!s.teamId) delete g.staff[s.id];
+    for (let i = 0; i < 12; i++) staffMarketTopUp(g, rng);
+    const free = Object.values(g.staff).filter((s) => !s.teamId);
+    for (const role of ["headCoach", "aimCoach", "gm", "psychologist", "scout"] as const) {
+      const hirable = free.filter((s) => s.role === role && !/reputasi/.test(canHire(g, s) ?? ""));
+      expect(hirable.length, role).toBeGreaterThanOrEqual(2);
+    }
+  }, 60000);
+});

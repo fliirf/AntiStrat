@@ -9,7 +9,9 @@ import { addMsg, ledger, newId } from "./inbox";
 import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
 import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
-import { acceptJob, careerDaily, careerSeasonEnd, managerRep, sack, switchTo } from "./career";
+import { acceptJob, careerDaily, careerSeasonEnd, founderCrisis, isFounder, managerRep, sack, switchTo } from "./career";
+import { staffMarketTopUp } from "./staffmarket";
+import { userClubId } from "./world";
 import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
 import { leadershipWeekly } from "./leadership";
 import { wellbeingWeekly } from "./wellbeing";
@@ -329,7 +331,7 @@ function weekly(g: GameState, rng: Rng) {
   // expire old bids
   for (const m of g.inbox) if (m.action?.type === "transferBid" && !m.resolved && toDate(g.date).getTime() - toDate(m.date).getTime() > 10 * 864e5) m.resolved = "Tawaran kedaluwarsa.";
   // AI roster upkeep and occasional AI-AI moves
-  for (const t of Object.values(g.teams)) if (t.id !== g.userTeamId) aiRoster(g, rng, t, win.open);
+  for (const t of Object.values(g.teams)) if (t.id !== userClubId(g)) aiRoster(g, rng, t, win.open);
 }
 
 function aiBid(g: GameState, rng: Rng) {
@@ -434,6 +436,7 @@ function monthly(g: GameState, rng: Rng) {
   if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
+  staffMarketTopUp(g, rng);
   contentMonthly(g);
   for (const t of Object.values(g.teams)) {
     if (t.tier && t.id === user.id) {
@@ -958,7 +961,8 @@ function newSeason(g: GameState, rng: Rng) {
   for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > (t.label.includes("100rb") ? -100000 : t.label.includes("300rb") ? -300000 : -500000) ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
   const ok = g.owner.targets.filter((t) => t.status === "tercapai").length;
   g.owner.trust = clamp(g.owner.trust + ok * 4 - wajibGagal * 12, 0, 100);
-  if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
+  if (!g.unemployed && g.owner.trust < 20 && isFounder(g)) founderCrisis(g);
+  else if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
   else careerSeasonEnd(g, rng);
   if (!g.unemployed) sponsorsSeasonEnd(g, rng);
   seasonAwards(g);
@@ -1002,6 +1006,14 @@ function newSeason(g: GameState, rng: Rng) {
   for (const t of Object.values(g.teams)) refillStarters(g, t);
 }
 
+/** A side that cannot field five loses by forfeit (no maps played). */
+function forfeit(g: GameState, f: Fixture, homeWins: boolean) {
+  const need = Math.ceil(f.bestOf / 2);
+  f.result = { score: homeWins ? [need, 0] : [0, need], winner: homeWins ? f.home : f.away, maps: [], engine: "wo" };
+  const loser = g.teams[homeWins ? f.away : f.home];
+  if (!g.unemployed && loser.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "player", important: true, subject: `Kalah WO: ${loser.name} tidak punya lima pemain`, body: "Tim tidak bisa menurunkan lima pemain yang sah, jadi pertandingan dinyatakan kalah walkover. Lengkapi roster di bursa transfer.", link: "/squad" });
+}
+
 // ---------------------------------------------------------------- the day
 
 export function advanceDay(g: GameState, rng: Rng): DayResult {
@@ -1017,8 +1029,10 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
     const h = g.teams[f.home], a = g.teams[f.away];
     aiMatchdayLineup(g, h); aiMatchdayLineup(g, a);
+    const lus: [string[], string[]] = [lineupFor(g, h), lineupFor(g, a)];
+    if (lus[0].length < 5 || lus[1].length < 5) { forfeit(g, f, lus[0].length >= 5); continue; }
     const veto = autoVeto(g, h, a, f.bestOf);
-    const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, [lineupFor(g, h), lineupFor(g, a)], /^(masters|champions)/.test(f.compId));
+    const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, lus, /^(masters|champions)/.test(f.compId));
     applySeries(g, f, res);
   }
   if (g.world === "asli") { challengersDaily(g, rng); circuitDaily(g, rng); }
@@ -1029,7 +1043,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   // within weeks of contracts running out
   // Any time of year, a VCT club without a legal five (a club that just came through the Opens with
   // an under-18 or too few residents) signs at once
-  { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== g.userTeamId && !eligibleFive(g, t)) aiRoster(g, rng, t, win.open); }
+  { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== userClubId(g) && !eligibleFive(g, t)) aiRoster(g, rng, t, win.open); }
   staffContractsDaily(g);
   if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); formWeekly(g, rng); }
   if (g.date.endsWith("-01")) monthly(g, rng);
@@ -1048,7 +1062,15 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (g.gameOver) return { stop: "gameover" };
   analystReport(g);
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
-  if (uf) { g.pendingMatch = uf.id; return { stop: "match" }; }
+  if (uf) {
+    const opp = g.teams[uf.home === g.userTeamId ? uf.away : uf.home];
+    if (lineupFor(g, opp).length < 5) {
+      forfeit(g, uf, uf.home === g.userTeamId);
+      addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `Menang WO atas ${opp.name}`, body: `${opp.name} tidak bisa menurunkan lima pemain, jadi tim kita menang walkover ${uf.result!.score.join("-")}.` });
+      return { stop: "inbox" };
+    }
+    g.pendingMatch = uf.id; return { stop: "match" };
+  }
   // the day before a match: stop for preparation (report, lineup, plan, last session)
   if (prepDaily(g) === "prep") return { stop: "prep" };
   const after = g.inbox.filter((m) => m.important && !m.read).length;

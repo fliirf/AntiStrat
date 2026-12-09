@@ -73,6 +73,11 @@ export function migrate(g: GameState): GameState {
     }
     g.version = 5;
   }
+  // a founder sacked from his own organisation (before founders could not be): back in charge
+  if (g.unemployed && g.unemployed.from === g.userTeamId && g.userTeamId.startsWith("org-user-")) {
+    g.unemployed = undefined;
+    g.owner.trust = Math.max(g.owner.trust, 35);
+  }
   return g;
 }
 

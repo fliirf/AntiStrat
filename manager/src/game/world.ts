@@ -403,3 +403,6 @@ export function ownerTargets(rank: number): OwnerTarget[] {
 }
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/** The club the user runs right now: none while unemployed (the old club is then run like any AI club). */
+export const userClubId = (g: GameState) => (g.unemployed ? "" : g.userTeamId);
