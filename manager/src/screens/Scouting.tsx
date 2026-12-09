@@ -25,9 +25,11 @@ export function Scouting() {
   const [special, setSpecial] = useState<"none" | "expiring" | "bench" | "listed">("none");
   const user = g.teams[g.userTeamId];
   const scouts = user.staffIds.map((id) => g.staff[id]).filter((s) => s.role === "scout");
-  const base = Object.values(g.players).filter((p) => p.teamId !== user.id);
+  const base = Object.values(g.players).filter((p) => p.teamId !== user.id && p.academyOf !== user.id && !p.inactiveUntil);
+  // where a player is now: a VCT league team, a tier-2 club, or no club at all (free agent)
+  const status = (p: (typeof base)[number]) => { const t = p.teamId ? g.teams[p.teamId] : null; return !t || t.defunct ? "free" : !t.tier ? "tier1" : "challengers"; };
   const rows = (tab === "shortlist" ? base.filter((p) => g.shortlist.includes(p.id)) : base).filter((p) =>
-    (tier === "all" || p.tier === tier) && (cls === "all" || p.cls === cls) && ageOn(p.birth, g.date) <= maxAge &&
+    (tier === "all" || status(p) === tier) && (cls === "all" || p.cls === cls) && ageOn(p.birth, g.date) <= maxAge &&
     (!localOnly || p.residency === g.region) && (!q || p.handle.toLowerCase().includes(q.toLowerCase())) &&
     (region === "all" || p.residency === region) && (role === "all" || p.primaryRole === role) &&
     (!maxVal || marketValue(p, g.date) <= maxVal) && (!minPot || paEstimate(p, knowledgeOf(g, p) * 0.8)[1] >= minPot) &&
@@ -45,7 +47,7 @@ export function Scouting() {
       <Tabs tabs={[["search", "Cari pemain"], ["shortlist", `Shortlist (${g.shortlist.length})`]]} value={tab} onChange={setTab} />
       <div className="row wrap" style={{ marginBottom: 12 }}>
         <input placeholder="Cari handle…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select value={tier} onChange={(e) => setTier(e.target.value as typeof tier)}><option value="all">Semua status</option><option value="tier1">Tim partner</option><option value="challengers">Challengers / Premier</option><option value="free">Agen bebas</option></select>
+        <select value={tier} onChange={(e) => setTier(e.target.value as typeof tier)}><option value="all">Semua status</option><option value="tier1">Tim VCT</option><option value="challengers">Klub tier 2</option><option value="free">Free agent (tanpa klub)</option></select>
         <select value={cls} onChange={(e) => setCls(e.target.value as typeof cls)}><option value="all">Semua kelas</option>{Object.entries(CLASS_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
         <label className="row muted">Umur ≤ <input type="number" min={16} max={35} value={maxAge} onChange={(e) => setMaxAge(Number(e.target.value))} style={{ width: 64 }} /></label>
         <label className="row muted"><input type="checkbox" checked={localOnly} onChange={(e) => setLocalOnly(e.target.checked)} /> Hanya lokal</label>
