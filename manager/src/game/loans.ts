@@ -2,14 +2,15 @@
 // A loan moves a player to another roster until the end of the season while the parent club keeps
 // the contract; the borrowing club pays the wage. A pre-contract lets a club sign a player whose
 // contract runs out this year for free; he joins on the day it ends.
-import { addDays } from "./dates";
+import { addDays, ageOn } from "./dates";
 import { addMsg, ledger } from "./inbox";
 import { computeCA, marketValue } from "./player";
 import { clamp, type Rng } from "./rng";
 import { lineupFor } from "./sim";
+import { aiStarters } from "./lineup";
 import { MAX_ROSTER, refillStarters, signPlayer, staffDemand, transferWindowOpen, type ContractOffer } from "./transfers";
 import type { GameState, Player, Staff, Team } from "./types";
-import { leagueTeams, pairKey } from "./world";
+import { leagueTeams, pairKey, userClubId } from "./world";
 
 const loanEnd = (g: GameState) => `${g.season}-10-30`;
 
@@ -31,8 +32,23 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
   const user = g.teams[g.userTeamId];
   if (dir === "in") {
     if (!p.teamId || p.teamId === user.id) return "Hanya pemain klub lain yang bisa dipinjam.";
-    if (g.teams[p.teamId].starters.includes(p.id)) return `${g.teams[p.teamId].name} tidak meminjamkan starter.`;
+    const from = g.teams[p.teamId];
+    if (from.starters.includes(p.id)) return `${from.name} tidak meminjamkan starter.`;
     if (user.playerIds.length >= MAX_ROSTER) return "Roster sudah penuh.";
+    if (user.playerIds.some((id) => g.players[id]?.loan && g.players[id].loan!.from !== user.id)) return "Aturan klub: hanya satu pemain pinjaman di roster dalam satu waktu.";
+    const age = ageOn(p.birth, g.date);
+    // the parent club keeps six players and its first sub; young players go out for minutes,
+    // and an out-of-favour player is easier to get
+    if (from.playerIds.length <= 6) return `${from.name} butuh ${p.handle} untuk menjaga roster tetap enam pemain.`;
+    const bench = from.playerIds.filter((id) => !from.starters.includes(id)).sort((a, b) => computeCA(g.players[b]) - computeCA(g.players[a]));
+    if (bench[0] === p.id && age > 21 && !p.transferListed) return `${p.handle} cadangan utama ${from.name}; mereka tidak mau melepasnya.`;
+    // clubs do not strengthen a direct rival with an established pro
+    if (!from.tier && from.region === user.region && age > 21 && !p.transferListed) return `${from.name} tidak meminjamkan pemain senior ke rival satu liga.`;
+    // the player wants minutes: he says yes to a starting place, or when he is young or unhappy
+    const weakest = Math.min(...user.starters.map((id) => computeCA(g.players[id])));
+    if (computeCA(p) < weakest - 3 && age > 21 && p.morale >= 50) return `${p.handle} tidak mau pindah hanya untuk jadi cadangan lagi.`;
+  } else if (p.academyOf === user.id) {
+    if (ageOn(p.birth, g.date) < 16) return "Umur minimal 16 untuk bermain di Opens tier 2.";
   } else {
     if (p.teamId !== user.id) return "Bukan pemain kita.";
     if (user.playerIds.length <= 5) return "Roster terlalu tipis untuk meminjamkan pemain.";
@@ -44,7 +60,7 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
 export function loanTargets(g: GameState, p: Player) {
   const ca = computeCA(p);
   // VCT clubs of the league, plus the region's Challengers clubs (regular minutes at a lower level)
-  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && t.region === g.region)];
+  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && !t.youth && !t.academyOf && t.region === g.region)];
   return pool.filter((t) => t.id !== g.userTeamId && t.playerIds.length < MAX_ROSTER)
     .map((t) => {
       const weakest = Math.min(...lineupFor(g, t).map((id) => computeCA(g.players[id])));
@@ -57,19 +73,33 @@ export function loanTargets(g: GameState, p: Player) {
 
 export function loanOut(g: GameState, p: Player, to: Team) {
   const user = g.teams[g.userTeamId];
-  move(g, p, user, to);
+  const fromAcademy = p.academyOf === user.id;
+  if (fromAcademy) {
+    const side = p.teamId ? g.teams[p.teamId] : null;
+    if (side) { side.playerIds = side.playerIds.filter((id) => id !== p.id); side.starters = side.starters.filter((id) => id !== p.id); }
+    to.playerIds.push(p.id);
+    for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] ??= 30;
+    p.teamId = to.id;
+  } else move(g, p, user, to);
   p.loan = { from: user.id, until: loanEnd(g) };
-  const weakest = [...to.starters].sort((a, b) => computeCA(g.players[a]) - computeCA(g.players[b]))[0];
-  const starts = weakest && computeCA(p) >= computeCA(g.players[weakest]) - 2;
-  if (starts) { to.starters = to.starters.filter((id) => id !== weakest); to.starters.push(p.id); }
+  // the borrowing club picks its five again (keeps its caller and controller)
+  to.starters = aiStarters(g, to);
+  const starts = to.starters.includes(p.id);
   p.morale = clamp(p.morale + (starts ? 6 : -4), 0, 100);
   addMsg(g, { from: "Manajemen", kind: "transfer", subject: `${p.handle} dipinjamkan ke ${to.name}`,
-    body: `Sampai ${p.loan.until}. ${to.name} menanggung gaji. ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
+    body: `Sampai ${p.loan.until}. ${fromAcademy ? "Tetap pemain akademi kita; ia main Opens dan turnamen tier 2 bersama mereka." : `${to.name} menanggung gaji.`} ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
 }
 
-export const loanFee = (g: GameState, p: Player) => Math.round(marketValue(p, g.date) * 0.06 / 5000) * 5000;
+/** A season's loan costs 10-15% of the player's value (more when he stays in the same league). */
+export const loanFee = (g: GameState, p: Player) => {
+  const from = p.teamId ? g.teams[p.teamId] : null;
+  const same = from && !from.tier && from.region === g.teams[g.userTeamId]?.region;
+  return Math.round(marketValue(p, g.date) * (same ? 0.15 : 0.1) / 5000) * 5000;
+};
 
 export function loanIn(g: GameState, p: Player): string {
+  const block = loanBlock(g, p, "in");
+  if (block) return block;
   const user = g.teams[g.userTeamId];
   const from = g.teams[p.teamId!];
   const fee = loanFee(g, p);
@@ -89,7 +119,16 @@ export function loansDaily(g: GameState, rng: Rng) {
     if (p.loan && p.loan.until <= g.date) {
       const parent = g.teams[p.loan.from], cur = p.teamId ? g.teams[p.teamId] : null;
       p.loan = undefined;
-      if (parent && cur && cur.id !== parent.id) {
+      if (p.academyOf && cur && cur.id !== p.academyOf) {
+        // academy loanee: back to the programme (no roster spot)
+        cur.playerIds = cur.playerIds.filter((id) => id !== p.id); cur.starters = cur.starters.filter((id) => id !== p.id);
+        refillStarters(g, cur);
+        p.teamId = null;
+        const side = g.teams[`${p.academyOf}__academy`];
+        if (side && !side.defunct) { side.playerIds.push(p.id); p.teamId = side.id; }
+        if (p.academyOf === g.userTeamId) addMsg(g, { from: "Akademi", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
+          body: `${p.handle} kembali ke akademi dari ${cur.name}.`, link: `/player/${p.id}` });
+      } else if (parent && cur && cur.id !== parent.id) {
         move(g, p, cur, parent);
         if (parent.id === g.userTeamId || cur.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
           body: `${p.handle} kembali ke ${parent.name}.`, link: `/player/${p.id}` });
@@ -150,7 +189,7 @@ export function staffContractsDaily(g: GameState) {
     if (s.teamId === g.userTeamId && s.contractEnd === addDays(g.date, 60))
       addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `Kontrak ${s.name} habis dalam 2 bulan`, body: "Perpanjang dari layar Staf, atau ia pergi.", link: "/staff" });
     if (s.contractEnd <= g.date) {
-      if (s.teamId !== g.userTeamId) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
+      if (s.teamId !== userClubId(g)) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
       const t = g.teams[s.teamId];
       t.staffIds = t.staffIds.filter((id) => id !== s.id);
       s.teamId = null;

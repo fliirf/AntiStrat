@@ -2,7 +2,7 @@ import { answerPress } from "./press";
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
-import { academyCandidates, academyPlayers, joinAcademy } from "./academy";
+import { academy, academyCandidates, academyPlayers, joinAcademy } from "./academy";
 import { scrimLog } from "./scrims";
 import { standings } from "./competition";
 import { computeCA } from "./player";
@@ -18,6 +18,7 @@ describe("a full season", () => {
     const rng = new Rng(g.rngSeed);
     const startCA = Object.fromEntries(Object.values(g.players).map((p) => [p.id, computeCA(p)]));
     let userMatches = 0;
+    academy(g).open = true;
     for (const p of academyCandidates(g).slice(0, 3)) joinAcademy(g, p);
     const joined = academyPlayers(g).length;
     let lastComps: typeof g.comps = [];
@@ -45,7 +46,7 @@ describe("a full season", () => {
     for (const id of ["masters1-2027", "masters2-2027", "champions-2027", "kickoff-2027", "stage2-2027"]) expect(arc.some((e) => e.compId === id && e.season === 2027)).toBe(true);
     expect(arc.filter((e) => e.season === 2027 && e.kind === "league").length).toBeGreaterThanOrEqual(12);
     const champ = arc.find((e) => e.compId === "champions-2027")!;
-    expect(g.teams[champ.champion].history?.[0]).toContain("Champions Austin 2027");
+    expect(g.teams[champ.champion].history?.some((h) => h.includes("Champions Austin 2027"))).toBe(true);
     expect(Object.values(g.players).some((p) => p.honours?.some((h) => h.startsWith("Juara VCT Champions Austin 2027")))).toBe(true);
     if (!g.gameOver) {
       const m1 = g.comps.find((c) => c.id === "masters1-2028")!;
@@ -55,7 +56,7 @@ describe("a full season", () => {
     }
     expect(Object.values(g.teams).filter((t) => !t.tier && t.region !== g.region)).toHaveLength(36);
     // the other three leagues were played in full and fed the events
-    const otherLeagues = lastComps.filter((c) => c.region);
+    const otherLeagues = lastComps.filter((c) => c.region && !c.tier2);
     expect(otherLeagues).toHaveLength(9);
     for (const c of otherLeagues) expect(c.champion).toBeTruthy();
     const m1 = lastComps.find((c) => c.id === "masters1-2027")!, ch = lastComps.find((c) => c.id === "champions-2027")!;
@@ -74,7 +75,8 @@ describe("a full season", () => {
     expect(scrimLog(g).length).toBeGreaterThan(5);
     expect(g.press!.log.some((c) => c.status === "done")).toBe(true);
     // the media previewed the season and judged it at the end
-    if (!g.gameOver) { expect(g.inbox.some((m) => m.subject.includes("(diprediksi #"))).toBe(true); expect(g.preview?.season).toBe(2028); }
+    // (a sacked manager gets no new-season preview)
+    if (!g.gameOver && !g.unemployed) { expect(g.inbox.some((m) => m.subject.includes("(diprediksi #"))).toBe(true); expect(g.preview?.season).toBe(2028); }
     // somebody won Stage 2 last season? (comps were rebuilt for the new season, so check new kickoff exists)
     expect(g.comps.some((c) => c.id === "kickoff-2028") || !!g.gameOver).toBe(true);
     // development is slow: nobody gains more than ~25 CA in a season

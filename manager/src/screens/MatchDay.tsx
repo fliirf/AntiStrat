@@ -18,6 +18,7 @@ import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "
 import { Crest, PageHead, Panel } from "../components/ui";
 import { StyleMatchup } from "../components/StyleMatchup";
 import { RoundReplay } from "../components/RoundReplay";
+import { applyPrep, PREP_FOCUS } from "../game/prep";
 import { giveTalk, halftimeEdge, oppReport, planLabel, reactionLabel, talkContext, TONES, type Tone } from "../game/talks";
 
 const BUY: Record<string, string> = { pistol: "P", eco: "E", force: "F", bonus: "B", full: "" };
@@ -53,11 +54,53 @@ function Header({ g, f, score }: { g: GameState; f: Fixture; score?: [number, nu
 const avgCA = (g: GameState, t: Team) => Math.round(t.starters.reduce((s, id) => s + computeCA(g.players[id]), 0) / Math.max(1, t.starters.length));
 
 function Preview({ g, f }: { g: GameState; f: Fixture }) {
-  return (
+  const act = useGame((s) => s.act);
+  const mine = f.home === g.userTeamId || f.away === g.userTeamId;
+  if (!mine) return (
     <>
       <PageHead title="Pratinjau match" sub={fmtLong(f.date)} />
       <Header g={g} f={f} />
-      <div className="note">Match ini belum dimainkan. Tekan Lanjut sampai hari pertandingan.</div>
+      <div className="note">Match ini belum dimainkan.</div>
+    </>
+  );
+  const me = g.teams[g.userTeamId], opp = g.teams[f.home === me.id ? f.away : f.home];
+  const days = Math.round((new Date(`${f.date}T00:00:00Z`).getTime() - new Date(`${g.date}T00:00:00Z`).getTime()) / 864e5);
+  const issues = lineupIssues(g, me, me.starters, f.compId);
+  const chosen = g.prep?.fixture === f.id ? g.prep.focus : undefined;
+  return (
+    <>
+      <PageHead title={days <= 1 ? "Persiapan match (H-1)" : `Pratinjau match (H-${days})`} sub={fmtLong(f.date)} />
+      <Header g={g} f={f} />
+      <div className="grid g2">
+        <OppReportPanel g={g} me={me} opp={opp} />
+        <Panel title="Starter kita" tight right={<Link className="btn sm" to="/roster">Atur roster</Link>}>
+          <table className="t">
+            <thead><tr><th>Pemain</th><th className="num">CA</th><th className="num">Morale</th><th className="num">Fatigue</th></tr></thead>
+            <tbody>
+              {me.starters.map((id) => { const p = g.players[id]; return (
+                <tr key={id}><td><Link to={`/player/${id}`}>{p.handle}</Link> <span className="faint" style={{ fontSize: 11 }}>{p.cls}{p.primaryRole === "igl" ? " · IGL" : ""}</span></td>
+                  <td className="num">{computeCA(p)}</td><td className="num">{Math.round(p.morale)}</td><td className={`num ${p.fatigue > 65 ? "bad" : ""}`}>{Math.round(p.fatigue)}</td></tr>
+              ); })}
+            </tbody>
+          </table>
+          {issues.length > 0 && <div className="panel-b">{issues.map((x, i) => <div key={i} className="bad" style={{ fontSize: 12 }}>• {x}</div>)}</div>}
+        </Panel>
+      </div>
+      <Panel title="Sesi terakhir sebelum match" right={<span className="faint" style={{ fontSize: 12 }}>Pilih satu</span>}>
+        <div className="col" style={{ gap: 6, alignItems: "stretch" }}>
+          {PREP_FOCUS.map((x) => (
+            <button key={x.key} className={`btn ${chosen === x.key ? "primary" : ""}`} disabled={!!chosen} style={{ justifyContent: "space-between" }}
+              onClick={() => act((d) => applyPrep(d, d.fixtures.find((y) => y.id === f.id)!, x.key), { save: true })}>
+              <b>{x.label}</b><span className="faint" style={{ fontSize: 11.5 }}>{x.help}</span>
+            </button>
+          ))}
+        </div>
+      </Panel>
+      <div className="row" style={{ gap: 8, marginTop: 12 }}>
+        <Link className="btn" to="/tactics">Taktik & game plan</Link>
+        <Link className="btn" to="/training">Jadwal latihan</Link>
+        <span className="faint" style={{ fontSize: 12 }}>Tekan Lanjut kalau sudah siap.</span>
+      </div>
     </>
   );
 }
@@ -80,7 +123,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
   const order = VETO_ORDER[f.bestOf];
   const remaining = MAP_POOL.filter((m) => !veto.some((v) => v.map === m));
   const vetoDone = veto.length > order.length;
-  const issues = lineupIssues(g, me, me.starters);
+  const issues = lineupIssues(g, me, me.starters, f.compId);
 
   useEffect(() => { engineOnline().then(setOnline); }, []);
   // AI makes its veto moves

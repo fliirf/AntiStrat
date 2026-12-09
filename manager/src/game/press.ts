@@ -254,7 +254,7 @@ export function skip(g: GameState, why: "deadline" | "replaced" | "user" = "dead
   const left = conf.questions.length - answered;
   if (left) {
     g.manager.reputation = clamp(g.manager.reputation - (answered ? 0 : 1), 0, 100);
-    g.teams[g.userTeamId].fans -= 600 * left;
+    { const u = g.teams[g.userTeamId]; u.fans = Math.max(1000, u.fans - 600 * left); }
     g.owner.trust = clamp(g.owner.trust - (answered ? 0 : 1), 0, 100);
     if (!answered) conf.headline = `Manajer ${g.teams[g.userTeamId].short} absen dari konferensi pers`;
   }

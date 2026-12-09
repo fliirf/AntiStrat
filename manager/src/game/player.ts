@@ -4,6 +4,21 @@ import { ageOn } from "./dates";
 import { clamp } from "./rng";
 import type { AgentClass, AttrKey, GameState, Player, TeamRole } from "./types";
 import { ATTR_KEYS } from "./types";
+import CAL from "./data/calibration.json";
+
+// ---------- CA scale after the stat calibration (scripts/calibrate) ----------
+// The attribute calibration fits every real player to their pro numbers. It keeps the tier-1 scale but
+// moves Challengers players up (their real numbers on the VCT scale are much closer to VCT pros than the
+// old rating bands assumed). Generators, the economy and a few thresholds were tuned on the old "design"
+// scale, so they convert through these two anchors (mean CA per tier, before -> after).
+const SKALA = (CAL as { meta?: { skala_ca?: { tier1: number[]; tier2: number[] } } }).meta?.skala_ca;
+const [T2O, T2N] = SKALA?.tier2 ?? [108, 108];
+const [T1O, T1N] = SKALA?.tier1 ?? [151, 151];
+const LOW_SLOPE = T1O > T2O ? (T1N - T2N) / (T1O - T2O) : 1;
+/** Calibrated CA for a CA given on the design scale (regens, academy intake, prospect pools). */
+export const caFromDesign = (x: number) => Math.round(x >= T1O ? T1N + (x - T1O) : T1N - LOW_SLOPE * (T1O - x));
+/** Design-scale CA of a calibrated CA (wages, market value, reputation and career thresholds). */
+export const designCA = (ca: number) => (ca >= T1N ? T1O + (ca - T1N) : T1O - (T1N - ca) / LOW_SLOPE);
 
 const BASE: Partial<Record<AttrKey, number>> = {
   aim: 1.2, reaksi: 1.0, spray: 0.8, headshot: 0.9, movement: 0.8, operator: 0.4,
@@ -38,20 +53,22 @@ export const age = (p: Player, date: string) => ageOn(p.birth, date);
 /** Stars out of 5 in half steps, like a scout's star rating of CA/PA. */
 export const stars = (ca: number) => clamp(Math.round(((ca - 70) / 120) * 10) / 2, 0.5, 5);
 
-export function wageDemand(p: Player, date: string, teamRep = 5000): number {
-  const ca = computeCA(p);
+export function wageDemand(p: Player, date: string, teamRep = 5000, market = 1): number {
+  const ca = designCA(computeCA(p));
   const a = age(p, date);
-  const youth = a <= 20 ? 1 + (p.pa - ca) / 400 : 1;
+  const youth = a <= 20 ? 1 + (designCA(p.pa) - ca) / 400 : 1;
   const repDiscount = 1.1 - teamRep / 20000;          // big orgs pay a little less for prestige
   const raw = 50000 * Math.exp((ca - 125) / 28) * youth * repDiscount * (0.9 + p.reputation / 250);
+  // a tier-2 club pays its local market rate (subregions.ts wageMarket); a VCT team pays league rates
+  if (market < 1) return Math.round(Math.max(Math.round(12000 * market), raw * market) / 1000) * 1000;
   return Math.round(Math.max(p.tier === "tier1" ? 50000 : 12000, raw) / 1000) * 1000;
 }
 
 export function marketValue(p: Player, date: string): number {
-  const ca = computeCA(p);
+  const ca = designCA(computeCA(p));
   const a = age(p, date);
   const ageF = a <= 20 ? 1.4 : a <= 23 ? 1.2 : a <= 25 ? 1.0 : a <= 27 ? 0.75 : 0.5;
-  const potF = 1 + Math.max(0, p.pa - ca) / (a <= 22 ? 120 : 400);
+  const potF = 1 + Math.max(0, designCA(p.pa) - ca) / (a <= 22 ? 120 : 400);
   const yearsLeft = p.contract ? Math.max(0.2, (new Date(p.contract.end).getTime() - new Date(date).getTime()) / 3.15e10) : 0;
   const contractF = p.contract ? 0.5 + Math.min(1, yearsLeft / 2) : 0.15;
   const v = 120000 * Math.exp((ca - 130) / 20) * ageF * potF * contractF;

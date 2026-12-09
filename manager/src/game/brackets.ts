@@ -52,6 +52,38 @@ export const KICKOFF: BNode[] = [
 export const KICKOFF_WINNERS = ["uf", "mf", "lf"];
 export const KICKOFF_DAYS = 15;
 
+/**
+ * VCT 2027 Cup, 12 teams, double elimination (Riot: "12 teams competing in a double-elimination
+ * bracket, similar to the format used at Masters, with the top four seeded teams receiving
+ * first-round byes"). Losers of upper round 1 and the upper quarterfinals meet in lower round 1.
+ * Days fit the Cup window (start .. final, 24 days). Bo5 upper final, lower final and grand final.
+ */
+export const CUP12: BNode[] = [
+  { id: "u1a", label: "Upper Babak 1 · 1", group: "Upper", day: 0, bo: 3, a: s(4), b: s(11) },
+  { id: "u1b", label: "Upper Babak 1 · 2", group: "Upper", day: 0, bo: 3, a: s(5), b: s(10) },
+  { id: "u1c", label: "Upper Babak 1 · 3", group: "Upper", day: 1, bo: 3, a: s(6), b: s(9) },
+  { id: "u1d", label: "Upper Babak 1 · 4", group: "Upper", day: 1, bo: 3, a: s(7), b: s(8) },
+  { id: "uqa", label: "Upper Perempat final · 1", group: "Upper", day: 4, bo: 3, a: s(0), b: w("u1d") },
+  { id: "uqb", label: "Upper Perempat final · 2", group: "Upper", day: 4, bo: 3, a: s(3), b: w("u1a") },
+  { id: "uqc", label: "Upper Perempat final · 3", group: "Upper", day: 5, bo: 3, a: s(1), b: w("u1c") },
+  { id: "uqd", label: "Upper Perempat final · 4", group: "Upper", day: 5, bo: 3, a: s(2), b: w("u1b") },
+  { id: "l1a", label: "Lower Babak 1 · 1", group: "Lower", day: 7, bo: 3, a: l("uqa"), b: l("u1b"), out: 8 },
+  { id: "l1b", label: "Lower Babak 1 · 2", group: "Lower", day: 7, bo: 3, a: l("uqb"), b: l("u1c"), out: 8 },
+  { id: "l1c", label: "Lower Babak 1 · 3", group: "Lower", day: 8, bo: 3, a: l("uqc"), b: l("u1d"), out: 8 },
+  { id: "l1d", label: "Lower Babak 1 · 4", group: "Lower", day: 8, bo: 3, a: l("uqd"), b: l("u1a"), out: 8 },
+  { id: "usa", label: "Upper Semifinal · 1", group: "Upper", day: 10, bo: 3, a: w("uqa"), b: w("uqb") },
+  { id: "usb", label: "Upper Semifinal · 2", group: "Upper", day: 10, bo: 3, a: w("uqc"), b: w("uqd") },
+  { id: "l2a", label: "Lower Babak 2 · 1", group: "Lower", day: 11, bo: 3, a: w("l1a"), b: w("l1b"), out: 6 },
+  { id: "l2b", label: "Lower Babak 2 · 2", group: "Lower", day: 11, bo: 3, a: w("l1c"), b: w("l1d"), out: 6 },
+  { id: "l3a", label: "Lower Babak 3 · 1", group: "Lower", day: 13, bo: 3, a: w("l2a"), b: l("usb"), out: 4 },
+  { id: "l3b", label: "Lower Babak 3 · 2", group: "Lower", day: 13, bo: 3, a: w("l2b"), b: l("usa"), out: 4 },
+  { id: "uf", label: "Upper Final", group: "Upper", day: 15, bo: 5, a: w("usa"), b: w("usb") },
+  { id: "l4", label: "Lower Babak 4", group: "Lower", day: 16, bo: 3, a: w("l3a"), b: w("l3b"), out: 3 },
+  { id: "lf", label: "Lower Final", group: "Lower", day: 20, bo: 5, a: w("l4"), b: l("uf"), out: 2 },
+  { id: "gf", label: "Grand Final", group: "Grand Final", day: 24, bo: 5, a: w("uf"), b: w("lf"), out: 1 },
+];
+export const CUP12_LABELS = ["Juara", "Runner-up", "3", "4", "5-6", "5-6", "7-8", "7-8", "9-12", "9-12", "9-12", "9-12"];
+
 /** Masters playoffs, 8 teams, double elimination, Bo5 grand final. Seeds: 4 league champions then 4 Swiss qualifiers. */
 export const DOUBLE8: BNode[] = [
   { id: "qa", label: "Upper Perempat final · 1", group: "Upper", day: 0, bo: 3, a: s(0), b: s(7) },
@@ -166,8 +198,9 @@ export function pendingSlot(g: GameState, c: Competition, teamId: string): { lab
     }
     return null;
   }
-  const nodes = c.format === "triple" ? KICKOFF : c.format === "double" ? DOUBLE8 : null;
-  const base = c.format === "triple" ? c.start : c.playoff?.qf;
+  const t2 = c.tier2 ? tier2Nodes(c) : null;
+  const nodes = t2 ?? (c.format === "triple" ? KICKOFF : c.format === "cup" ? CUP12 : c.format === "double" ? DOUBLE8 : null);
+  const base = t2 || c.format === "triple" || c.format === "cup" ? c.start : c.playoff?.qf;
   if (!nodes || !base || !c.seeds) return null;
   return slotIn(g, c, nodes, c.seeds, base, teamId);
 }
@@ -185,4 +218,97 @@ function slotIn(g: GameState, c: Competition, nodes: BNode[], seeds: string[], b
     if (b === teamId && !a) return { label: n.label, date: addDays(base, n.day), from: name(n.a) };
   }
   return null;
+}
+
+// ---------------------------------------------------------------- tier-2 brackets (VCT 2027 Opens, third-party cups)
+
+/**
+ * Opens Qualifier Playoffs, 8 teams, double elimination (VCT 2027 sub-regional playoffs): seeds 1-4
+ * start in the upper bracket, seeds 5-8 in the lower bracket one loss from elimination. Bo3, lower
+ * final and grand final Bo5. Five match days.
+ */
+export const QP8: BNode[] = [
+  { id: "usa", label: "Upper Semifinal · 1", group: "Upper", day: 0, bo: 3, a: s(0), b: s(3) },
+  { id: "usb", label: "Upper Semifinal · 2", group: "Upper", day: 0, bo: 3, a: s(1), b: s(2) },
+  { id: "l1a", label: "Lower Babak 1 · 1", group: "Lower", day: 0, bo: 3, a: s(4), b: s(7), out: 6 },
+  { id: "l1b", label: "Lower Babak 1 · 2", group: "Lower", day: 0, bo: 3, a: s(5), b: s(6), out: 6 },
+  { id: "l2a", label: "Lower Babak 2 · 1", group: "Lower", day: 1, bo: 3, a: w("l1a"), b: l("usb"), out: 4 },
+  { id: "l2b", label: "Lower Babak 2 · 2", group: "Lower", day: 1, bo: 3, a: w("l1b"), b: l("usa"), out: 4 },
+  { id: "uf", label: "Upper Final", group: "Upper", day: 2, bo: 3, a: w("usa"), b: w("usb") },
+  { id: "l3", label: "Lower Babak 3", group: "Lower", day: 2, bo: 3, a: w("l2a"), b: w("l2b"), out: 3 },
+  { id: "lf", label: "Lower Final", group: "Lower", day: 3, bo: 5, a: w("l3"), b: l("uf"), out: 2 },
+  { id: "gf", label: "Grand Final", group: "Grand Final", day: 4, bo: 5, a: w("uf"), b: w("lf"), out: 1 },
+];
+
+/** Third-party cup, 16 teams: a Bo3 round of 16, then the 8-team double elimination (DOUBLE8). */
+export const DE16: BNode[] = [
+  ...[[0, 15], [7, 8], [3, 12], [4, 11], [1, 14], [6, 9], [2, 13], [5, 10]].map(([a, b], i): BNode =>
+    ({ id: `r16${i}`, label: `Babak 16 besar · ${i + 1}`, group: "Babak 16 besar", day: 0, bo: 3, a: s(a), b: s(b), out: 8 })),
+  ...DOUBLE8.map((n): BNode => {
+    const map = (x: Src): Src => ("seed" in x ? w(`r16${[0, 2, 4, 6, 7, 5, 3, 1][x.seed]}`) : x);
+    return { ...n, day: n.day + 1, a: map(n.a), b: map(n.b) };
+  }),
+];
+
+/**
+ * Open Qualifier: single elimination Bo1 until `keep` teams are left (they go on to the playoffs).
+ * Top seeds get byes in round 1 so the bracket is a power of two. One round a day.
+ */
+export function seNodes(n: number, keep: number, bo = 1, group = "Open Qualifier"): BNode[] {
+  if (n <= keep) return [];
+  const P = 2 ** Math.ceil(Math.log2(n));
+  const nodes: BNode[] = [];
+  // slots of round 1: standard seeding order for P
+  let order = [0];
+  while (order.length < P) order = order.flatMap((x) => [x, order.length * 2 - 1 - x]);
+  let cur: Src[] = order.map((x) => s(x));
+  let size = P, day = 0;
+  while (size > keep) {
+    const next: Src[] = [];
+    const lab = `Babak ${size}`;
+    for (let i = 0; i < cur.length; i += 2) {
+      const a = cur[i], b = cur[i + 1];
+      // a bye: a seed paired with a seed beyond the field goes through without a match
+      if ("seed" in b && b.seed >= n) { next.push(a); continue; }
+      if ("seed" in a && a.seed >= n) { next.push(b); continue; }
+      const id = `se${size}-${i / 2}`;
+      nodes.push({ id, label: `${lab} · ${i / 2 + 1}`, group, day, bo, a, b, out: size / 2 });
+      next.push(w(id));
+    }
+    cur = next; size /= 2; day++;
+  }
+  return nodes;
+}
+
+/** The teams left standing at the end of an Open Qualifier, in bracket order. */
+export function seSurvivors(g: GameState, c: Competition, keep: number): string[] | null {
+  const n = c.seeds?.length ?? 0;
+  const nodes = seNodes(n, keep);
+  if (!nodes.length) return [...(c.seeds ?? [])];
+  const P = 2 ** Math.ceil(Math.log2(n));
+  let order = [0];
+  while (order.length < P) order = order.flatMap((x) => [x, order.length * 2 - 1 - x]);
+  let cur: (string | null)[] = order.map((x) => c.seeds![x] ?? null);
+  let size = P;
+  while (size > keep) {
+    const next: (string | null)[] = [];
+    for (let i = 0; i < cur.length; i += 2) {
+      const a = cur[i], b = cur[i + 1];
+      if (!a || !b) { next.push(a ?? b); continue; }
+      const f = g.fixtures.find((x) => x.compId === c.id && x.round === `Babak ${size} · ${i / 2 + 1}`);
+      if (!f?.result) return null;
+      next.push(f.result.winner);
+    }
+    cur = next; size /= 2;
+  }
+  return cur.filter((x): x is string => !!x);
+}
+
+/** Bracket of a tier-2 competition by its format. */
+export function tier2Nodes(c: Competition): BNode[] {
+  if (c.format === "qp8") return QP8;
+  if (c.format === "de8") return DOUBLE8;
+  if (c.format === "de16") return DE16;
+  if (c.format === "se") return c.tier2?.kind === "pi" ? seNodes(c.seeds?.length ?? 0, c.advance ?? 8, 3, "Play-Ins") : seNodes(c.seeds?.length ?? 0, c.advance ?? 8);
+  return [];
 }

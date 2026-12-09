@@ -1,12 +1,18 @@
 // Money model (GDD "Keuangan, sponsor, dan owner"). Tuned so an average partner team roughly
 // breaks even only with some prize money and performance bonus; wages are the main brake.
 import type { GameState, Team } from "./types";
+import { ledger } from "./inbox";
 import { userSponsorYearly } from "./sponsors";
 import { fanMerchMul } from "./board";
 
 export const FIN = {
-  partnerBase: 900000,          // Riot partner payment per year (base)
-  bonusPerCP: 30000,            // season-end performance bonus per Championship Point
+  // VCT 2027 partners get $600k to $5M a year: a base payment, a performance bonus and team
+  // capsule (skin) sales, which follow the club's popularity
+  partnerBase: 600000,          // Riot partner payment per year (base)
+  capsuleBase: 150000,          // team capsule sales per year, partners only
+  capsulePerRep: 70,            // ... plus this per reputation point
+  nonPartnerLeague: 0,          // non-partners get milestone pay per event instead (milestonePay)
+  bonusPerCP: 50000,            // season-end performance bonus per Championship Point
   sponsorPerRep: 60,            // sponsor value per year per reputation point
   merchPerFan: 0.45,            // merch & content per fan per year
   facilityMonthly: 12000,       // per facility level per month
@@ -18,7 +24,7 @@ export const FIN = {
 export function monthlyFlows(t: Team, g?: GameState) {
   const sponsorYear = g && t.id === g.userTeamId ? userSponsorYearly(g) : t.reputation * FIN.sponsorPerRep;
   return {
-    partner: Math.round(FIN.partnerBase / 12),
+    partner: Math.round((t.partner ? FIN.partnerBase + FIN.capsuleBase + t.reputation * FIN.capsulePerRep : FIN.nonPartnerLeague) / 12),
     sponsor: Math.round(sponsorYear / 12),
     merch: Math.round((t.fans * FIN.merchPerFan * (g && t.id === g.userTeamId ? fanMerchMul(g.board?.fanMood ?? 60) : 1)) / 12),
     facilities: -t.facilities * FIN.facilityMonthly,
@@ -39,4 +45,18 @@ export function projectedYear(g: GameState, t: Team) {
   const income = (m.partner + m.sponsor + m.merch) * 12;
   const costs = -(m.facilities + m.travel) * 12 + w.players + w.staff;
   return { income, costs, net: income - costs };
+}
+
+/** VCT 2027 milestone pay for non-partner clubs, paid when the event starts: Kickoff or a Cup
+ * $100k, Masters $200k, Champions $400k. */
+export function milestonePay(g: GameState, c: import("./types").Competition) {
+  const amount = c.id.startsWith("champions") ? 400000 : c.id.startsWith("masters") ? 200000 : 100000;
+  const ids = new Set<string>([...(c.seeds ?? []), ...(c.groups?.A ?? []), ...(c.groups?.B ?? []), ...(c.field ?? []), ...(c.swiss ?? []),
+    ...Object.values(c.gsl ?? {}).flat()]);
+  for (const id of ids) {
+    const t = g.teams[id];
+    if (!t || t.partner) continue;
+    t.balance += amount;
+    if (t.id === g.userTeamId) ledger(g, "Milestone pay Riot", amount, `Lolos ke ${c.name}`);
+  }
 }

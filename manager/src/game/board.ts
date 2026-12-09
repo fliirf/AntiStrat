@@ -7,12 +7,14 @@ import { addMsg, ledger } from "./inbox";
 import { clamp, type Rng } from "./rng";
 import type { GameState } from "./types";
 
-export type BoardAsk = "budget" | "facilities" | "patience";
+export type BoardAsk = "budget" | "facilities" | "patience" | "wagecut" | "downsize";
 
 export const BOARD_ASKS: { key: BoardAsk; label: string; help: string; cooldown: number }[] = [
   { key: "budget", label: "Minta tambahan anggaran transfer", help: "Owner menyuntik dana. Ekspektasi naik: kepercayaan turun sedikit walau disetujui.", cooldown: 90 },
   { key: "facilities", label: "Minta upgrade fasilitas", help: "Gaming house dan PC lebih baik: pemulihan fatigue dan perkembangan pemain lebih cepat, biaya bulanan naik.", cooldown: 180 },
   { key: "patience", label: "Minta target yang lebih realistis", help: "Satu target wajib diturunkan jadi diharapkan. Owner akan mengingatnya.", cooldown: 365 },
+  { key: "wagecut", label: "Minta pemain potong gaji", help: "Krisis keuangan: pemain bergaji tinggi diminta turun gaji 15%. Yang setia dan profesional lebih mau; semua kehilangan morale.", cooldown: 180 },
+  { key: "downsize", label: "Turunkan fasilitas (hemat biaya)", help: "Pindah ke gaming house yang lebih murah: biaya bulanan turun $14rb per level, pemulihan dan latihan sedikit lebih lambat. Tidak perlu persetujuan owner.", cooldown: 90 },
 ];
 
 export const board = (g: GameState) => (g.board ??= { asked: {}, fanMood: 60 });
@@ -37,6 +39,32 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
   b.asked[k] = g.date;
   const t = g.teams[g.userTeamId];
   const o = g.owner;
+  if (k === "downsize") {
+    if (t.facilities <= 1) { b.asked[k] = undefined; return { ok: false, text: "Fasilitas sudah di level paling dasar." }; }
+    t.facilities -= 1;
+    b.fanMood = clamp(b.fanMood - 3, 0, 100);
+    const text = `Klub pindah ke fasilitas level ${t.facilities}. Biaya bulanan turun sekitar $14rb.`;
+    addMsg(g, { from: "Manajemen", kind: "board", subject: "Fasilitas diturunkan", body: text, link: "/finances" });
+    return { ok: true, text };
+  }
+  if (k === "wagecut") {
+    const ps = t.playerIds.map((id) => g.players[id]).filter((p) => p?.contract && p.contract.wage >= 40000 && !p.loan);
+    const yes: string[] = [], no: string[] = [];
+    let saved = 0;
+    for (const p of ps) {
+      const h = p.hidden;
+      const chance = clamp(0.25 + (h.loyalitas - 10) / 25 + (h.profesionalisme - 10) / 40 + (p.morale - 60) / 120 + (t.balance < 0 ? 0.15 : 0), 0.05, 0.9);
+      if (rng.chance(chance)) {
+        const cut = Math.round(p.contract!.wage * 0.15 / 1000) * 1000;
+        p.contract!.wage -= cut; saved += cut;
+        p.morale = clamp(p.morale - 6, 0, 100);
+        yes.push(p.handle);
+      } else { p.morale = clamp(p.morale - 3, 0, 100); no.push(p.handle); }
+    }
+    const text = ps.length ? `${yes.length ? `Setuju potong gaji: ${yes.join(", ")} (hemat $${Math.round(saved / 1000)}rb per tahun).` : "Tidak ada yang setuju."}${no.length ? ` Menolak: ${no.join(", ")}.` : ""}` : "Tidak ada pemain bergaji tinggi.";
+    addMsg(g, { from: "Manajemen", kind: "board", important: true, subject: "Hasil negosiasi potong gaji", body: `${text} Morale skuad turun.`, link: "/finances" });
+    return { ok: yes.length > 0, text };
+  }
   const pers = o.personality;
   let p = (o.trust - 35) / 60 + (form(g) - 0.5) * 0.5 + (fanMood(g) - 50) / 250;
   if (k === "budget") p += pers === "Mengejar gelar" ? 0.15 : pers === "Mengejar untung" ? -0.2 : 0;
@@ -51,7 +79,7 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
   }
   let text = "";
   if (k === "budget") {
-    const amt = Math.round(t.reputation * 40 / 50000) * 50000 + 100000;
+    const amt = Math.round(t.reputation * 40 / 50000) * 50000 + 100000 + (t.balance < 0 ? Math.round(Math.min(-t.balance, 600000) * 0.5 / 50000) * 50000 : 0);
     t.balance += amt;
     ledger(g, "Suntikan dana owner", amt, "Anggaran transfer tambahan");
     o.trust = clamp(o.trust - 2, 0, 100);

@@ -19,6 +19,19 @@ function offer(g: GameState, t: Team, why: string) {
     action: { type: "jobOffer", fromTeamId: t.id } });
 }
 
+/** The user founded this organisation (New game > Organisasi baru): an owner cannot sack himself. */
+export const isFounder = (g: GameState) => g.userTeamId.startsWith("org-user-") && !g.unemployed;
+
+/** Season end at a founded org when the backers have lost faith: no sacking, but money gets tighter. */
+export function founderCrisis(g: GameState) {
+  const t = g.teams[g.userTeamId];
+  g.owner.trust = 35;
+  managerRep(g, -5);
+  g.board = { ...(g.board ?? { asked: {}, fanMood: 55 }), fanMood: Math.max(20, (g.board?.fanMood ?? 55) - 10) };
+  addMsg(g, { from: "Investor", kind: "board", important: true, subject: "Investor kehilangan kepercayaan",
+    body: `${t.name} organisasimu sendiri, jadi kamu tidak bisa dipecat. Tapi musim ini jauh dari target dan investor mulai ragu: reputasimu sebagai manajer turun dan fans kecewa. Kejar target musim depan supaya dana tetap mengalir.`, link: "/club" });
+}
+
 /** Called at season end when the owner has lost faith. */
 export function sack(g: GameState, rng: Rng) {
   const old = g.teams[g.userTeamId];

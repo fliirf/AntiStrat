@@ -1,6 +1,10 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
-import { ensureAcademyTeam } from "./academy";
+import { addMsg } from "./inbox";
+import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
+import { academyPlayers, ensureAcademyTeam } from "./academy";
+import { ensureYouthTeams } from "./youth";
+import { Rng } from "./rng";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { stageWeeks } from "./calendar";
 import { ensureGpr, gprSeries, gprWeekly } from "./gpr";
@@ -72,6 +76,48 @@ export function migrate(g: GameState): GameState {
       gprWeekly(g);
     }
     g.version = 5;
+  }
+  // a founder sacked from his own organisation (before founders could not be): back in charge
+  if (g.unemployed && g.unemployed.from === g.userTeamId && g.userTeamId.startsWith("org-user-")) {
+    g.unemployed = undefined;
+    g.owner.trust = Math.max(g.owner.trust, 35);
+  }
+  // VCT 2027 residency by home sub-region (with legacy exceptions for partners' imports)
+  if (assignHomes(g) && !g.unemployed && g.teams[g.userTeamId]) {
+    const t = g.teams[g.userTeamId];
+    const imp = t.playerIds.map((id) => g.players[id]).filter((p) => p && isImport(g, p, t));
+    addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Aturan residensi 2027: kandang ${teamHome(t)}`,
+      body: `Mulai sekarang residensi dihitung per subregion: ${t.name} berkandang di ${teamHome(t)}, dan minimal 3 dari 5 starter harus residen ${teamHome(t)} (maksimal 2 import), di Opens maupun event VCT.` +
+        (imp.length ? `\nDihitung import di roster kita: ${imp.map((p) => p.handle).join(", ")}.` : "") +
+        (t.partner ? "\nImport yang sudah ada di roster partner dapat pengecualian legacy selama tetap di klub." : "") +
+        (t.playerIds.length - imp.length < 3 ? "\nRoster kita belum punya 3 residen: rekrut pemain lokal sebelum match berikutnya, atau kita kalah WO." : ""), link: "/roster" });
+  }
+  // tier-2 wages follow the local market (subregions.ts wageMarket): rescale old estimates once
+  if (g.world === "asli" && !g.wageMarket) {
+    g.wageMarket = true;
+    let mine = 0;
+    for (const p of Object.values(g.players)) {
+      const t = p.contract && p.teamId ? g.teams[p.teamId] : null;
+      if (!t || t.tier !== 2 || t.youth) continue;
+      const mk = wageMarket(t);
+      if (mk >= 1) continue;
+      const nw = Math.max(Math.round(12000 * mk / 1000) * 1000, Math.round(p.contract!.wage * mk / 1000) * 1000);
+      if (t.id === g.userTeamId) mine += p.contract!.wage - nw;
+      p.contract!.wage = nw;
+    }
+    if (mine > 0) addMsg(g, { from: "Manajemen", kind: "board", important: true, subject: "Gaji tier 2 disesuaikan dengan pasar lokal",
+      body: `Gaji pemain tier 2 sekarang mengikuti standar scene lokal (${teamHome(g.teams[g.userTeamId])}). Total gaji tahunan roster kita turun $${Math.round(mine / 1000)}k.`, link: "/finances" });
+  }
+  // optional academy: a save that already runs one keeps it open
+  if (g.academy && g.academy.open === undefined) g.academy.open = academyPlayers(g).length > 0 || g.academy.level > 1;
+  if (g.world === "asli" && g.ruleset === "2027" && !g.youthCircuit) {
+    g.youthCircuit = true;
+    const side = g.teams[`${g.userTeamId}__academy`];
+    if (side && g.academy?.open && !g.unemployed) ensureAcademyTeam(g);
+    ensureYouthTeams(g, new Rng(g.rngSeed ^ 0x5eed));
+    addMsg(g, { from: "Riot Games", kind: "riot", subject: "Akademi di VCT 2027: sirkuit Youth & Campus",
+      body: "Riot cuma mengizinkan satu tim VCT per pemilik (Art. 15, kecuali tim Game Changers), jadi tim akademi tidak bisa ikut Opens. Akademi, tim youth dan tim kampus sekarang main di Youth & Campus Cup regional (Februari, Mei, Agustus, dan LAN Oktober). " +
+        "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
   }
   return g;
 }

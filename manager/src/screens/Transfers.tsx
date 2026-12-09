@@ -1,3 +1,4 @@
+import { wageMarket } from "../game/subregions";
 import { Link } from "react-router-dom";
 import { ageOn, fmtShort } from "../game/dates";
 import { money } from "../game/format";
@@ -52,7 +53,7 @@ export function Transfers() {
             <thead><tr><th>Pemain</th><th>Neg.</th><th className="num">Umur</th><th>Kelas</th><th>Kemampuan</th><th className="num">Minta gaji</th></tr></thead>
             <tbody>
               {free.map((p) => (
-                <tr key={p.id}><td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link></td><td><Flag code={p.nationality} /></td><td className="num">{ageOn(p.birth, g.date)}</td><td className="muted">{CLASS_LABEL[p.cls]}</td><td><Stars n={stars(computeCA(p))} /></td><td className="num mono">{money(wageDemand(p, g.date, team.reputation))}</td></tr>
+                <tr key={p.id}><td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link></td><td><Flag code={p.nationality} /></td><td className="num">{ageOn(p.birth, g.date)}</td><td className="muted">{CLASS_LABEL[p.cls]}</td><td><Stars n={stars(computeCA(p))} /></td><td className="num mono">{money(wageDemand(p, g.date, team.reputation, wageMarket(team)))}</td></tr>
               ))}
             </tbody>
           </table>

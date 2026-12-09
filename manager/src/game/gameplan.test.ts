@@ -8,7 +8,7 @@ describe("game plans", () => {
   const g = newGame({ managerName: "T", nationality: "ID", region: "emea", teamIndex: 0, seed: 3 });
   const [A, B] = Object.values(g.teams).filter((t) => !t.tier && t.region === "emea");
   /** A's attack-round win rate with these plans (pistols excluded). */
-  const rate = (pa: Partial<MapPlan["atk"]>, pd: Partial<MapPlan["def"]>, maps = 200) => {
+  const rate = (pa: Partial<MapPlan["atk"]>, pd: Partial<MapPlan["def"]>, maps = 600) => {
     let w = 0, tot = 0;
     for (let i = 0; i < maps; i++) {
       const rng = new Rng(500 + i);

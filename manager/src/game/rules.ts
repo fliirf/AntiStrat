@@ -1,15 +1,19 @@
+import { isImport, teamHome } from "./subregions";
 // Ruleset checks used by the roster screen and match day (GDD "Aturan roster yang dipakai engine").
 import { ageOn } from "./dates";
 import type { GameState, Team } from "./types";
 
-export const RULES = { minLocals: 4, minAge: 18, rosterMin: 6, rosterMax: 10 };
+// VCT 2027 Global Competition Policy: at least three residents in the starting five (so at most two
+// imports), 18+ for the active roster (17-year-olds may sit on the reserve roster).
+export const RULES = { minLocals: 3, minAge: 18, rosterMin: 6, rosterMax: 10 };
 
-export function lineupIssues(g: GameState, team: Team, ids: string[]): string[] {
+export function lineupIssues(g: GameState, team: Team, ids: string[], _compId?: string): string[] {
   const out: string[] = [];
   if (ids.length !== 5) out.push(`Starting lineup harus 5 pemain (sekarang ${ids.length}).`);
   const ps = ids.map((id) => g.players[id]).filter(Boolean);
-  const locals = ps.filter((p) => p.residency === team.region).length;
-  if (ps.length === 5 && locals < RULES.minLocals) out.push(`Minimal ${RULES.minLocals} pemain lokal di starter (sekarang ${locals}).`);
+  const locals = ps.filter((p) => !isImport(g, p, team)).length;
+  const home = g.world === "asli" && g.ruleset === "2027" ? teamHome(team) : "";
+  if (ps.length === 5 && locals < RULES.minLocals) out.push(`Minimal ${RULES.minLocals} starter residen ${home || "region"} (sekarang ${locals}); maksimal 2 import.`);
   for (const p of ps) {
     if (ageOn(p.birth, g.date) < RULES.minAge) out.push(`${p.handle} belum ${RULES.minAge} tahun; tidak boleh main di liga internasional.`);
     if (p.injuryUntil && p.injuryUntil > g.date) out.push(`${p.handle} cedera.`);

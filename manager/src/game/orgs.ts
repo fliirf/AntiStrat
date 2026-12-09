@@ -17,16 +17,18 @@ const MIN_CLUBS: Record<RegionId, number> = { americas: 50, emea: 70, pacific: 9
 
 const wageBill = (g: GameState, t: Team) => t.playerIds.reduce((s, id) => s + (g.players[id]?.contract?.wage ?? 0), 0);
 const isUserSide = (g: GameState, t: Team) => t.id === g.userTeamId || t.academyOf === g.userTeamId;
-export const activeTier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2);
+export const activeTier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2 && !t.youth);
 
 /** Monthly money for tier-2 clubs: wages out; local sponsors, streaming and the org's backers in. */
 export function tier2Monthly(g: GameState, rng: Rng) {
   for (const t of activeTier2(g)) {
     if (isUserSide(g, t)) continue;
     const wages = wageBill(g, t) / 12;
-    // a top Challengers brand covers its costs; a small one loses a fifth of them
-    const cover = 0.72 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.4 + rng.gauss(0, 0.05);
-    t.balance += Math.round(wages * cover - wages + 2000);
+    // sponsors and backers cover most of the wages, not all: a top brand about breaks even, a small
+    // one needs prize money from the official path and the third-party circuit (circuit.ts)
+    const cover = 0.64 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.4 + rng.gauss(0, 0.05);
+    // +3.2k: streaming/content and small LAN appearance fees replace the old Challengers league prizes
+    t.balance += Math.round(wages * cover - wages + 3200);
   }
 }
 

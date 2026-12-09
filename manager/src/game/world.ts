@@ -1,4 +1,8 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
+import { assignHomes } from "./subregions";
+import { ensureYouthTeams } from "./youth";
+import { aiLineups } from "./lineups";
+import { thirdPartyComps } from "./thirdparty";
 import { applyHosts } from "./history";
 import { SAVE_VERSION } from "./migrate";
 import { seedTraits } from "./traits";
@@ -8,13 +12,14 @@ import { gprWeekly } from "./gpr";
 import { addDays } from "./dates";
 import { AGENTS, ALL_AGENTS, DEFAULT_MAP_POOL, MAP_POOL } from "./data/agents";
 import { COUNTRIES, HANDLE_PARTS, STAFF_FIRST, STAFF_LAST, TALENT_MAP, TEAM_NAMES } from "./data/countries";
-import { computeCA, wageDemand, marketValue } from "./player";
+import { caFromDesign, computeCA, designCA, wageDemand, marketValue } from "./player";
 import { Rng, clamp } from "./rng";
 import { defaultTactics } from "./tactics";
 import { buildRealWorld } from "./realworld";
 import { addMsg } from "./inbox";
 import { ensureChallengers } from "./challengers";
 import { ensureAcademyTeam } from "./academy";
+import { foundUserOrg, startTier2 } from "./t2career";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
 } from "./types";
@@ -112,7 +117,7 @@ export function makePlayer(rng: Rng, ids: IdGen, used: Set<string>, o: MakePlaye
   const others = rng.shuffle(ALL_AGENTS.filter((a) => !own.includes(a))).slice(0, role === "flex" ? 5 : 3);
   for (const ag of others) p.agents[ag] = clamp(Math.round(rng.range(3, role === "flex" ? 14 : 11)), 1, 20);
   for (const m of MAP_POOL) p.maps[m] = clamp(Math.round(rng.gauss(o.tier === "tier1" ? 12 : 9, 2.5)), 3, 19);
-  p.reputation = clamp(Math.round((ca - 70) * 0.75 + rng.gauss(0, 6)), 1, 100);
+  p.reputation = clamp(Math.round((designCA(ca) - 70) * 0.75 + rng.gauss(0, 6)), 1, 100);
   seedTraits(p, rng);
   p.caHistory.push({ date: o.date, ca });
   return p;
@@ -182,6 +187,8 @@ function signTo(p: Player, t: Team, rng: Rng, date: string) {
 }
 
 export interface NewGameOpts { managerName: string; nationality: string; region: RegionId; teamIndex: number; seed?: number; saveName?: string;
+  /** tier-2 career (real world): a tier-2 club's id, or a new organisation */
+  tier2Team?: string; newOrg?: import("./t2career").NewOrg;
   world?: "asli" | "fiksi" }
 
 /** VCT league teams (tier-2 Challengers clubs excluded). */
@@ -270,7 +277,7 @@ export function newGame(o: NewGameOpts): GameState {
     const age = clamp(Math.round(rng.gauss(19.5, 2.4)), 16, 26);
     const ca = Math.round(clamp(rng.gauss(108, 12), 75, 138));
     const pa = age <= 20 ? Math.round(clamp(rng.gauss(128, 20), ca, 195)) : undefined;
-    const p = makePlayer(rng, ids, used, { region: o.region, ca, age, tier: "challengers", pa, date });
+    const p = makePlayer(rng, ids, used, { region: o.region, ca: caFromDesign(ca), age, tier: "challengers", pa: pa && caFromDesign(pa), date });
     p.story = originStory(rng, p, age);
     p.club = rng.chance(0.75) ? `Tim Challengers ${COUNTRIES[p.nationality].name}` : "Tanpa tim (Premier)";
     players[p.id] = p;
@@ -280,7 +287,7 @@ export function newGame(o: NewGameOpts): GameState {
     for (let i = 0; i < 35; i++) {
       const age = clamp(Math.round(rng.gauss(19, 2)), 16, 25);
       const ca = Math.round(clamp(rng.gauss(102, 12), 72, 135));
-      const p = makePlayer(rng, ids, used, { region: r, ca, age, tier: "challengers", pa: Math.round(clamp(rng.gauss(125, 16), ca + 4, 192)), date });
+      const p = makePlayer(rng, ids, used, { region: r, ca: caFromDesign(ca), age, tier: "challengers", pa: caFromDesign(Math.round(clamp(rng.gauss(125, 16), ca + 4, 192))), date });
       p.story = originStory(rng, p, age);
       p.club = "Tanpa tim (Premier)";
       players[p.id] = p;
@@ -288,7 +295,7 @@ export function newGame(o: NewGameOpts): GameState {
   }
   for (let i = 0; i < 14; i++) {
     const otherRegion = i < 8 ? o.region : rng.pick((["americas", "emea", "pacific", "china"] as RegionId[]).filter((r) => r !== o.region));
-    const p = makePlayer(rng, ids, used, { region: otherRegion, ca: Math.round(rng.gauss(134, 9)), age: rng.int(21, 29), tier: "free", date });
+    const p = makePlayer(rng, ids, used, { region: otherRegion, ca: caFromDesign(Math.round(rng.gauss(134, 9))), age: rng.int(21, 29), tier: "free", date });
     p.story = [`Agen bebas setelah kontrak terakhirnya habis.`];
     p.club = "Agen bebas";
     players[p.id] = p;
@@ -303,7 +310,9 @@ export function newGame(o: NewGameOpts): GameState {
   const userTeamId = teamIds[clamp(o.teamIndex, 0, teamIds.length - 1)];
   const seedOrder = [...teamIds].sort((a, b) => teams[b].reputation - teams[a].reputation);
   const ruleset = world === "asli" ? "2027" : "2026";
-  const { comps, fixtures } = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
+  const built = buildSeason(FIRST_SEASON, teamIds, rng, seedOrder, { ruleset });
+  const fixtures = built.fixtures;
+  const comps = [...thirdPartyComps(FIRST_SEASON, START_DATE), ...built.comps];
   const knowledge: Record<string, number> = {};
   for (const p of Object.values(players)) knowledge[p.id] = p.tier === "tier1" ? 40 : p.tier === "free" ? 30 : p.teamId ? 15 : 8;
 
@@ -323,7 +332,14 @@ export function newGame(o: NewGameOpts): GameState {
   ensureWorldLeagues(g, rng);
   applyHosts(g);
   gprWeekly(g);
-  if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
+  assignHomes(g);
+  if (world === "asli" && (o.newOrg || (o.tier2Team && teams[o.tier2Team]?.tier === 2))) {
+    const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
+    startTier2(g, rng, t);
+  }
+  if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); ensureYouthTeams(g, rng); }
+  // opening lineups: the best five as a team (an inactive-listed IGL is not left on the bench)
+  aiLineups(g, true);
   g.rngSeed = rng.seed;
   return g;
 }
@@ -355,7 +371,7 @@ export function ensureWorldLeagues(g: GameState, rng: Rng) {
   if (g.date >= `${g.season}-01-14`) return;
   ensureInternationalTeams(g, rng);
   for (const r of OTHER_REGIONS(g)) {
-    if (g.comps.some((c) => c.region === r)) continue;
+    if (g.comps.some((c) => c.region === r && !c.tier2)) continue;
     const ts = regionTeams(g, r);
     const seed = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
     const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false, ruleset: g.ruleset });
@@ -390,3 +406,6 @@ export function ownerTargets(rank: number): OwnerTarget[] {
 }
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/** The club the user runs right now: none while unemployed (the old club is then run like any AI club). */
+export const userClubId = (g: GameState) => (g.unemployed ? "" : g.userTeamId);

@@ -42,13 +42,13 @@ export function Club() {
           <div className="col" style={{ gap: 10 }}>
             {BOARD_ASKS.map((b) => {
               const cd = boardCooldown(g, b.key);
-              const maxed = b.key === "facilities" && team.facilities >= 5;
+              const maxed = (b.key === "facilities" && team.facilities >= 5) || (b.key === "downsize" && team.facilities <= 1);
               return (
                 <div key={b.key} className="row between" style={{ gap: 12 }}>
                   <div><b>{b.label}</b><div className="muted" style={{ fontSize: 12 }}>{b.help}</div></div>
                   <button className="btn sm" disabled={!!cd || maxed || !!g.unemployed} title={cd ? `Bisa diminta lagi ${fmtDate(cd)}` : undefined}
                     onClick={() => { let msg = ""; act((d, rng) => { msg = askBoard(d, rng, b.key).text; }, { save: true }); toast(msg); }}>
-                    {cd ? `Lagi ${fmtDate(cd)}` : maxed ? "Maksimal" : "Minta"}
+                    {cd ? `Lagi ${fmtDate(cd)}` : maxed ? (b.key === "downsize" ? "Minimal" : "Maksimal") : b.key === "downsize" || b.key === "wagecut" ? "Lakukan" : "Minta"}
                   </button>
                 </div>
               );
