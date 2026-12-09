@@ -22,6 +22,8 @@ export type EngineAttrs = Record<(typeof ENGINE_ATTRS)[number] | "agresi", numbe
 export interface SimTeam {
   id: string; name: string; ids: string[]; names: string[]; attrs: EngineAttrs[]; pp?: ReturnType<typeof playParams>; fx?: { low: number; open: number; retake: number }[];
   plan?: MapPlan; buy?: BuyRules; fam?: number;
+  /** Team game IQ: lineup mean of brainOf (game sense, utility, map awareness, timing, comms). */
+  brain?: number;
 }
 /** Per-round plan effects passed to the duel loop: phase edges and role indexes. */
 interface RoundFx { pre: number; post: number; plant: number; entry: number; lurker: number; carrier: number; op: number }
@@ -30,7 +32,7 @@ const NO_FX: RoundFx = { pre: 0, post: 0, plant: 1, entry: -1, lurker: -1, carri
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 // SKILL and AGG are fitted to real pro stat spreads by scripts/calibrate.ts (see scripts/calibrate/README.md).
 export const K = {
-  SKILL: 0.025, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.4, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1,
+  SKILL: 0.025, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.4, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
   PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.1, BONUS_ARMOR: 0.5,
 };
 const EDGE = (a: number, d: number) => {
@@ -70,6 +72,12 @@ export function modifiers(g: GameState, team: Team, p: Player, mapId: string, ag
 }
 
 /** `big`: Masters or Champions (the big-match trait kicks in). */
+/** A player's game IQ on the attribute scale: the CA attributes the duel model does not use. */
+export const brainOf = (p: Player) => {
+  const a = p.attrs;
+  return 0.3 * a.gameSense + 0.25 * a.utility + 0.15 * a.mapAwareness + 0.15 * a.timing + 0.15 * a.komunikasi;
+};
+
 export function simTeam(g: GameState, team: Team, lineup: string[], mapId: string, big = false): SimTeam {
   const chem = teamChemistry(g, lineup);
   const comp = team.tactics.comps[mapId] ?? {};
@@ -93,7 +101,7 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
   });
   const plan = structuredClone(planOf(team, mapId));
   return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team), fx,
-    plan, buy: buyOf(team), fam: team.tactics.familiarity[mapId] ?? 50 };
+    plan, buy: buyOf(team), fam: team.tactics.familiarity[mapId] ?? 50, brain: lineup.reduce((s, id) => s + brainOf(g.players[id]), 0) / lineup.length };
 }
 
 // ---------- TS quick engine ----------
@@ -123,6 +131,8 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   let fbPair: [string, string] | null = null;
   const feed: [string, string][] = [];
   let plantAfter: number | null = null;
+  // the smarter side wins a share of every fight through better utility, info and calls
+  const brain = K.BRAIN * ((att.brain ?? 0) - (def.brain ?? 0));
   const lone: Partial<Record<"a" | "d", number>> = {};
   const S = (side: "a" | "d", i: number) => {
     const t = side === "a" ? att : def, f = t.fx?.[i];
@@ -140,7 +150,7 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     // runs from ~12% for passive controllers to ~33% for entry duelists; scripts/calibrate.ts fits AGG).
     const ai = rng.weighted(alive.a.map((i) => [i, aggW(att.attrs[i].agresi) * (!fb && i === ph.entry ? K.ENTRY : 1)] as [number, number]));
     const di: number = !fb && tierD === 3 && alive.d.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(alive.d.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
-    let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
+    let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + brain + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
     z += planted ? K.HOLD_POST + ph.post : -K.HOLD_PRE + ph.pre;
     if (!fb && di === ph.op && tierD === 3) z -= 0.08;
     if (!planted && ai === ph.lurker && alive.a.length <= 3) z += 0.08;   // the lurker catches rotations
@@ -254,7 +264,9 @@ export class MapSim {
     let ph: RoundFx = NO_FX, site: Site | undefined, read = false;
     if (pa && pd) {
       site = pickSite(() => rng.next(), pa.atk, this.mapId);
-      const fx = roundEdge(pa.atk, pd.def, site, this.siteHist[attacker], this.mapId, teams[attacker].fam ?? 50, teams[def].fam ?? 50);
+      const fx0 = roundEdge(pa.atk, pd.def, site, this.siteHist[attacker], this.mapId, teams[attacker].fam ?? 50, teams[def].fam ?? 50);
+      // plan edges are duel logits: scaled with K.TACTIC so tactics stay in proportion to talent
+      const fx = { ...fx0, pre: K.TACTIC * fx0.pre, post: K.TACTIC * fx0.post };
       read = fx.read;
       const ix = (t: SimTeam, id?: string) => (id ? t.ids.indexOf(id) : -1);
       ph = { pre: fx.pre, post: fx.post, plant: clamp(1 + 1.2 * fx.pre, 0.5, 1.6), entry: ix(teams[attacker], pa.atk.entry), lurker: pa.atk.approach === "lurk" || pa.atk.lurker ? ix(teams[attacker], pa.atk.lurker) : -1,
@@ -263,13 +275,13 @@ export class MapSim {
     }
     if (pistol) {
       const ba = teams[attacker].buy, bd = teams[def].buy;
-      ph = { ...ph, pre: ph.pre + (ba?.pistol === "armor" ? 0.05 : 0.03) - (bd?.pistol === "armor" ? 0.05 : 0),
-        post: ph.post + (ba?.pistol === "armor" ? 0.05 : 0) - (bd?.pistol === "utility" ? 0.08 : 0) - (bd?.pistol === "armor" ? 0.05 : 0) };
+      ph = { ...ph, pre: ph.pre + K.TACTIC * ((ba?.pistol === "armor" ? 0.05 : 0.03) - (bd?.pistol === "armor" ? 0.05 : 0)),
+        post: ph.post + K.TACTIC * ((ba?.pistol === "armor" ? 0.05 : 0) - (bd?.pistol === "utility" ? 0.08 : 0) - (bd?.pistol === "armor" ? 0.05 : 0)) };
     }
     const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
     const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0) + this.extra[t];
     const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], this.form[attacker], this.form[def],
-      this.bias + armor + this.teamBias[attacker] + mom(attacker) - mom(def), ph);
+      this.bias + armor + K.TACTIC * this.teamBias[attacker] + mom(attacker) - mom(def), ph);
     for (const t of [0, 1] as const) if (this.boost[t] > 0) this.boost[t]--;
     const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
     const loser = (1 - winner) as 0 | 1;
@@ -420,7 +432,8 @@ export async function simulateSeriesRemote(g: GameState, home: Team, away: Team,
       if (Math.max(...score) >= need) break;
       const res = await fetch("/api/quick/series", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i, team_bias: ((b) => [b[0] + expectedEdge(home, away, m), b[1] + expectedEdge(away, home, m)])(styleBias(g, home, away, m)) }),
+        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i, team_bias: ((b, iq) => [K.TACTIC * (b[0] + expectedEdge(home, away, m)) + iq, K.TACTIC * (b[1] + expectedEdge(away, home, m)) - iq])(styleBias(g, home, away, m),
+          K.BRAIN * (lineups[0].reduce((s, id) => s + brainOf(g.players[id]), 0) / 5 - lineups[1].reduce((s, id) => s + brainOf(g.players[id]), 0) / 5)) }),
         signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) return null;
