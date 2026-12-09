@@ -178,7 +178,10 @@ describe("tier-2 career", () => {
       const rng = new Rng(g.rngSeed);
       let stop: string | null | undefined;
       let compId = "";
+      const { applyCup } = await import("./circuit");
       for (let i = 0; i < 120 && !compId.startsWith("t2-"); i++) {
+        // no automatic sign-up: the user applies to each open cup
+        for (const n of g.circuit?.next ?? []) if (!n.user) applyCup(g, n.id);
         stop = advanceDay(g, rng).stop;
         if (stop === "match") {
           const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { isAcademyTeam } from "../game/challengers";
 import { chDates, leagueRank } from "../game/challengers";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
-import { circuitDates, type CircuitCup } from "../game/circuit";
+import { answerInvite, applyCup, autoSignUp, circuitDates, userCircuitEligible, userEntry, withdrawCup, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
 import { opensDates, type OpenBracket } from "../game/opens";
 import { HOME_POOLS, isHomeResident, teamHome } from "../game/subregions";
@@ -346,6 +346,7 @@ function ArchiveView({ region }: { region: RegionId }) {
 function CircuitView({ region }: { region: RegionId }) {
   const g = useG();
   const act = useGame((x) => x.act);
+  const toast = useGame((x) => x.setToast);
   const y = g.season;
   const d = chDates(y);
   const is27 = g.ruleset === "2027";
@@ -419,10 +420,28 @@ function CircuitView({ region }: { region: RegionId }) {
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
             Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: Opens dan cup pihak ketiga.
             Format cup: 8 tim double elimination (16 tim: babak 16 besar Bo3 dulu), Bo3, grand final Bo5. Klub yang terus rugi bisa bubar di offseason.
-            LAN Finals (Desember dan Agustus) mengundang nama besar; cup terbuka di tengah musim untuk klub tanpa jadwal resmi.
+            Cup online terbuka hampir tiap dua minggu: daftar dan langsung main. Lima LAN per musim ($50k-$100k) mengundang tim dengan reputasi dan kekuatan tertinggi, plus dua slot untuk pendaftar terkuat. Juara cup menaikkan reputasi, jadi peluang diundang ikut naik.
           </div>
         </Panel>
-        {upcoming.length > 0 && <Panel title="Jadwal cup berikutnya"><div className="muted" style={{ fontSize: 12 }}>{upcoming.slice(0, 5).map(fmtShort).join(" · ")}</div></Panel>}
+        {region === g.region && (g.circuit?.next ?? []).length > 0 && (
+          <Panel title="Pendaftaran & undangan" right={userCircuitEligible(g) ? <label className="row" style={{ fontSize: 12 }}><input type="checkbox" checked={autoSignUp(g)} onChange={(e) => act((d) => { d.circuit = { ...(d.circuit ?? { season: d.season, cups: [] }), auto: e.target.checked }; }, { save: true })} /> Daftar otomatis cup terbuka</label> : null} tight>
+            <table className="tbl" style={{ fontSize: 12 }}><tbody>{[...(g.circuit?.next ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((n) => {
+              const st = userEntry(g, n);
+              const run = (f: (d: typeof g) => string) => { let m = ""; act((d) => { m = f(d); }, { save: true }); if (m) toast(m); };
+              return (
+                <tr key={n.id}>
+                  <td className="muted">{fmtShort(n.date)}</td>
+                  <td>{n.name}{n.lan ? <span className="badge accent" style={{ marginLeft: 6 }}>LAN</span> : null}<div className="faint">{n.size} tim · ${Math.round(n.prize / 1000)}k{n.lan ? ` · ${n.size - 2} undangan + 2 slot pendaftar` : " · terbuka"}</div></td>
+                  <td className="right">{!userCircuitEligible(g) ? null
+                    : st === "invited" ? <span className="row" style={{ justifyContent: "flex-end" }}><button className="btn sm primary" onClick={() => run((d) => answerInvite(d, n.id, true))}>Terima undangan</button><button className="btn sm" onClick={() => run((d) => answerInvite(d, n.id, false))}>Tolak</button></span>
+                    : st === "accepted" ? <span className="row" style={{ justifyContent: "flex-end" }}><span className="badge good">diundang</span><button className="btn sm" onClick={() => run((d) => answerInvite(d, n.id, false))}>Batal</button></span>
+                    : st === "applied" || st === "auto" ? <span className="row" style={{ justifyContent: "flex-end" }}><span className="badge">{n.lan ? "mendaftar" : "terdaftar"}</span><button className="btn sm" onClick={() => run((d) => withdrawCup(d, n.id))}>Batal</button></span>
+                    : <button className="btn sm" onClick={() => run((d) => applyCup(d, n.id))}>{n.lan ? "Daftar seleksi" : "Daftar"}</button>}</td>
+                </tr>);
+            })}</tbody></table>
+          </Panel>
+        )}
+        {upcoming.length > 0 && <Panel title="Jadwal cup berikutnya"><div className="muted" style={{ fontSize: 12 }}>{upcoming.slice(0, 8).map(fmtShort).join(" · ")}</div></Panel>}
       </div>
     </div>
   );

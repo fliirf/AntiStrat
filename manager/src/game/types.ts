@@ -380,8 +380,8 @@ export interface GameState {
   scrimSettings?: ScrimSettings;
   talkDone?: string;
   unemployed?: { since: string; from: string };
-  youthCircuit?: boolean;
-  wageMarket?: boolean;         // migrate: tier-2 wages rescaled to the local market       // migrate: Youth & Campus circuit set up (youth.ts)
+  youthCircuit?: boolean;       // migrate: Youth & Campus circuit set up (youth.ts)
+  wageMarket?: boolean;         // migrate: tier-2 wages rescaled to the local market
   board?: { asked: Record<string, string | undefined>; fanMood: number };
   patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];
