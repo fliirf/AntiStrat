@@ -70,3 +70,23 @@ for recent VCT champions. Measured with the PR #10 playtest (4 x 6 seasons):
 | top team's share of international titles | 22% | 12% | 11% (1 of 9) |
 | regional back-to-back champion | 24-28% | 22% | 21% |
 | favourite (by CA) wins a series | 63-68% | ~62% | |
+
+## CA should predict results (K.BRAIN, K.TACTIC in sim.ts)
+
+The duel model only reads mechanics (aim, reaction, ...) plus trading/clutch/composure. Game sense,
+utility, map awareness, timing and comms count in CA but did nothing in a match, so a high-CA team built
+on those (Alter Ego in the real DB: CA 131 but a lower duel average than ZeroFrags at 111) lost far more
+often than its CA said. `brainOf` (sim.ts) now gives each lineup a game-IQ number and every duel gets
+`K.BRAIN * (brain_att - brain_def)`. It is a team term, so the per-player K/D fit is unchanged.
+Plan and style edges are duel logits that were tuned when K.SKILL was 0.07; they are now scaled by
+`K.TACTIC` (0.7) so tactics keep their weight relative to talent after the cut to 0.025.
+
+Favourite's Bo3 win rate by lineup CA gap (fresh real world, Pacific, form on, 1500 series):
+
+| CA gap | 0-5 | 5-10 | 10-20 | 20-30 | 30+ |
+|---|---|---|---|---|---|
+| before | 53% | 57% | 65% | 85% | 90% |
+| after (TACTIC 0.7, BRAIN 0.025) | 55% | 64% | 79% | 92% | 96% |
+
+Dynasty check (4 seeds x 3 seasons): distinct regional winners per 9 events 5.1 (was 5.2, real 5.5),
+regional back-to-back 16% (real 21%).
