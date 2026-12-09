@@ -6,6 +6,7 @@
 // can rattle or fire up their players. Big lines become headlines. Bold claims are remembered and
 // thrown back after a loss. Skipping sends the assistant instead, which the media and owner notice.
 // The mix of tones a manager uses becomes their media style.
+import { trust } from "./owner";
 import { socialQuote } from "./social";
 import { addDays } from "./dates";
 import { gprPoints } from "./gpr";
@@ -255,7 +256,6 @@ export function skip(g: GameState, why: "deadline" | "replaced" | "user" = "dead
   if (left) {
     g.manager.reputation = clamp(g.manager.reputation - (answered ? 0 : 1), 0, 100);
     { const u = g.teams[g.userTeamId]; u.fans = Math.max(1000, u.fans - 600 * left); }
-    g.owner.trust = clamp(g.owner.trust - (answered ? 0 : 1), 0, 100);
     if (!answered) conf.headline = `Manajer ${g.teams[g.userTeamId].short} absen dari konferensi pers`;
   }
   if (why !== "replaced" && !answered) addMsg(g, { from: "Media", kind: "news", subject: conf.headline!, body: "Asisten menggantikanmu menjawab pertanyaan wartawan. Beberapa media menilai kamu menghindar." });
@@ -289,7 +289,7 @@ function applyFx(g: GameState, q: PressQ, a: PressAnswer): string {
     out.push(rattled ? `Kubu ${opp.short} terlihat terganggu.` : `Kubu ${opp.short} justru makin termotivasi.`);
   }
   if (fx.fans) { me.fans = Math.max(0, me.fans + fx.fans); out.push(fx.fans > 0 ? "Fans antusias." : "Sebagian fans kecewa."); }
-  if (fx.trust) { g.owner.trust = clamp(g.owner.trust + fx.trust, 0, 100); out.push(fx.trust > 0 ? "Owner suka ketegasanmu." : "Owner ingin melihat hasil, bukan pembelaan."); }
+  if (fx.trust) { trust(g, fx.trust, "Jawaban konferensi pers"); out.push(fx.trust > 0 ? "Owner suka ketegasanmu." : "Owner ingin melihat hasil, bukan pembelaan."); }
   if (fx.rep) { g.manager.reputation = clamp(g.manager.reputation + fx.rep, 0, 100); out.push(fx.rep > 0 ? "Reputasimu di media naik." : "Media mulai menyorot sikapmu."); }
   if (fx.claim && q.oppId) {
     const conf = ps(g).open;
@@ -334,7 +334,7 @@ export function pressAfterMatch(g: GameState, f: Fixture, won: boolean) {
     if (won) { g.teams[g.userTeamId].fans += 4000; g.manager.reputation = clamp(g.manager.reputation + 1, 0, 100); s.broken = undefined; }
     else {
       for (const p of squad(g)) p.morale = clamp(p.morale - 3, 0, 100);
-      g.owner.trust = clamp(g.owner.trust - 2, 0, 100);
+      trust(g, -2, "Klaim pra-match gagal");
       s.broken = { oppId: s.claim.oppId, text: s.claim.text };
       addMsg(g, { from: "Media", kind: "news", subject: "Media mengungkit klaim pra-match", body: `"${s.claim.text}" Kekalahan ini terasa lebih berat setelah kata-kata itu.` });
     }

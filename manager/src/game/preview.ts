@@ -2,6 +2,7 @@
 // last season's form, each pundit with his own take, name the favourites for Champions and young
 // players to watch. At season end the user's finish is held up against the prediction: beating it
 // lifts the manager's reputation and the owner's trust, falling short costs some.
+import { trust } from "./owner";
 import { addMsg } from "./inbox";
 import { gprPoints } from "./gpr";
 import { saltOf } from "./hosts";
@@ -67,7 +68,7 @@ export function previewSeasonEnd(g: GameState) {
   const actual = leagueTeams(g).sort((a, b) => gprPoints(g, b.id) - gprPoints(g, a.id)).findIndex((t) => t.id === g.userTeamId) + 1;
   const diff = predicted - actual;
   g.manager.reputation = clamp(g.manager.reputation + clamp(diff, -5, 5), 0, 100);
-  g.owner.trust = clamp(g.owner.trust + clamp(Math.round(diff * 1.5), -8, 8), 0, 100);
+  trust(g, clamp(Math.round(diff * 1.5), -8, 8), diff >= 0 ? "Melampaui prediksi media" : "Di bawah prediksi media");
   const note = diff >= 2 ? "Melampaui prediksi media" : diff <= -2 ? "Di bawah ekspektasi" : "Sesuai prediksi";
   p.result = { predicted, actual, note };
   addMsg(g, { from: "Media", kind: "news", subject: `${note}: ${g.teams[g.userTeamId].short} finis #${actual} (diprediksi #${predicted})`,

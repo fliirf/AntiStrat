@@ -1,6 +1,7 @@
 // Media and press conferences (GDD "Media & interaksi"). Questions arrive in the inbox with a few
 // answers; each answer moves player morale, owner trust and fans. A bold pre-match claim is
 // remembered and judged against the result.
+import { trust as ownerTrust } from "./owner";
 import { addMsg } from "./inbox";
 import { pressAfterMatch, pressDaily } from "./press";
 import { makePromise, promiseOptions } from "./promises";
@@ -32,7 +33,7 @@ export function resolvePress(g: GameState, _rng: Rng, msgId: string, choice: num
   if (!m || !a || a.type !== "press" || m.resolved) return;
   const t = g.teams[g.userTeamId];
   const p = a.playerId ? g.players[a.playerId] : undefined;
-  const trust = (d: number) => { g.owner.trust = clamp(g.owner.trust + d, 0, 100); };
+  const trust = (d: number) => ownerTrust(g, d, "Jawaban ke media");
   let out = "";
   switch (a.press as Topic) {
     case "prematch":
@@ -63,7 +64,7 @@ export function resolvePress(g: GameState, _rng: Rng, msgId: string, choice: num
 export function mediaAfterMatch(g: GameState, fixtureId: string, won: boolean) {
   const s = ms(g);
   if (s.stance?.fixtureId === fixtureId) {
-    if (!won) { moraleAll(g, -4); g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+    if (!won) { moraleAll(g, -4); ownerTrust(g, -3, "Klaim pra-match gagal");
       addMsg(g, { from: "Media", kind: "news", subject: "Media mengungkit klaim pra-match", body: "\"Katanya favorit?\" Kekalahan ini terasa lebih berat setelah klaim berani sebelum laga." }); }
     else { g.teams[g.userTeamId].fans += 4000; }
     s.stance = undefined;

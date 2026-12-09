@@ -3,6 +3,7 @@
 // timeline alight, a run of losses brings out the hashtags against the manager. The mood of the feed
 // feeds the club's fan mood (board.ts). A benched player with a short fuse may post something cryptic.
 // The club account can post too, once a week.
+import { trust } from "./owner";
 import { addDays, daysBetween } from "./dates";
 import { fansEvent, board } from "./board";
 import { gprPoints } from "./gpr";
@@ -103,7 +104,7 @@ export function socialAfterMatch(g: GameState, f: Fixture, res: SeriesResult) {
   let streak = 0; for (const w of rec) { if (w) break; streak++; }
   if (streak >= 3) {
     push(g, { kind: "fan", ...fan(r), text: fill(r.pick(T.streak), c).replace("{n}", String(streak)), mood: -1, likes: fanLikes(g, r, 3), tags: [c.tag], about: u });
-    g.owner.trust = clamp(g.owner.trust - 1, 0, 100);
+    if (streak === 3) trust(g, -2, `Tagar ${c.tag} ramai`);
     if (streak === 3) addMsg(g, { from: "Media sosial", kind: "news", subject: `${c.tag} mulai ramai`, body: `Tiga kekalahan beruntun memancing tagar ${c.tag}. Owner ikut membaca timeline.`, link: "/social" });
   }
   if (ss(g).hype === f.id) { ss(g).hype = undefined; board(g).fanMood = clamp(board(g).fanMood + (won ? 2 : -4), 0, 100); }

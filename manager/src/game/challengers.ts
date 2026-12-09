@@ -4,6 +4,7 @@
 // experience, so tier 2 is a real development path (loans, regens who make it, promoted clubs).
 // Real VCT partner teams cannot be relegated; the weakest non-partner league team goes down when an
 // Ascension winner comes up.
+import { setTarget } from "./owner";
 import { COUNTRIES, REGION_NAMES } from "./data/countries";
 import { addXp, LEVEL, recordSeries } from "./growth";
 import { recordResult } from "./history";
@@ -198,7 +199,7 @@ export function challengersDaily(g: GameState, rng: Rng) {
         const top = rank(lg.tables[split]).slice(0, 4);
         if (top.length === 4) {
           for (const [a, b] of [[top[0], top[3]], [top[1], top[2]]]) playoffSeries(g, rng, lg, { a, b, date: sf, round: `${tag} · Semifinal` }, 3);
-          if (top.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") tg.status = "tercapai";
+          if (top.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") setTarget(g, tg, "tercapai");
         }
       }
       if (g.date === f && !lg.series.some((s) => s.round === `${tag} · Final`)) {
