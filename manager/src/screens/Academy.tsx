@@ -65,7 +65,7 @@ export function Academy() {
         upgradeCost(a.level) ? <button className="btn" onClick={() => say((dg) => upgradeAcademy(dg))}>Upgrade ke level {a.level + 1} ({money(upgradeCost(a.level))})</button> : <span className="badge good">Level maksimum</span>
       } />
       <div className="grid g4" style={{ marginBottom: 14 }}>
-        <Stat k="Level" v={a.level} d={`perhatian latihan ${Math.round((0.45 + a.level * 0.1) * 100)}%`} />
+        <Stat k="Level" v={a.level} d={`perhatian latihan ${Math.round((0.45 + a.level * 0.1) * 100)}% · prestise ${a.prestige ?? 0}/10`} />
         <Stat k="Pemain" v={`${squad.length}/${capacity(g)}`} />
         <Stat k="Biaya bulanan" v={money(monthlyCost(g))} />
         <Stat k={banned ? "Turnamen musim ini" : "Challengers musim ini"} v={`${a.season.w}-${a.season.l}`} d={a.lastMonth} />

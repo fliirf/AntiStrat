@@ -376,7 +376,7 @@ export interface GameState {
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
   sponsors?: SponsorDeal[];
-  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string; open?: boolean; exc?: { name: string; decide: string } };
+  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string; open?: boolean; prestige?: number; exc?: { name: string; decide: string } };
   scrimSettings?: ScrimSettings;
   talkDone?: string;
   unemployed?: { since: string; from: string };

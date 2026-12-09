@@ -293,13 +293,15 @@ export function academyIntake(g: GameState, rng: Rng, first = false) {
   const names: string[] = [];
   const parent = g.teams[g.userTeamId];
   let imp = academyImports(g), home = academyPlayers(g).length - imp;
+  // youth titles make the academy a draw for the best local teenagers (youth.ts)
+  const pr = a.prestige ?? 0;
   for (let i = 0; i < slots; i++) {
-    const ca = Math.round(clamp(rng.gauss(88 + a.level * 4, 8), 65, 118));
+    const ca = Math.round(clamp(rng.gauss(88 + a.level * 4 + pr * 0.6, 8), 65, 118 + pr));
     // intake is scouted at home: mostly local, an outsider only while locals stay a clear majority
     const outsider = imp < 2 && imp + 1 < home && rng.chance(0.2);
     const nationality = outsider ? rng.weighted(TALENT_MAP[parent.region]) : homeNationality(g, rng, parent);
     const p = makePlayer(rng, gen, used, { region: g.region, nationality, ca: caFromDesign(ca), age: rng.int(16, 17), tier: "challengers", date: g.date,
-      pa: caFromDesign(Math.round(clamp(rng.gauss(120 + a.level * 8, 20), ca + 10, 195))) });
+      pa: caFromDesign(Math.round(clamp(rng.gauss(120 + a.level * 8 + pr * 1.5, 20), ca + 10, 195))) });
     if (isImport(g, p, parent)) imp++; else home++;
     p.story = [`Lulus seleksi akademi ${g.teams[g.userTeamId].short} dari ${COUNTRIES[p.nationality].name}.`];
     p.academyOf = g.userTeamId;
@@ -308,6 +310,7 @@ export function academyIntake(g: GameState, rng: Rng, first = false) {
     g.knowledge[p.id] = 45;
     names.push(p.handle);
   }
+  if (!first) a.prestige = Math.floor(pr / 2);
   g.idCounter = gen.n;
   syncAcademyTeam(g);
   addMsg(g, { from: "Akademi", kind: "staff", important: true, subject: `Intake akademi: ${names.length} pemain baru`, body: `${names.join(", ")} bergabung lewat seleksi musim ini.`, link: "/academy" });

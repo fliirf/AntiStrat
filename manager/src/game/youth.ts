@@ -168,7 +168,27 @@ onTier2Done("youth", (g, _rng, c, order) => {
   const side = order.find((id) => g.teams[id]?.academyOf === g.userTeamId);
   if (side) {
     const k = order.indexOf(side);
+    const lan = !!c.tier2?.lan;
+    const perks: string[] = [];
+    if (k <= 1) {
+      // the club's name grows with its academy; a title draws better teenagers to the next intake
+      const parent = g.teams[g.userTeamId], a = g.academy!;
+      const rep = k === 0 ? (lan ? 30 : 15) : 6, fans = k === 0 ? (lan ? 3000 : 1200) : 400;
+      parent.reputation += rep; parent.fans += fans;
+      a.prestige = Math.min(10, (a.prestige ?? 0) + (k === 0 ? (lan ? 4 : 2) : 1));
+      perks.push(`reputasi klub +${rep}, fans +${fans.toLocaleString("id-ID")}`, `intake musim depan lebih berkualitas (prestise akademi ${a.prestige}/10)`);
+      // the standout of the run: more of his ceiling becomes visible and reachable
+      const xs = g.teams[side].starters.map((id) => g.players[id]).filter(Boolean);
+      const star = xs.sort((x, y) => (y.pa - computeCA(y)) - (x.pa - computeCA(x)))[0];
+      if (star) {
+        const up = k === 0 ? (lan ? 4 : 3) : 1;
+        star.pa = Math.min(200, star.pa + up);
+        if (star.paSample) star.paSample.base += up;
+        star.morale = clamp(star.morale + 5, 0, 100);
+        perks.push(`${star.handle} bersinar: potensinya naik`);
+      }
+    }
     addMsg(g, { from: "Akademi", kind: "staff", important: k === 0, subject: `${c.name}: akademi ${k === 0 ? "juara!" : `finis ${c.placings?.[side]}`}`,
-      body: `Juara: ${g.teams[order[0]]?.name}. ${k === 0 ? "Cek siapa yang siap naik ke tim utama." : ""}`.trim(), link: `/competitions/${c.id}` });
+      body: `Juara: ${g.teams[order[0]]?.name}.${perks.length ? ` Dampaknya: ${perks.join("; ")}.` : ""}${k === 0 ? " Cek siapa yang siap naik ke tim utama." : ""}`, link: `/competitions/${c.id}` });
   }
 });
