@@ -179,7 +179,9 @@ export interface Team {
   tier?: 2 | 3;                 // 2 = Challengers / tier-2 club, 3 = folded (absent = VCT league team)
   defunct?: string;             // date the organisation folded
   founded?: string;             // date a new organisation was founded in-game
-  subregion?: string;           // tier 2: Challengers league ("Indonesia", "North America", ...)
+  subregion?: string;
+  homePool?: string;            // VCT 2027 Opens: home sub-region picked by the club (subregions.ts)
+  homePoolSeason?: number;      // season the user last changed it           // tier 2: Challengers league ("Indonesia", "North America", ...)
   country?: string;             // home country (ISO-2), real world only
   city?: string;
   history?: string[];           // recent real results, newest first

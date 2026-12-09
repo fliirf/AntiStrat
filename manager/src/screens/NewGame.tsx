@@ -5,6 +5,7 @@ import { useGame } from "../game/store";
 import type { RegionId } from "../game/types";
 import { listTeams } from "../game/world";
 import { REAL_META, realLeagueTeams, realTier2Teams } from "../game/realworld";
+import { countryHome, HOME_POOLS } from "../game/subregions";
 
 const REGIONS: RegionId[] = ["pacific", "emea", "americas", "china"];
 
@@ -19,6 +20,8 @@ export function NewGame() {
   const [path, setPath] = useState<"vct" | "t2" | "baru">("vct");
   const [t2, setT2] = useState<string | null>(null);
   const [org, setOrg] = useState({ name: "", short: "", c1: "#e63946", c2: "#f1faee" });
+  const [home, setHome] = useState<string | null>(null);
+  const homePool = home && HOME_POOLS[region].includes(home) ? home : (HOME_POOLS[region].includes(countryHome(nat, region)) ? countryHome(nat, region) : HOME_POOLS[region][0]);
   const teams = world === "asli" ? realLeagueTeams(region) : listTeams(region).map((t) => ({ ...t, partner: true }));
   const t2teams = world === "asli" ? realTier2Teams(region) : [];
   const mode = world === "asli" ? path : "vct";
@@ -27,7 +30,7 @@ export function NewGame() {
   const go = () => {
     start({ managerName: name.trim(), nationality: nat, region, teamIndex: team, world,
       ...(mode === "t2" && t2Pick ? { tier2Team: t2Pick } : {}),
-      ...(mode === "baru" ? { newOrg: { name: org.name.trim(), short: org.short.trim(), colors: [org.c1, org.c2] as [string, string] } } : {}) });
+      ...(mode === "baru" ? { newOrg: { name: org.name.trim(), short: org.short.trim(), colors: [org.c1, org.c2] as [string, string], homePool } } : {}) });
     nav("/home");
   };
   return (
@@ -88,6 +91,14 @@ export function NewGame() {
                   <span className="crest" style={{ background: org.c1, color: org.c2 }}>{org.short || "NEW"}</span>
                 </span></label>
               </div>
+              {region !== "china" && (
+                <label className="f">Subregion kandang (Opens)
+                  <select value={homePool} onChange={(e) => setHome(e.target.value)}>
+                    {HOME_POOLS[region].map((p) => <option key={p} value={p}>{p}{region === "pacific" && (p === "South Asia" || p === "Oceania") ? " (lewat LCQ)" : ""}</option>)}
+                  </select>
+                  <span className="faint" style={{ fontSize: 12 }}>Kamu main Opens di subregion ini. Minimal 3 dari 5 starter harus residen subregion ini (maksimal 2 import). Hanya bisa diganti di offseason.</span>
+                </label>
+              )}
             </div>
           )}
           {mode === "vct" && <div className="panel-b team-pick">

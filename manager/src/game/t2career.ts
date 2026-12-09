@@ -1,3 +1,4 @@
+import { HOME_POOLS, isLaneResident } from "./subregions";
 // Starting a career below the VCT: take over a tier-2 club of the real database, or found a new
 // organisation. The club plays its Challengers league (real fixtures), the third-party circuit and
 // the Opens (circuit.ts, opens.ts); a place in the VCT has to be won through the Opens.
@@ -10,7 +11,7 @@ import { signPlayer } from "./transfers";
 import { IdGen, makeStaff } from "./world";
 import type { GameState, OwnerTarget, RegionId, Team } from "./types";
 
-export interface NewOrg { name: string; short: string; colors: [string, string] }
+export interface NewOrg { name: string; short: string; colors: [string, string]; homePool?: string }
 
 export function ownerTargetsTier2(): OwnerTarget[] {
   return [
@@ -28,6 +29,7 @@ export function foundUserOrg(g: GameState, rng: Rng, region: RegionId, o: NewOrg
     reputation: 700, partner: false, balance: 250000, fans: 1500, facilities: 1, playerIds: [], starters: [], staffIds: [],
     tactics: defaultTactics([]), aiStyle: "pengembang", champPoints: 0, tier: 2, founded: g.date,
     ...(country ? { country } : {}),
+    ...(o.homePool && HOME_POOLS[region].includes(o.homePool) ? { homePool: o.homePool } : {}),
   } as Team;
   g.teams[t.id] = t;
   void rng;
@@ -40,8 +42,12 @@ export function fillUserSquad(g: GameState, rng: Rng, t: Team, target = 6) {
   const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && !taken.has(p.id)
     && ageOn(p.birth, g.date) >= 18 && p.residency === t.region)
     .sort((a, b) => computeCA(b) - computeCA(a));
-  // a small club cannot afford the very best: it gets a mix of the top of the pool and younger talent
-  const picks = [...pool.slice(4, 12), ...pool.slice(0, 4)];
+  // a small club cannot afford the very best: it gets a mix of the top of the pool and younger talent;
+  // the core comes from its home sub-region (the Opens allow two imports at most)
+  const local = pool.filter((p) => isLaneResident(p, t, "cup1")), away = pool.filter((p) => !isLaneResident(p, t, "cup1"));
+  const have = t.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], t, "cup1")).length;
+  const needLocal = Math.max(0, 4 - have);
+  const picks = [...local.slice(2, 2 + needLocal), ...local.slice(0, 2), ...[...local.slice(2 + needLocal, 10), ...away.slice(4, 10)].sort((a, b) => computeCA(b) - computeCA(a))];
   for (const p of picks) {
     if (t.playerIds.length >= target) break;
     const wage = Math.max(18000, Math.round(Math.min(wageDemand(p, g.date, t.reputation), 60000) / 1000) * 1000);

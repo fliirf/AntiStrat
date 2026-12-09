@@ -6,6 +6,7 @@ import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
 import { opensDates, type OpenBracket } from "../game/opens";
+import { HOME_POOLS, isLaneResident, teamHome } from "../game/subregions";
 import { computeCA } from "../game/player";
 import { useG, useGame } from "../game/store";
 import type { ChLeague, ChSeries, GameState, RegionId } from "../game/types";
@@ -220,6 +221,32 @@ function BracketBox({ b }: { b: OpenBracket }) {
   );
 }
 
+/** The user's home sub-region in the Opens; a non-partner may change it between seasons (1 Oct to the Kickoff OQ), once a season. */
+function HomePoolPanel({ region }: { region: RegionId }) {
+  const g = useG();
+  const act = useGame((x) => x.act);
+  const t = g.teams[g.userTeamId];
+  if (!t || g.unemployed || t.region !== region || region === "china") return null;
+  const y = g.date.slice(0, 4);
+  const inWindow = g.date >= `${y}-10-01` && g.date < `${y}-11-08`;
+  const can = !t.partner && inWindow && t.homePoolSeason !== g.season;
+  const home = teamHome(t);
+  const res = t.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], t, "cup1")).length;
+  return (
+    <Panel title="Subregion kandang">
+      <div className="col" style={{ gap: 8, fontSize: 12 }}>
+        {can ? (
+          <select value={home} onChange={(e) => { const v = e.target.value; act((d) => { const x = d.teams[d.userTeamId]; x.homePool = v; x.homePoolSeason = d.season; }, { save: true }); }}>
+            {HOME_POOLS[region].map((p) => <option key={p} value={p}>{p}{region === "pacific" && (p === "South Asia" || p === "Oceania") ? " (lewat LCQ)" : ""}</option>)}
+          </select>
+        ) : <b>{home}</b>}
+        <div className="muted">Residen {home} di roster: {res} (minimal 3 di starting five saat Opens, maksimal 2 import).</div>
+        <div className="faint">{t.partner ? "Tim partner main di subregion asalnya." : can ? "Bisa diganti sekali musim ini, sampai Open Qualifier Kickoff dimulai." : "Hanya bisa diganti di offseason (1 Oktober sampai Open Qualifier Kickoff), sekali per musim."}</div>
+      </div>
+    </Panel>
+  );
+}
+
 function OpensView({ region }: { region: RegionId }) {
   const g = useG();
   if (g.ruleset !== "2027") return <div className="empty">Opens hanya ada di aturan VCT 2027.</div>;
@@ -269,6 +296,7 @@ function OpensView({ region }: { region: RegionId }) {
       </div>
       <div className="col" style={{ gap: 14 }}>
         {nxt && <Panel title="Berikutnya"><div className="muted" style={{ fontSize: 12 }}>{nxt}</div></Panel>}
+        <HomePoolPanel region={region} />
         <Panel title="Format VCT 2027 (Opens)">
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
             {region === "china" ? <>Partner Riot langsung masuk Kickoff; dua kursi Kickoff dan empat kursi tiap Cup direbut lewat Opens China. Delapan besar event sebelumnya tetap di Cup.</> : <>

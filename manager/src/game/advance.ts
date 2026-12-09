@@ -33,6 +33,7 @@ import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, opensSeasonStart } from "./opens";
 import { progressTier2, scheduleTier2 } from "./tier2events";
+import { isLaneResident, MIN_LANE_RESIDENTS, opensCycleOfFixture, teamHome } from "./subregions";
 import { play as lightSeries } from "./challengers";
 import { promisesDaily } from "./promises";
 import { travelDaily } from "./travel";
@@ -1086,6 +1087,16 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
       return { stop: "inbox" };
     }
     const me = g.teams[g.userTeamId];
+    const cyc = opensCycleOfFixture(uf.compId);
+    if (cyc && me.region !== "china" && !me.partner) {
+      const fit = me.playerIds.map((id) => g.players[id]).filter((p) => p && !(p.injuryUntil && p.injuryUntil > g.date));
+      const res = fit.filter((p) => isLaneResident(p, me, cyc)).length;
+      if (res < MIN_LANE_RESIDENTS) {
+        forfeit(g, uf, uf.home !== g.userTeamId);
+        addMsg(g, { from: "Riot Games", kind: "match", important: true, subject: `Kalah WO lawan ${opp.name}`, body: `Aturan Opens: minimal ${MIN_LANE_RESIDENTS} dari 5 starter harus residen subregion kandang kita (${teamHome(me)}). Roster kita hanya punya ${res} pemain yang memenuhi syarat, jadi match ini kalah walkover.` });
+        return { stop: "inbox" };
+      }
+    }
     const short = 5 - lineupFor(g, me).length;
     if (short > 0) {
       // match day without five fit players: the club signs emergency stand-ins from the free agents

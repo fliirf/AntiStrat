@@ -14,6 +14,7 @@ import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
 import { addMsg, ledger, newId } from "./inbox";
 import { onTier2Done } from "./tier2events";
+import { isLaneResident, laneOf, MIN_LANE_RESIDENTS, teamHome } from "./subregions";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { IdGen, makeStaff, userClubId } from "./world";
@@ -255,32 +256,14 @@ export interface OpensState {
   qualified?: Partial<Record<string, string[]>>;                  // `${cycle}:${region}` -> VCT places won
 }
 
-const SEA = ["ID", "PH", "TH", "VN", "MY", "SG", "KH", "MM", "LA", "BN", "TL"];
-const MENA = ["SA", "AE", "EG", "MA", "DZ", "TN", "JO", "KW", "QA", "BH", "OM", "LB", "IQ", "IR", "PS", "SY", "YE", "LY"];
 /** Kickoff sub-regions (UI summary). */
 export const MAIN_POOLS: Record<RegionId, string[]> = {
   pacific: ["Korea", "Japan", "Southeast Asia"], americas: ["North America", "Brazil", "Latin America"],
   emea: ["Europe", "Türkiye", "MENA"], china: ["China"],
 };
-/** Sub-region of a club in the Opens. Pacific: Thailand, Indonesia and Vietnam have their own Cup
- * Opens (for Kickoff they are part of SEA); South Asia and Oceania only have the LCQ. */
+/** Lane of a club in the Opens (its home sub-region, see subregions.ts). */
 export function poolOf(t: Team, cycle: OpensCycle = "kickoff"): string {
-  const c = t.country ?? "", sub = t.subregion ?? "";
-  switch (t.region) {
-    case "pacific": {
-      if (c === "KR" || sub === "Korea") return "Korea";
-      if (c === "JP" || sub === "Japan") return "Japan";
-      if (cycle !== "kickoff") {
-        if (c === "TH" || sub === "Thailand") return "Thailand";
-        if (c === "ID" || sub === "Indonesia") return "Indonesia";
-        if (c === "VN" || sub === "Vietnam") return "Vietnam";
-      }
-      return SEA.includes(c) || ["Southeast Asia", "Thailand", "Indonesia", "Vietnam", "Philippines", "Malaysia", "Singapore"].includes(sub) ? "Southeast Asia" : "LCQ";
-    }
-    case "americas": return c === "BR" || sub === "Brazil" ? "Brazil" : ["US", "CA"].includes(c) || sub === "North America" ? "North America" : "Latin America";
-    case "emea": return c === "TR" || sub === "Türkiye" ? "Türkiye" : MENA.includes(c) || sub === "MENA" ? "MENA" : "Europe";
-    default: return "China";
-  }
+  return t.region === "china" ? "China" : laneOf(teamHome(t), t.region, cycle);
 }
 
 type Lane = { pool: string; slots: number };
@@ -449,6 +432,8 @@ function startOQ(g: GameState, rng: Rng, cycle: OpensCycle, date: string) {
   else if (cycle === "kickoff" && u.partner) return;
   else if ((os(g).directs?.[r] ?? []).includes(u.id) && cycle === "kickoff") body = `Sebagai tim yang baru keluar dari VCT, kita langsung masuk ${pool} Playoffs (${fmt(d.po)}); ${quota}.`;
   else return;
+  const res = u.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], u, cycle)).length;
+  if (r !== "china" && !u.partner && res < MIN_LANE_RESIDENTS) body += `\nPerhatian: aturan Opens mewajibkan minimal ${MIN_LANE_RESIDENTS} dari 5 starter residen ${pool === "LCQ" ? "South Asia/Oceania" : pool}. Roster kita baru punya ${res}. Rekrut pemain lokal sebelum match, kalau tidak kita kalah WO.`;
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Opens ${CYCLE_NAME[cycle]} dimulai`, body, link: "/challengers/opens" });
 }
 

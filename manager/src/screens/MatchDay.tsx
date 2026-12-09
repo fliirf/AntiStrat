@@ -65,7 +65,7 @@ function Preview({ g, f }: { g: GameState; f: Fixture }) {
   );
   const me = g.teams[g.userTeamId], opp = g.teams[f.home === me.id ? f.away : f.home];
   const days = Math.round((new Date(`${f.date}T00:00:00Z`).getTime() - new Date(`${g.date}T00:00:00Z`).getTime()) / 864e5);
-  const issues = lineupIssues(g, me, me.starters);
+  const issues = lineupIssues(g, me, me.starters, f.compId);
   const chosen = g.prep?.fixture === f.id ? g.prep.focus : undefined;
   return (
     <>
@@ -123,7 +123,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
   const order = VETO_ORDER[f.bestOf];
   const remaining = MAP_POOL.filter((m) => !veto.some((v) => v.map === m));
   const vetoDone = veto.length > order.length;
-  const issues = lineupIssues(g, me, me.starters);
+  const issues = lineupIssues(g, me, me.starters, f.compId);
 
   useEffect(() => { engineOnline().then(setOnline); }, []);
   // AI makes its veto moves
