@@ -2,6 +2,7 @@
 // The manager can ask the owner for money or better facilities. The answer depends on trust, the
 // owner's personality and recent results, and asking costs some trust either way. Fans have a mood
 // that follows results and big transfers; it moves merch income and, slowly, the owner's trust.
+import { trust } from "./owner";
 import { addDays } from "./dates";
 import { addMsg, ledger } from "./inbox";
 import { clamp, type Rng } from "./rng";
@@ -72,9 +73,9 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
   if (k === "patience") p += pers === "Sabar" ? 0.2 : pers === "Ingin hasil instan" ? -0.25 : 0;
   const ok = rng.chance(clamp(p, 0.05, 0.9));
   if (!ok) {
-    o.trust = clamp(o.trust - 3, 0, 100);
+    trust(g, -1, "Permintaan ke owner ditolak");
     const text = k === "budget" ? "Owner menolak: \"Buktikan dulu dengan hasil.\"" : k === "facilities" ? "Owner menolak: \"Fasilitas sekarang sudah cukup.\"" : "Owner menolak: \"Targetnya tetap.\"";
-    addMsg(g, { from: "Owner", kind: "board", subject: "Permintaan ditolak", body: `${text} Kepercayaan turun sedikit.`, link: "/club" });
+    addMsg(g, { from: "Owner", kind: "board", subject: "Permintaan ditolak", body: `${text} Kepercayaan sedikit turun.`, link: "/club" });
     return { ok, text };
   }
   let text = "";
@@ -82,7 +83,7 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
     const amt = Math.round(t.reputation * 40 / 50000) * 50000 + 100000 + (t.balance < 0 ? Math.round(Math.min(-t.balance, 600000) * 0.5 / 50000) * 50000 : 0);
     t.balance += amt;
     ledger(g, "Suntikan dana owner", amt, "Anggaran transfer tambahan");
-    o.trust = clamp(o.trust - 2, 0, 100);
+    trust(g, -2, "Suntikan dana owner");
     text = `Owner menyetujui tambahan $${amt.toLocaleString("id-ID")}. Ia menunggu hasilnya.`;
   } else if (k === "facilities") {
     if (t.facilities >= 5) { text = "Fasilitas sudah level tertinggi."; b.asked[k] = undefined; return { ok: false, text }; }
@@ -96,7 +97,7 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
     const tg = o.targets.find((x) => x.level === "wajib" && x.status === "berjalan" && x.key !== "profit") ?? o.targets.find((x) => x.level === "wajib" && x.status === "berjalan");
     if (!tg) { text = "Tidak ada target wajib yang bisa diturunkan."; return { ok: false, text }; }
     tg.level = "diharapkan";
-    o.trust = clamp(o.trust - 6, 0, 100);
+    trust(g, -6, "Target diturunkan");
     text = `Owner setuju: "${tg.label}" sekarang target diharapkan, bukan wajib. Kepercayaan turun.`;
   }
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Permintaan disetujui", body: text, link: "/club" });
@@ -125,9 +126,8 @@ export function fansMonthly(g: GameState) {
   const b = board(g);
   const t = g.teams[g.userTeamId];
   t.fans = Math.max(1000, Math.round(t.fans * (1 + (b.fanMood - 50) / 2500)));
-  if (b.fanMood >= 75) g.owner.trust = clamp(g.owner.trust + 1, 0, 100);
+  // fan mood reaches the owner through the monthly review (owner.ts trustBaseline)
   if (b.fanMood <= 25) {
-    g.owner.trust = clamp(g.owner.trust - 2, 0, 100);
     addMsg(g, { from: "Media sosial", kind: "news", subject: "Fans menuntut perubahan", body: "Tagar protes soal hasil tim ramai. Owner mulai gelisah.", link: "/club" });
   }
   b.fanMood += (55 - b.fanMood) * 0.1;

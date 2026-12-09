@@ -1,5 +1,6 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
+import { ownerMigrate } from "./owner";
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
 import { academyPlayers, ensureAcademyTeam } from "./academy";
@@ -119,6 +120,7 @@ export function migrate(g: GameState): GameState {
       body: "Riot cuma mengizinkan satu tim VCT per pemilik (Art. 15, kecuali tim Game Changers), jadi tim akademi tidak bisa ikut Opens. Akademi, tim youth dan tim kampus sekarang main di Youth & Campus Cup regional (Februari, Mei, Agustus, dan LAN Oktober). " +
         "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
   }
+  ownerMigrate(g);
   return g;
 }
 

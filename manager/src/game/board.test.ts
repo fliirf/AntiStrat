@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { askBoard, boardCooldown, fanMood, fansAfterMatch, fansMonthly } from "./board";
 import { monthlyFlows } from "./finance";
+import { ownerMonthly } from "./owner";
 import { Rng } from "./rng";
 import { newGame } from "./world";
 
@@ -27,6 +28,7 @@ describe("board requests and fan mood", () => {
     expect(monthlyFlows(t, g).merch).toBeLessThan(base);
     const trust = g.owner.trust;
     fansMonthly(g);
+    ownerMonthly(g);
     expect(g.owner.trust).toBeLessThan(trust);
   });
 });

@@ -39,7 +39,7 @@ export function sack(g: GameState, rng: Rng) {
   userLeft(g, old.id);
   managerRep(g, -10);
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kamu diberhentikan",
-    body: `Kepercayaan owner ${old.name} habis (${g.owner.trust}/100). Kariermu belum selesai: klub lain bisa menawarimu pekerjaan.` });
+    body: `Kepercayaan owner ${old.name} habis (${Math.round(g.owner.trust)}/100). Kariermu belum selesai: klub lain bisa menawarimu pekerjaan.` });
   jobOffers(g, rng, 2);
 }
 

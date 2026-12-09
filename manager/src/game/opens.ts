@@ -8,6 +8,7 @@
 //   goes back to tier 2, a tier-2 club that qualifies becomes a VCT team while it keeps its place.
 // Matches use the light tier-2 model (challengers.ts). Riot has not published bracket sizes; 16 is
 // the GDD's estimate.
+import { setTarget } from "./owner";
 import { CUP_POINTS, CUP_PRIZE, cupDrawDate, drawGroups, stageWeeks } from "./calendar";
 import { isAcademyTeam, opensException, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
@@ -33,7 +34,7 @@ const strength = (g: GameState, t: Team) => {
 
 function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
   if (vct && t.id === g.userTeamId && t.tier === 2) {
-    for (const tg of g.owner.targets) if (tg.key === "vct" && tg.status === "berjalan") tg.status = "tercapai";
+    for (const tg of g.owner.targets) if (tg.key === "vct" && tg.status === "berjalan") setTarget(g, tg, "tercapai");
     addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Kita naik ke VCT!", body: `${t.name} lolos lewat Opens dan sekarang bertanding di liga VCT ${REGION_NAMES[t.region]}. Aturan liga (18+, minimal 3 lokal, pelatih kepala dan GM) berlaku penuh.`, link: "/competitions" });
   }
   if (!vct && t.id === g.userTeamId && !t.tier)
@@ -211,7 +212,7 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   }
   if (r !== g.region) return;
   const userOut = !field.includes(g.userTeamId);
-  if (userOut) for (const tg of g.owner.targets) if (tg.key === "playoff" && tg.label.includes("setiap") && tg.status === "berjalan") tg.status = "gagal";
+  if (userOut) for (const tg of g.owner.targets) if (tg.key === "playoff" && tg.label.includes("setiap") && tg.status === "berjalan") setTarget(g, tg, "gagal");
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${cup.name}: peserta lengkap`,
     body: `Delapan besar ${prev?.short ?? "event sebelumnya"} langsung masuk, empat sisanya dari Opens. Format: double elimination 12 tim, empat unggulan teratas (Championship Points) langsung ke perempat final upper.\nUnggulan: ${field.map((id, i) => `${i + 1}. ${g.teams[id].short}`).join(", ")}. Lolos dari Opens: ${q.map((id) => g.teams[id].name).join(", ")}.` +
       (drop.length ? `\nTersingkir ke Open Playoffs: ${drop.map((id) => g.teams[id].name).join(", ")}.` : "") +
@@ -482,7 +483,7 @@ function playoffsComp(g: GameState, cycle: OpensCycle, r: RegionId, kind: "po" |
     prize: size === 16 ? [20000, 10000, 6000, 4000, 3000, 3000, 2000, 2000, ...Array(8).fill(1000)] : [15000, 8000, 5000, 3000, 2000, 2000, 1000, 1000],
     tier2: { kind, cycle, pool, slots } };
   g.comps.push(c);
-  if (seeds.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") tg.status = "tercapai";
+  if (seeds.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") setTarget(g, tg, "tercapai");
   return c;
 }
 

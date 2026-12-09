@@ -1,4 +1,5 @@
 import { leagueTeams } from "../game/world";
+import { trustBaseline, trustLog } from "../game/owner";
 import { fmtDate } from "../game/dates";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
@@ -26,7 +27,25 @@ export function Club() {
       <div className="grid g2">
         <Panel title="Owner vision" right={<span className="badge">{g.owner.personality}</span>}>
           <div className="col" style={{ gap: 10 }}>
-            <div className="row"><span className="muted" style={{ width: 150 }}>Kepercayaan owner</span><div className="grow"><Bar v={g.owner.trust} color={g.owner.trust < 30 ? "var(--bad)" : g.owner.trust < 50 ? "var(--warn)" : "var(--good)"} /></div><span className="mono">{g.owner.trust}</span></div>
+            <div className="row"><span className="muted" style={{ width: 150 }}>Kepercayaan owner</span><div className="grow"><Bar v={g.owner.trust} color={g.owner.trust < 30 ? "var(--bad)" : g.owner.trust < 50 ? "var(--warn)" : "var(--good)"} /></div><span className="mono">{Math.round(g.owner.trust)}</span></div>
+            {(() => {
+              const base = Math.round(trustBaseline(g)), now = Math.round(g.owner.trust);
+              return <div className="faint" style={{ fontSize: 12 }}>Penilaian owner saat ini: <b>{base}</b>. {base > now + 1 ? "Kepercayaan akan naik pelan tiap bulan ke arah sana." : base < now - 1 ? "Kepercayaan akan turun pelan tiap bulan ke arah sana." : "Kepercayaan stabil."} Dihitung dari target, hasil dibanding kekuatan lawan, mood fans, saldo dan gelar.</div>;
+            })()}
+            {trustLog(g).length > 0 && (
+              <details>
+                <summary className="muted" style={{ cursor: "pointer", fontSize: 13 }}>Kenapa kepercayaan berubah</summary>
+                <div className="col" style={{ gap: 2, marginTop: 6 }}>
+                  {trustLog(g).slice(0, 15).map((e, i) => (
+                    <div key={i} className="row" style={{ fontSize: 12 }}>
+                      <span className="faint mono" style={{ width: 86 }}>{e.date}</span>
+                      <span className="grow">{e.why}</span>
+                      <span className={`mono ${e.d > 0 ? "good" : "bad"}`}>{e.d > 0 ? "+" : ""}{e.d.toFixed(1)}</span>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
             {g.owner.trust < 30 && <div className="note bad">Posisi kamu terancam. Di bawah 20 di akhir musim, owner akan memberhentikan kamu.</div>}
             {g.owner.targets.map((t) => (
               <div key={t.key + t.label} className="list-item" style={{ padding: "8px 0" }}>

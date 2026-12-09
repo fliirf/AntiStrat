@@ -2,6 +2,7 @@
 // value, a results target with a bonus, and weekly obligation hours (streams, shoots, brand events)
 // that cost training attention and add fatigue. Sponsors track satisfaction from results and targets
 // and walk away when it collapses. Brand names come from data/brands.ts. AI clubs keep the simple reputation-based sponsor flow.
+import { trust } from "./owner";
 import { addDays } from "./dates";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN } from "./finance";
@@ -87,7 +88,7 @@ export function sponsorsMonthly(g: GameState, rng: Rng) {
     if (d.satisfaction < 25) {
       d.status = "diputus";
       addMsg(g, { from: d.brand, kind: "finance", important: true, subject: `${d.brand} memutus kontrak sponsor`, body: "Hasil tim dan eksposur tidak sesuai harapan mereka. Pemasukan sponsor ini berhenti mulai bulan depan.", link: "/finances" });
-      g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+      trust(g, -3, `${d.brand} memutus sponsor`);
     }
   }
   for (const id of t.starters) {

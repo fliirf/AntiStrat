@@ -1,5 +1,6 @@
 // The game clock: one call = one day. Weekly training and development, monthly finances and
 // reports, competitions progressing into playoffs and international events, AI transfers.
+import { ownerAfterMatch, ownerDaily, ownerMonthly, setTarget, trust, trustShown } from "./owner";
 import { fanMerchMul } from "./board";
 import { buildSeason, seasonEnd } from "./calendar";
 import { standings } from "./competition";
@@ -137,8 +138,8 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
     mediaAfterMatch(g, f.id, won);
     socialAfterMatch(g, f, res);
     fansAfterMatch(g, won, !f.group);
-    g.owner.trust = clamp(g.owner.trust + (won ? 1 : -1), 0, 100);
     const opp = won ? loseTeam : winTeam;
+    ownerAfterMatch(g, opp, won, !f.group);
     const sc = won ? `${Math.max(...res.score)}-${Math.min(...res.score)}` : `${Math.min(...res.score)}-${Math.max(...res.score)}`;
     addMsg(g, {
       from: "Analis tim", kind: "match", subject: `${won ? "Menang" : "Kalah"} ${sc} melawan ${opp.name}`,
@@ -437,7 +438,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
-  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
+  if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); ownerMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
   openCircuitMonthly(g, rng);
   if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
@@ -511,7 +512,7 @@ function monthly(g: GameState, rng: Rng) {
   }
   // owner
   const loss = netSince(g, `${g.season - 1}-11-01`);
-  if (loss < -600000) g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+  if (loss < -600000) trust(g, -3, "Kerugian besar musim ini");
 }
 
 const netSince = (g: GameState, from: string) => g.ledger.filter((l) => l.date >= from).reduce((s, l) => s + l.amount, 0);
@@ -564,7 +565,7 @@ function placeStage(g: GameState, c: Competition) {
     body: `${g.teams[champ].name} mengalahkan ${g.teams[runner].name} ${fin.result.score.join("-")} di final.` +
       (ev ? `\nLolos ke ${ev.name}: ${(ev.qualified ?? []).map((id) => g.teams[id].name).join(", ")}.` : "") +
       (userIn ? `\nTim kamu: ${c.placings![g.userTeamId]}.` : ""), link: `/competitions/${c.id}` });
-  for (const tg of g.owner.targets) if (tg.key === "playoff" && order.includes(g.userTeamId) && tg.status === "berjalan" && !tg.label.includes("setiap")) tg.status = "tercapai";
+  for (const tg of g.owner.targets) if (tg.key === "playoff" && order.includes(g.userTeamId) && tg.status === "berjalan" && !tg.label.includes("setiap")) setTarget(g, tg, "tercapai");
 }
 
 function makePlayoffs(g: GameState, c: Competition) {
@@ -581,13 +582,12 @@ function makePlayoffs(g: GameState, c: Competition) {
     for (const tg of g.owner.targets) {
       if (tg.key === "notLast" && tg.status === "berjalan") {
         const last = [A[A.length - 1].teamId, B[B.length - 1].teamId];
-        if (last.includes(user)) tg.status = "gagal";
+        if (last.includes(user)) setTarget(g, tg, "gagal");
       }
-      if (tg.key === "playoff" && tg.label.includes("setiap") && !inPO) tg.status = "gagal";
+      if (tg.key === "playoff" && tg.label.includes("setiap") && !inPO) setTarget(g, tg, "gagal");
     }
     addMsg(g, { from: "Riot Games", kind: "riot", subject: `${c.short}: fase grup selesai`, body: `Semifinal: ${pairs.map(([h, a]) => `${g.teams[h].short} vs ${g.teams[a].short}`).join(" dan ")}. ${inPO ? "Tim kamu lolos playoff!" : "Tim kamu tidak lolos playoff."}`, important: true, link: `/competitions/${c.id}` });
-    if (inPO) g.owner.trust = clamp(g.owner.trust + 4, 0, 100);
-    else g.owner.trust = clamp(g.owner.trust - 3, 0, 100);
+    trust(g, inPO ? 4 : -3, inPO ? `Lolos playoff ${c.short}` : `Gagal ke playoff ${c.short}`);
     return;
   }
   const sfs = g.fixtures.filter((f) => f.compId === c.id && f.round.startsWith("Semifinal"));
@@ -656,7 +656,7 @@ function startEvent(g: GameState, rng: Rng, c: Competition) {
   }
   const user = g.userTeamId;
   if (all.includes(user)) {
-    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && champs)) tg.status = "tercapai";
+    for (const tg of g.owner.targets) if ((tg.key === "masters" && c.id.startsWith("masters")) || (tg.key === "champions" && champs)) setTarget(g, tg, "tercapai");
     const opp = g.fixtures.find((f) => f.compId === c.id && (f.home === user || f.away === user));
     const o = opp && g.teams[opp.home === user ? opp.away : opp.home];
     addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Tim kamu tampil di ${c.name}`,
@@ -829,8 +829,8 @@ function progressKickoff(g: GameState, c: Competition) {
   const pos = order.indexOf(g.userTeamId);
   if (!g.unemployed && pos === 0) { managerRep(g, 6); fansEvent(g, 10, `${g.teams[winners[0]].name} juara upper bracket ${c.name}!`); }
   for (const tg of g.owner.targets) {
-    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 10) tg.status = "gagal";
-    if (tg.key === "playoff" && tg.status === "berjalan" && !tg.label.includes("setiap") && pos >= 0 && pos < 6) tg.status = "tercapai";
+    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 10) setTarget(g, tg, "gagal");
+    if (tg.key === "playoff" && tg.status === "berjalan" && !tg.label.includes("setiap") && pos >= 0 && pos < 6) setTarget(g, tg, "tercapai");
   }
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${c.name} selesai`,
     body: `Lolos ke ${ev?.name ?? "Masters"}: ${winners.map((id, i) => `${g.teams[id].name} (${["upper", "middle", "lower"][i]} bracket)`).join(", ")}.` +
@@ -877,10 +877,10 @@ function progressCup(g: GameState, c: Competition) {
   if (!mine) return;
   const pos = order.indexOf(g.userTeamId);
   for (const tg of g.owner.targets) {
-    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 8) tg.status = "gagal";
-    if (tg.key === "playoff" && tg.status === "berjalan" && pos >= 0 && pos < 4 && !tg.label.includes("setiap")) tg.status = "tercapai";
+    if (tg.key === "notLast" && tg.status === "berjalan" && pos >= 8) setTarget(g, tg, "gagal");
+    if (tg.key === "playoff" && tg.status === "berjalan" && pos >= 0 && pos < 4 && !tg.label.includes("setiap")) setTarget(g, tg, "tercapai");
   }
-  if (pos >= 0) g.owner.trust = clamp(g.owner.trust + (pos < 4 ? 4 : pos >= 8 ? -3 : 0), 0, 100);
+  if (pos >= 0) trust(g, pos < 4 ? 4 : pos >= 8 ? -3 : 0, `Finis ${c.placings?.[g.userTeamId] ?? pos + 1} di ${c.short}`);
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${g.teams[champ].name} juara ${c.name}`,
     body: `${g.teams[champ].name} mengalahkan ${g.teams[order[1]].name} ${gf.result!.score.join("-")} di grand final.` +
       (ev ? `\nLolos ke ${ev.name}: ${(ev.qualified ?? []).map((id) => g.teams[id].name).join(", ")}.` : "") +
@@ -969,10 +969,8 @@ function newSeason(g: GameState, rng: Rng) {
   previewSeasonEnd(g);
   formSeason(g, rng);
   // final owner review of the season just finished
-  const wajibGagal = g.owner.targets.filter((t) => t.level === "wajib" && t.status === "gagal").length;
-  for (const t of g.owner.targets) if (t.status === "berjalan") t.status = t.key === "profit" ? (seasonNet(g) > (t.label.includes("100rb") ? -100000 : t.label.includes("300rb") ? -300000 : -500000) ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal";
-  const ok = g.owner.targets.filter((t) => t.status === "tercapai").length;
-  g.owner.trust = clamp(g.owner.trust + ok * 4 - wajibGagal * 12, 0, 100);
+  // targets still open are settled now (each met or missed target moves trust as it happens, owner.ts)
+  for (const t of g.owner.targets) if (t.status === "berjalan") setTarget(g, t, t.key === "profit" ? (seasonNet(g) > (t.label.includes("100rb") ? -100000 : t.label.includes("300rb") ? -300000 : -500000) ? "tercapai" : "gagal") : t.key === "notLast" ? "tercapai" : "gagal");
   if (!g.unemployed && g.owner.trust < 20 && isFounder(g)) founderCrisis(g);
   else if (!g.unemployed && g.owner.trust < 20) sack(g, rng);
   else careerSeasonEnd(g, rng);
@@ -1015,7 +1013,7 @@ function newSeason(g: GameState, rng: Rng) {
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = g.teams[g.userTeamId]?.tier === 2 ? ownerTargetsTier2() : ownerTargets(rank < 0 ? 11 : Math.max(0, rank - 1));
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: `Target musim ${g.season}`,
-    body: g.owner.targets.map((t) => `• [${t.level}] ${t.label}`).join("\n") + `\nKepercayaan owner: ${g.owner.trust}/100.`, link: "/club" });
+    body: g.owner.targets.map((t) => `• [${t.level}] ${t.label}`).join("\n") + `\nKepercayaan owner: ${trustShown(g)}/100.`, link: "/club" });
   addMsg(g, { from: "Riot Games", kind: "riot", subject: `Kalender VCT ${g.season} dirilis`, body: g.ruleset === "2027" ? "Kickoff dimulai pertengahan Januari, lalu Masters, Cup 1, Masters, Cup 2, dan Champions. Peserta tiap Cup ditentukan lewat Open Playoffs seminggu sebelumnya. Jendela transfer terbuka sampai roster lock." : "Kickoff dimulai pertengahan Januari. Jendela transfer terbuka sampai roster lock.", link: "/schedule" });
   for (const t of Object.values(g.teams)) refillStarters(g, t);
 }
@@ -1075,6 +1073,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   opensDaily(g, rng);
   if (!g.unemployed) { promisesDaily(g); travelDaily(g); }
   progressComps(g, rng);
+  ownerDaily(g);
   if (!g.unemployed) { mediaDaily(g, rng); socialDaily(g, rng); }
   careerDaily(g, rng);
   jobsDaily(g, rng);

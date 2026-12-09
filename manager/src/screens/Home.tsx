@@ -60,7 +60,7 @@ export function Home() {
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Rata-rata CA starter" v={avgCA} d={`${players.length} pemain di roster`} />
         <Stat k="Chemistry starter" v={Math.round(teamChemistry(g, team.starters))} d="0–100, naik dari scrim & match" />
-        <Stat k="Kepercayaan owner" v={`${g.owner.trust}/100`} d={g.owner.personality} />
+        <Stat k="Kepercayaan owner" v={`${Math.round(g.owner.trust)}/100`} d={g.owner.personality} />
         <Stat k="Saldo" v={money(team.balance)} d={`Musim ini ${seasonNet(g) >= 0 ? "+" : ""}${money(seasonNet(g))}`} />
       </div>
       <div className="grid g-side">
