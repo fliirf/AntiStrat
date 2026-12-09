@@ -211,7 +211,7 @@ export interface Competition {
   field?: string[];             // events: the 8 teams in seed order
   format?: "triple" | "double" | "single" | "cup" | "qp8" | "de8" | "de16" | "se"; // cup = VCT 2027 Cup, 12-team double elimination; Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
   thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
-  tier2?: { kind: "oq" | "po" | "lcq" | "circuit"; cycle?: "kickoff" | "cup1" | "cup2"; pool?: string; slots?: number; prize?: number; lan?: boolean };  // tier-2 bracket (opens.ts, circuit.ts)
+  tier2?: { kind: "oq" | "pi" | "po" | "lcq" | "circuit"; cycle?: "kickoff" | "cup1" | "cup2"; pool?: string; slots?: number; prize?: number; lan?: boolean };  // tier-2 bracket (opens.ts, circuit.ts)
   advance?: number;             // Open Qualifier: teams left standing that go on to the playoffs
   requested?: string[];         // clubs whose request for a place the organiser accepted
   declined?: string[];          // ... and turned down

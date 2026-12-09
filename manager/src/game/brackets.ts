@@ -254,7 +254,7 @@ export const DE16: BNode[] = [
  * Open Qualifier: single elimination Bo1 until `keep` teams are left (they go on to the playoffs).
  * Top seeds get byes in round 1 so the bracket is a power of two. One round a day.
  */
-export function seNodes(n: number, keep: number): BNode[] {
+export function seNodes(n: number, keep: number, bo = 1, group = "Open Qualifier"): BNode[] {
   if (n <= keep) return [];
   const P = 2 ** Math.ceil(Math.log2(n));
   const nodes: BNode[] = [];
@@ -272,7 +272,7 @@ export function seNodes(n: number, keep: number): BNode[] {
       if ("seed" in b && b.seed >= n) { next.push(a); continue; }
       if ("seed" in a && a.seed >= n) { next.push(b); continue; }
       const id = `se${size}-${i / 2}`;
-      nodes.push({ id, label: `${lab} · ${i / 2 + 1}`, group: "Open Qualifier", day, bo: 1, a, b, out: size / 2 });
+      nodes.push({ id, label: `${lab} · ${i / 2 + 1}`, group, day, bo, a, b, out: size / 2 });
       next.push(w(id));
     }
     cur = next; size /= 2; day++;
@@ -309,6 +309,6 @@ export function tier2Nodes(c: Competition): BNode[] {
   if (c.format === "qp8") return QP8;
   if (c.format === "de8") return DOUBLE8;
   if (c.format === "de16") return DE16;
-  if (c.format === "se") return seNodes(c.seeds?.length ?? 0, c.advance ?? 8);
+  if (c.format === "se") return c.tier2?.kind === "pi" ? seNodes(c.seeds?.length ?? 0, c.advance ?? 8, 3, "Play-Ins") : seNodes(c.seeds?.length ?? 0, c.advance ?? 8);
   return [];
 }

@@ -328,14 +328,14 @@ export function Competitions() {
 }
 
 /** Ask a third-party organiser for a place (before the invitations go out). */
-const T2_KIND = { oq: "Open Qualifier", po: "Qualifier Playoffs", lcq: "Last Chance Qualifier", circuit: "Sirkuit tier 2" } as const;
+const T2_KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs subregion", lcq: "Last Chance Qualifier", circuit: "Sirkuit tier 2" } as const;
 
 function Tier2View({ comp }: { comp: Competition }) {
   const g = useG();
   const t2 = comp.tier2!;
   const se = comp.format === "se";
   const rule = se
-    ? `Bo1 sistem gugur, ${comp.advance ?? 8} tim terakhir yang bertahan lolos ke Qualifier Playoffs.`
+    ? t2.kind === "pi" ? `Bo3 sistem gugur, ${comp.advance ?? 8} tim lolos ke Playoffs ${t2.pool}.` : `Bo1 sistem gugur, ${comp.advance ?? 8} tim terakhir yang bertahan lolos ke tahap berikutnya.`
     : comp.format === "qp8"
       ? "Double elimination 8 tim: unggulan 1-4 mulai di upper bracket, 5-8 di lower bracket (sekali kalah gugur). Bo3, lower final dan grand final Bo5."
       : comp.format === "de16"
@@ -363,7 +363,7 @@ function Tier2View({ comp }: { comp: Competition }) {
           )}
           <Panel title="Tiket">
             <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
-              {t2.kind === "oq" ? "Yang bertahan sampai akhir lolos ke Qualifier Playoffs subregion." : t2.kind === "po" ? "Juara lolos ke event VCT berikutnya; runner-up ke Last Chance Qualifier." : t2.kind === "lcq" ? "Juara merebut kursi terakhir ke event VCT berikutnya." : "Turnamen pihak ketiga: hadiah uang, reputasi, dan jam terbang. Tidak memberi tiket VCT."}
+              {t2.kind === "oq" ? "Yang bertahan sampai akhir lolos ke Play-Ins (sebelum Cup) atau langsung ke Playoffs subregion (sebelum Kickoff)." : t2.kind === "pi" ? "Pemenang lolos ke Playoffs subregion, bergabung dengan tim yang lolos ke Masters." : t2.kind === "po" ? `${t2.slots ?? 1} teratas lolos ke ${t2.cycle === "kickoff" ? "Kickoff" : t2.cycle === "cup1" ? "Cup 1" : "Cup 2"}. Di beberapa subregion, peringkat berikutnya ke Last Chance Qualifier.` : t2.kind === "lcq" ? "Juara merebut kursi terakhir ke event VCT berikutnya." : "Turnamen pihak ketiga: hadiah uang, reputasi, dan jam terbang. Tidak memberi tiket VCT."}
               {" "}<Link to="/challengers">Lihat semua Opens →</Link>
             </div>
           </Panel>

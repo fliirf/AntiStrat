@@ -5,7 +5,7 @@ import { chDates, leagueRank } from "../game/challengers";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
-import { MAIN_POOLS, opensDates, type OpenBracket } from "../game/opens";
+import { opensDates, type OpenBracket } from "../game/opens";
 import { computeCA } from "../game/player";
 import { useG, useGame } from "../game/store";
 import type { ChLeague, ChSeries, GameState, RegionId } from "../game/types";
@@ -191,7 +191,7 @@ function nextOpens(g: GameState, _region: RegionId): string | null {
   const d = opensDates(g.season).find((x) => x.lcq >= g.date);
   if (!d) return null;
   const n = d.cycle === "kickoff" ? "Kickoff" : d.cycle === "cup1" ? "Cup 1" : "Cup 2";
-  return `Berikutnya: Opens ${n}. Open Qualifier ${fmtShort(d.oq)}, Qualifier Playoffs ${fmtShort(d.po)}, Last Chance Qualifier ${fmtShort(d.lcq)}.`;
+  return `Berikutnya: Opens ${n}. Open Qualifier ${fmtShort(d.oq)}${d.pi ? `, Play-Ins ${fmtShort(d.pi)}` : ""}, Playoffs ${fmtShort(d.po)}, Last Chance Qualifier ${fmtShort(d.lcq)}.`;
 }
 
 function BracketBox({ b }: { b: OpenBracket }) {
@@ -227,7 +227,7 @@ function OpensView({ region }: { region: RegionId }) {
   const cycles = [["kickoff", "Kickoff"], ["cup1", "Cup 1"], ["cup2", "Cup 2"]] as const;
   const instant = (g.opens?.[g.season] ?? []).filter((b) => b.region === region && b.id.startsWith("oq-"));
   const nxt = nextOpens(g, region);
-  const KIND = { oq: "Open Qualifier", po: "Qualifier Playoffs", lcq: "Last Chance Qualifier", circuit: "" } as const;
+  const KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs", lcq: "Last Chance Qualifier", circuit: "" } as const;
   return (
     <div className="grid g-side">
       <div className="col" style={{ gap: 14 }}>
@@ -271,11 +271,14 @@ function OpensView({ region }: { region: RegionId }) {
         {nxt && <Panel title="Berikutnya"><div className="muted" style={{ fontSize: 12 }}>{nxt}</div></Panel>}
         <Panel title="Format VCT 2027 (Opens)">
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
-            Partner Riot langsung masuk Kickoff; kursi lainnya ({region === "china" ? "dua di Kickoff, empat di tiap Cup" : "empat"}) direbut lewat Opens per subregion: {MAIN_POOLS[region].join(", ")}{region === "pacific" ? ", ditambah South Asia & Oceania lewat LCQ" : ""}.
-            <br />1. Open Qualifier online, Bo1 sistem gugur, sampai tersisa 8 tim per subregion.
-            <br />2. Qualifier Playoffs 8 tim double elimination: unggulan 1-4 mulai di upper bracket, 5-8 di lower bracket (sekali kalah gugur). Bo3, lower final dan grand final Bo5. Juaranya lolos.
-            <br />3. {region === "china" ? "China: peringkat teratas playoffs langsung lolos." : "Last Chance Qualifier: runner-up tiap playoff (plus subregion kecil) rebutan satu kursi terakhir."}
-            <br />Sebelum tiap Cup, peringkat 9-12 event sebelumnya turun ke Opens dan langsung dapat kursi playoffs. Tim akademi tidak boleh ikut.
+            {region === "china" ? <>Partner Riot langsung masuk Kickoff; dua kursi Kickoff dan empat kursi tiap Cup direbut lewat Opens China. Delapan besar event sebelumnya tetap di Cup.</> : <>
+            <b>Kickoff:</b> partner langsung masuk; {region === "emea" ? "Europe 2, Türkiye 1, MENA 1" : region === "pacific" ? "Korea, Japan, SEA masing-masing 1, ditambah 1 dari LCQ (South Asia, Oceania, runner-up SEA)" : "North America, Brazil, LATAM masing-masing 1, ditambah 1 dari LCQ"}.
+            <br /><b>Cup:</b> tidak ada tempat otomatis, partner juga harus lolos lewat Opens subregion: {region === "emea" ? "Europe 7, Türkiye 3, MENA 1, plus 1 slot performa untuk subregion juara event sebelumnya" : region === "pacific" ? "Korea 3, Japan 3, Thailand 1, Indonesia 1, Vietnam 1, SEA 2, plus 1 dari LCQ" : "North America 5, Brazil 4, LATAM 3"}.
+            <br />1. Open Qualifier online per subregion, Bo1 sistem gugur.
+            <br />2. Play-Ins (sebelum Cup): tim event sebelumnya yang tidak lolos Masters plus yang bertahan dari OQ, Bo3 sistem gugur.
+            <br />3. Playoffs subregion: tim yang lolos Masters langsung di sini, double elimination 8 tim (16 kalau kursinya 4 atau lebih), grand final Bo5. N teratas lolos.
+            {region !== "emea" && <><br />4. Last Chance Qualifier untuk subregion kecil dan peringkat berikutnya.</>}
+            <br />Tim akademi tidak boleh ikut.</>}
           </div>
         </Panel>
       </div>
