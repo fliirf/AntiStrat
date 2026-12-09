@@ -1,3 +1,4 @@
+import { isImport, playerHome } from "../game/subregions";
 import { PromisePanel } from "../components/Promises";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -62,7 +63,7 @@ export function PlayerProfile() {
         sub={<span className="row wrap" style={{ gap: 10 }}>
           <Flag code={p.nationality} name /> <span>· {age} tahun</span> <span>· {CLASS_LABEL[p.cls]}</span> <span>· {ROLE_LABEL[p.primaryRole]}</span>
           <span>· {team ? <Link to={`/team/${team.id}`}>{team.name}</Link> : p.club}</span>
-          {p.residency !== g.region && <span className="badge warn">Impor ({REGION_NAMES[p.residency]})</span>}
+          {g.teams[g.userTeamId] && isImport(g, p, g.teams[g.userTeamId]) && <span className="badge warn">Impor untuk {g.teams[g.userTeamId].short} ({p.residency === g.teams[g.userTeamId].region ? playerHome(p, p.residency) || REGION_NAMES[p.residency] : REGION_NAMES[p.residency]})</span>}
           {!own && <span className="badge info">Pengetahuan scout {Math.round(k)}%</span>}
           {p.loan && <span className="badge warn" title={`Kontrak tetap di klub induk`}>Pinjaman dari {g.teams[p.loan.from]?.short} sampai {p.loan.until}</span>}
           {p.preContract && <span className="badge accent">Pra-kontrak dengan {g.teams[p.preContract.teamId]?.short}</span>}

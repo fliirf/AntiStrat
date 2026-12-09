@@ -2,6 +2,7 @@
 // running; AI-vs-AI matches (and user matches when the engine is offline) use this TypeScript
 // version of the same idea: rounds as chains of logistic duels with economy, trades, plant,
 // post-plant and clutches. Both return the same MapPlay shape.
+import { isImport } from "./subregions";
 import { MAP_POOL, PATCH } from "./data/agents";
 import { Rng, clamp, sigmoid } from "./rng";
 import { pairKey } from "./world";
@@ -378,7 +379,7 @@ export function lineupFor(g: GameState, team: Team): string[] {
   // league rules (rules.ts): 18+ and at most two imports; a rule is only broken when the roster
   // leaves no legal five (then the club fields whoever it has, as before)
   const adult = (id: string) => ageOn(g.players[id].birth, g.date) >= RULES.minAge;
-  const imp = (id: string) => g.players[id].residency !== team.region;
+  const imp = (id: string) => isImport(g, g.players[id], team);
   const maxImports = 5 - RULES.minLocals;
   const out: string[] = [];
   const add = (id: string, strict: boolean) => {

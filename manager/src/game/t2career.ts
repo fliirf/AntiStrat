@@ -1,4 +1,4 @@
-import { HOME_POOLS, isLaneResident } from "./subregions";
+import { HOME_POOLS, isHomeResident } from "./subregions";
 // Starting a career below the VCT: take over a tier-2 club of the real database, or found a new
 // organisation. The club plays its Challengers league (real fixtures), the third-party circuit and
 // the Opens (circuit.ts, opens.ts); a place in the VCT has to be won through the Opens.
@@ -44,8 +44,8 @@ export function fillUserSquad(g: GameState, rng: Rng, t: Team, target = 6) {
     .sort((a, b) => computeCA(b) - computeCA(a));
   // a small club cannot afford the very best: it gets a mix of the top of the pool and younger talent;
   // the core comes from its home sub-region (the Opens allow two imports at most)
-  const local = pool.filter((p) => isLaneResident(p, t, "cup1")), away = pool.filter((p) => !isLaneResident(p, t, "cup1"));
-  const have = t.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], t, "cup1")).length;
+  const local = pool.filter((p) => isHomeResident(p, t)), away = pool.filter((p) => !isHomeResident(p, t));
+  const have = t.playerIds.filter((id) => g.players[id] && isHomeResident(g.players[id], t)).length;
   const needLocal = Math.max(0, 4 - have);
   const picks = [...local.slice(2, 2 + needLocal), ...local.slice(0, 2), ...[...local.slice(2 + needLocal, 10), ...away.slice(4, 10)].sort((a, b) => computeCA(b) - computeCA(a))];
   for (const p of picks) {

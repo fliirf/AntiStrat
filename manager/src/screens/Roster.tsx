@@ -1,3 +1,4 @@
+import { isImport, teamHome } from "../game/subregions";
 import { focusLabel } from "../game/skills";
 import { traitDef } from "../game/traits";
 import { formAvg } from "../game/growth";
@@ -32,7 +33,7 @@ export function Roster() {
     fatigue: (p) => p.fatigue, wage: (p) => p.contract?.wage ?? 0, end: (p) => p.contract?.end ?? "", value: (p) => marketValue(p, g.date),
     starter: (p) => (team.starters.includes(p.id) ? 1 : 0), cls: (p) => p.cls,
   });
-  const locals = players.filter((p) => p.residency === team.region).length;
+  const locals = players.filter((p) => !isImport(g, p, team)).length;
   const pk = potentialKnowledge(g);
   return (
     <>
@@ -55,7 +56,7 @@ export function Roster() {
                   <tr key={p.id} className="click" onClick={() => nav(`/player/${p.id}`)}>
                     <td onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={st} onChange={() => toggleStarter(p.id)} disabled={!st && team.starters.length >= 5} /></td>
                     <td><span className="row" style={{ gap: 8 }}><Portrait p={p} size={26} /><span title={`${p.firstName} ${p.lastName}`}><b>{p.handle}</b>{p.skillFocus && <div className="faint" style={{ fontSize: 11 }}>Latihan: {focusLabel(p.skillFocus)}</div>}</span></span></td>
-                    <td><Flag code={p.nationality} />{p.residency !== team.region && <span className="badge warn" style={{ marginLeft: 4, height: 17, fontSize: 10 }}>IMPOR</span>}</td>
+                    <td><Flag code={p.nationality} />{isImport(g, p, team) && <span className="badge warn" style={{ marginLeft: 4, height: 17, fontSize: 10 }}>IMPOR</span>}</td>
                     <td className="num">{ageOn(p.birth, g.date)}</td>
                     <td>{CLASS_LABEL[p.cls]} <span className="faint">· {ROLE_LABEL[p.primaryRole]}</span></td>
                     <td><Stars n={stars(computeCA(p))} /></td>
@@ -112,7 +113,7 @@ export function Roster() {
           <Panel title="Kepatuhan aturan">
             <div className="kv">
               <span>Ukuran roster</span><span>{players.length} (6–10)</span>
-              <span>Lokal di starter</span><span>{team.starters.filter((id) => g.players[id].residency === team.region).length} (min. 4)</span>
+              <span>Residen {g.world === "asli" && g.ruleset === "2027" ? teamHome(team) : "region"} di starter</span><span>{team.starters.filter((id) => !isImport(g, g.players[id], team)).length} (min. 3)</span>
               <span>Di bawah 18</span><span>{players.filter((p) => ageOn(p.birth, g.date) < 18).length}</span>
               <span>Total gaji pemain</span><span className="mono">{money(players.reduce((s, p) => s + (p.contract?.wage ?? 0), 0))}/thn</span>
               <span>Kontrak habis musim ini</span><span>{players.filter((p) => p.contract && p.contract.end <= `${g.season}-11-30`).length}</span>

@@ -68,6 +68,7 @@ export interface Player {
   stressWarn?: string; lastBreak?: string; lastPsych?: string;
   injuryNote?: string;
   visaUntil?: string;
+  legacyExc?: string;           // VCT 2027 legacy import exception: the partner club it holds at
   reputation: number;           // 0-100
   story: string[];
   club?: string;                // Challengers / Premier club for unsigned talent
@@ -393,6 +394,7 @@ export interface GameState {
   circuitOptIn?: boolean;               // a non-partner VCT user also plays the circuit cups
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
+  homesAssigned?: boolean;      // subregions.ts assignHomes ran
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
   opens?: Record<number, import("./opens").OpenBracket[]>;
   opensState?: import("./opens").OpensState;  // VCT 2027 Opens cycles (opens.ts)

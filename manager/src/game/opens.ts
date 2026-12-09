@@ -14,7 +14,7 @@ import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
 import { addMsg, ledger, newId } from "./inbox";
 import { onTier2Done } from "./tier2events";
-import { isLaneResident, laneOf, MIN_LANE_RESIDENTS, teamHome } from "./subregions";
+import { isHomeResident, laneOf, MIN_LANE_RESIDENTS, teamHome } from "./subregions";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { IdGen, makeStaff, userClubId } from "./world";
@@ -432,8 +432,8 @@ function startOQ(g: GameState, rng: Rng, cycle: OpensCycle, date: string) {
   else if (cycle === "kickoff" && u.partner) return;
   else if ((os(g).directs?.[r] ?? []).includes(u.id) && cycle === "kickoff") body = `Sebagai tim yang baru keluar dari VCT, kita langsung masuk ${pool} Playoffs (${fmt(d.po)}); ${quota}.`;
   else return;
-  const res = u.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], u, cycle)).length;
-  if (r !== "china" && !u.partner && res < MIN_LANE_RESIDENTS) body += `\nPerhatian: aturan Opens mewajibkan minimal ${MIN_LANE_RESIDENTS} dari 5 starter residen ${pool === "LCQ" ? "South Asia/Oceania" : pool}. Roster kita baru punya ${res}. Rekrut pemain lokal sebelum match, kalau tidak kita kalah WO.`;
+  const res = u.playerIds.filter((id) => g.players[id] && isHomeResident(g.players[id], u)).length;
+  if (r !== "china" && res < MIN_LANE_RESIDENTS) body += `\nPerhatian: aturan residensi mewajibkan minimal ${MIN_LANE_RESIDENTS} dari 5 starter residen ${teamHome(u)}. Roster kita baru punya ${res}. Rekrut pemain lokal sebelum match, kalau tidak kita kalah WO.`;
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Opens ${CYCLE_NAME[cycle]} dimulai`, body, link: "/challengers/opens" });
 }
 

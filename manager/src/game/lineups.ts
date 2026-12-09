@@ -1,6 +1,7 @@
 // How AI clubs pick their five: the best legal five as a team, not the five highest CAs. A side needs
 // an in-game leader and a workable agent spread (a controller, no more than two duelists, someone on
 // initiator and sentinel duty); a club keeps its regulars unless someone is clearly better.
+import { isImport } from "./subregions";
 import { ageOn } from "./dates";
 import { computeCA } from "./player";
 import { lineupIssues, RULES } from "./rules";
@@ -49,7 +50,7 @@ export function aiPickStarters(g: GameState, t: Team): string[] {
   const maxImp = 5 - RULES.minLocals;
   let best: string[] | null = null, bestS = -Infinity;
   for (const f of fives(pool.slice(0, 10))) {
-    if (f.filter((id) => g.players[id].residency !== t.region).length > maxImp) continue;
+    if (f.filter((id) => isImport(g, g.players[id], t)).length > maxImp) continue;
     const s = fiveScore(g, f, inc);
     if (s > bestS) { bestS = s; best = f; }
   }

@@ -1,5 +1,7 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
+import { addMsg } from "./inbox";
+import { assignHomes, isImport, teamHome } from "./subregions";
 import { ensureAcademyTeam } from "./academy";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { stageWeeks } from "./calendar";
@@ -77,6 +79,16 @@ export function migrate(g: GameState): GameState {
   if (g.unemployed && g.unemployed.from === g.userTeamId && g.userTeamId.startsWith("org-user-")) {
     g.unemployed = undefined;
     g.owner.trust = Math.max(g.owner.trust, 35);
+  }
+  // VCT 2027 residency by home sub-region (with legacy exceptions for partners' imports)
+  if (assignHomes(g) && !g.unemployed && g.teams[g.userTeamId]) {
+    const t = g.teams[g.userTeamId];
+    const imp = t.playerIds.map((id) => g.players[id]).filter((p) => p && isImport(g, p, t));
+    addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Aturan residensi 2027: kandang ${teamHome(t)}`,
+      body: `Mulai sekarang residensi dihitung per subregion: ${t.name} berkandang di ${teamHome(t)}, dan minimal 3 dari 5 starter harus residen ${teamHome(t)} (maksimal 2 import), di Opens maupun event VCT.` +
+        (imp.length ? `\nDihitung import di roster kita: ${imp.map((p) => p.handle).join(", ")}.` : "") +
+        (t.partner ? "\nImport yang sudah ada di roster partner dapat pengecualian legacy selama tetap di klub." : "") +
+        (t.playerIds.length - imp.length < 3 ? "\nRoster kita belum punya 3 residen: rekrut pemain lokal sebelum match berikutnya, atau kita kalah WO." : ""), link: "/roster" });
   }
   return g;
 }

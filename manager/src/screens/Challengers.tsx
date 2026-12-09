@@ -6,7 +6,7 @@ import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
 import { opensDates, type OpenBracket } from "../game/opens";
-import { HOME_POOLS, isLaneResident, teamHome } from "../game/subregions";
+import { HOME_POOLS, isHomeResident, teamHome } from "../game/subregions";
 import { computeCA } from "../game/player";
 import { useG, useGame } from "../game/store";
 import type { ChLeague, ChSeries, GameState, RegionId } from "../game/types";
@@ -231,7 +231,7 @@ function HomePoolPanel({ region }: { region: RegionId }) {
   const inWindow = g.date >= `${y}-10-01` && g.date < `${y}-11-08`;
   const can = !t.partner && inWindow && t.homePoolSeason !== g.season;
   const home = teamHome(t);
-  const res = t.playerIds.filter((id) => g.players[id] && isLaneResident(g.players[id], t, "cup1")).length;
+  const res = t.playerIds.filter((id) => g.players[id] && isHomeResident(g.players[id], t)).length;
   return (
     <Panel title="Subregion kandang">
       <div className="col" style={{ gap: 8, fontSize: 12 }}>
@@ -240,7 +240,7 @@ function HomePoolPanel({ region }: { region: RegionId }) {
             {HOME_POOLS[region].map((p) => <option key={p} value={p}>{p}{region === "pacific" && (p === "South Asia" || p === "Oceania") ? " (lewat LCQ)" : ""}</option>)}
           </select>
         ) : <b>{home}</b>}
-        <div className="muted">Residen {home} di roster: {res} (minimal 3 di starting five saat Opens, maksimal 2 import).</div>
+        <div className="muted">Residen {home} di roster: {res} (minimal 3 di starting five, maksimal 2 import).</div>
         <div className="faint">{t.partner ? "Tim partner main di subregion asalnya." : can ? "Bisa diganti sekali musim ini, sampai Open Qualifier Kickoff dimulai." : "Hanya bisa diganti di offseason (1 Oktober sampai Open Qualifier Kickoff), sekali per musim."}</div>
       </div>
     </Panel>

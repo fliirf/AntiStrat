@@ -33,7 +33,7 @@ import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, opensSeasonStart } from "./opens";
 import { progressTier2, scheduleTier2 } from "./tier2events";
-import { isLaneResident, MIN_LANE_RESIDENTS, opensCycleOfFixture, teamHome } from "./subregions";
+import { isHomeResident, isImport, MIN_LANE_RESIDENTS, opensCycleOfFixture, teamHome } from "./subregions";
 import { play as lightSeries } from "./challengers";
 import { promisesDaily } from "./promises";
 import { travelDaily } from "./travel";
@@ -386,7 +386,7 @@ export function resolveBid(g: GameState, rng: Rng, msgId: string, accept: boolea
 function eligibleFive(g: GameState, t: Team) {
   const ad = t.playerIds.map((id) => g.players[id]).filter((p) => p && ageOn(p.birth, g.date) >= RULES.minAge
     && !(p.injuryUntil && p.injuryUntil > g.date) && !(p.visaUntil && p.visaUntil > g.date));
-  return ad.length >= 5 && ad.filter((p) => p.residency === t.region).length >= RULES.minLocals;
+  return ad.length >= 5 && ad.filter((p) => !isImport(g, p, t)).length >= RULES.minLocals;
 }
 
 function emergencyFill(g: GameState, rng: Rng) {
@@ -394,7 +394,7 @@ function emergencyFill(g: GameState, rng: Rng) {
     if (t.tier === 3 || t.academyOf === g.userTeamId) continue;
     while (t.playerIds.length < 5) {
       const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && ageOn(p.birth, g.date) >= 17);
-      const local = pool.filter((p) => p.residency === t.region);
+      const local = pool.filter((p) => !isImport(g, p, t));
       const p = (local.length ? local : pool).sort((a, b) => computeCA(b) - computeCA(a))[0];
       if (!p) return;
       const offer = { wage: Math.max(50000, Math.round(marketValue(p, g.date) * 0.2 / 1000) * 1000), years: 1, signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: false, streaming: false };
@@ -409,10 +409,10 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
   const age = (p: Player) => ageOn(p.birth, g.date);
   // a VCT club needs a legal five for the active roster, not just six names
   if (t.playerIds.length >= 10 || (t.playerIds.length >= 6 && (t.tier || eligibleFive(g, t)))) return;
-  const imports = t.playerIds.filter((id) => g.players[id].residency !== t.region).length;
+  const imports = t.playerIds.filter((id) => isImport(g, g.players[id], t)).length;
   // VCT clubs sign free players or buy from tier-2 clubs in their region; tier-2 clubs pick up Premier talent
-  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (t.tier || (age(p) >= 18 && (p.residency === t.region || imports < 2))) && (
-    !p.teamId ? age(p) >= (t.tier ? 17 : 18) && (p.residency === t.region || rng.chance(t.tier ? 0.05 : 0.3))
+  const pool = Object.values(g.players).filter((p) => !p.academyOf && !p.inactiveUntil && !p.loan && (t.tier || (age(p) >= 18 && (!isImport(g, p, t) || imports < 2))) && (
+    !p.teamId ? age(p) >= (t.tier ? 17 : 18) && (!isImport(g, p, t) || rng.chance(t.tier ? 0.05 : 0.3))
       : !t.tier && t.balance >= 0 && p.teamId !== g.userTeamId && g.teams[p.teamId]?.tier === 2 && g.teams[p.teamId].region === t.region && g.teams[p.teamId].playerIds.length > 3));
   pool.sort((a, b) => computeCA(b) - computeCA(a));
   for (const p of pool.slice(0, 6)) {
@@ -1088,9 +1088,9 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     }
     const me = g.teams[g.userTeamId];
     const cyc = opensCycleOfFixture(uf.compId);
-    if (cyc && me.region !== "china" && !me.partner) {
+    if (cyc && me.region !== "china") {
       const fit = me.playerIds.map((id) => g.players[id]).filter((p) => p && !(p.injuryUntil && p.injuryUntil > g.date));
-      const res = fit.filter((p) => isLaneResident(p, me, cyc)).length;
+      const res = fit.filter((p) => isHomeResident(p, me)).length;
       if (res < MIN_LANE_RESIDENTS) {
         forfeit(g, uf, uf.home !== g.userTeamId);
         addMsg(g, { from: "Riot Games", kind: "match", important: true, subject: `Kalah WO lawan ${opp.name}`, body: `Aturan Opens: minimal ${MIN_LANE_RESIDENTS} dari 5 starter harus residen subregion kandang kita (${teamHome(me)}). Roster kita hanya punya ${res} pemain yang memenuhi syarat, jadi match ini kalah walkover.` });

@@ -4,6 +4,7 @@
 // wage. Most business happens in the offseason (November to the Kickoff lock); a few moves happen
 // in the open windows during the season. Clubs in debt sell more easily; poor seasons put ageing,
 // out-of-form starters on the transfer list.
+import { isImport } from "./subregions";
 import { addMsg } from "./inbox";
 import { ageOn, daysBetween } from "./dates";
 import { REGION_NAMES } from "./data/countries";
@@ -119,7 +120,7 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
   const w = listedIgl ?? weakestStarter(g, buyer);
   if (!w || buyer.playerIds.length >= MAX_ROSTER) return null;
   const wCA = computeCA(w);
-  const imports = buyer.playerIds.filter((id) => g.players[id].residency !== buyer.region).length;
+  const imports = buyer.playerIds.filter((id) => isImport(g, g.players[id], buyer)).length;
   // a club that is rebuilding settles for a smaller step up, and takes several of them
   const need = Math.max(1, 4 + (buyer.aiStyle === "agresif" ? 0 : 2) - 2 * lvl);
   // a title makes a squad's players hot property: rivals bid for them, and winners' wages are hard to
@@ -130,7 +131,7 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
     // a player who just moved is not sold on again within the same window
     if (p.teamId && p.contract && daysBetween(p.contract.start, g.date) < 150) return false;
     if (ageOn(p.birth, g.date) < RULES.minAge) return false;
-    if (p.residency !== buyer.region && imports >= 2) return false;
+    if (isImport(g, p, buyer) && imports >= 2) return false;
     if (listedIgl ? p.primaryRole !== "igl" : p.cls !== w.cls && p.primaryRole !== "flex") return false;
     const from = p.teamId ? g.teams[p.teamId] : null;
     if (from && (from.tier === 3 || from.academyOf)) return false;
