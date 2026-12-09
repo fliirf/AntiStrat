@@ -12,7 +12,8 @@ import { CUP_POINTS, CUP_PRIZE, cupDrawDate, drawGroups, stageWeeks } from "./ca
 import { isAcademyTeam, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
-import { addMsg, newId } from "./inbox";
+import { addMsg, ledger, newId } from "./inbox";
+import { onTier2Done } from "./tier2events";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { IdGen, makeStaff, userClubId } from "./world";
@@ -164,11 +165,22 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   const userIn = u?.tier === 2 && u.region === r;
   if (userIn) ex.add(u.id);
   const entrants = [...drop, ...(userIn ? [u.id] : []), ...tier2Contenders(g, r, 16 - drop.length - (userIn ? 1 : 0), ex)];
-  const b: OpenBracket = { id: `op-${cup.id}`, name: `Open Playoffs ${REGION_NAMES[r]} · ${cup.short} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
-  const q = runBracket(g, rng, b, FIELD - keep.length);
+  // VCT 2027: the places were won in this cycle's Opens (Qualifier Playoffs + LCQ); an older save
+  // that missed the cycle plays the old one-day Open Playoffs instead
+  const pre = opensQualified(g, cup.id.includes("stage1") ? "cup1" : "cup2", r)?.filter((id) => g.teams[id] && !keep.includes(id));
+  let q: string[];
+  if (pre?.length) {
+    q = pre.slice(0, FIELD - keep.length);
+    const more = Object.values(g.teams).filter((t) => t.tier === 2 && t.region === r && !isAcademyTeam(t) && t.playerIds.length >= 5 && !q.includes(t.id))
+      .sort((a, b) => strength(g, b) - strength(g, a));
+    while (q.length < FIELD - keep.length && more.length) q.push(more.shift()!.id);
+  } else {
+    const b: OpenBracket = { id: `op-${cup.id}`, name: `Open Playoffs ${REGION_NAMES[r]} · ${cup.short} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
+    q = runBracket(g, rng, b, FIELD - keep.length);
+    store(g, b);
+  }
   for (const id of q) setVct(g, rng, g.teams[id], true);
   for (const id of drop) if (!q.includes(id)) { const t = g.teams[id]; if (!t.partner) setVct(g, rng, t, false); }
-  store(g, b);
   // seeds: the kept eight by this season's Championship Points (previous-event rank breaks ties),
   // then the Open Playoffs qualifiers; seeds 1-4 skip upper round 1
   const rank = (id: string) => keep.indexOf(id);
@@ -190,7 +202,7 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
   const userOut = !field.includes(g.userTeamId);
   if (userOut) for (const tg of g.owner.targets) if (tg.key === "playoff" && tg.label.includes("setiap") && tg.status === "berjalan") tg.status = "gagal";
   addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `${cup.name}: peserta lengkap`,
-    body: `Delapan besar ${prev?.short ?? "event sebelumnya"} langsung masuk. Format: double elimination 12 tim, empat unggulan teratas (Championship Points) langsung ke perempat final upper.\nUnggulan: ${field.map((id, i) => `${i + 1}. ${g.teams[id].short}`).join(", ")}. Lolos dari Open Playoffs: ${q.map((id) => g.teams[id].name).join(", ")}.` +
+    body: `Delapan besar ${prev?.short ?? "event sebelumnya"} langsung masuk, empat sisanya dari Opens. Format: double elimination 12 tim, empat unggulan teratas (Championship Points) langsung ke perempat final upper.\nUnggulan: ${field.map((id, i) => `${i + 1}. ${g.teams[id].short}`).join(", ")}. Lolos dari Opens: ${q.map((id) => g.teams[id].name).join(", ")}.` +
       (drop.length ? `\nTersingkir ke Open Playoffs: ${drop.map((id) => g.teams[id].name).join(", ")}.` : "") +
       (userOut ? "\nTim kamu tidak lolos ke Cup ini." : ""), link: `/competitions/${cup.id}` });
 }
@@ -198,5 +210,275 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
 /** Daily: draw any Cup whose draw date has come. */
 export function opensDaily(g: GameState, rng: Rng) {
   if (!is2027(g)) return;
+  opensCycleDaily(g, rng);
   for (const c of g.comps) if (c.pending && g.date >= cupDrawDate(c)) openPlayoffs(g, rng, c);
+}
+
+// ---------------------------------------------------------------- VCT 2027 Opens cycles
+// Real 2027 path (Riot / Liquipedia, Nov 2026): every sub-region runs an online Open Qualifier
+// (single elimination, Bo1), its best teams go to an 8-team Qualifier Playoffs (double elimination:
+// the top four start in the upper bracket, the next four in the lower bracket; Bo3, lower final and
+// grand final Bo5) and the winner takes the VCT place. Small sub-regions and the runners-up meet in
+// a Last Chance Qualifier for the last place. One cycle before Kickoff (Nov), one before each Cup.
+// Teams dropping out of the VCT enter the playoffs directly (the Play-In seeding).
+
+export type OpensCycle = "kickoff" | "cup1" | "cup2";
+export interface OpensState {
+  season: number;
+  directs?: Partial<Record<RegionId, string[]>>;                 // kickoff: ex-VCT clubs seeded into the playoffs
+  oq?: Partial<Record<string, string[]>>;                         // `${cycle}:${region}:${pool}` -> survivors of an instant Open Qualifier
+  qualified?: Partial<Record<string, string[]>>;                  // `${cycle}:${region}` -> VCT places won
+}
+
+const SEA = ["ID", "PH", "TH", "VN", "MY", "SG", "KH", "MM", "LA", "BN", "TL"];
+const MENA = ["SA", "AE", "EG", "MA", "DZ", "TN", "JO", "KW", "QA", "BH", "OM", "LB", "IQ", "IR", "PS", "SY", "YE", "LY"];
+export const MAIN_POOLS: Record<RegionId, string[]> = {
+  pacific: ["Korea", "Japan", "Southeast Asia"], americas: ["North America", "Brazil", "Latin America"],
+  emea: ["Europe", "Türkiye", "MENA"], china: ["China"],
+};
+/** Sub-region pool of a club for the Opens. Pacific's small areas (South Asia, Oceania) only have the LCQ. */
+export function poolOf(t: Team): string {
+  const c = t.country ?? "", sub = t.subregion ?? "";
+  switch (t.region) {
+    case "pacific": return c === "KR" || sub === "Korea" ? "Korea" : c === "JP" || sub === "Japan" ? "Japan" : SEA.includes(c) || sub === "Southeast Asia" ? "Southeast Asia" : "LCQ";
+    case "americas": return c === "BR" || sub === "Brazil" ? "Brazil" : ["US", "CA"].includes(c) || sub === "North America" ? "North America" : "Latin America";
+    case "emea": return c === "TR" || sub === "Türkiye" ? "Türkiye" : MENA.includes(c) || sub === "MENA" ? "MENA" : "Europe";
+    default: return "China";
+  }
+}
+
+const cycleDates = (s: number) => ([
+  { cycle: "kickoff", oq: `${s - 1}-11-08`, po: `${s - 1}-11-17`, lcq: `${s - 1}-11-25` },
+  { cycle: "cup1", oq: `${s}-03-30`, po: `${s}-04-07`, lcq: `${s}-04-14` },
+  { cycle: "cup2", oq: `${s}-07-06`, po: `${s}-07-14`, lcq: `${s}-07-21` },
+] as const);
+export const opensDates = (s: number) => cycleDates(s).map((c) => ({ ...c }));
+const CYCLE_NAME: Record<OpensCycle, string> = { kickoff: "Kickoff", cup1: "Cup 1", cup2: "Cup 2" };
+
+const os = (g: GameState): OpensState => {
+  if (g.opensState?.season !== g.season) g.opensState = { season: g.season, directs: g.opensState?.season === g.season ? g.opensState.directs : undefined };
+  return g.opensState!;
+};
+const eventOf = (g: GameState, cycle: OpensCycle, r: RegionId) => {
+  const base = `${cycle === "kickoff" ? "kickoff" : cycle === "cup1" ? "stage1" : "stage2"}-${g.season}`;
+  return g.comps.find((c) => c.id === (r === g.region ? base : `${r}-${base}`));
+};
+const t2comp = (g: GameState, cycle: OpensCycle, r: RegionId, kind: "oq" | "po" | "lcq", pool?: string) =>
+  g.comps.find((c) => c.tier2?.kind === kind && c.tier2.cycle === cycle && c.region === r && (pool === undefined || c.tier2.pool === pool));
+
+/** Season start (1 Nov): non-partners leave the VCT and have to qualify again; they get a playoff seed. */
+export function opensSeasonStart(g: GameState, rng: Rng) {
+  const st = os(g);
+  st.directs = {};
+  for (const r of REGIONS) {
+    const out = Object.values(g.teams).filter((t) => !t.tier && t.region === r && !t.partner);
+    for (const t of out) setVct(g, rng, t, false);
+    st.directs[r] = out.sort((a, b) => b.reputation - a.reputation).map((t) => t.id);
+  }
+}
+
+/** Clubs that drop from the VCT before a Cup: places 9-12 of the previous event and any VCT club that missed it. */
+function cupDrops(g: GameState, cycle: OpensCycle, r: RegionId) {
+  const prev = eventOf(g, cycle === "cup1" ? "kickoff" : "cup1", r);
+  const order = prev ? stageOrder(g, prev) : [];
+  const absent = Object.values(g.teams).filter((t) => !t.tier && t.region === r && !order.includes(t.id)).map((t) => t.id);
+  return [...order.slice(8), ...absent];
+}
+
+function directsOf(g: GameState, cycle: OpensCycle, r: RegionId): string[] {
+  if (cycle === "kickoff") return (os(g).directs?.[r] ?? []).filter((id) => g.teams[id]?.tier === 2);
+  return cupDrops(g, cycle, r);
+}
+
+const eligible = (_g: GameState, t: Team) => t.tier === 2 && !t.defunct && !isAcademyTeam(t) && t.playerIds.length >= 5;
+
+/** Slots a region's Opens hand out: 4 (China: 2 for Kickoff, 4 for a Cup). */
+function slotsOf(g: GameState, cycle: OpensCycle, r: RegionId) {
+  if (cycle !== "kickoff") return 4;
+  const partners = Object.values(g.teams).filter((t) => !t.tier && t.region === r && t.partner).length;
+  return Math.max(0, FIELD - partners);
+}
+
+function startOQ(g: GameState, rng: Rng, cycle: OpensCycle, date: string) {
+  const st = os(g);
+  st.oq ??= {};
+  for (const r of REGIONS) {
+    if (!slotsOf(g, cycle, r)) continue;
+    if (cycle === "kickoff" && (eventOf(g, "kickoff", r)?.seeds?.length ?? 0) >= FIELD) continue;   // an older save already filled Kickoff
+    const directs = new Set(directsOf(g, cycle, r));
+    const pools = r === "pacific" ? [...MAIN_POOLS[r], "LCQ"] : MAIN_POOLS[r];
+    for (const pool of pools) {
+      const d = [...directs].filter((id) => poolOf(g.teams[id]) === pool).length;
+      const keep = pool === "LCQ" ? 4 : Math.max(4, 8 - d);
+      const ent = Object.values(g.teams).filter((t) => eligible(g, t) && t.region === r && !directs.has(t.id) && poolOf(t) === pool)
+        .map((t) => ({ id: t.id, s: strength(g, t) + t.reputation / 400 + (t.id === g.userTeamId ? 0 : rng.gauss(0, 2)) })).sort((a, b) => b.s - a.s).map((x) => x.id);
+      const key = `${cycle}:${r}:${pool}`;
+      const name = `VCT ${g.season} ${REGION_NAMES[r]} Opens · ${pool === "LCQ" ? "South Asia & Oceania" : pool} Open Qualifier (${CYCLE_NAME[cycle]})`;
+      if (ent.includes(g.userTeamId) && ent.length > keep) {
+        // the user's pool is played match by match (Bo1, one round a day)
+        g.comps.push({ id: `t2-oq-${cycle}-${r}-${pool.replace(/\W/g, "")}-${g.season}`, name, short: "Open Qualifier", kind: "event", start: addD(date, 1), end: addD(date, 5),
+          status: "upcoming", format: "se", seeds: ent, advance: keep, region: r, tier2: { kind: "oq", cycle, pool } });
+        continue;
+      }
+      // everyone else: an instant bracket, only the survivors are kept
+      const b: OpenBracket = { id: `oq-${key}-${g.season}`, name, region: r, date, entrants: ent, series: [], qualified: [] };
+      setSeriesLabel(name);
+      let alive = [...ent];
+      while (alive.length > keep) {
+        const n = 2 ** Math.ceil(Math.log2(alive.length));
+        const next = alive.slice(0, n - alive.length);
+        const rest = alive.slice(n - alive.length);
+        for (let i = 0; i < rest.length / 2; i++) { const s: ChSeries = { a: rest[i], b: rest[rest.length - 1 - i], date, round: `Babak ${n}` }; play(g, rng, s, 1); next.push(s.winner!); }
+        alive = next;
+      }
+      st.oq[key] = alive;
+      b.qualified = alive;
+      (g.opens ??= {});
+      (g.opens[g.season] ??= []).push({ ...b, series: [] });
+    }
+  }
+  if (g.teams[g.userTeamId]?.tier === 2) addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Opens ${CYCLE_NAME[cycle]}: Open Qualifier dimulai`,
+    body: `Open Qualifier online per subregion, Bo1 sistem gugur. ${MAIN_POOLS[g.region].length > 1 ? "Tim yang bertahan masuk Qualifier Playoffs (8 tim, double elimination) mulai " + fmt(cycleDates(g.season).find((c) => c.cycle === cycle)!.po) + "; juaranya dapat tempat di " + CYCLE_NAME[cycle] + "." : ""}`, link: "/challengers/opens" });
+}
+
+const addD = (d: string, n: number) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const fmt = (d: string) => d.split("-").reverse().join("/");
+
+function oqSurvivors(g: GameState, cycle: OpensCycle, r: RegionId, pool: string): string[] {
+  const c = t2comp(g, cycle, r, "oq", pool);
+  if (c) return Object.entries(c.placings ?? {}).filter(([, v]) => v === "Lolos").map(([id]) => id);
+  return os(g).oq?.[`${cycle}:${r}:${pool}`] ?? [];
+}
+
+function playoffsComp(g: GameState, cycle: OpensCycle, r: RegionId, kind: "po" | "lcq", pool: string, seeds: string[], date: string): Competition {
+  const name = `VCT ${g.season} ${REGION_NAMES[r]} Opens · ${kind === "lcq" ? "Last Chance Qualifier" : `${pool} Qualifier Playoffs`} (${CYCLE_NAME[cycle]})`;
+  const c: Competition = { id: `t2-${kind}-${cycle}-${r}-${pool.replace(/\W/g, "")}-${g.season}`, name, short: kind === "lcq" ? "LCQ" : "Qualifier Playoffs", kind: "event",
+    start: addD(date, 1), end: addD(date, 5), status: "upcoming", format: "qp8", seeds: seeds.slice(0, 8), region: r,
+    prize: [15000, 8000, 5000, 3000, 2000, 2000, 1000, 1000], tier2: { kind, cycle, pool, slots: r === "china" ? slotsOf(g, cycle, r) : 1 } };
+  g.comps.push(c);
+  if (seeds.includes(g.userTeamId)) for (const tg of g.owner.targets) if (tg.key === "t2playoff" && tg.status === "berjalan") tg.status = "tercapai";
+  return c;
+}
+
+/** Fill a bracket to eight with the strongest eligible clubs not in another bracket (own pool first). */
+function fillTo8(g: GameState, r: RegionId, seeds: string[], used: Set<string>, pool?: string) {
+  const out = [...new Set(seeds)].filter((id) => !used.has(id));
+  if (out.length >= 8) return out.slice(0, 8);
+  const more = Object.values(g.teams).filter((t) => eligible(g, t) && t.region === r && !used.has(t.id) && !out.includes(t.id))
+    .sort((a, b) => Number(poolOf(b) === pool) - Number(poolOf(a) === pool) || strength(g, b) - strength(g, a)).map((t) => t.id);
+  return [...out, ...more].slice(0, 8);
+}
+
+function startPlayoffs(g: GameState, cycle: OpensCycle, date: string) {
+  const before = g.comps.length;
+  for (const r of REGIONS) {
+    if (!slotsOf(g, cycle, r) || t2comp(g, cycle, r, "po")) continue;
+    if (cycle === "kickoff" && (eventOf(g, "kickoff", r)?.seeds?.length ?? 0) >= FIELD) continue;
+    const directs = directsOf(g, cycle, r);
+    const used = new Set<string>();
+    // every pool's own directs and Open Qualifier survivors are reserved before any bracket is filled up
+    const own = Object.fromEntries(MAIN_POOLS[r].map((pool) => [pool, [
+      ...directs.filter((id) => g.teams[id] && poolOf(g.teams[id]) === pool).sort((a, b) => strength(g, g.teams[b]) - strength(g, g.teams[a])),
+      ...oqSurvivors(g, cycle, r, pool)]]));
+    const reserved = new Set([...directs, ...Object.values(own).flat()]);
+    for (const pool of MAIN_POOLS[r]) {
+      const seeds = fillTo8(g, r, own[pool], new Set([...used, ...[...reserved].filter((id) => !own[pool].includes(id))]), pool);
+      seeds.forEach((id) => used.add(id));
+      if (seeds.length >= 4) playoffsComp(g, cycle, r, "po", pool, seeds, date);
+    }
+    // Pacific: South Asia / Oceania directs are kept for the LCQ
+  }
+  if (g.comps.length === before) return;
+  const u = g.teams[g.userTeamId];
+  const mine = g.comps.find((c) => c.tier2?.kind === "po" && c.tier2.cycle === cycle && c.seeds?.includes(g.userTeamId));
+  if (u?.tier === 2 || mine) addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Opens ${CYCLE_NAME[cycle]}: Qualifier Playoffs`,
+    body: mine ? `Tim kamu masuk ${mine.name} (unggulan ${mine.seeds!.indexOf(g.userTeamId) + 1}: ${mine.seeds!.indexOf(g.userTeamId) < 4 ? "upper bracket" : "lower bracket, sekali kalah gugur"}). Bo3, lower final dan grand final Bo5. Juaranya lolos ke ${CYCLE_NAME[cycle]}.`
+      : `Tim kamu tidak lolos dari Open Qualifier. ${g.region === "china" ? "" : "Runner-up tiap playoff main di Last Chance Qualifier."}`, link: mine ? `/competitions/${mine.id}` : "/challengers/opens" });
+}
+
+function startLcq(g: GameState, cycle: OpensCycle, date: string) {
+  for (const r of REGIONS) {
+    if (r === "china" || t2comp(g, cycle, r, "lcq")) continue;
+    const pos = MAIN_POOLS[r].map((p) => t2comp(g, cycle, r, "po", p)).filter((c): c is Competition => !!c);
+    if (!pos.length || pos.some((c) => c.status !== "done")) continue;
+    const at = (k: number) => pos.map((c) => Object.keys(c.placings ?? {})[k]).filter(Boolean);
+    const winners = new Set(at(0));
+    const lcqPool = r === "pacific" ? [...directsOf(g, cycle, r).filter((id) => g.teams[id] && poolOf(g.teams[id]) === "LCQ"), ...oqSurvivors(g, cycle, r, "LCQ")] : [];
+    const seeds = fillTo8(g, r, [...at(1), ...lcqPool, ...at(2), ...at(3)].filter((id) => !winners.has(id)), winners);
+    playoffsComp(g, cycle, r, "lcq", "LCQ", seeds, date);
+  }
+}
+
+/** A region's Opens are over: the places go to the playoff winners (China: the top of its playoffs) and the LCQ winner. */
+function resolve(g: GameState, rng: Rng, cycle: OpensCycle) {
+  const st = os(g);
+  st.qualified ??= {};
+  for (const r of REGIONS) {
+    const key = `${cycle}:${r}`;
+    if (st.qualified[key]) continue;
+    const pos = MAIN_POOLS[r].map((p) => t2comp(g, cycle, r, "po", p)).filter((c): c is Competition => !!c);
+    if (!pos.length || pos.some((c) => c.status !== "done")) continue;
+    const lcq = t2comp(g, cycle, r, "lcq");
+    if (r !== "china" && (!lcq || lcq.status !== "done")) continue;
+    const slots = slotsOf(g, cycle, r);
+    const q = r === "china" ? Object.keys(pos[0].placings ?? {}).slice(0, slots)
+      : [...pos.map((c) => c.champion!), lcq!.champion!].filter(Boolean).slice(0, slots);
+    st.qualified[key] = q;
+    if (cycle === "kickoff") {
+      const ev = eventOf(g, "kickoff", r);
+      for (const id of q) setVct(g, rng, g.teams[id], true);
+      if (ev) {
+        ev.seeds = [...(ev.seeds ?? []), ...q.filter((id) => !ev.seeds?.includes(id))];
+        // a place nobody took (too few clubs): the strongest tier-2 club gets it
+        while (ev.seeds.length < FIELD) {
+          const t = Object.values(g.teams).filter((x) => eligible(g, x) && x.region === r).sort((a, b) => strength(g, b) - strength(g, a))[0];
+          if (!t) break;
+          setVct(g, rng, t, true); ev.seeds.push(t.id);
+        }
+      }
+    }
+    if (r === g.region) addMsg(g, { from: "Riot Games", kind: "riot", important: true, subject: `Opens ${CYCLE_NAME[cycle]} ${REGION_NAMES[r]} selesai`,
+      body: `Lolos ke ${CYCLE_NAME[cycle]}: ${q.map((id) => g.teams[id]?.name).join(", ")}.` + (q.includes(g.userTeamId) ? "\nTim kamu lolos!" : ""), link: "/challengers/opens" });
+  }
+}
+
+/** Qualifiers a Cup takes from this season's Opens (null if the cycle did not run, e.g. an older save). */
+export function opensQualified(g: GameState, cycle: OpensCycle, r: RegionId): string[] | null {
+  return g.opensState?.season === g.season ? g.opensState.qualified?.[`${cycle}:${r}`] ?? null : null;
+}
+
+/** Daily driver of the Opens cycles (ruleset 2027). */
+export function opensCycleDaily(g: GameState, rng: Rng) {
+  for (const d of cycleDates(g.season)) {
+    if (g.date === d.oq) startOQ(g, rng, d.cycle, g.date);
+    if (g.date >= d.po && g.date <= addD(d.po, 3) && g.comps.filter((c) => c.tier2?.kind === "oq" && c.tier2.cycle === d.cycle).every((c) => c.status === "done")) startPlayoffs(g, d.cycle, g.date);
+    if (g.date >= d.lcq && g.date <= addD(d.lcq, 6)) startLcq(g, d.cycle, g.date);
+    if (g.date >= d.po && g.date <= addD(d.lcq, 12)) resolve(g, rng, d.cycle);
+  }
+}
+
+onTier2Done("po", (g, _rng, c, order) => tier2Prize(g, c, order));
+onTier2Done("lcq", (g, _rng, c, order) => tier2Prize(g, c, order));
+onTier2Done("oq", (g, _rng, c) => {
+  if (!c.seeds?.includes(g.userTeamId)) return;
+  const ok = c.placings?.[g.userTeamId] === "Lolos";
+  addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `${c.name}: ${ok ? "lolos ke playoff" : "tersingkir"}`,
+    body: ok ? "Kita bertahan sampai akhir Open Qualifier. Berikutnya Qualifier Playoffs." : "Kita gugur di Open Qualifier. Masih ada sirkuit pihak ketiga dan Opens berikutnya.", link: `/competitions/${c.id}` });
+});
+
+function tier2Prize(g: GameState, c: Competition, order: string[]) {
+  order.forEach((id, i) => {
+    const t = g.teams[id];
+    const p = c.prize?.[i] ?? 0;
+    if (!t) return;
+    t.balance += p;
+    if (id === g.userTeamId && p) ledger(g, "Hadiah turnamen", p, `${c.name}: ${c.placings?.[id]}`);
+    if (i === 0) t.history = [`Juara ${c.name}`, ...(t.history ?? [])].slice(0, 40);
+  });
+  recordResult(g, { season: g.season, compId: c.id, name: c.name, short: "Opens", kind: "challengers", region: c.region! }, order, (id) => c.placings?.[id] ?? "-");
+  if (order.includes(g.userTeamId)) {
+    const k = order.indexOf(g.userTeamId);
+    addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `${c.name}: ${k === 0 ? "juara!" : `finis ${c.placings?.[g.userTeamId]}`}`,
+      body: k === 0 ? "Kita juara dan merebut tempat di event VCT." : k === 1 && c.tier2?.kind === "po" && c.region !== "china" ? "Runner-up: kita masih punya kesempatan di Last Chance Qualifier." : "Perjalanan di Opens kali ini selesai.", link: `/competitions/${c.id}` });
+  }
 }

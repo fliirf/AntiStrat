@@ -14,7 +14,7 @@ export interface NewOrg { name: string; short: string; colors: [string, string] 
 
 export function ownerTargetsTier2(): OwnerTarget[] {
   return [
-    { key: "t2playoff", label: "Masuk playoff Challengers (4 besar split)", level: "wajib", status: "berjalan" },
+    { key: "t2playoff", label: "Masuk Qualifier Playoffs Opens (8 besar subregion)", level: "wajib", status: "berjalan" },
     { key: "vct", label: "Lolos ke event VCT lewat Opens (Kickoff atau Cup)", level: "bonus", status: "berjalan" },
     { key: "profit", label: "Jangan rugi lebih dari $100rb", level: "wajib", status: "berjalan" },
   ];

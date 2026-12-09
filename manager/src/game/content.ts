@@ -39,7 +39,7 @@ export function setHouse(g: GameState, h: House) { cs(g).house = h; }
 
 function hype(g: GameState, t: Team) {
   const mood = g.board?.fanMood ?? 55;
-  const intl = g.comps.some((c) => c.kind === "event" && c.status === "running" && g.fixtures.some((f) => f.compId === c.id && (f.home === t.id || f.away === t.id)));
+  const intl = g.comps.some((c) => c.kind === "event" && !c.tier2 && c.status === "running" && g.fixtures.some((f) => f.compId === c.id && (f.home === t.id || f.away === t.id)));
   return 1 + (mood - 50) / 100 + (intl ? 0.5 : 0);
 }
 

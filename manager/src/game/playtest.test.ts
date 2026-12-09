@@ -106,7 +106,7 @@ describe("living world", () => {
     // official tier 2 does not run Aug-Oct, the circuit does
     expect(circuitDates(g.season).filter((d) => d.slice(5, 7) >= "08" && d.slice(5, 7) <= "10").length).toBeGreaterThanOrEqual(3);
     const before = Object.fromEntries(Object.values(g.teams).filter((t) => t.tier === 2).map((t) => [t.id, t.balance]));
-    while (g.date < `${g.season - 1}-12-14`) { advanceDay(g, rng); g.pendingMatch = undefined; }
+    while (g.date < `${g.season - 1}-12-24`) { advanceDay(g, rng); g.pendingMatch = undefined; }
     const cups = g.circuit?.cups ?? [];
     expect(cups.length).toBeGreaterThanOrEqual(4);   // the December LAN in every region
     for (const c of cups) {
@@ -163,7 +163,7 @@ describe("living world", () => {
 });
 
 describe("tier-2 career", () => {
-  it("starts at a tier-2 club or a new organisation and plays the Challengers league as fixtures", async () => {
+  it("starts at a tier-2 club or a new organisation and plays circuit and Opens matches itself", async () => {
     const { realTier2Teams } = await import("./realworld");
     const { advanceDay } = await import("./advance");
     const club = realTier2Teams("emea")[0];
@@ -174,18 +174,16 @@ describe("tier-2 career", () => {
       expect(u.playerIds.length).toBeGreaterThanOrEqual(6);
       expect(u.staffIds.some((id) => g.staff[id]?.role === "headCoach")).toBe(true);
       expect(g.owner.targets.map((t) => t.key)).toContain("vct");
-      expect(g.challengers!.leagues.some((l) => l.teams.includes(u.id))).toBe(true);
-      const fx = g.fixtures.filter((f) => f.compId.startsWith("ch-") && (f.home === u.id || f.away === u.id));
-      expect(fx.length).toBeGreaterThanOrEqual(8);
-      // play to the first league match: it stops for the user like any match
+      // no Challengers league in 2027: the first matches are on the circuit, played like any match
       const rng = new Rng(g.rngSeed);
       let stop: string | null | undefined;
       let compId = "";
-      for (let i = 0; i < 120 && !compId.startsWith("ch-"); i++) {
+      for (let i = 0; i < 120 && !compId.startsWith("t2-"); i++) {
         stop = advanceDay(g, rng).stop;
-        if (stop === "match") { compId = g.fixtures.find((f) => f.id === g.pendingMatch)!.compId; if (!compId.startsWith("ch-")) g.pendingMatch = undefined; }
+        if (stop === "match") { compId = g.fixtures.find((f) => f.id === g.pendingMatch)!.compId; if (!compId.startsWith("t2-")) g.pendingMatch = undefined; }
       }
-      expect(compId.startsWith("ch-")).toBe(true);
+      expect(compId.startsWith("t2-cc-")).toBe(true);
+      expect(g.comps.find((c) => c.id === compId)?.tier2?.kind).toBe("circuit");
     }
   }, 60000);
 });

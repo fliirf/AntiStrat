@@ -209,8 +209,10 @@ export interface Competition {
   rosterLock?: [string, string];
   playoff?: { r16?: string; qf?: string; sf: string; final: string };
   field?: string[];             // events: the 8 teams in seed order
-  format?: "triple" | "double" | "single" | "cup"; // cup = VCT 2027 Cup, 12-team double elimination; Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
+  format?: "triple" | "double" | "single" | "cup" | "qp8" | "de8" | "de16" | "se"; // cup = VCT 2027 Cup, 12-team double elimination; Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
   thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
+  tier2?: { kind: "oq" | "po" | "lcq" | "circuit"; cycle?: "kickoff" | "cup1" | "cup2"; pool?: string; slots?: number; prize?: number; lan?: boolean };  // tier-2 bracket (opens.ts, circuit.ts)
+  advance?: number;             // Open Qualifier: teams left standing that go on to the playoffs
   requested?: string[];         // clubs whose request for a place the organiser accepted
   declined?: string[];          // ... and turned down
   gsl?: Record<string, string[]>; // Champions: GSL groups A-D (4 teams each, in seed order)
@@ -391,6 +393,7 @@ export interface GameState {
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
   opens?: Record<number, import("./opens").OpenBracket[]>;
+  opensState?: import("./opens").OpensState;  // VCT 2027 Opens cycles (opens.ts)
   gpr?: import("./gpr").GprState;
   press?: import("./press").PressState;
   travel?: import("./travel").TravelState;

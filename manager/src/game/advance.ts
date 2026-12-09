@@ -31,7 +31,9 @@ import { analystReport, prepDaily } from "./prep";
 import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdparty";
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
-import { opensDaily, openQualifier } from "./opens";
+import { opensDaily, opensSeasonStart } from "./opens";
+import { progressTier2 } from "./tier2events";
+import { play as lightSeries } from "./challengers";
 import { promisesDaily } from "./promises";
 import { travelDaily } from "./travel";
 import { socialAfterMatch, socialDaily, socialFinal } from "./social";
@@ -51,7 +53,7 @@ import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
 import { SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
-import type { AttrKey, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
+import type { AttrKey, ChSeries, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
 import { ensureInternationalTeams, ensureWorldLeagues, leagueTeams, pairKey, ownerTargets } from "./world";
 
@@ -878,6 +880,7 @@ function progressCup(g: GameState, c: Competition) {
 
 function progressComps(g: GameState, rng: Rng) {
   for (const c of g.comps) {
+    if (c.tier2) { progressTier2(g, rng, c); continue; }
     if (c.status === "upcoming" && g.date >= c.start) {
       c.status = "running";
       if (c.kind === "league" && c.region && c.region !== g.region) { /* background league */ }
@@ -982,7 +985,9 @@ function newSeason(g: GameState, rng: Rng) {
   g.season++;
   g.compStats = {};
   // VCT 2027: non-partner places are decided again every offseason by the Open Qualifier
-  const missed = g.ruleset === "2027" ? openQualifier(g, rng) : [];
+  // (the places are then won in the Opens in November, opens.ts)
+  if (g.ruleset === "2027") opensSeasonStart(g, rng);
+  const missed: string[] = [];
   const ids = leagueTeams(g).map((t) => t.id).filter((id) => !missed.includes(id));
   const seedOrder = [...ids].sort((a, b) => g.teams[b].champPoints - g.teams[a].champPoints || g.teams[b].reputation - g.teams[a].reputation);
   for (const t of Object.values(g.teams)) t.champPoints = 0;
@@ -1028,6 +1033,14 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     if (f.date !== g.date || f.result) continue;
     if (!g.unemployed && (f.home === g.userTeamId || f.away === g.userTeamId)) continue;
     const h = g.teams[f.home], a = g.teams[f.away];
+    if (f.compId.startsWith("t2-") && f.home !== g.userTeamId && f.away !== g.userTeamId) {
+      // tier-2 brackets between two AI clubs: the light tier-2 model
+      if (h.playerIds.length < 5 || a.playerIds.length < 5) { forfeit(g, f, h.playerIds.length >= 5); continue; }
+      const s = { a: h.id, b: a.id, date: f.date, round: f.round } as ChSeries;
+      lightSeries(g, rng, s, f.bestOf);
+      f.result = { score: s.score!, winner: s.winner!, maps: [], engine: "light" };
+      continue;
+    }
     aiMatchdayLineup(g, h); aiMatchdayLineup(g, a);
     const lus: [string[], string[]] = [lineupFor(g, h), lineupFor(g, a)];
     if (lus[0].length < 5 || lus[1].length < 5) { forfeit(g, f, lus[0].length >= 5); continue; }

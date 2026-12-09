@@ -3,10 +3,9 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { isAcademyTeam } from "../game/challengers";
 import { chDates, leagueRank } from "../game/challengers";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
-import { cupDrawDate } from "../game/calendar";
 import { circuitDates, type CircuitCup } from "../game/circuit";
 import { fmtShort } from "../game/dates";
-import type { OpenBracket } from "../game/opens";
+import { MAIN_POOLS, opensDates, type OpenBracket } from "../game/opens";
 import { computeCA } from "../game/player";
 import { useG, useGame } from "../game/store";
 import type { ChLeague, ChSeries, GameState, RegionId } from "../game/types";
@@ -49,19 +48,19 @@ export function Challengers() {
   };
   const tabs = (
     <div className="row" style={{ gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
-      {(g.ruleset === "2027" ? [["", "Liga"], ["opens", "Opens"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const : [["", "Liga"], ["ascension", "Ascension"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const).map(([k, l]) => (
+      {(g.ruleset === "2027" ? [["", "Opens"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const : [["", "Liga"], ["ascension", "Ascension"], ["sirkuit", "Sirkuit"], ["arsip", "Arsip"]] as const).map(([k, l]) => (
         <button key={k} className={`btn sm ${(tab ?? "") === k ? "primary" : "ghost"}`} onClick={() => nav(k ? `/challengers/${k}` : "/challengers")}>{l}</button>
       ))}
     </div>
   );
   const head = (
     <PageHead title="Challengers" sub={g.ruleset === "2027"
-      ? `Tier 2 musim ${g.season}: dua split per liga. Tidak ada Ascension lagi: klub tier 2 terbaik masuk VCT lewat Open Qualifier (offseason, kursi Kickoff) dan Open Playoffs (seminggu sebelum tiap Cup). Tim akademi ikut liga tapi tidak bisa naik.`
+      ? `Tier 2 musim ${g.season} (VCT 2027): tidak ada liga Challengers dan Ascension lagi. Jalur resmi = Opens per subregion (Open Qualifier, Qualifier Playoffs, LCQ) sebelum Kickoff, Cup 1, dan Cup 2. Di luar itu klub tier 2 main cup pihak ketiga (Sirkuit).`
       : `Tier 2 musim ${g.season}: dua split per liga, juara dan poin terbaik lanjut ke Ascension, juara Ascension promosi ke liga VCT. Tim akademi ikut liga tapi tidak bisa promosi.`}
       right={<select value={region} onChange={(e) => { setRegion(e.target.value as RegionId); setLid(null); }}>{REGIONS.map((r) => <option key={r} value={r}>{REGION_NAMES[r]}</option>)}</select>} />
   );
   if (tab === "ascension") return (<>{head}{tabs}<AscensionView region={region} /></>);
-  if (tab === "opens") return (<>{head}{tabs}<OpensView region={region} /></>);
+  if (tab === "opens" || (g.ruleset === "2027" && !tab)) return (<>{head}{tabs}<OpensView region={region} /></>);
   if (tab === "arsip") return (<>{head}{tabs}<ArchiveView region={region} /></>);
   if (tab === "sirkuit") return (<>{head}{tabs}<CircuitView region={region} /></>);
   return (
@@ -188,10 +187,11 @@ function AscensionView({ region }: { region: RegionId }) {
   );
 }
 
-function nextOpens(g: GameState, region: RegionId): string | null {
-  const cup = g.comps.find((c) => c.pending && (c.region ?? g.region) === region);
-  if (!cup) return null;
-  return `Berikutnya: Open Playoffs ${cup.short}, ${fmtShort(cupDrawDate(cup))}. Empat tim terbawah event sebelumnya lawan klub tier 2 terbaik, empat pemenang masuk ${cup.short}.`;
+function nextOpens(g: GameState, _region: RegionId): string | null {
+  const d = opensDates(g.season).find((x) => x.lcq >= g.date);
+  if (!d) return null;
+  const n = d.cycle === "kickoff" ? "Kickoff" : d.cycle === "cup1" ? "Cup 1" : "Cup 2";
+  return `Berikutnya: Opens ${n}. Open Qualifier ${fmtShort(d.oq)}, Qualifier Playoffs ${fmtShort(d.po)}, Last Chance Qualifier ${fmtShort(d.lcq)}.`;
 }
 
 function BracketBox({ b }: { b: OpenBracket }) {
@@ -222,22 +222,60 @@ function BracketBox({ b }: { b: OpenBracket }) {
 
 function OpensView({ region }: { region: RegionId }) {
   const g = useG();
-  const seasons = Object.keys(g.opens ?? {}).map(Number).sort((a, b) => b - a);
-  const list = seasons.flatMap((s) => (g.opens![s] ?? []).filter((b) => b.region === region).map((b) => ({ s, b })));
+  if (g.ruleset !== "2027") return <div className="empty">Opens hanya ada di aturan VCT 2027.</div>;
+  const comps = g.comps.filter((c) => c.tier2 && c.tier2.kind !== "circuit" && c.region === region);
+  const cycles = [["kickoff", "Kickoff"], ["cup1", "Cup 1"], ["cup2", "Cup 2"]] as const;
+  const instant = (g.opens?.[g.season] ?? []).filter((b) => b.region === region && b.id.startsWith("oq-"));
   const nxt = nextOpens(g, region);
+  const KIND = { oq: "Open Qualifier", po: "Qualifier Playoffs", lcq: "Last Chance Qualifier", circuit: "" } as const;
   return (
     <div className="grid g-side">
       <div className="col" style={{ gap: 14 }}>
-        {list.length === 0 && <div className="empty">Belum ada Open yang dimainkan di region ini. Open Qualifier pertama berjalan di offseason setelah musim {g.season}.</div>}
-        {list.map(({ b }) => <BracketBox key={b.id} b={b} />)}
+        {cycles.map(([cy, label]) => {
+          const cs = comps.filter((c) => c.tier2!.cycle === cy);
+          const oq = instant.filter((b) => b.id.startsWith(`oq-${cy}:`));
+          const q = g.opensState?.season === g.season ? g.opensState.qualified?.[`${cy}:${region}`] : undefined;
+          if (!cs.length && !oq.length) return null;
+          return (
+            <Panel key={cy} title={`Opens ${label} ${REGION_NAMES[region]}`} tight right={q ? <span className="faint" style={{ fontSize: 12 }}>Lolos: {q.map((id) => g.teams[id]?.short).join(", ")}</span> : undefined}>
+              <table className="tbl"><tbody>
+                {cs.map((c) => (
+                  <tr key={c.id} className={c.seeds?.includes(g.userTeamId) ? "me" : ""}>
+                    <td className="muted" style={{ width: 70 }}>{fmtShort(c.start)}</td>
+                    <td><Link to={`/competitions/${c.id}`}>{KIND[c.tier2!.kind]}{c.tier2!.pool && c.tier2!.pool !== "LCQ" ? ` · ${c.tier2!.pool}` : ""}</Link></td>
+                    <td className="num">{c.seeds?.length} tim</td>
+                    <td>{c.status === "done" ? (c.champion ? <>🏆 <TeamLink team={g.teams[c.champion]} short /></> : "selesai") : c.status === "running" ? "berjalan" : "akan datang"}</td>
+                  </tr>
+                ))}
+                {oq.map((b) => (
+                  <tr key={b.id}>
+                    <td className="muted">{fmtShort(b.date)}</td>
+                    <td>{b.name.replace(/^VCT \d+ \S+ Opens · /, "")}</td>
+                    <td className="num">{b.entrants.length} tim</td>
+                    <td className="faint" style={{ fontSize: 12 }}>Lolos: {b.qualified.map((id) => g.teams[id]?.short).join(", ")}</td>
+                  </tr>
+                ))}
+              </tbody></table>
+              {oq.length > 0 && (
+                <details style={{ margin: 10 }}>
+                  <summary className="faint" style={{ cursor: "pointer", fontSize: 12 }}>Lihat bagan Open Qualifier subregion lain</summary>
+                  <div className="col" style={{ gap: 10, marginTop: 8, overflowX: "auto" }}>{oq.map((b) => <BracketBox key={b.id} b={b} />)}</div>
+                </details>
+              )}
+            </Panel>
+          );
+        })}
+        {!comps.length && <div className="empty">Belum ada Opens musim ini. {nxt}</div>}
       </div>
       <div className="col" style={{ gap: 14 }}>
         {nxt && <Panel title="Berikutnya"><div className="muted" style={{ fontSize: 12 }}>{nxt}</div></Panel>}
-        <Panel title="Aturan VCT 2027">
+        <Panel title="Format VCT 2027 (Opens)">
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
-            Tim partner Riot langsung masuk Kickoff. Kursi sisanya (empat, di China dua) diperebutkan di Open Qualifier saat offseason: tim non-partner liga musim lalu dan klub tier 2 terbaik, 16 tim gugur Bo3.
-            Seminggu sebelum tiap Cup, empat tim terbawah event sebelumnya turun ke Open Playoffs dan bertemu klub tier 2 terbaik; empat pemenang mengisi Cup bersama delapan besar.
-            Tim non-partner yang gagal kembali ke tier 2. Partner yang gagal hanya absen dari Cup itu. Tim akademi tidak boleh ikut.
+            Partner Riot langsung masuk Kickoff; kursi lainnya ({region === "china" ? "dua di Kickoff, empat di tiap Cup" : "empat"}) direbut lewat Opens per subregion: {MAIN_POOLS[region].join(", ")}{region === "pacific" ? ", ditambah South Asia & Oceania lewat LCQ" : ""}.
+            <br />1. Open Qualifier online, Bo1 sistem gugur, sampai tersisa 8 tim per subregion.
+            <br />2. Qualifier Playoffs 8 tim double elimination: unggulan 1-4 mulai di upper bracket, 5-8 di lower bracket (sekali kalah gugur). Bo3, lower final dan grand final Bo5. Juaranya lolos.
+            <br />3. {region === "china" ? "China: peringkat teratas playoffs langsung lolos." : "Last Chance Qualifier: runner-up tiap playoff (plus subregion kecil) rebutan satu kursi terakhir."}
+            <br />Sebelum tiap Cup, peringkat 9-12 event sebelumnya turun ke Opens dan langsung dapat kursi playoffs. Tim akademi tidak boleh ikut.
           </div>
         </Panel>
       </div>
@@ -280,17 +318,16 @@ function CircuitView({ region }: { region: RegionId }) {
   const y = g.season;
   const d = chDates(y);
   const is27 = g.ruleset === "2027";
-  const tier1 = g.comps.filter((c) => !c.thirdParty && (!c.region || c.region === g.region)).map((c) => ({ label: c.short, from: c.start, to: c.end }));
-  const official = [
-    ...(is27 ? [{ label: "Open Qualifier (Kickoff)", from: `${y - 1}-11-01`, to: `${y - 1}-11-30` }] : []),
-    { label: is27 ? "Opens Play-In 1" : "Challengers Split 1", from: d.split1[0], to: d.split1F },
-    ...g.comps.filter((c) => c.short.startsWith("Cup") && (!c.region || c.region === g.region)).map((c) => ({ label: `Open Playoffs ${c.short}`, from: cupDrawDate(c), to: cupDrawDate(c) })),
-    { label: is27 ? "Opens Play-In 2" : "Challengers Split 2", from: d.split2[0], to: d.split2F },
-    ...(is27 ? [] : [{ label: "Ascension", from: d.ascQf, to: d.ascF }]),
+  const tier1 = g.comps.filter((c) => !c.thirdParty && !c.tier2 && (!c.region || c.region === g.region)).map((c) => ({ label: c.short, from: c.start, to: c.end }));
+  const official = is27 ? opensDates(y).map((o) => ({ label: `Opens ${o.cycle}`, from: o.oq, to: o.lcq })) : [
+    { label: "Challengers Split 1", from: d.split1[0], to: d.split1F },
+    { label: "Challengers Split 2", from: d.split2[0], to: d.split2F },
+    { label: "Ascension", from: d.ascQf, to: d.ascF },
   ];
   const months = Array.from({ length: 12 }, (_, i) => { const m = (10 + i) % 12; return { y: m >= 10 ? y - 1 : y, m: m + 1 }; });
   const inMonth = (from: string, to: string, mo: { y: number; m: number }) => { const k = `${mo.y}-${String(mo.m).padStart(2, "0")}`; return from.slice(0, 7) <= k && to.slice(0, 7) >= k; };
   const cups = [...(g.circuit?.cups ?? [])].filter((c) => c.region === region).reverse();
+  const live = g.comps.filter((c) => c.tier2?.kind === "circuit" && c.region === region && c.status !== "done");
   const upcoming = circuitDates(y).filter((x) => x > g.date);
   const MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const bar = (on: boolean, color: string) => <td style={{ padding: 2 }}><div style={{ height: 10, borderRadius: 3, background: on ? color : "var(--line, #2a2f3a)" }} /></td>;
@@ -307,10 +344,21 @@ function CircuitView({ region }: { region: RegionId }) {
             </tbody>
           </table>
           <div className="note" style={{ margin: 10 }}>
-            {is27 ? "Jalur resmi tier 2 (VCT 2027 Opens) cuma jalan Nov, Jan-Apr dan Mei-Jul. Agustus sampai Oktober, saat tier 1 main Cup 2 dan Champions, tier 2 hidup dari turnamen pihak ketiga."
+            {is27 ? "Jalur resmi tier 2 (VCT 2027 Opens) cuma jalan November, akhir Maret-April, dan Juli. Sisanya, termasuk Agustus sampai Oktober saat tier 1 main Cup 2 dan Champions, tier 2 hidup dari turnamen pihak ketiga."
               : "Challengers berhenti setelah Split 2, Ascension hanya untuk tim terbaik. Sisanya hidup dari turnamen pihak ketiga."}
           </div>
         </Panel>
+        {live.length > 0 && (
+          <Panel title="Sedang berjalan / akan datang" tight>
+            <table className="tbl"><tbody>{live.map((c) => (
+              <tr key={c.id} className={c.seeds?.includes(g.userTeamId) ? "me" : ""}>
+                <td className="muted">{fmtShort(c.start)}</td>
+                <td><Link to={`/competitions/${c.id}`}>{c.name}</Link>{c.tier2?.lan ? <span className="faint"> · LAN</span> : null}</td>
+                <td className="num">{c.seeds?.length} tim</td>
+                <td>{c.seeds?.includes(g.userTeamId) ? <span className="badge accent">tim kamu ikut</span> : null}</td>
+              </tr>))}</tbody></table>
+          </Panel>
+        )}
         <Panel title={`Sirkuit ${REGION_NAMES[region]} ${y}`} tight>
           {cups.length === 0 ? <div className="empty">Belum ada cup musim ini. Berikutnya: {upcoming[0] ? fmtShort(upcoming[0]) : "musim depan"}.</div> : (
             <table className="tbl">
@@ -318,7 +366,7 @@ function CircuitView({ region }: { region: RegionId }) {
               <tbody>{cups.map((c: CircuitCup) => (
                 <tr key={c.id}>
                   <td className="muted">{fmtShort(c.date)}</td>
-                  <td>{c.name}{c.lan ? <span className="faint"> · LAN</span> : null}</td>
+                  <td>{g.comps.some((x) => x.id === `t2-${c.id}`) ? <Link to={`/competitions/t2-${c.id}`}>{c.name}</Link> : c.name}{c.lan ? <span className="faint"> · LAN</span> : null}</td>
                   <td className="num">{c.entrants}</td>
                   <td className="num">${Math.round(c.prize / 1000)}k</td>
                   <td>{g.teams[c.top[0]] ? <TeamLink team={g.teams[c.top[0]]} /> : "-"}{c.final ? <span className="faint"> {c.final.join("-")}</span> : null}</td>
@@ -331,15 +379,15 @@ function CircuitView({ region }: { region: RegionId }) {
         {!g.teams[g.userTeamId]?.tier && !g.teams[g.userTeamId]?.partner && (
           <Panel title="Ikut sirkuit">
             <div className="col" style={{ gap: 8 }}>
-              <div className="muted" style={{ fontSize: 12 }}>Tim non-partner VCT boleh ikut cup terbuka di minggu tanpa jadwal VCT (LAN Finals tetap lewat undangan). Hadiahnya kecil, tapi menambal kas dan memberi jam terbang. Match dimainkan otomatis dengan engine penuh, hasil masuk inbox.</div>
+              <div className="muted" style={{ fontSize: 12 }}>Tim non-partner VCT boleh ikut cup terbuka di minggu tanpa jadwal VCT (LAN Finals tetap lewat undangan). Hadiahnya kecil, tapi menambal kas dan memberi jam terbang. Match-nya kamu mainkan sendiri seperti match biasa.</div>
               <button className={`btn sm ${g.circuitOptIn ? "" : "primary"}`} onClick={() => act((d) => { d.circuitOptIn = !d.circuitOptIn; }, { save: true })}>{g.circuitOptIn ? "Berhenti ikut sirkuit" : "Daftar ke sirkuit"}</button>
             </div>
           </Panel>
         )}
         <Panel title="Kenapa ini penting">
           <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
-            Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: liga resmi, Opens, dan cup pihak ketiga.
-            Klub yang tidak dapat tempat di liga resmi lebih sering ikut cup, dan klub yang terus rugi bisa bubar di offseason.
+            Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: Opens dan cup pihak ketiga.
+            Format cup: 8 tim double elimination (16 tim: babak 16 besar Bo3 dulu), Bo3, grand final Bo5. Klub yang terus rugi bisa bubar di offseason.
             LAN Finals (Desember dan Agustus) mengundang nama besar; cup terbuka di tengah musim untuk klub tanpa jadwal resmi.
           </div>
         </Panel>

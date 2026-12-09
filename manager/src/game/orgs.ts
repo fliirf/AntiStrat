@@ -27,7 +27,8 @@ export function tier2Monthly(g: GameState, rng: Rng) {
     // sponsors and backers cover most of the wages, not all: a top brand about breaks even, a small
     // one needs prize money from the official path and the third-party circuit (circuit.ts)
     const cover = 0.64 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.4 + rng.gauss(0, 0.05);
-    t.balance += Math.round(wages * cover - wages + 2000);
+    // +3.2k: streaming/content and small LAN appearance fees replace the old Challengers league prizes
+    t.balance += Math.round(wages * cover - wages + 3200);
   }
 }
 

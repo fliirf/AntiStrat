@@ -55,7 +55,7 @@ describe("a full season", () => {
     }
     expect(Object.values(g.teams).filter((t) => !t.tier && t.region !== g.region)).toHaveLength(36);
     // the other three leagues were played in full and fed the events
-    const otherLeagues = lastComps.filter((c) => c.region);
+    const otherLeagues = lastComps.filter((c) => c.region && !c.tier2);
     expect(otherLeagues).toHaveLength(9);
     for (const c of otherLeagues) expect(c.champion).toBeTruthy();
     const m1 = lastComps.find((c) => c.id === "masters1-2027")!, ch = lastComps.find((c) => c.id === "champions-2027")!;

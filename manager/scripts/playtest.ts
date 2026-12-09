@@ -237,6 +237,13 @@ for (const [name, world, region] of all.filter(([n]) => !pick.length || pick.inc
   console.log(`\n================ ${name}  (${r.secs.toFixed(0)}s, save ${r.kb}KB, season ${r.g.season})`);
   console.log("CA start", JSON.stringify(r.caStart), "\nCA end  ", JSON.stringify(r.caEnd));
   for (const s of r.report) console.log(s);
+  if (process.env.PT_SIZE) {
+    const sizes = Object.entries(r.g).map(([k, v]) => [k, Math.round((JSON.stringify(v) ?? "").length / 1024)] as const).sort((a, b) => b[1] - a[1]);
+    console.log("save by key (KB):", sizes.slice(0, 12).map(([k, v]) => `${k}:${v}`).join(" "));
+    const fxBy = new Map<string, number>();
+    for (const f of r.g.fixtures) { const k = f.compId.replace(/[-:].*$/, ""); fxBy.set(k, (fxBy.get(k) ?? 0) + JSON.stringify(f).length); }
+    console.log("fixtures by comp prefix (KB):", [...fxBy].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${Math.round(v / 1024)}`).join(" "));
+  }
   const byKind = new Map<string, Issue[]>();
   for (const i of r.issues) byKind.set(i.kind, [...(byKind.get(i.kind) ?? []), i]);
   for (const [k, list] of byKind) { console.log(`ISSUE ${k} x${list.length}`); for (const i of list.slice(0, 4)) console.log(`   ${i.date} ${i.msg}`); }

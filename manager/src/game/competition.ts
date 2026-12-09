@@ -42,7 +42,7 @@ export function lastUserResults(g: GameState, n = 5): Fixture[] {
 }
 
 /** Competitions the user follows: their own league plus the international events. */
-export const isMine = (g: GameState, c: Competition) => !c.region || c.region === g.region;
+export const isMine = (g: GameState, c: Competition) => (!c.region || c.region === g.region) && (!c.tier2 || !!c.seeds?.includes(g.userTeamId));
 
 export function currentComp(g: GameState): Competition | undefined {
   const mine = g.comps.filter((c) => isMine(g, c));

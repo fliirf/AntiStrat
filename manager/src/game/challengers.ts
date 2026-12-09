@@ -83,7 +83,8 @@ export function ensureChallengers(g: GameState) {
     const sorted = [...grp.teams].sort((a, b) => mine(b) - mine(a) || b.reputation - a.reputation);
     const teams = sorted.slice(0, MAX_TEAMS).map((t) => t.id);
     const series: ChSeries[] = [];
-    for (const [split, dates] of [[1, d.split1], [2, d.split2]] as const) {
+    // VCT 2027 has no Challengers league: tier 2 is the Opens (opens.ts) and the third-party circuit
+    if (g.ruleset !== "2027") for (const [split, dates] of [[1, d.split1], [2, d.split2]] as const) {
       roundRobin(teams).forEach((pairs, wi) => { for (const [a, b] of pairs) series.push({ a, b, date: dates[wi], round: `Split ${split} · Pekan ${wi + 1}` }); });
     }
     leagues.push({ id, region: grp.region, name: grp.name, teams, split: 1, tables: [{}, {}], series, champions: [], points: {} });
@@ -170,6 +171,14 @@ const rank = (tab: Record<string, ChRow>) => Object.entries(tab).sort((x, y) => 
 /** Daily: play today's Challengers matches, run split playoffs and Ascension. */
 export function challengersDaily(g: GameState, rng: Rng) {
   ensureChallengers(g);
+  if (g.ruleset === "2027") {
+    // a save from before: its league weeks are dropped (tier 2 is the Opens and the circuit now)
+    if (g.challengers!.leagues.some((l) => l.series.length)) {
+      for (const l of g.challengers!.leagues) l.series = [];
+      g.fixtures = g.fixtures.filter((f) => !(f.compId.startsWith("ch-") && !f.result));
+    }
+    return;
+  }
   const ch = g.challengers!;
   const d = chDates(g.season);
   for (const lg of ch.leagues) {
@@ -219,7 +228,7 @@ export function challengersDaily(g: GameState, rng: Rng) {
     }
   }
   // VCT 2027 has no Ascension: tier-2 clubs reach the league through the Opens (opens.ts)
-  if (g.ruleset !== "2027") ascensionDaily(g, rng, d);
+  ascensionDaily(g, rng, d);
 }
 
 function ascensionDaily(g: GameState, rng: Rng, d: ReturnType<typeof chDates>) {

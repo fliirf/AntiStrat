@@ -368,7 +368,7 @@ export function ensureWorldLeagues(g: GameState, rng: Rng) {
   if (g.date >= `${g.season}-01-14`) return;
   ensureInternationalTeams(g, rng);
   for (const r of OTHER_REGIONS(g)) {
-    if (g.comps.some((c) => c.region === r)) continue;
+    if (g.comps.some((c) => c.region === r && !c.tier2)) continue;
     const ts = regionTeams(g, r);
     const seed = [...ts].sort((a, b) => b.champPoints - a.champPoints || b.reputation - a.reputation).map((t) => t.id);
     const { comps, fixtures } = buildSeason(g.season, seed, rng, seed, { region: r, events: false, ruleset: g.ruleset });
