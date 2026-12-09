@@ -8,7 +8,7 @@ import { gprWeekly } from "./gpr";
 import { addDays } from "./dates";
 import { AGENTS, ALL_AGENTS, DEFAULT_MAP_POOL, MAP_POOL } from "./data/agents";
 import { COUNTRIES, HANDLE_PARTS, STAFF_FIRST, STAFF_LAST, TALENT_MAP, TEAM_NAMES } from "./data/countries";
-import { computeCA, wageDemand, marketValue } from "./player";
+import { caFromDesign, computeCA, designCA, wageDemand, marketValue } from "./player";
 import { Rng, clamp } from "./rng";
 import { defaultTactics } from "./tactics";
 import { buildRealWorld } from "./realworld";
@@ -112,7 +112,7 @@ export function makePlayer(rng: Rng, ids: IdGen, used: Set<string>, o: MakePlaye
   const others = rng.shuffle(ALL_AGENTS.filter((a) => !own.includes(a))).slice(0, role === "flex" ? 5 : 3);
   for (const ag of others) p.agents[ag] = clamp(Math.round(rng.range(3, role === "flex" ? 14 : 11)), 1, 20);
   for (const m of MAP_POOL) p.maps[m] = clamp(Math.round(rng.gauss(o.tier === "tier1" ? 12 : 9, 2.5)), 3, 19);
-  p.reputation = clamp(Math.round((ca - 70) * 0.75 + rng.gauss(0, 6)), 1, 100);
+  p.reputation = clamp(Math.round((designCA(ca) - 70) * 0.75 + rng.gauss(0, 6)), 1, 100);
   seedTraits(p, rng);
   p.caHistory.push({ date: o.date, ca });
   return p;
@@ -270,7 +270,7 @@ export function newGame(o: NewGameOpts): GameState {
     const age = clamp(Math.round(rng.gauss(19.5, 2.4)), 16, 26);
     const ca = Math.round(clamp(rng.gauss(108, 12), 75, 138));
     const pa = age <= 20 ? Math.round(clamp(rng.gauss(128, 20), ca, 195)) : undefined;
-    const p = makePlayer(rng, ids, used, { region: o.region, ca, age, tier: "challengers", pa, date });
+    const p = makePlayer(rng, ids, used, { region: o.region, ca: caFromDesign(ca), age, tier: "challengers", pa: pa && caFromDesign(pa), date });
     p.story = originStory(rng, p, age);
     p.club = rng.chance(0.75) ? `Tim Challengers ${COUNTRIES[p.nationality].name}` : "Tanpa tim (Premier)";
     players[p.id] = p;
@@ -280,7 +280,7 @@ export function newGame(o: NewGameOpts): GameState {
     for (let i = 0; i < 35; i++) {
       const age = clamp(Math.round(rng.gauss(19, 2)), 16, 25);
       const ca = Math.round(clamp(rng.gauss(102, 12), 72, 135));
-      const p = makePlayer(rng, ids, used, { region: r, ca, age, tier: "challengers", pa: Math.round(clamp(rng.gauss(125, 16), ca + 4, 192)), date });
+      const p = makePlayer(rng, ids, used, { region: r, ca: caFromDesign(ca), age, tier: "challengers", pa: caFromDesign(Math.round(clamp(rng.gauss(125, 16), ca + 4, 192))), date });
       p.story = originStory(rng, p, age);
       p.club = "Tanpa tim (Premier)";
       players[p.id] = p;
@@ -288,7 +288,7 @@ export function newGame(o: NewGameOpts): GameState {
   }
   for (let i = 0; i < 14; i++) {
     const otherRegion = i < 8 ? o.region : rng.pick((["americas", "emea", "pacific", "china"] as RegionId[]).filter((r) => r !== o.region));
-    const p = makePlayer(rng, ids, used, { region: otherRegion, ca: Math.round(rng.gauss(134, 9)), age: rng.int(21, 29), tier: "free", date });
+    const p = makePlayer(rng, ids, used, { region: otherRegion, ca: caFromDesign(Math.round(rng.gauss(134, 9))), age: rng.int(21, 29), tier: "free", date });
     p.story = [`Agen bebas setelah kontrak terakhirnya habis.`];
     p.club = "Agen bebas";
     players[p.id] = p;

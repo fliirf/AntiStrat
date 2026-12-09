@@ -6,7 +6,7 @@ import { addXp, LEVEL } from "./growth";
 import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger } from "./inbox";
-import { computeCA } from "./player";
+import { caFromDesign, computeCA, designCA } from "./player";
 import { clamp, Rng, sigmoid } from "./rng";
 import { MAX_ROSTER, MIN_WAGE, signPlayer, transferWindowOpen } from "./transfers";
 import type { GameState, Player, Team } from "./types";
@@ -67,7 +67,7 @@ export const academyCandidates = (g: GameState) => Object.values(g.players).filt
 export function joinAcademy(g: GameState, p: Player): string {
   if (p.teamId || p.academyOf) return "Pemain ini tidak tersedia.";
   if (academyPlayers(g).length >= capacity(g)) return `Akademi penuh (${capacity(g)} pemain). Tingkatkan level untuk menambah kapasitas.`;
-  if (computeCA(p) >= 140) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
+  if (designCA(computeCA(p)) >= 140) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
   p.academyOf = g.userTeamId;
   p.club = `${g.teams[g.userTeamId].short} Academy`;
   g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 25, 0, 95);
@@ -153,8 +153,8 @@ export function academyIntake(g: GameState, rng: Rng) {
   const names: string[] = [];
   for (let i = 0; i < slots; i++) {
     const ca = Math.round(clamp(rng.gauss(88 + a.level * 4, 8), 65, 118));
-    const p = makePlayer(rng, gen, used, { region: g.region, ca, age: rng.int(16, 17), tier: "challengers", date: g.date,
-      pa: Math.round(clamp(rng.gauss(120 + a.level * 8, 20), ca + 10, 195)) });
+    const p = makePlayer(rng, gen, used, { region: g.region, ca: caFromDesign(ca), age: rng.int(16, 17), tier: "challengers", date: g.date,
+      pa: caFromDesign(Math.round(clamp(rng.gauss(120 + a.level * 8, 20), ca + 10, 195))) });
     p.story = [`Lulus seleksi akademi ${g.teams[g.userTeamId].short} dari ${COUNTRIES[p.nationality].name}.`];
     p.academyOf = g.userTeamId;
     p.club = `${g.teams[g.userTeamId].short} Academy`;

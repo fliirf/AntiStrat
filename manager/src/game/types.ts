@@ -334,6 +334,10 @@ export interface Manager {
 }
 
 export interface GameState {
+  teamForm?: Record<string, number>;   // team form random walk in attribute points (form.ts)
+  teamSeason?: Record<string, number>; // team fit with this season's meta, redrawn every season (form.ts)
+  teamScouted?: Record<string, number>; // recent champions studied by every opponent (form.ts)
+  formSalt?: number;                    // seed of the form-on-the-day hash (form.ts)
   version: number;
   mapPool?: string[];           // active competitive map pool (maps.ts)
   mapHistory?: Record<string, string>; // map -> date it last entered or left the pool

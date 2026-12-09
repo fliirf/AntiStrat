@@ -8,9 +8,11 @@ import { ALL_AGENTS, ALL_MAPS } from "./data/agents";
 import { MAX_TRAITS, traitDef } from "./traits";
 import { COUNTRIES } from "./data/countries";
 import DB from "./data/realdb.json";
-import { computeCA, marketValue, wageDemand } from "./player";
+import { computeCA, designCA, marketValue, wageDemand } from "./player";
+import CAL from "./data/calibration.json";
 import { clamp, type Rng } from "./rng";
 import { randomSliders } from "./style";
+import { balancedFive } from "./lineup";
 import { defaultTactics } from "./tactics";
 import type { AgentClass, AttrKey, HiddenKey, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole } from "./types";
 import { ATTR_KEYS, HIDDEN_KEYS } from "./types";
@@ -29,6 +31,7 @@ interface DbStaff { id: string; n: string; fn: string | null; nat: string | null
 interface Db { meta: { dibuat: string; atribusi: string[]; lisensi: string; gambar?: string; snapshot: Record<string, unknown> }; teams: DbTeam[]; players: DbPlayer[]; staff: DbStaff[]; free?: Record<string, string[]> }
 
 const db = DB as unknown as Db;
+const CALIBRATED = (CAL as unknown as { players: Record<string, [number[], number, number]> }).players;
 export const REAL_META = db.meta;
 export const LEAGUE_SIZE = 12;
 
@@ -111,8 +114,10 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
   const roles = {} as Record<TeamRole, number>;
   ROLES.forEach((r, i) => { roles[r] = d.rf[i] ?? 8; });
   const primaryRole: TeamRole = d.igl ? "igl" : d.cls === "flex" ? "flex" : ROLES.filter((r) => r !== "igl").sort((a, b) => roles[b] - roles[a])[0];
+  // attributes fitted to the player's pro numbers (scripts/calibrate), else the database estimate
+  const cal = CALIBRATED[d.id];
   const attrs = {} as Record<AttrKey, number>;
-  ATTR_KEYS.forEach((k, i) => { attrs[k] = d.a[i] ?? 10; });
+  ATTR_KEYS.forEach((k, i) => { attrs[k] = cal ? cal[0][i] : d.a[i] ?? 10; });
   const hidden = {} as Record<HiddenKey, number>;
   HIDDEN_KEYS.forEach((k, i) => { hidden[k] = d.hd[i] ?? 10; });
   const nat = d.nat && COUNTRIES[d.nat] ? d.nat : teamCc && COUNTRIES[teamCc] ? teamCc : ({ americas: "US", emea: "TR", pacific: "KR", china: "CN" } as const)[teamRegion];
@@ -131,20 +136,20 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
   };
   if (!p.languages.includes("en") && (tier1 || rng.chance(0.4))) p.languages.push("en");
   // the database CA uses the same weighting; close the small rounding gap so CA matches exactly
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3 && !cal; i++) {
     const diff = (d.ca - computeCA(p)) / 10;
     if (Math.abs(diff) < 0.05) break;
     for (const k of ATTR_KEYS) p.attrs[k] = clamp(p.attrs[k] + diff, 1, 20);
   }
   for (const k of ATTR_KEYS) p.attrs[k] = Math.round(p.attrs[k] * 10) / 10;
   const ca = computeCA(p);
-  p.pa = Math.max(ca, d.pa);
+  p.pa = Math.max(ca, cal ? cal[2] : d.pa);
   if (d.ph) p.photo = d.ph;
   if (d.s) p.career = { rating: d.s[0], acs: d.s[1] ?? 0, kast: d.s[2], kpr: d.s[3], dpr: d.s[4], maps: d.s[5] ?? 0 };
   if (Object.keys(d.pm).length) p.mapStats = Object.fromEntries(Object.entries(d.pm).map(([m, v]) => [m, [v[0] ?? 0, v[1] ?? null]]));
   p.honours = d.pr.map(([ev, team, place]) => `${place === "1" ? "Juara" : `Peringkat ${place}`} ${ev.replace(/\//g, " ").replace(/^VCT /, "VCT ")} (${team})`);
   if (d.tr.length) p.traits = d.tr.filter((x) => x[0] && traitDef(x[0])).slice(0, MAX_TRAITS).map(([id]) => ({ id: id!, name: traitDef(id!)!.name }));
-  p.reputation = clamp(Math.round((ca - 70) * 0.75 + d.pr.length * 4 + rng.gauss(0, 4)), 1, 100);
+  p.reputation = clamp(Math.round((designCA(ca) - 70) * 0.75 + d.pr.length * 4 + rng.gauss(0, 4)), 1, 100);
   p.story = p.honours.slice(0, 3);
   if (!p.story.length) p.story = [tier1 ? "Pemain VCT." : `Pemain Challengers ${COUNTRIES[nat]?.name ?? ""}.`.replace(" .", ".")];
   p.caHistory.push({ date, ca });
@@ -279,11 +284,11 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
   }
   // starters, tactics, chemistry
   for (const t of Object.values(teams)) {
-    const order = [...t.playerIds].sort((a, b) => {
-      const sa = dbPlayers.get(a)?.st === "starter" ? 1 : 0, sb = dbPlayers.get(b)?.st === "starter" ? 1 : 0;
-      return sb - sa || ca(b) - ca(a);
-    });
-    t.starters = order.slice(0, 5);
+    // the club's own listed starters first (a signing's "starter" tag is from his old team), then ability,
+    // with an IGL and a controller in the five (lineup.ts)
+    const own = (id: string) => (dbPlayers.get(id)?.st === "starter" && dbPlayers.get(id)?.tm === t.id ? 1 : 0);
+    const order = [...t.playerIds].sort((a, b) => own(b) - own(a) || ca(b) - ca(a));
+    t.starters = balancedFive(t.playerIds.map((id) => players[id]), order);
     t.tactics = defaultTactics(t.starters.map((id) => players[id]));
     t.tactics.sliders = randomSliders(rng, t.aiStyle);
     const ids = t.playerIds;
