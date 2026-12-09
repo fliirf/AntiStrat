@@ -174,6 +174,15 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
     const more = Object.values(g.teams).filter((t) => t.tier === 2 && t.region === r && !isAcademyTeam(t) && t.playerIds.length >= 5 && !q.includes(t.id))
       .sort((a, b) => strength(g, b) - strength(g, a));
     while (q.length < FIELD - keep.length && more.length) q.push(more.shift()!.id);
+  } else if (g.comps.some((x) => x.tier2 && x.tier2.kind !== "circuit" && x.region === r && x.tier2.cycle === (cup.id.includes("stage1") ? "cup1" : "cup2"))) {
+    // this cycle's Opens did not finish in time: playoff winners first, then the strongest clubs
+    // (no instant bracket, so the user's matches are never simulated behind their back)
+    const cy = cup.id.includes("stage1") ? "cup1" : "cup2";
+    const champs = g.comps.filter((x) => x.tier2?.cycle === cy && x.region === r && x.tier2.kind !== "oq" && x.tier2.kind !== "circuit" && x.champion).map((x) => x.champion!);
+    q = [...new Set(champs)].filter((id) => !keep.includes(id)).slice(0, FIELD - keep.length);
+    const more = Object.values(g.teams).filter((t) => t.tier === 2 && t.region === r && !isAcademyTeam(t) && t.playerIds.length >= 5 && !q.includes(t.id))
+      .sort((a, b) => strength(g, b) - strength(g, a));
+    while (q.length < FIELD - keep.length && more.length) q.push(more.shift()!.id);
   } else {
     const b: OpenBracket = { id: `op-${cup.id}`, name: `Open Playoffs ${REGION_NAMES[r]} · ${cup.short} ${g.season}`, region: r, date: g.date, entrants, series: [], qualified: [] };
     q = runBracket(g, rng, b, FIELD - keep.length);
@@ -211,7 +220,15 @@ export function openPlayoffs(g: GameState, rng: Rng, cup: Competition) {
 export function opensDaily(g: GameState, rng: Rng) {
   if (!is2027(g)) return;
   opensCycleDaily(g, rng);
-  for (const c of g.comps) if (c.pending && g.date >= cupDrawDate(c)) openPlayoffs(g, rng, c);
+  for (const c of g.comps) {
+    if (!c.pending || g.date < cupDrawDate(c)) continue;
+    // the Opens of this cycle can run late (the user's matches); the draw waits until the eve of the Cup
+    const cycle: OpensCycle = c.id.includes("stage1") ? "cup1" : "cup2";
+    const r = c.region ?? g.region;
+    const running = g.comps.some((x) => x.tier2 && x.tier2.kind !== "circuit" && x.tier2.cycle === cycle && x.region === r && x.status !== "done");
+    if (running && !opensQualified(g, cycle, r) && g.date < addD(c.start, -1)) continue;
+    openPlayoffs(g, rng, c);
+  }
 }
 
 // ---------------------------------------------------------------- VCT 2027 Opens cycles

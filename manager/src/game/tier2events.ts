@@ -25,6 +25,14 @@ export function tier2Order(g: GameState, c: Competition): string[] | null {
   return w ? bracketOrder(g, c, nodes, [w]) : null;
 }
 
+/** After the user's match: put the next round on the calendar now, so the bracket keeps one round a
+ * day (progressComps already ran today, before the user played). */
+export function scheduleTier2(g: GameState, c: Competition) {
+  if (c.status !== "running") return;
+  progressBracket(g, c, tier2Nodes(c), c.seeds ?? [], c.start, (round, date, home, away, bestOf) =>
+    g.fixtures.push({ id: newId(g, "fx"), compId: c.id, round, date, home, away, bestOf }));
+}
+
 export function progressTier2(g: GameState, rng: Rng, c: Competition) {
   if (c.status === "done") return;
   if (c.status === "upcoming") { if (g.date < c.start) return; c.status = "running"; }

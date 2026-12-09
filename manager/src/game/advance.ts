@@ -32,7 +32,7 @@ import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdpar
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
 import { opensDaily, opensSeasonStart } from "./opens";
-import { progressTier2 } from "./tier2events";
+import { progressTier2, scheduleTier2 } from "./tier2events";
 import { play as lightSeries } from "./challengers";
 import { promisesDaily } from "./promises";
 import { travelDaily } from "./travel";
@@ -78,6 +78,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   const tier2 = /^(ch|t2)-/.test(f.compId);   // a tier-2 career's own matches: no VCT ranking or awards
   if (!tier2) { gprSeries(g, f); awardsSeries(g, f, res); }
   if (comp && comp.kind === "event" && (f.round === "Final" || f.round === "Grand Final")) socialFinal(g, f, comp.name);
+  if (comp?.tier2) scheduleTier2(g, comp);
   const level = /^(ch|t2)-/.test(f.compId) ? LEVEL.challengers : comp?.id.startsWith("champions") ? LEVEL.champions : comp?.id.startsWith("masters") ? LEVEL.masters : f.group ? LEVEL.league : LEVEL.playoff;
   res.maps.forEach((m) => {
     const mapWinner = m.score[0] > m.score[1] ? 0 : 1;
@@ -1028,6 +1029,8 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   g.date = addDays(g.date, 1);
   // daily fatigue recovery
   for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
+  // a user match left behind (two on one day, a bracket that ran late) is played today instead of never
+  if (!g.unemployed) for (const f of g.fixtures) if (f.date < g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId)) f.date = g.date;
   // AI matches today
   for (const f of g.fixtures) {
     if (f.date !== g.date || f.result) continue;
@@ -1081,6 +1084,20 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
       forfeit(g, uf, uf.home === g.userTeamId);
       addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `Menang WO atas ${opp.name}`, body: `${opp.name} tidak bisa menurunkan lima pemain, jadi tim kita menang walkover ${uf.result!.score.join("-")}.` });
       return { stop: "inbox" };
+    }
+    const me = g.teams[g.userTeamId];
+    const short = 5 - lineupFor(g, me).length;
+    if (short > 0) {
+      // match day without five fit players: the club signs emergency stand-ins from the free agents
+      const before = new Set(me.playerIds);
+      fillUserSquad(g, rng, me, me.playerIds.length + short);
+      const added = me.playerIds.filter((id) => !before.has(id)).map((id) => g.players[id]?.handle);
+      if (lineupFor(g, me).length < 5) {
+        forfeit(g, uf, uf.home !== g.userTeamId);
+        addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `Kalah WO lawan ${opp.name}`, body: `Kita tidak punya lima pemain yang bisa main, jadi pertandingan ini kalah walkover. Segera rekrut pemain di Transfer.` });
+        return { stop: "inbox" };
+      }
+      addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: "Pemain darurat dikontrak", body: `Hari ini ada pertandingan tapi kita kurang pemain, jadi manajemen mengontrak pemain bebas: ${added.join(", ")}. Cek kontraknya di Skuad.` });
     }
     g.pendingMatch = uf.id; return { stop: "match" };
   }

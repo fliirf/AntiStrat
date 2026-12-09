@@ -180,7 +180,12 @@ describe("tier-2 career", () => {
       let compId = "";
       for (let i = 0; i < 120 && !compId.startsWith("t2-"); i++) {
         stop = advanceDay(g, rng).stop;
-        if (stop === "match") { compId = g.fixtures.find((f) => f.id === g.pendingMatch)!.compId; if (!compId.startsWith("t2-")) g.pendingMatch = undefined; }
+        if (stop === "match") {
+          const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
+          compId = f.compId;
+          // another event first (a third-party invitational): settle it and look further
+          if (!compId.startsWith("t2-")) { f.result = { score: [2, 0], winner: f.home, maps: [], engine: "wo" }; g.pendingMatch = undefined; }
+        }
       }
       expect(compId.startsWith("t2-cc-")).toBe(true);
       expect(g.comps.find((c) => c.id === compId)?.tier2?.kind).toBe("circuit");
