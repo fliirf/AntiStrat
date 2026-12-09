@@ -90,3 +90,34 @@ Favourite's Bo3 win rate by lineup CA gap (fresh real world, Pacific, form on, 1
 
 Dynasty check (4 seeds x 3 seasons): distinct regional winners per 9 events 5.1 (was 5.2, real 5.5),
 regional back-to-back 16% (real 21%).
+
+## Challengers league strength (`leagues.ts`)
+
+Inside one Challengers league the numbers are zero-sum, so before this every league's average player
+looked equally good (South Asia = Korea). `leagues.ts` scores each league by its teams' places at
+Ascension 2023-2025 (vlr.gg / thespike.gg prize tables; only stated places), shrinks the score toward
+average with 3 phantom teams, turns it into a rating offset (x0.6, the region-results scale of
+attributes.py) and centres it per region. `targets.ts` adds it to the domestic part of a tier-2
+player's sample along the Challengers->VCT stat direction; `players.ts` moves players without stats by
+the same offset times the fitted duel-points-per-rating slope (17.6).
+
+| League | rating offset |
+|---|---|
+| Türkiye | +0.12 |
+| Korea | +0.11 |
+| North America | +0.10 |
+| France | +0.05 |
+| DACH | +0.04 |
+| SEA | 0.00 |
+| Japan | -0.02 |
+| Brazil | -0.02 |
+| MENA | -0.03 |
+| Oceania | -0.03 |
+| South Asia | -0.06 |
+| Eastern / Northern Europe | -0.07 |
+| HK/TW | -0.10 |
+| Latin America | -0.11 |
+
+Average CA change of tier-2 players: Türkiye +4.4, NA +3.9, Korea +3.0 ... South Asia -1.5, Latin
+America -5.0. EMEA rests on few known places (2023-24 standings were incomplete), so its offsets are
+mostly prior.

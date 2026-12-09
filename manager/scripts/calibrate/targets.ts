@@ -8,6 +8,7 @@
 // so a 300-round sample is not trusted like a 5,000-round one, and tier-1 players with little VCT play
 // are pulled toward a lower-table level until VCT numbers back them up (same rule as attributes.py).
 import DB from "../../src/game/data/realdb.json";
+import { leagueOffsets, teamLeagueDelta } from "./leagues";
 
 export interface Target {
   id: string; handle: string; team: string; tier: 1 | 2; cls: string; n: number; vct: number;
@@ -45,6 +46,7 @@ function quantile(xs: number[], q: number) {
 
 export function buildTargets(): Map<string, Target> {
   const tierOf = new Map(db.teams.map((t) => [t.id, t.t]));
+  const offs = leagueOffsets();
   const rows: { p: DbP; r: Raw; tier: 1 | 2; cls: string }[] = [];
   for (const p of db.players) {
     if (!p.s) continue;
@@ -52,6 +54,12 @@ export function buildTargets(): Map<string, Target> {
     if (!r) continue;
     const tier = tierOf.get(p.tm) === 1 || r.vct >= VCT_PROVEN_FOR_TIER1 ? 1 : 2;
     const cls = ["duelist", "initiator", "controller", "sentinel"].includes(p.cls) ? p.cls : p.sh ?? "initiator";
+    // Challengers league strength (leagues.ts) on the domestic, non-VCT part of the sample, along the
+    // same stat direction as the Challengers->VCT offset (rating -0.14 = kpr -0.06, dpr +0.04, ...)
+    if (tier === 2) {
+      const d = teamLeagueDelta(p.tm, offs) * (1 - Math.min(1, r.vct / r.n)), k = d / 0.14;
+      r.rating += d; r.kpr += 0.06 * k; r.dpr -= 0.04 * k; r.acs += 15 * k; r.kast += 4 * k; r.adr += 13 * k; r.fkpr += 0.01 * k; r.fdpr -= 0.005 * k;
+    }
     rows.push({ p, r, tier, cls });
   }
   // priors per (level, class), like attributes.py

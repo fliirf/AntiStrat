@@ -13,6 +13,7 @@
 //    tier's old -> new linear map.
 // 3. CA follows the new attributes (game formula), PA keeps the player's old headroom above CA.
 // Output: src/game/data/calibration.json (realworld.ts applies it to new saves).
+import { leagueOffsets, teamLeagueDelta } from "./leagues";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { computeCA } from "../../src/game/player";
@@ -153,13 +154,17 @@ for (const tier of [1, 2] as const) {
   const ids = [...newD.keys()].filter((id) => tierOf.get(id) === tier);
   maps[tier] = lstsq(ids.map((id) => [1, oldD.get(id)!]), ids.map((id) => newD.get(id)!));
 }
+// ...plus their Challengers league's strength (leagues.ts), in duel points per rating point of the fitted tier-2 players
+const fit2 = S.fitted.filter((t) => t.tier === 2);
+const perRating = lstsq(fit2.map((t) => [1, t.rating]), fit2.map((t) => newD.get(t.id)!))[1];
+const offs = leagueOffsets();
 let unmeasured = 0;
 for (const d of db.players) {
   const p = S.g.players[d.id];
   if (!p || out[d.id]) continue;
   const tier = teamTier.get(d.tm) === 1 ? 1 : 2;
   const a = { ...p.attrs };
-  setDuel(a, dot(maps[tier], [1, duelOf(a)]));
+  setDuel(a, dot(maps[tier], [1, duelOf(a)]) + (tier === 2 ? perRating * teamLeagueDelta(d.tm, offs) : 0));
   finish(p, a);
   unmeasured++;
 }
@@ -174,7 +179,7 @@ const meta = {
   metode: "Inverse calibration in a neutral lobby (4 league-average teammates vs 5 league-average opponents) against VCT-league-scale stats; see scripts/calibrate/README.md",
   engine: { SKILL: K.SKILL, SKILL_MULT: K.SKILL_MULT, AGG: K.AGG, CLUTCH_BASE: K.CLUTCH_BASE, ASSIST_P: BOX.ASSIST_P },
   referensi_duel: +Dref.toFixed(2), probe: SAMPLES, maps_per_probe: MAPS, r2: fitInfo,
-  pemain_terukur: S.fitted.length, pemain_tanpa_statistik: unmeasured,
+  pemain_terukur: S.fitted.length, duel_per_rating_t2: +perRating.toFixed(2), pemain_tanpa_statistik: unmeasured,
   peta_tanpa_statistik: { tier1: maps[1].map((x) => +x.toFixed(3)), tier2: maps[2].map((x) => +x.toFixed(3)) },
   ca_rata: { sebelum: +mean(caOld).toFixed(1), sesudah: +mean(caNew).toFixed(1) },
   skala_ca: { tier2: anchor(2), tier1: anchor(1) },
