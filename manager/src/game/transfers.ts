@@ -1,4 +1,5 @@
 // Transfers, contracts and staff hiring (GDD "Transfer, kontrak, agen, dan visa", "Staf").
+import { wageMarket } from "./subregions";
 import { aiStarters } from "./lineup";
 import { contractStarterPromise } from "./promises";
 import { socialTransfer } from "./social";
@@ -37,7 +38,7 @@ export interface AgentReply { accept: boolean; walked: boolean; text: string; co
 
 /** One round of talks: the agent accepts, counters with a wage and a clause, or walks away. */
 /** What the player asks from this club: a partner team pays at least the league minimum. */
-const demandFor = (g: GameState, p: Player, team: Team) => Math.max(wageDemand(p, g.date, team.reputation), team.tier ? 0 : MIN_WAGE);
+const demandFor = (g: GameState, p: Player, team: Team) => Math.max(wageDemand(p, g.date, team.reputation, wageMarket(team)), team.tier ? 0 : MIN_WAGE);
 
 export function agentRespond(g: GameState, p: Player, team: Team, o: ContractOffer, patienceLeft: number): AgentReply {
   const ag = agentOf(p);

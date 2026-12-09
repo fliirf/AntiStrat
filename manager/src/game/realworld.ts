@@ -4,6 +4,7 @@
 // organisations. Everyone else is a tier-2 (Challengers) club. Offseason rosters in the database are
 // incomplete, so league teams with fewer than five players sign the best tier-2 players of their
 // region, and small tier-2 clubs are topped up with unsigned Premier talent.
+import { wageMarket } from "./subregions";
 import { ALL_AGENTS, ALL_MAPS } from "./data/agents";
 import { MAX_TRAITS, traitDef } from "./traits";
 import { COUNTRIES } from "./data/countries";
@@ -158,9 +159,11 @@ function toPlayer(rng: Rng, d: DbPlayer, teamRegion: RegionId, teamCc: string | 
 
 function contractFor(rng: Rng, p: Player, t: Team, d: DbPlayer | null, date: string) {
   const endYear = d?.end ? Number(d.end.slice(0, 4)) - (d.end.slice(5) === "01" ? 1 : 0) : 2027 + rng.int(0, 1);
-  const wage = d?.w ? Math.round(d.w / 1000) * 1000 : Math.round(wageDemand(p, date, t.reputation) * rng.range(0.8, 1.05) / 1000) * 1000;
+  // tier-2 contracts are not public: estimates, scaled to the club's local market
+  const mk = wageMarket(t);
+  const wage = d?.w ? Math.round(d.w * mk / 1000) * 1000 : Math.round(wageDemand(p, date, t.reputation, mk) * rng.range(0.8, 1.05) / 1000) * 1000;
   p.teamId = t.id;
-  p.contract = { teamId: t.id, wage: Math.max(t.tier ? 12000 : 50000, wage), start: "2026-11-01", end: `${clamp(endYear, 2027, 2031)}-11-30`, buyout: 0 };
+  p.contract = { teamId: t.id, wage: Math.max(t.tier ? Math.round(12000 * mk / 1000) * 1000 : 50000, wage), start: "2026-11-01", end: `${clamp(endYear, 2027, 2031)}-11-30`, buyout: 0 };
   p.contract.buyout = d?.bo ?? Math.round(marketValue(p, date) * rng.range(1.4, 2.4) / 5000) * 5000;
   p.tier = t.tier ? "challengers" : "tier1";
   t.playerIds.push(p.id);

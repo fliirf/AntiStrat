@@ -1,3 +1,4 @@
+import { wageMarket } from "../game/subregions";
 import { useMemo, useState } from "react";
 import { money } from "../game/format";
 import { marketValue, wageDemand } from "../game/player";
@@ -18,7 +19,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const own = p.teamId === team.id;
   const otherClub = p.teamId && !own ? g.teams[p.teamId] : null;
   const value = marketValue(p, g.date);
-  const demand = wageDemand(p, g.date, team.reputation);
+  const demand = wageDemand(p, g.date, team.reputation, wageMarket(team));
   const gm = team.staffIds.map((id) => g.staff[id]).find((s) => s.role === "gm");
   const neg = gm?.attrs.negosiasi ?? 6;
   // a good GM reads the demand precisely; a weak one gives a wide guess

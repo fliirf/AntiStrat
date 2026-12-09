@@ -1,4 +1,4 @@
-import { HOME_POOLS, isHomeResident } from "./subregions";
+import { HOME_POOLS, isHomeResident , wageMarket } from "./subregions";
 // Starting a career below the VCT: take over a tier-2 club of the real database, or found a new
 // organisation. The club plays its Challengers league (real fixtures), the third-party circuit and
 // the Opens (circuit.ts, opens.ts); a place in the VCT has to be won through the Opens.
@@ -50,7 +50,8 @@ export function fillUserSquad(g: GameState, rng: Rng, t: Team, target = 6) {
   const picks = [...local.slice(2, 2 + needLocal), ...local.slice(0, 2), ...[...local.slice(2 + needLocal, 10), ...away.slice(4, 10)].sort((a, b) => computeCA(b) - computeCA(a))];
   for (const p of picks) {
     if (t.playerIds.length >= target) break;
-    const wage = Math.max(18000, Math.round(Math.min(wageDemand(p, g.date, t.reputation), 60000) / 1000) * 1000);
+    const mk = wageMarket(t);
+    const wage = Math.max(Math.round(18000 * mk / 1000) * 1000, Math.round(Math.min(wageDemand(p, g.date, t.reputation, mk), 60000 * mk) / 1000) * 1000);
     signPlayer(g, rng, p, t, 0, { wage, years: rng.int(1, 2), signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false });
   }
 }

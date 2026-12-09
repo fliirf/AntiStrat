@@ -4,7 +4,7 @@
 // wage. Most business happens in the offseason (November to the Kickoff lock); a few moves happen
 // in the open windows during the season. Clubs in debt sell more easily; poor seasons put ageing,
 // out-of-form starters on the transfer list.
-import { isImport } from "./subregions";
+import { isImport , wageMarket } from "./subregions";
 import { addMsg } from "./inbox";
 import { ageOn, daysBetween } from "./dates";
 import { REGION_NAMES } from "./data/countries";
@@ -155,7 +155,7 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
       fee = ask.ok ? Math.round(value * (from.balance < 0 ? 0.85 : 1) / 5000) * 5000 : ask.counter ?? Infinity;
       if (from.starters.includes(p.id) && from.playerIds.length <= 6 && !isOffseason(g.date)) continue;
     }
-    const wage = Math.max(p.contract?.wage ?? 0, wageDemand(p, g.date, buyer.reputation));
+    const wage = Math.max(p.contract?.wage ?? 0, wageDemand(p, g.date, buyer.reputation, wageMarket(buyer)));
     const offer: ContractOffer = { wage: Math.round(wage * rng.range(1.0, 1.15) / 1000) * 1000, years: rng.int(1, 3), signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false };
     // the buyer keeps a cushion after the fee, and the new wage must fit its budget unless the
     // club is rich enough to run a loss for a while

@@ -53,12 +53,14 @@ export const age = (p: Player, date: string) => ageOn(p.birth, date);
 /** Stars out of 5 in half steps, like a scout's star rating of CA/PA. */
 export const stars = (ca: number) => clamp(Math.round(((ca - 70) / 120) * 10) / 2, 0.5, 5);
 
-export function wageDemand(p: Player, date: string, teamRep = 5000): number {
+export function wageDemand(p: Player, date: string, teamRep = 5000, market = 1): number {
   const ca = designCA(computeCA(p));
   const a = age(p, date);
   const youth = a <= 20 ? 1 + (designCA(p.pa) - ca) / 400 : 1;
   const repDiscount = 1.1 - teamRep / 20000;          // big orgs pay a little less for prestige
   const raw = 50000 * Math.exp((ca - 125) / 28) * youth * repDiscount * (0.9 + p.reputation / 250);
+  // a tier-2 club pays its local market rate (subregions.ts wageMarket); a VCT team pays league rates
+  if (market < 1) return Math.round(Math.max(Math.round(12000 * market), raw * market) / 1000) * 1000;
   return Math.round(Math.max(p.tier === "tier1" ? 50000 : 12000, raw) / 1000) * 1000;
 }
 

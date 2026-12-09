@@ -1,3 +1,4 @@
+import { playerWageMarket } from "../game/subregions";
 import { isImport, playerHome } from "../game/subregions";
 import { PromisePanel } from "../components/Promises";
 import { useState } from "react";
@@ -205,7 +206,7 @@ export function PlayerProfile() {
                 {p.personalSponsor && <><span>Sponsor personal</span><span>{p.personalSponsor}</span></>}
                 {p.promisedStarter && <><span>Janji</span><span>Posisi starter</span></>}
               </div>
-            ) : <div className="muted">Tanpa kontrak · minta sekitar {money(wageDemand(p, g.date))}/thn</div>}
+            ) : <div className="muted">Tanpa kontrak · minta sekitar {money(wageDemand(p, g.date, 5000, p.tier === "tier1" ? 1 : playerWageMarket(p)))}/thn</div>}
           </Panel>
           {p.story.length > 0 && (
             <Panel title="Asal-usul">

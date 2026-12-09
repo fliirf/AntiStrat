@@ -447,7 +447,9 @@ function monthly(g: GameState, rng: Rng) {
     if (t.tier && t.id === user.id) {
       // a tier-2 club: backers and local sponsors cover part of the wages; prize money the rest
       const wages = (t.playerIds.reduce((x, id) => x + (g.players[id]?.contract?.wage ?? 0), 0) + teamStaff(g, t).reduce((x, st) => x + st.wage, 0)) / 12;
-      const backers = Math.round((wages * 0.5 + t.fans * 0.15 + 2000) / 100) * 100;
+      // backers and local sponsors pay more for a club with a name: a dominant side about breaks even
+      const cover = 0.55 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.35;
+      const backers = Math.round((wages * cover + t.fans * 0.15 + 2000) / 100) * 100;
       const house = -1500 * t.facilities;
       t.balance += backers + house;
       ledger(g, "Backer & sponsor lokal", backers, "Investor dan sponsor lokal klub tier 2");

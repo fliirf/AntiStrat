@@ -119,3 +119,22 @@ export function assignHomes(g: GameState): boolean {
   g.homesAssigned = true;
   return true;
 }
+
+/** Pay level of a tier-2 scene relative to North America (VCT partners pay league rates everywhere).
+ * Tier-2 salaries follow local living costs: a top Indonesian or Filipino tier-2 player earns about
+ * $1-2k a month, a North American one several times that. */
+const WAGE_MARKET: Record<string, number> = {
+  "North America": 1, Brazil: 0.45, "LATAM North": 0.4, "LATAM South": 0.4, "Latin America": 0.4,
+  Europe: 0.8, "Türkiye": 0.5, MENA: 0.6,
+  Korea: 0.75, Japan: 0.8, Thailand: 0.35, Indonesia: 0.35, Vietnam: 0.35, "Southeast Asia": 0.4, "South Asia": 0.3, Oceania: 0.7,
+  China: 0.8,
+};
+/** Wage multiplier of a club's market: 1 for VCT league teams, the local tier-2 level otherwise. */
+export function wageMarket(t?: Team | null): number {
+  if (!t || !t.tier) return 1;
+  return WAGE_MARKET[teamHome(t)] ?? 0.6;
+}
+/** Wage multiplier for an unattached player: his home scene. */
+export function playerWageMarket(p: { handle?: string; nationality: string; residency?: string }): number {
+  return WAGE_MARKET[playerHome(p, (p.residency ?? COUNTRIES[p.nationality]?.region ?? "americas") as RegionId)] ?? 0.6;
+}

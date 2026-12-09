@@ -1,7 +1,7 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
 import { addMsg } from "./inbox";
-import { assignHomes, isImport, teamHome } from "./subregions";
+import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
 import { academyPlayers, ensureAcademyTeam } from "./academy";
 import { ensureYouthTeams } from "./youth";
 import { Rng } from "./rng";
@@ -91,6 +91,22 @@ export function migrate(g: GameState): GameState {
         (imp.length ? `\nDihitung import di roster kita: ${imp.map((p) => p.handle).join(", ")}.` : "") +
         (t.partner ? "\nImport yang sudah ada di roster partner dapat pengecualian legacy selama tetap di klub." : "") +
         (t.playerIds.length - imp.length < 3 ? "\nRoster kita belum punya 3 residen: rekrut pemain lokal sebelum match berikutnya, atau kita kalah WO." : ""), link: "/roster" });
+  }
+  // tier-2 wages follow the local market (subregions.ts wageMarket): rescale old estimates once
+  if (g.world === "asli" && !g.wageMarket) {
+    g.wageMarket = true;
+    let mine = 0;
+    for (const p of Object.values(g.players)) {
+      const t = p.contract && p.teamId ? g.teams[p.teamId] : null;
+      if (!t || t.tier !== 2 || t.youth) continue;
+      const mk = wageMarket(t);
+      if (mk >= 1) continue;
+      const nw = Math.max(Math.round(12000 * mk / 1000) * 1000, Math.round(p.contract!.wage * mk / 1000) * 1000);
+      if (t.id === g.userTeamId) mine += p.contract!.wage - nw;
+      p.contract!.wage = nw;
+    }
+    if (mine > 0) addMsg(g, { from: "Manajemen", kind: "board", important: true, subject: "Gaji tier 2 disesuaikan dengan pasar lokal",
+      body: `Gaji pemain tier 2 sekarang mengikuti standar scene lokal (${teamHome(g.teams[g.userTeamId])}). Total gaji tahunan roster kita turun $${Math.round(mine / 1000)}k.`, link: "/finances" });
   }
   // optional academy: a save that already runs one keeps it open
   if (g.academy && g.academy.open === undefined) g.academy.open = academyPlayers(g).length > 0 || g.academy.level > 1;
