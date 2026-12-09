@@ -47,6 +47,8 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
     // the player wants minutes: he says yes to a starting place, or when he is young or unhappy
     const weakest = Math.min(...user.starters.map((id) => computeCA(g.players[id])));
     if (computeCA(p) < weakest - 3 && age > 21 && p.morale >= 50) return `${p.handle} tidak mau pindah hanya untuk jadi cadangan lagi.`;
+  } else if (p.academyOf === user.id) {
+    if (ageOn(p.birth, g.date) < 16) return "Umur minimal 16 untuk bermain di Opens tier 2.";
   } else {
     if (p.teamId !== user.id) return "Bukan pemain kita.";
     if (user.playerIds.length <= 5) return "Roster terlalu tipis untuk meminjamkan pemain.";
@@ -71,14 +73,21 @@ export function loanTargets(g: GameState, p: Player) {
 
 export function loanOut(g: GameState, p: Player, to: Team) {
   const user = g.teams[g.userTeamId];
-  move(g, p, user, to);
+  const fromAcademy = p.academyOf === user.id;
+  if (fromAcademy) {
+    const side = p.teamId ? g.teams[p.teamId] : null;
+    if (side) { side.playerIds = side.playerIds.filter((id) => id !== p.id); side.starters = side.starters.filter((id) => id !== p.id); }
+    to.playerIds.push(p.id);
+    for (const other of to.playerIds) if (other !== p.id) g.chemistry[pairKey(p.id, other)] ??= 30;
+    p.teamId = to.id;
+  } else move(g, p, user, to);
   p.loan = { from: user.id, until: loanEnd(g) };
   // the borrowing club picks its five again (keeps its caller and controller)
   to.starters = aiStarters(g, to);
   const starts = to.starters.includes(p.id);
   p.morale = clamp(p.morale + (starts ? 6 : -4), 0, 100);
   addMsg(g, { from: "Manajemen", kind: "transfer", subject: `${p.handle} dipinjamkan ke ${to.name}`,
-    body: `Sampai ${p.loan.until}. ${to.name} menanggung gaji. ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
+    body: `Sampai ${p.loan.until}. ${fromAcademy ? "Tetap pemain akademi kita; ia main Opens dan turnamen tier 2 bersama mereka." : `${to.name} menanggung gaji.`} ${starts ? "Ia diproyeksikan jadi starter di sana." : "Menit bermainnya belum pasti."}`, link: `/player/${p.id}` });
 }
 
 /** A season's loan costs 10-15% of the player's value (more when he stays in the same league). */
@@ -110,7 +119,14 @@ export function loansDaily(g: GameState, rng: Rng) {
     if (p.loan && p.loan.until <= g.date) {
       const parent = g.teams[p.loan.from], cur = p.teamId ? g.teams[p.teamId] : null;
       p.loan = undefined;
-      if (parent && cur && cur.id !== parent.id) {
+      if (p.academyOf && cur && cur.id !== p.academyOf) {
+        // academy loanee: back to the programme (no roster spot)
+        cur.playerIds = cur.playerIds.filter((id) => id !== p.id); cur.starters = cur.starters.filter((id) => id !== p.id);
+        refillStarters(g, cur);
+        p.teamId = null;
+        if (p.academyOf === g.userTeamId) addMsg(g, { from: "Akademi", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
+          body: `${p.handle} kembali ke akademi dari ${cur.name}.`, link: `/player/${p.id}` });
+      } else if (parent && cur && cur.id !== parent.id) {
         move(g, p, cur, parent);
         if (parent.id === g.userTeamId || cur.id === g.userTeamId) addMsg(g, { from: "Manajemen", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
           body: `${p.handle} kembali ke ${parent.name}.`, link: `/player/${p.id}` });

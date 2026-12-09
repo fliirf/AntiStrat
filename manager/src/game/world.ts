@@ -1,5 +1,6 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
 import { assignHomes } from "./subregions";
+import { endAcademyRosters } from "./orgs";
 import { aiLineups } from "./lineups";
 import { thirdPartyComps } from "./thirdparty";
 import { applyHosts } from "./history";
@@ -332,6 +333,7 @@ export function newGame(o: NewGameOpts): GameState {
   applyHosts(g);
   gprWeekly(g);
   assignHomes(g);
+  endAcademyRosters(g);
   if (world === "asli" && (o.newOrg || (o.tier2Team && teams[o.tier2Team]?.tier === 2))) {
     const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
     startTier2(g, rng, t);

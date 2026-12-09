@@ -3,6 +3,7 @@
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome } from "./subregions";
 import { ensureAcademyTeam } from "./academy";
+import { endAcademyRosters } from "./orgs";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { stageWeeks } from "./calendar";
 import { ensureGpr, gprSeries, gprWeekly } from "./gpr";
@@ -89,6 +90,16 @@ export function migrate(g: GameState): GameState {
         (imp.length ? `\nDihitung import di roster kita: ${imp.map((p) => p.handle).join(", ")}.` : "") +
         (t.partner ? "\nImport yang sudah ada di roster partner dapat pengecualian legacy selama tetap di klub." : "") +
         (t.playerIds.length - imp.length < 3 ? "\nRoster kita belum punya 3 residen: rekrut pemain lokal sebelum match berikutnya, atau kita kalah WO." : ""), link: "/roster" });
+  }
+  // VCT 2027: no academy rosters. The user's academy becomes a youth programme; other academy sides fold.
+  if (g.world === "asli" && g.ruleset === "2027") {
+    const side = g.teams[`${g.userTeamId}__academy`];
+    const hadSide = !!side && !side.defunct;
+    const folded = endAcademyRosters(g);
+    if (!g.unemployed) ensureAcademyTeam(g);
+    if (hadSide || folded) addMsg(g, { from: "Riot Games", kind: "riot", subject: "Roster akademi dihapus di VCT 2027",
+      body: `Riot cuma mengizinkan satu roster aktif per organisasi (tim Game Changers dikecualikan), jadi tim akademi tidak bisa ikut Opens atau event VCT. ${folded ? `${folded} tim akademi bubar dan pemainnya jadi bebas transfer. ` : ""}` +
+        "Akademi kita tetap jalan sebagai program pembinaan: latihan bareng staf tim utama, scrim dan turnamen komunitas, dan pemainnya bisa dipinjamkan ke klub tier 2 supaya dapat menit di Opens.", link: "/academy" });
   }
   return g;
 }

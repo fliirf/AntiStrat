@@ -292,7 +292,7 @@ function weekly(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) if (isProspect(p)) developPlayer(g, rng, p, null, null, 0.6);
   for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
   const userPlan = planSummary(user);
-  for (const p of academyPlayers(g)) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
+  for (const p of academyPlayers(g)) if (!p.loan) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
   // morale drift
   for (const t of Object.values(g.teams)) for (const id of t.playerIds) {
     const p = g.players[id];

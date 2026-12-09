@@ -10,7 +10,7 @@ export function LoanModal({ p, onClose }: { p: Player; onClose: () => void }) {
   const g = useG();
   const act = useGame((s) => s.act);
   const toast = useGame((s) => s.setToast);
-  const out = p.teamId === g.userTeamId;
+  const out = p.teamId === g.userTeamId || (p.academyOf === g.userTeamId && !p.loan);
   const block = loanBlock(g, p, out ? "out" : "in");
   const targets = out ? loanTargets(g, p) : [];
   const fee = loanFee(g, p);

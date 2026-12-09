@@ -13,10 +13,9 @@ describe("Challengers and the VCT 2027 Opens", () => {
     const names = g.challengers!.leagues.filter((l) => l.region === "pacific").map((l) => l.name);
     expect(names).toContain("Indonesia");
     expect(g.challengers!.leagues.every((l) => l.teams.length >= 4 && l.teams.length <= 10)).toBe(true);
-    // the user's academy is a real side in the Indonesian league
-    const side = g.teams[`${g.userTeamId}__academy`];
-    expect(side?.tier).toBe(2);
-    expect(g.challengers!.leagues.some((l) => l.teams.includes(side.id))).toBe(true);
+    // VCT 2027 has no academy rosters: no academy side for the user, every academy side folded
+    expect(g.teams[`${g.userTeamId}__academy`]).toBeUndefined();
+    expect(Object.values(g.teams).filter((t) => /Academy/.test(t.name) && !t.defunct)).toEqual([]);
     // Cups start without a field
     const cups = g.comps.filter((c) => /stage[12]-/.test(c.id));
     expect(cups.length).toBe(8);
@@ -70,7 +69,7 @@ describe("Challengers and the VCT 2027 Opens", () => {
     const fresh = Object.values(g.teams).filter((t) => !before.has(t.id) && t.tier === 2);
     expect(fresh.length).toBeGreaterThan(0);
     for (const t of fresh) expect(t.playerIds.length).toBeGreaterThanOrEqual(5);
-    expect(g.challengers!.leagues.some((l) => l.teams.includes(side.id))).toBe(true);
+    expect(g.teams[`${g.userTeamId}__academy`]).toBeUndefined();
     // awards: every finished VCT competition has an MVP; finals with one decider have a Final MVP
     const vctArc = g.archive!.filter((e) => e.season === 2027 && (e.kind === "event" || e.kind === "league"));
     expect(vctArc.length).toBeGreaterThanOrEqual(15);
