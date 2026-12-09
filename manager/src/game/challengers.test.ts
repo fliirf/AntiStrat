@@ -15,7 +15,9 @@ describe("Challengers and the VCT 2027 Opens", () => {
     expect(g.challengers!.leagues.every((l) => l.teams.length >= 4 && l.teams.length <= 10)).toBe(true);
     // VCT 2027 has no academy rosters: no academy side for the user, every academy side folded
     expect(g.teams[`${g.userTeamId}__academy`]).toBeUndefined();
-    expect(Object.values(g.teams).filter((t) => /Academy/.test(t.name) && !t.defunct)).toEqual([]);
+    // youth and university teams for the Youth & Campus circuit, never in the Opens
+    const youth = Object.values(g.teams).filter((t) => t.youth && t.region === g.region);
+    expect(youth.length).toBe(8);
     // Cups start without a field
     const cups = g.comps.filter((c) => /stage[12]-/.test(c.id));
     expect(cups.length).toBe(8);
@@ -23,9 +25,11 @@ describe("Challengers and the VCT 2027 Opens", () => {
     const before = new Set(Object.keys(g.teams));
     const academies = Object.values(g.teams).filter((t) => t.tier === 2 && /Academy/.test(t.name)).map((t) => t.id);
     let cupFields: Record<string, string[]> = {};
+    const youthDone = new Set<string>();
     for (let day = 0; day < 450 && (g.season === 2027 || g.date < "2027-12-10"); day++) {
       const r = advanceDay(g, rng);
       for (const c of g.comps) if (/stage[12]-/.test(c.id) && c.field && !c.pending) cupFields[c.id] = [...c.field];
+      for (const c of g.comps) if (c.tier2?.kind === "youth" && c.status === "done") youthDone.add(c.id);
       if (r.stop === "match") {
         const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
         const h = g.teams[f.home], a = g.teams[f.away];
@@ -60,9 +64,11 @@ describe("Challengers and the VCT 2027 Opens", () => {
         expect(g.fixtures.filter((f) => f.compId === c.id)).toHaveLength(10);
       }
     }
-    const opensSeeds = g.comps.filter((c) => c.tier2 && c.tier2.kind !== "circuit").flatMap((c) => c.seeds ?? []);
-    // academies never enter the Opens
+    const opensSeeds = g.comps.filter((c) => c.tier2 && c.tier2.kind !== "circuit" && c.tier2.kind !== "youth").flatMap((c) => c.seeds ?? []);
+    // academies and youth teams never enter the Opens; the Youth & Campus Cups ran
     for (const id of opensSeeds) expect(academies).not.toContain(id);
+    for (const id of opensSeeds) expect(g.teams[id]?.youth).toBeUndefined();
+    expect(youthDone.size).toBe(4);
     expect(g.challengers!.season).toBe(2028);
     // the scene changes: some clubs fold, new organisations appear
     expect(Object.values(g.teams).filter((t) => t.tier === 3).length).toBeGreaterThan(0);

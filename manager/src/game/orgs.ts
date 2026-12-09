@@ -2,7 +2,6 @@
 // and every offseason some of them fold (debt, no roster, bad results) while new organisations pick
 // up the best open-qualifier squads or a group of free agents. VCT clubs deep in debt get an owner
 // restructure instead of disappearing (partners are bound to their Riot contract).
-import { isAcademyTeam } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
 import { ageOn } from "./dates";
 import { addMsg, newId } from "./inbox";
@@ -18,7 +17,7 @@ const MIN_CLUBS: Record<RegionId, number> = { americas: 50, emea: 70, pacific: 9
 
 const wageBill = (g: GameState, t: Team) => t.playerIds.reduce((s, id) => s + (g.players[id]?.contract?.wage ?? 0), 0);
 const isUserSide = (g: GameState, t: Team) => t.id === g.userTeamId || t.academyOf === g.userTeamId;
-export const activeTier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2);
+export const activeTier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2 && !t.youth);
 
 /** Monthly money for tier-2 clubs: wages out; local sponsors, streaming and the org's backers in. */
 export function tier2Monthly(g: GameState, rng: Rng) {
@@ -41,19 +40,6 @@ function disband(g: GameState, t: Team, why: string) {
   const line = `${g.season}: ${t.name} (${REGION_NAMES[t.region]}) bubar: ${why}.`;
   if (g.challengers) g.challengers.history = [line, ...(g.challengers.history ?? [])].slice(0, 30);
   if (t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.name} bubar`, body: `${t.name} menghentikan divisi VALORANT: ${why}. Para pemainnya kini berstatus bebas transfer.`, link: `/team/${t.id}` });
-}
-
-/** VCT 2027: Riot ended academy rosters (one active roster per organisation). Existing academy sides
- * fold and their players become free agents; the user's academy carries on as a youth programme. */
-export function endAcademyRosters(g: GameState): number {
-  if (g.world !== "asli" || g.ruleset !== "2027") return 0;
-  let n = 0;
-  for (const t of Object.values(g.teams)) {
-    if (t.defunct || !isAcademyTeam(t) || t.academyOf === g.userTeamId || t.id === g.userTeamId) continue;
-    disband(g, t, "Riot menghapus roster akademi mulai VCT 2027");
-    n++;
-  }
-  return n;
 }
 
 const initials = (name: string) => {

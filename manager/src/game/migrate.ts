@@ -2,8 +2,9 @@
 // older files. Each step is idempotent and safe to run on a save that already has the field.
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome } from "./subregions";
-import { ensureAcademyTeam } from "./academy";
-import { endAcademyRosters } from "./orgs";
+import { academyPlayers, ensureAcademyTeam } from "./academy";
+import { ensureYouthTeams } from "./youth";
+import { Rng } from "./rng";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
 import { stageWeeks } from "./calendar";
 import { ensureGpr, gprSeries, gprWeekly } from "./gpr";
@@ -91,15 +92,16 @@ export function migrate(g: GameState): GameState {
         (t.partner ? "\nImport yang sudah ada di roster partner dapat pengecualian legacy selama tetap di klub." : "") +
         (t.playerIds.length - imp.length < 3 ? "\nRoster kita belum punya 3 residen: rekrut pemain lokal sebelum match berikutnya, atau kita kalah WO." : ""), link: "/roster" });
   }
-  // VCT 2027: no academy rosters. The user's academy becomes a youth programme; other academy sides fold.
-  if (g.world === "asli" && g.ruleset === "2027") {
+  // optional academy: a save that already runs one keeps it open
+  if (g.academy && g.academy.open === undefined) g.academy.open = academyPlayers(g).length > 0 || g.academy.level > 1;
+  if (g.world === "asli" && g.ruleset === "2027" && !g.youthCircuit) {
+    g.youthCircuit = true;
     const side = g.teams[`${g.userTeamId}__academy`];
-    const hadSide = !!side && !side.defunct;
-    const folded = endAcademyRosters(g);
-    if (!g.unemployed) ensureAcademyTeam(g);
-    if (hadSide || folded) addMsg(g, { from: "Riot Games", kind: "riot", subject: "Roster akademi dihapus di VCT 2027",
-      body: `Riot cuma mengizinkan satu roster aktif per organisasi (tim Game Changers dikecualikan), jadi tim akademi tidak bisa ikut Opens atau event VCT. ${folded ? `${folded} tim akademi bubar dan pemainnya jadi bebas transfer. ` : ""}` +
-        "Akademi kita tetap jalan sebagai program pembinaan: latihan bareng staf tim utama, scrim dan turnamen komunitas, dan pemainnya bisa dipinjamkan ke klub tier 2 supaya dapat menit di Opens.", link: "/academy" });
+    if (side && g.academy?.open && !g.unemployed) ensureAcademyTeam(g);
+    ensureYouthTeams(g, new Rng(g.rngSeed ^ 0x5eed));
+    addMsg(g, { from: "Riot Games", kind: "riot", subject: "Akademi di VCT 2027: sirkuit Youth & Campus",
+      body: "Riot cuma mengizinkan satu tim VCT per pemilik (Art. 15, kecuali tim Game Changers), jadi tim akademi tidak bisa ikut Opens. Akademi, tim youth dan tim kampus sekarang main di Youth & Campus Cup regional (Februari, Mei, Agustus, dan LAN Oktober). " +
+        "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
   }
   return g;
 }

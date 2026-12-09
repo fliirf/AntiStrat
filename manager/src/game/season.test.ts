@@ -2,7 +2,7 @@ import { answerPress } from "./press";
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
-import { academyCandidates, academyPlayers, joinAcademy } from "./academy";
+import { academy, academyCandidates, academyPlayers, joinAcademy } from "./academy";
 import { scrimLog } from "./scrims";
 import { standings } from "./competition";
 import { computeCA } from "./player";
@@ -18,6 +18,7 @@ describe("a full season", () => {
     const rng = new Rng(g.rngSeed);
     const startCA = Object.fromEntries(Object.values(g.players).map((p) => [p.id, computeCA(p)]));
     let userMatches = 0;
+    academy(g).open = true;
     for (const p of academyCandidates(g).slice(0, 3)) joinAcademy(g, p);
     const joined = academyPlayers(g).length;
     let lastComps: typeof g.comps = [];

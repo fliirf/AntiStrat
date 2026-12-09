@@ -19,7 +19,8 @@ import { contentMonthly, contentWeekly } from "./content";
 import { previewDaily, previewSeasonEnd } from "./preview";
 import { formSeason, formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
-import { academyAttention, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
+import { academyAttention, academyDaily, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
+import { youthDaily, youthSeasonStart } from "./youth";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, CUP12, CUP12_LABELS, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
@@ -1003,7 +1004,7 @@ function newSeason(g: GameState, rng: Rng) {
   seasonRegens(g, rng, retired);
   emergencyFill(g, rng);
   pruneSave(g);
-  if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); }
+  if (g.world === "asli") { seasonChurn(g, rng); ensureAcademyTeam(g); ensureChallengers(g); youthSeasonStart(g, rng); }
   academyIntake(g, rng);
   const rank = seedOrder.indexOf(g.userTeamId);
   g.owner.targets = g.teams[g.userTeamId]?.tier === 2 ? ownerTargetsTier2() : ownerTargets(rank < 0 ? 11 : Math.max(0, rank - 1));
@@ -1052,7 +1053,8 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     const res = simulateSeriesLocal(g, rng, h, a, f.bestOf, veto, lus, /^(masters|champions)/.test(f.compId));
     applySeries(g, f, res);
   }
-  if (g.world === "asli") { challengersDaily(g, rng); circuitDaily(g, rng); }
+  if (g.world === "asli") { challengersDaily(g, rng); circuitDaily(g, rng); youthDaily(g, rng); }
+  academyDaily(g, rng);
   loansDaily(g, rng);
   contracts(g, rng);
   aiMarketDay(g, rng);

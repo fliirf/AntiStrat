@@ -60,7 +60,7 @@ export function loanBlock(g: GameState, p: Player, dir: "out" | "in"): string | 
 export function loanTargets(g: GameState, p: Player) {
   const ca = computeCA(p);
   // VCT clubs of the league, plus the region's Challengers clubs (regular minutes at a lower level)
-  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && t.region === g.region)];
+  const pool = [...leagueTeams(g), ...Object.values(g.teams).filter((t) => t.tier === 2 && !t.youth && !t.academyOf && t.region === g.region)];
   return pool.filter((t) => t.id !== g.userTeamId && t.playerIds.length < MAX_ROSTER)
     .map((t) => {
       const weakest = Math.min(...lineupFor(g, t).map((id) => computeCA(g.players[id])));
@@ -124,6 +124,8 @@ export function loansDaily(g: GameState, rng: Rng) {
         cur.playerIds = cur.playerIds.filter((id) => id !== p.id); cur.starters = cur.starters.filter((id) => id !== p.id);
         refillStarters(g, cur);
         p.teamId = null;
+        const side = g.teams[`${p.academyOf}__academy`];
+        if (side && !side.defunct) { side.playerIds.push(p.id); p.teamId = side.id; }
         if (p.academyOf === g.userTeamId) addMsg(g, { from: "Akademi", kind: "transfer", subject: `Masa pinjaman ${p.handle} selesai`,
           body: `${p.handle} kembali ke akademi dari ${cur.name}.`, link: `/player/${p.id}` });
       } else if (parent && cur && cur.id !== parent.id) {

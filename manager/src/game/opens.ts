@@ -9,7 +9,7 @@
 // Matches use the light tier-2 model (challengers.ts). Riot has not published bracket sizes; 16 is
 // the GDD's estimate.
 import { CUP_POINTS, CUP_PRIZE, cupDrawDate, drawGroups, stageWeeks } from "./calendar";
-import { isAcademyTeam, play, setSeriesLabel } from "./challengers";
+import { isAcademyTeam, opensException, play, setSeriesLabel } from "./challengers";
 import { REGION_NAMES } from "./data/countries";
 import { recordResult } from "./history";
 import { addMsg, ledger, newId } from "./inbox";
@@ -357,8 +357,8 @@ function directsOf(g: GameState, cycle: OpensCycle, r: RegionId): string[] {
 }
 
 /** Who may enter: tier-2 clubs, and for a Cup any club of the region (a partner too). */
-const eligible = (_g: GameState, t: Team, cycle: OpensCycle = "kickoff") =>
-  (t.tier === 2 || (cycle !== "kickoff" && !t.tier)) && !t.defunct && !isAcademyTeam(t) && t.playerIds.length >= 5;
+const eligible = (g: GameState, t: Team, cycle: OpensCycle = "kickoff") =>
+  (t.tier === 2 || (cycle !== "kickoff" && !t.tier)) && !t.defunct && (!isAcademyTeam(t) || opensException(g, t)) && t.playerIds.length >= 5;
 
 /** Places a region's Opens hand out. */
 function slotsOf(g: GameState, cycle: OpensCycle, r: RegionId) {

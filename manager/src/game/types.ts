@@ -161,6 +161,8 @@ export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
 export interface Team {
   id: string;
   academyOf?: string;           // academy side of this organisation (never promoted)
+  youth?: "uni" | "youth";      // university / youth team of the Youth & Campus circuit (youth.ts)
+  opensExcUntil?: string;       // academy side registered for the Opens under Riot's exception (Art. 17)
   name: string;
   short: string;
   region: RegionId;
@@ -214,7 +216,7 @@ export interface Competition {
   field?: string[];             // events: the 8 teams in seed order
   format?: "triple" | "double" | "single" | "cup" | "qp8" | "de8" | "de16" | "se"; // cup = VCT 2027 Cup, 12-team double elimination; Kickoff triple elimination / Masters double-elimination playoffs / third-party single elimination
   thirdParty?: boolean;         // offseason invitational outside the VCT (thirdparty.ts)
-  tier2?: { kind: "oq" | "pi" | "po" | "lcq" | "circuit"; cycle?: "kickoff" | "cup1" | "cup2"; pool?: string; slots?: number; prize?: number; lan?: boolean };  // tier-2 bracket (opens.ts, circuit.ts)
+  tier2?: { kind: "oq" | "pi" | "po" | "lcq" | "circuit" | "youth"; cycle?: "kickoff" | "cup1" | "cup2"; pool?: string; slots?: number; prize?: number; lan?: boolean };  // tier-2 bracket (opens.ts, circuit.ts)
   advance?: number;             // Open Qualifier: teams left standing that go on to the playoffs
   requested?: string[];         // clubs whose request for a place the organiser accepted
   declined?: string[];          // ... and turned down
@@ -374,10 +376,11 @@ export interface GameState {
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
   sponsors?: SponsorDeal[];
-  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string };
+  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string; open?: boolean; exc?: { name: string; decide: string } };
   scrimSettings?: ScrimSettings;
   talkDone?: string;
   unemployed?: { since: string; from: string };
+  youthCircuit?: boolean;       // migrate: Youth & Campus circuit set up (youth.ts)
   board?: { asked: Record<string, string | undefined>; fanMood: number };
   patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];

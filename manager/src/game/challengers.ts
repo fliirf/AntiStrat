@@ -30,11 +30,13 @@ export function chDates(y: number) {
 }
 
 const emptyRow = (): ChRow => ({ w: 0, l: 0, mw: 0, ml: 0 });
-const tier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2);
+const tier2 = (g: GameState) => Object.values(g.teams).filter((t) => t.tier === 2 && !t.youth);
 
 /** Academy sides play Challengers but can never be promoted (Riot rule: an organisation has one
  * team in the VCT league; academies are also barred from the promotion path). */
-export const isAcademyTeam = (t: Team | undefined) => !!t && (!!t.academyOf || /\bAcadem(y|ia|ie)\b/i.test(t.name));
+export const isAcademyTeam = (t: Team | undefined) => !!t && (!!t.academyOf || !!t.youth || /\bAcadem(y|ia|ie)\b/i.test(t.name));
+/** An academy side Riot let into the Opens as a separate team (Art. 17 exception, academy.ts). */
+export const opensException = (g: GameState, t: Team) => !!t.opensExcUntil && !t.youth && g.date <= t.opensExcUntil;
 
 function roundRobin(ids: string[]): [string, string][][] {
   const t = [...ids];

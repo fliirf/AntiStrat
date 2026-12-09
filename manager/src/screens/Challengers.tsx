@@ -250,11 +250,11 @@ function HomePoolPanel({ region }: { region: RegionId }) {
 function OpensView({ region }: { region: RegionId }) {
   const g = useG();
   if (g.ruleset !== "2027") return <div className="empty">Opens hanya ada di aturan VCT 2027.</div>;
-  const comps = g.comps.filter((c) => c.tier2 && c.tier2.kind !== "circuit" && c.region === region);
+  const comps = g.comps.filter((c) => c.tier2 && c.tier2.kind !== "circuit" && c.tier2.kind !== "youth" && c.region === region);
   const cycles = [["kickoff", "Kickoff"], ["cup1", "Cup 1"], ["cup2", "Cup 2"]] as const;
   const instant = (g.opens?.[g.season] ?? []).filter((b) => b.region === region && b.id.startsWith("oq-"));
   const nxt = nextOpens(g, region);
-  const KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs", lcq: "Last Chance Qualifier", circuit: "" } as const;
+  const KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs", lcq: "Last Chance Qualifier", circuit: "", youth: "" } as const;
   return (
     <div className="grid g-side">
       <div className="col" style={{ gap: 14 }}>

@@ -85,7 +85,7 @@ export function circuitDaily(g: GameState, rng: Rng) {
     // a non-partner VCT user can sign up too (g.circuitOptIn) when it has no VCT match that weekend
     const userFree = !busy.has(g.userTeamId);
     const pool = Object.values(g.teams).filter((t) => (t.tier === 2 || (t.id === g.userTeamId && !t.tier && !t.partner && g.circuitOptIn && userFree)) && t.region === r && !t.defunct && t.playerIds.length >= 5
-      && t.academyOf !== g.userTeamId && !busy.has(t.id));
+      && t.academyOf !== g.userTeamId && !t.youth && !busy.has(t.id));
     // a big region runs two cups on the same weekend in different areas
     const cups = pool.length >= 40 && sl.size === 8 ? 2 : 1;
     let left = pool;

@@ -1,6 +1,6 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
 import { assignHomes } from "./subregions";
-import { endAcademyRosters } from "./orgs";
+import { ensureYouthTeams } from "./youth";
 import { aiLineups } from "./lineups";
 import { thirdPartyComps } from "./thirdparty";
 import { applyHosts } from "./history";
@@ -333,12 +333,11 @@ export function newGame(o: NewGameOpts): GameState {
   applyHosts(g);
   gprWeekly(g);
   assignHomes(g);
-  endAcademyRosters(g);
   if (world === "asli" && (o.newOrg || (o.tier2Team && teams[o.tier2Team]?.tier === 2))) {
     const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
     startTier2(g, rng, t);
   }
-  if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); }
+  if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); ensureYouthTeams(g, rng); }
   // opening lineups: the best five as a team (an inactive-listed IGL is not left on the bench)
   aiLineups(g, true);
   g.rngSeed = rng.seed;

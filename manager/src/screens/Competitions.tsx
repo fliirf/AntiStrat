@@ -328,7 +328,7 @@ export function Competitions() {
 }
 
 /** Ask a third-party organiser for a place (before the invitations go out). */
-const T2_KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs subregion", lcq: "Last Chance Qualifier", circuit: "Sirkuit tier 2" } as const;
+const T2_KIND = { oq: "Open Qualifier", pi: "Play-Ins", po: "Playoffs subregion", lcq: "Last Chance Qualifier", circuit: "Sirkuit tier 2", youth: "Youth & Campus" } as const;
 
 function Tier2View({ comp }: { comp: Competition }) {
   const g = useG();
