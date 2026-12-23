@@ -9,6 +9,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { agentClass, MAP_NAMES } from "../game/data/agents";
 import { route } from "../game/data/mapgeo";
 import { layoutOf, path, siteNode, type MapLayout, type Pt } from "../game/data/maplayouts";
+import { APPROACHES, defCallLabel, postSite, verdict, type Approach, type DefCall } from "../game/gameplan";
+import { moodOf } from "../game/mood";
+import { postPoint } from "./CardDiagram";
+import { Bpm, HeartLine, MoodFace } from "./Vitals";
 import { hudAt, scoreBefore, type HudLine } from "../game/replayhud";
 import type { RoundLog, Team } from "../game/types";
 import { useMapGeoState } from "./useMapGeo";
@@ -68,11 +72,15 @@ function build(L: MapLayout, rt: Router, mapId: string, r: RoundLog, lineups: [s
   const feed = r.feed ?? [];
   const tE = EXEC[approach] ?? 0.4;
   const n = feed.length;
-  const firstContact = approach === "rush" ? tE + 0.04 : setup === "agresif" ? 0.24 : tE + 0.02;
-  const killT = feed.map((_, i) => Math.min(0.93, firstContact + (0.9 - firstContact) * (i / Math.max(1, n))));
+  // defenders pushed in front of this site meet the attackers early
+  const pushed = r.posts ? r.posts.includes(`depan${site}`) : setup === "agresif";
+  const firstContact = pushed ? Math.min(tE, 0.3) : approach === "rush" ? tE + 0.04 : tE + 0.02;
+  // kill times: evenly spread, with room for the plant between the kills around it
+  const pa = r.planted ? r.plantAfter ?? null : null, gapN = Math.max(1, n + (pa !== null ? 1.6 : 0));
+  const killT = feed.map((_, i) => firstContact + (0.92 - firstContact) * ((i + (pa !== null && i >= pa ? 1.6 : 0)) / gapN));
   const deathT: Record<string, number> = {};
   feed.forEach(([, v], i) => { deathT[v] = killT[i]; });
-  const plantT = r.planted ? (r.plantAfter == null ? tE + 0.12 : r.plantAfter === 0 ? tE + 0.06 : Math.min(0.85, (killT[r.plantAfter - 1] ?? 0.6) + 0.03)) : null;
+  const plantT = r.planted ? (pa === null ? tE + 0.12 : pa === 0 ? Math.max(tE + 0.06, firstContact + 0.5 * (0.92 - firstContact) / gapN) : (killT[pa - 1] ?? 0.6) + 0.8 * (0.92 - firstContact) / gapN) : null;
   const way: Record<string, Way> = {};
   const others = siteKeys.filter((k) => k !== site);
   const near = (p: Pt, seed: number, rad: number) => (rt ? rt(p, jit(p, seed, rad)).pop()! : jit(p, seed, rad));
@@ -81,7 +89,7 @@ function build(L: MapLayout, rt: Router, mapId: string, r: RoundLog, lineups: [s
     const h = hash(id + r.no);
     const stages = L.stage[site] ?? [target];
     const stage = stages[approach === "split" ? i % stages.length : approach === "rush" ? 0 : (i + h) % stages.length];
-    const lurk = approach === "lurk" && i === 4 && others.length;
+    const lurk = (r.lurk ? id === r.lurk : approach === "lurk" && i === 4) && approach !== "fake" && others.length;
     const fake = approach === "fake" && others.length;
     const end = near(S.plant, h, real ? 3 : 5);
     if (lurk) {
@@ -101,22 +109,28 @@ function build(L: MapLayout, rt: Router, mapId: string, r: RoundLog, lineups: [s
   });
   // ---- defense: holds from the setup, then rotate to the hit site
   const holds: { node: string; spot: Pt }[] = [];
-  const sitesSpots = (k: string) => L.sites[k].holds.map((spot) => ({ node: siteNode(L, k), spot }));
-  const stackOn = r.read ? site : setup === "stack" ? others[0] ?? site : undefined;
-  if (stackOn) { holds.push(...sitesSpots(stackOn), { node: siteNode(L, stackOn), spot: L.sites[stackOn].plant }); for (const k of siteKeys) if (k !== stackOn) holds.push(sitesSpots(k)[0]); }
-  else if (setup === "retake") { for (const k of siteKeys) holds.push(sitesSpots(k)[0]); holds.push({ node: L.def, spot: L.nodes[L.def] }, { node: L.def, spot: L.nodes[L.def] }); }
-  else if (setup === "agresif") { for (const k of siteKeys) { const st = L.stage[k]?.[0]; holds.push({ node: st ?? siteNode(L, k), spot: L.nodes[st ?? siteNode(L, k)] }); } for (const k of siteKeys) holds.push(sitesSpots(k)[1] ?? sitesSpots(k)[0]); }
-  else { for (const k of siteKeys) holds.push(...sitesSpots(k)); if (L.mid) holds.splice(2, 0, { node: L.mid, spot: L.nodes[L.mid] }); }
-  const rotT = Math.min(0.8, Math.max(firstContact, tE) + 0.04);
+  const posts: string[] = r.posts ?? def.map((_, i) => siteKeys[i % siteKeys.length]);
+  const used: Record<string, number> = {};
+  for (const p of posts) {
+    const j = used[p] = (used[p] ?? -1) + 1, k = postSite(p);
+    if (p === "spawn") holds.push({ node: L.def, spot: L.nodes[L.def] });
+    else if (p === "mid" && L.mid) holds.push({ node: L.mid, spot: L.nodes[L.mid] });
+    else if (p.startsWith("depan") && L.stage[k]?.[0]) holds.push({ node: L.stage[k][0], spot: L.nodes[L.stage[k][0]] });
+    else { const s0 = L.sites[k] ?? S, spots = [...s0.holds, s0.plant, ...s0.chokes]; holds.push({ node: siteNode(L, L.sites[k] ? k : site), spot: spots[j % spots.length] }); }
+  }
   def.forEach((id, i) => {
     const h = hash(id + r.no);
-    const hd = holds[i % holds.length];
+    const hd = holds[i];
     const hold = near(hd.spot, h, real ? 2 : 2.5);
     const w: Way = along(ex([...nodesPts(path(L, L.def, hd.node), h).slice(0, -1), hold]), 0, 0.16);
-    const onSite = dist(hold, S.plant) < 16;
-    if (!onSite) {
+    // the engine's arrival: after so many duels, or once the spike is down
+    const wait = r.arr?.[i] ?? 0;
+    const byKills = wait > 0 && wait <= n ? killT[wait - 1] + 0.02 : 0.9, byPlant = plantT !== null ? plantT + 0.05 : 0.95;
+    const arrive = Math.min(byKills, byPlant);
+    if (wait > 0) {
+      const go = Math.max(0.18, Math.min(tE, arrive - 0.2));
       const dest = near(r.planted ? lerp(S.chokes[0] ?? S.plant, S.plant, 0.4) : S.holds[i % S.holds.length] ?? S.plant, h, 2);
-      w.push([rotT, hold], ...along(ex([hold, ...nodesPts(path(L, hd.node, target), h).slice(1, -1), dest]), rotT, Math.min(0.95, rotT + 0.22)).slice(1));
+      w.push([go, hold], ...along(ex([hold, ...nodesPts(path(L, hd.node, target), h).slice(1, -1), dest]), go, Math.max(go + 0.08, arrive)).slice(1));
     } else w.push([0.95, hold]);
     way[id] = w;
   });
@@ -148,7 +162,7 @@ function build(L: MapLayout, rt: Router, mapId: string, r: RoundLog, lineups: [s
     });
   });
   const live = util.filter((u) => deathT[u.by] === undefined || deathT[u.by] > u.t0);
-  return { L, site, S, way, deathT, killT, plantT, feed, atk, def, util: live, approach, setup, tE };
+  return { L, site, S, way, deathT, killT, plantT, feed, atk, def, util: live, posts, tE };
 }
 
 /** Segment from a to b passes through a smoke? */
@@ -159,8 +173,6 @@ const blocked = (a: Pt, b: Pt, smokes: Pt[], rad: number) => smokes.some((c) => 
   return dist([a[0] + u * dx, a[1] + u * dy], c) < rad;
 });
 
-const APPROACH_LABEL: Record<string, string> = { rush: "eksekusi cepat", default: "default", split: "split", fake: "fake", lurk: "lurk" };
-const SETUP_LABEL: Record<string, string> = { standar: "standar", stack: "stack", agresif: "agresif", retake: "retake" };
 const initials = (s: string) => s.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "?";
 const clock = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`;
 
@@ -185,9 +197,11 @@ function Portrait({ src, name, color, dead }: { src?: string; name: string; colo
   );
 }
 
-export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agents = {}, photos = {}, autoplay = true, duration = 2600, compact = false, follow = false }: {
+export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agents = {}, photos = {}, autoplay = true, duration = 2600, compact = false, follow = false, us, onEnd }: {
   mapId: string; round: RoundLog; rounds?: RoundLog[]; lineups: [string[], string[]]; teams: Team[]; names: Record<string, string>; agents?: Record<string, string>;
   photos?: Record<string, string>; autoplay?: boolean; duration?: number; compact?: boolean; follow?: boolean;
+  /** Our side: turns on the "did the card work" line. */ us?: 0 | 1;
+  /** Called once when the round has played to its end. */ onEnd?: () => void;
 }) {
   const all = rounds && rounds.length ? rounds : [round];
   const startIdx = Math.max(0, all.findIndex((x) => x.no === round.no));
@@ -208,6 +222,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   const [t, setT] = useState(autoplay ? 0 : 1);
   const [playing, setPlaying] = useState(autoplay);
   const [speed, setSpeed] = useState(1);
+  const [badPhoto, setBadPhoto] = useState<Record<string, boolean>>({});
   const [pov, setPov] = useState<-1 | 0 | 1>(-1);
   const [tilt, setTilt] = useState(() => { try { return localStorage.getItem("vm26-replay-tilt") !== "0"; } catch { return true; } });
   const toggleTilt = () => setTilt((v) => { try { localStorage.setItem("vm26-replay-tilt", v ? "0" : "1"); } catch { /* fine */ } return !v; });
@@ -224,8 +239,10 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
     raf.current = requestAnimationFrame(tick);
     return () => { if (raf.current) cancelAnimationFrame(raf.current); };
   }, [playing, duration, speed]);
+  const ended = useRef<RoundLog | null>(null);
+  useEffect(() => { if (t >= 1 && ended.current !== cur) { ended.current = cur; onEnd?.(); } if (t < 1 && ended.current === cur) ended.current = null; }, [t, cur, onEnd]);
   if (!cur.feed) return <div className="empty">Replay 2D tidak tersedia untuk round ini (save lama).</div>;
-  const { site, S, way, deathT, killT, plantT, feed, atk, util, approach, setup } = pl;
+  const { site, S, way, deathT, killT, plantT, feed, atk, util, posts } = pl;
   const real = !!geo;
   const color = (id: string) => (lineups[0].includes(id) ? teams[0].colors[0] : teams[1].colors[0]);
   const sideOf = (id: string): 0 | 1 => (lineups[0].includes(id) ? 0 : 1);
@@ -271,10 +288,37 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
   const sideLabel = (s: 0 | 1) => (cur.attacker === s ? "ATK" : "DEF");
   const scoreNow: [number, number] = t >= 1 ? [score[0] + (cur.winner === 0 ? 1 : 0), score[1] + (cur.winner === 1 ? 1 : 0)] : score;
 
+  // heart rate climbs from the last round's level to this one's, with a jump on every duel
+  const before = all[Math.min(idx, all.length - 1) - 1];
+  const bpm = (s: 0 | 1, i: number, id: string) => {
+    const to = cur.hr?.[s][i];
+    if (to === undefined) return null;
+    const from = before?.hr?.[s][i] ?? 92;
+    const spike = feed.reduce((m, [k, v], j) => (k === id || v === id) && t >= killT[j] ? Math.max(m, 16 * (1 - (t - killT[j]) / 0.12)) : m, 0);
+    const alone = aliveN[s] === 1 && alive(id) && t < 1 ? 14 : 0;
+    return Math.round(Math.min(188, from + (to - from) * t + spike + alone));
+  };
+  const mood = (s: 0 | 1, i: number) => { const r = t >= 1 ? cur : before ?? cur; return r.conf && r.stress ? moodOf({ conf: r.conf[s][i], stress: r.stress[s][i] }) : null; };
+  // what a player shows on the map right after something happened to him
+  const shout = (id: string) => {
+    const j = [...feed.keys()].reverse().find((x) => feed[x][0] === id && t >= killT[x] && t - killT[x] < 0.07);
+    if (j === undefined) return null;
+    const k = feed.slice(0, j + 1).filter((f) => f[0] === id).length;
+    return k >= 5 ? "ACE!" : k >= 2 ? `${k}K!` : null;
+  };
+  const atkLabel = cur.plan ? `${APPROACHES[cur.plan[0] as Approach]?.label ?? cur.plan[0]} ${site}` : `Ke ${site}`;
+  const defLabel = cur.plan ? defCallLabel({ setup: cur.plan[1], stackSite: cur.stack } as DefCall) : "";
+  const setupPhase = Math.max(0, Math.min(1, t < 0.3 ? t / 0.08 : 1 - (t - 0.3) / 0.12));
+  const postN: Record<string, number> = {};
+  for (const p of cur.posts ? posts : []) postN[p] = (postN[p] ?? 0) + 1;
+  const vd = us !== undefined && t >= 1 ? verdict(cur, us) : null;
+  const trail = (id: string) => way[id].filter(([w]) => w <= pl.tE + 0.02).map(([, p], i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
+
   const panel = (s: 0 | 1) => (
     <div className={`m2d-team ${s ? "right" : ""}`}>
       <div className="m2d-tname" style={{ borderColor: teams[s].colors[0] }}><span>{teams[s].short}</span><span className="faint">{sideLabel(s)}</span></div>
-      {lineups[s].map((id) => {
+      {lineups[s].map((id, i) => {
+        const hr = bpm(s, i, id), md = mood(s, i);
         const hl = hud[id], dead = !alive(id), H = hp(id);
         return (
           <div key={id} className={`m2d-card ${dead ? "dead" : ""}`} style={{ borderColor: teams[s].colors[0] }}>
@@ -286,6 +330,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
                 <span className="m2d-hp"><i style={{ width: `${H}%`, background: H > 50 ? "var(--good)" : H > 0 ? "var(--warn)" : "transparent" }} /></span>
                 <span className="mono" style={{ minWidth: 22, textAlign: "right" }}>{H}</span>
               </div>
+              {hr !== null && <div className="m2d-row m2d-heart">{md && <MoodFace mood={md} size={15} />}<HeartLine hr={hr} /><Bpm hr={hr} /></div>}
               <div className="m2d-row faint" style={{ fontSize: 10.5 }}>
                 <span className="mono good">${(hl?.credits ?? 0).toLocaleString("en-US")}</span>
                 <span>{hl?.shield ? `perisai ${hl.shield}` : "tanpa perisai"}</span>
@@ -309,6 +354,10 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
           <span className="m2d-num">{scoreNow[1]}</span>
           <span className="m2d-crest" style={{ background: teams[1].colors[0] }}>{teams[1].short}</span>
         </div>
+        {cur.plan && <div className="m2d-calls">
+          <span style={{ borderColor: teams[cur.attacker].colors[0] }}><i>{teams[cur.attacker].short} attack</i><b>{atkLabel}</b></span>
+          <span style={{ borderColor: teams[1 - cur.attacker].colors[0] }}><i>{teams[1 - cur.attacker].short} defense</i><b>{defLabel}</b></span>
+        </div>}
         <div className={`m2d-mapwrap ${real ? "real" : ""} ${real && tilt ? "tilt" : ""}`}>
           <svg viewBox="0 0 100 100" className="m2d-map" role="img" aria-label={`Replay round ${cur.no} di ${MAP_NAMES[mapId] ?? mapId}`}>
             <defs>
@@ -341,6 +390,13 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
               </g>
             ))}
             {!compact && Object.entries(L.labels).map(([nn, lab]) => <text key={nn} x={L.nodes[nn][0]} y={L.nodes[nn][1] + (real ? 3.4 : 4.6)} textAnchor="middle" className={real ? "rp-callout real" : "rp-callout"}>{lab}</text>)}
+            {/* the plans: how many hold where, and the way in */}
+            {setupPhase > 0 && pov !== 1 - cur.attacker && atk.map((id) => <path key={`t${id}`} d={trail(id)} className="m2d-trail" stroke={color(id)} opacity={0.55 * setupPhase} />)}
+            {setupPhase > 0 && pov !== cur.attacker && Object.entries(postN).map(([p, n]) => {
+              const c = postPoint(L, p), col = teams[1 - cur.attacker].colors[0];
+              return <g key={`z${p}`} opacity={setupPhase}><circle cx={c[0]} cy={c[1]} r={5.5 + n * 1.5} fill={col} fillOpacity={0.22} stroke="#fff" strokeWidth={0.45} strokeDasharray="1.4 0.9" />
+                <text x={c[0]} y={c[1] - 6.4 - n * 1.5} textAnchor="middle" className="m2d-count">{n} orang</text></g>;
+            })}
             {/* utility */}
             {util.filter((u) => t >= u.t0 && t <= u.t1).map((u, i) => {
               const c = teams[u.side].colors[0];
@@ -376,8 +432,9 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
               return (
                 <g key={id} transform={`translate(${p[0]} ${p[1]})`} filter={real ? "url(#m2d-drop)" : undefined}>
                   <circle r={R + 0.45} fill={color(id)} className={atk.includes(id) ? "m2d-ring atk" : "m2d-ring"} />
-                  {photos[id] ? <image href={photos[id]} x={-R} y={-R} width={R * 2} height={R * 2} clipPath={`url(#m2dc-${id})`} preserveAspectRatio="xMidYMin slice" />
+                  {photos[id] && !badPhoto[id] ? <image onError={() => setBadPhoto((b) => ({ ...b, [id]: true }))} href={photos[id]} x={-R} y={-R} width={R * 2} height={R * 2} clipPath={`url(#m2dc-${id})`} preserveAspectRatio="xMidYMin slice" />
                     : <text y={0.7} textAnchor="middle" className="m2d-ini">{initials(names[id] ?? "?")}</text>}
+                  {shout(id) && <text y={-R - 1.4} textAnchor="middle" className="m2d-shout">{shout(id)}</text>}
                   {!compact && <text y={R + 2.6} textAnchor="middle" className={real ? "m2d-name real" : "m2d-name"}>{names[id]}</text>}
                 </g>
               );
@@ -409,7 +466,7 @@ export function RoundReplay({ mapId, round, rounds, lineups, teams, names, agent
             <option value={1}>Mata {teams[1].short}</option>
           </select>
         </div>
-        <div className="faint" style={{ fontSize: 11, marginTop: 4 }}>{teams[cur.attacker].short} attack ({APPROACH_LABEL[approach] ?? approach}) ke {site} · defense {SETUP_LABEL[setup] ?? setup}{cur.read ? " · defense sudah stack di site ini" : ""} · buy {teams[0].short} {cur.buys[0]}, {teams[1].short} {cur.buys[1]}</div>
+        {vd && <div className={`verdict ${vd.tone}`}><b>{vd.title}: {cur.winner === us ? "ronde menang" : "ronde kalah"}</b><span>{vd.why}</span></div>}
       </div>
       {panel(1)}
     </div>

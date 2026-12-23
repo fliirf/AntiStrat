@@ -8,9 +8,11 @@ import { addDays, ageOn, toDate, weekday } from "./dates";
 import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
+import { clubDividends, clubFinanceReview } from "./clubfinance";
 import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
 import { agendaDaily, openAgenda, settleDue } from "./agenda";
 import { closeWeek, daily, trainFactor, trainingDay } from "./daily";
+import { recordCards } from "./gameplan";
 import { planOf, type WeekPlan } from "./programs";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, founderCrisis, isFounder, managerRep, sack, switchTo } from "./career";
@@ -37,7 +39,7 @@ import { analystReport, prepDaily } from "./prep";
 import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdparty";
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
-import { opensDaily, opensSeasonStart } from "./opens";
+import { leagueStaff, opensDaily, opensSeasonStart } from "./opens";
 import { progressTier2, scheduleTier2 } from "./tier2events";
 import { isHomeResident, isImport, MIN_LANE_RESIDENTS, opensCycleOfFixture, teamHome } from "./subregions";
 import { play as lightSeries } from "./challengers";
@@ -58,6 +60,7 @@ import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, spons
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
 import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
+import { defaultTactics } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
 import type { AttrKey, ChSeries, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
@@ -128,6 +131,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   const user = g.userTeamId;
   if (f.home === user || f.away === user) {
     g.reports[f.id] = res;
+    for (const m of res.maps) recordCards(g.teams[user], f.home === user ? 0 : 1, m.rounds);
     const keys = Object.keys(g.reports);
     if (keys.length > 14) delete g.reports[keys[0]];
     const won = winTeam.id === user;
@@ -166,9 +170,12 @@ function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" 
 }
 
 // Age curve from the real DB (rating gain per season relative to age 21: 17 3.7, 18 2.7, 19 1.9, 20 1.4,
-// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean.
+// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean
+// (less so from 23, where the root kept players improving into their late twenties).
 const AGE_REL: Record<number, number> = { 16: 4.2, 17: 3.7, 18: 2.7, 19: 1.9, 20: 1.4, 21: 1, 22: 0.7, 23: 0.5, 24: 0.35, 25: 0.25, 26: 0.18, 27: 0.13, 28: 0.09 };
-const AGE_F = (a: number) => Math.sqrt(AGE_REL[clamp(a, 16, 28)] ?? 0.06);
+/** Mechanics lost per year for every year past 25 (attribute points, before professionalism). */
+const AGE_DECLINE = 0.6;
+const AGE_F = (a: number) => Math.pow(AGE_REL[clamp(a, 16, 28)] ?? 0.06, a >= 23 ? 0.75 : 0.5);
 
 export const planSummary = (t: Team): WeekPlan => planOf(t.tactics.training.week.flat(), t.tactics.training.intensity);
 
@@ -228,7 +235,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   p.devWeek = undefined;
   // ageing: mechanics fade from 26, slowed by professionalism
   if (a >= 26) {
-    const dec = (0.3 * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
+    const dec = (AGE_DECLINE * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
     for (const k of MECH) p.attrs[k] = clamp(p.attrs[k] - dec * rng.range(0.5, 1.5), 1, 20);
     p.attrs.reaksi = clamp(p.attrs.reaksi - dec * 0.5, 1, 20);
   }
@@ -446,6 +453,8 @@ function monthly(g: GameState, rng: Rng) {
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
   staffMarketTopUp(g, rng);
+  // the league requires a head coach and a GM: a club left without one (poached by a manager move, a sacking) hires
+  for (const t of Object.values(g.teams)) if (!t.tier && t.id !== userClubId(g)) leagueStaff(g, rng, t);
   contentMonthly(g);
   for (const t of Object.values(g.teams)) {
     if (t.tier && t.id === user.id) {
@@ -475,6 +484,7 @@ function monthly(g: GameState, rng: Rng) {
       ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
     }
   }
+  if (["02", "05", "08", "11"].includes(g.date.slice(5, 7))) clubFinanceReview(g);
   for (const p of Object.values(g.players)) {
     const ca = computeCA(p);
     p.caHistory.push({ date: g.date, ca });
@@ -926,7 +936,7 @@ function contracts(g: GameState, rng: Rng) {
       // a club in debt only keeps its core, and on flat or lower wages
       const broke = !!own && !own.tier && own.balance < 0;
       const core = !!own && own.starters.includes(p.id);
-      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - (ageOn(p.birth, g.date) >= 30 ? 0.15 : 0) - (broke && !core ? 0.3 : 0), 0.2, 0.96);
+      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - clamp((ageOn(p.birth, g.date) - 26) * 0.07, 0, 0.3) - (broke && !core ? 0.3 : 0), 0.2, 0.96);
       if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && !own?.academyOf && rng.chance(keep)) {
         p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
         // a raise only where the club's budget has room for it (income minus running costs and wages)
@@ -965,6 +975,12 @@ export function pruneSave(g: GameState) {
     if (!g.players[a] || !g.players[b] || (!mate.has(k) && v < 60)) delete g.chemistry[k];
   }
   for (const id of Object.keys(g.knowledge)) if (!g.players[id]) delete g.knowledge[id];
+  // a club that folded more than a season ago keeps its name, colours and history, not its playbook
+  for (const t of Object.values(g.teams)) if (t.tier === 3 && !t.academyOf && t.id !== g.userTeamId && t.defunct && t.defunct < `${g.season - 1}-12-01`) {
+    t.tactics = defaultTactics([]); t.tactics.comps = {};
+    for (const id of t.staffIds) if (g.staff[id]) g.staff[id].teamId = null;
+    t.staffIds = [];
+  }
 }
 
 function newSeason(g: GameState, rng: Rng) {
@@ -985,6 +1001,7 @@ function newSeason(g: GameState, rng: Rng) {
     t.balance += bonus;
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
+  clubDividends(g);
   seasonTraits(g);
   rotateMapPool(g, rng);
   const retired = seasonRetirements(g, rng);

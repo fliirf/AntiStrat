@@ -22,13 +22,16 @@ export function StyleMatchup({ g, me, opp, mapId }: { g: GameState; me: Team; op
         <span>Kita attack di {MAP_NAMES[mapId]}</span><span className={`mono ${us.v >= 0 ? "good" : "bad"}`}>{pct(us.v)} round</span>
         <span>{opp.short} attack</span><span className={`mono ${them.v <= 0 ? "good" : "bad"}`}>{pct(them.v)} round</span>
       </div>
-      {[...us.lines.map((l) => ({ ...l, side: "Attack kita" })), ...them.lines.map((l) => ({ ...l, v: -l.v, side: "Defense kita" }))]
+      <details>
+        <summary className="muted" style={{ cursor: "pointer", fontSize: 13 }}>Lihat rinciannya</summary>
+        {[...us.lines.map((l) => ({ ...l, side: "Attack kita" })), ...them.lines.map((l) => ({ ...l, v: -l.v, side: "Defense kita" }))]
         .filter((l) => Math.abs(l.v) >= 0.01).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 4)
         .map((l, i) => (
           <div key={i} className="row between" style={{ fontSize: 13 }}>
             <span className="muted">{l.side}: {l.label}</span><span className={`mono ${l.v >= 0 ? "good" : "bad"}`}>{pct(l.v)}</span>
           </div>
         ))}
+      </details>
     </div>
   );
 }

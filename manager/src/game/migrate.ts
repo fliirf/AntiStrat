@@ -1,6 +1,7 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
 import { openAgenda } from "./agenda";
+import { APPROACHES, defaultPlan, type Approach } from "./gameplan";
 import { ownerMigrate } from "./owner";
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
@@ -120,6 +121,18 @@ export function migrate(g: GameState): GameState {
     addMsg(g, { from: "Riot Games", kind: "riot", subject: "Akademi di VCT 2027: sirkuit Youth & Campus",
       body: "Riot cuma mengizinkan satu tim VCT per pemilik (Art. 15, kecuali tim Game Changers), jadi tim akademi tidak bisa ikut Opens. Akademi, tim youth dan tim kampus sekarang main di Youth & Campus Cup regional (Februari, Mei, Agustus, dan LAN Oktober). " +
         "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
+  }
+  // the old per-map playbook became round cards: keep what the manager had chosen
+  for (const t of Object.values(g.teams)) {
+    const old = (t.tactics as { playbook?: Record<string, { atk?: string; def?: string }> } | undefined)?.playbook;
+    if (!old) continue;
+    for (const [m, pb] of Object.entries(old)) if (!t.tactics.plans?.[m]) {
+      const p = defaultPlan(t, m);
+      if (pb.atk && pb.atk in APPROACHES) { p.atk.approach = pb.atk as Approach; p.atk.mix = { ...p.atk.mix, [pb.atk]: 2 }; }
+      if (pb.def === "aggro") { p.def.setup = "agresif"; p.def.mix = { ...p.def.mix, agresif: 2 }; }
+      t.tactics.plans = { ...(t.tactics.plans ?? {}), [m]: p };
+    }
+    delete (t.tactics as { playbook?: unknown }).playbook;
   }
   ownerMigrate(g);
   // daily work (agenda.ts): an older save gets this week's meetings straight away

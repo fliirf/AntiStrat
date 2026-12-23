@@ -34,7 +34,15 @@ const CLASS_BOOST: Record<AgentClass, Partial<Record<AttrKey, number>>> = {
   initiator: { utility: 0.7, gameSense: 0.7, trading: 0.6, teamwork: 0.3 },
 };
 
-export function roleWeights(cls: AgentClass, igl: boolean): Record<AttrKey, number> {
+const WEIGHTS = new Map<string, Readonly<Record<AttrKey, number>>>();
+/** CA weights of a role. Cached: treat the result as read-only. */
+export function roleWeights(cls: AgentClass, igl: boolean): Readonly<Record<AttrKey, number>> {
+  const key = igl ? `${cls}+igl` : cls;
+  let w = WEIGHTS.get(key);
+  if (!w) WEIGHTS.set(key, (w = buildWeights(cls, igl)));
+  return w;
+}
+function buildWeights(cls: AgentClass, igl: boolean): Record<AttrKey, number> {
   const w = {} as Record<AttrKey, number>;
   for (const k of ATTR_KEYS) w[k] = (BASE[k] ?? 0.3) + (CLASS_BOOST[cls][k] ?? 0);
   if (igl) { w.leadership += 1.0; w.gameSense += 0.6; w.komunikasi += 0.4; }
@@ -46,6 +54,24 @@ export function computeCA(p: Pick<Player, "attrs" | "cls" | "primaryRole">): num
   let s = 0, sw = 0;
   for (const k of ATTR_KEYS) { s += w[k] * p.attrs[k]; sw += w[k]; }
   return Math.round(10 * (s / sw));
+}
+
+/** A club's own read of a player's ceiling: PA with a fixed error per club and player (about ±6), so
+ * clubs disagree about prospects and some of them bust. */
+export function perceivedPA(p: Player, clubId: string): number {
+  let h = 2166136261;
+  for (const c of `${clubId}|${p.id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h ^= h >>> 15;
+  return p.pa + (((h >>> 0) % 1000) / 1000 - 0.5) * 24 * 0.5;
+}
+
+/** Share of the distance to his ceiling a club already pays for, by age. */
+const HOPE = (a: number) => (a <= 18 ? 0.35 : a === 19 ? 0.3 : a === 20 ? 0.25 : a === 21 ? 0.18 : a === 22 ? 0.1 : 0);
+/** What an AI club thinks a signing is worth on the CA scale over the next seasons: today's level,
+ * part of the promise of a young player, and a discount for the decline that starts at 26. */
+export function clubEye(p: Player, date: string, clubId: string): number {
+  const a = ageOn(p.birth, date), ca = computeCA(p);
+  return ca + HOPE(a) * Math.max(0, perceivedPA(p, clubId) - ca) - (a >= 26 ? Math.min(12, 2 * (a - 25)) : 0);
 }
 
 export const age = (p: Player, date: string) => ageOn(p.birth, date);

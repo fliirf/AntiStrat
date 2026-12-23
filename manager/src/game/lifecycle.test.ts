@@ -7,10 +7,10 @@ import { newGame } from "./world";
 describe("retirement and regens", () => {
   it("retirement chance follows the real-data age table and the player's situation", () => {
     expect(retireBase(21)).toBe(0);
-    expect(retireBase(24)).toBeCloseTo(0.02);
-    expect(retireBase(26)).toBeCloseTo(0.1);
-    expect(retireBase(28)).toBeCloseTo(0.25);
-    expect(retireBase(33)).toBeCloseTo(0.5);
+    expect(retireBase(24)).toBeCloseTo(0.06);
+    expect(retireBase(26)).toBeCloseTo(0.19);
+    expect(retireBase(28)).toBeCloseTo(0.34);
+    expect(retireBase(33)).toBeCloseTo(0.55);
     const g = newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: 0, seed: 31 });
     const p = Object.values(g.players).find((x) => x.teamId === g.userTeamId)!;
     p.birth = "1998-01-01"; // 28

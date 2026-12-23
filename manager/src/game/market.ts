@@ -8,7 +8,7 @@ import { isImport , wageMarket } from "./subregions";
 import { addMsg } from "./inbox";
 import { ageOn, daysBetween } from "./dates";
 import { REGION_NAMES } from "./data/countries";
-import { computeCA, marketValue, wageDemand } from "./player";
+import { clubEye, computeCA, marketValue, perceivedPA, wageDemand } from "./player";
 import { clamp, type Rng } from "./rng";
 import { RULES } from "./rules";
 import { projectedYear } from "./finance";
@@ -109,7 +109,7 @@ function weakestStarter(g: GameState, t: Team): Player | null {
   // never replace the only caller with a non-caller
   const igls = ps.filter((p) => p.primaryRole === "igl");
   const pool = ps.filter((p) => !(p.primaryRole === "igl" && igls.length === 1));
-  return pool.sort((a, b) => computeCA(a) * formAvg(a) - computeCA(b) * formAvg(b))[0] ?? null;
+  return pool.sort((a, b) => clubEye(a, g.date, t.id) * formAvg(a) - clubEye(b, g.date, t.id) * formAvg(b))[0] ?? null;
 }
 
 /** One club's attempt at an upgrade. Returns the description of the move, or null. */
@@ -119,7 +119,8 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
   const listedIgl = lvl >= 2 ? buyer.starters.map((id) => g.players[id]).find((p) => p?.primaryRole === "igl" && p.transferListed) : undefined;
   const w = listedIgl ?? weakestStarter(g, buyer);
   if (!w || buyer.playerIds.length >= MAX_ROSTER) return null;
-  const wCA = computeCA(w);
+  // clubs buy for the next seasons, not for today: promise counts, age costs (clubEye)
+  const wCA = computeCA(w), wEye = clubEye(w, g.date, buyer.id);
   const imports = buyer.playerIds.filter((id) => isImport(g, g.players[id], buyer)).length;
   // a club that is rebuilding settles for a smaller step up, and takes several of them
   const need = Math.max(1, 4 + (buyer.aiStyle === "agresif" ? 0 : 2) - 2 * lvl);
@@ -138,13 +139,13 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
     // a settled club does not sell an unlisted starter to a direct rival; the big moves come from
     // clubs that are rebuilding (their listed players) or from abroad
     if (from && !from.tier && from.region === buyer.region && from.starters.includes(p.id) && !p.transferListed && !g.aiRebuild?.[from.id] && !champs.has(from.id)) return false;
-    return computeCA(p) >= wCA + need;
+    return computeCA(p) >= wCA - 6 && clubEye(p, g.date, buyer.id) >= wEye + need;
   });
   if (!cands.length) return null;
   // the best few by quality, cheaper and listed players a little more likely
   // a club that just bought from a rebuilding side often takes a teammate too (a core moving together)
   const core = (p: Player) => (p.teamId && p.teamId === buyer.lastFrom && buyer.lastBuy && daysBetween(buyer.lastBuy, g.date) < 30 ? 8 : 0);
-  const ranked = cands.map((p) => ({ p, s: computeCA(p) + (p.transferListed ? 6 : 0) + (p.teamId ? 0 : 4) + (p.teamId && champs.has(p.teamId) ? 6 : 0) + core(p) + rng.range(-5, 5) })).sort((a, b) => b.s - a.s).slice(0, 4);
+  const ranked = cands.map((p) => ({ p, s: clubEye(p, g.date, buyer.id) + (p.transferListed ? 6 : 0) + (p.teamId ? 0 : 4) + (p.teamId && champs.has(p.teamId) ? 6 : 0) + core(p) + rng.range(-5, 5) })).sort((a, b) => b.s - a.s).slice(0, 4);
   for (const { p } of ranked) {
     const from = p.teamId ? g.teams[p.teamId] : null;
     let fee = 0;
@@ -174,6 +175,34 @@ export function tryUpgrade(g: GameState, rng: Rng, buyer: Team): string | null {
   return null;
 }
 
+/** Room on a VCT roster for a prospect: a club with a full five signs the best teenager it believes in
+ * as sixth or seventh man, so the next generation is already inside when a veteran fades. */
+export function signProspect(g: GameState, rng: Rng, t: Team): string | null {
+  if (t.playerIds.length < 6 || t.playerIds.length >= 8 || t.balance < 150000) return null;
+  const young = t.playerIds.filter((id) => ageOn(g.players[id].birth, g.date) <= 20 && !t.starters.includes(id)).length;
+  if (young >= (t.aiStyle === "pengembang" ? 2 : 1)) return null;
+  const cands = Object.values(g.players).filter((p) => {
+    const a = ageOn(p.birth, g.date);
+    if (a < RULES.minAge || a > 20 || p.academyOf || p.loan || p.inactiveUntil || p.preContract || p.teamId === g.userTeamId) return false;
+    const from = p.teamId ? g.teams[p.teamId] : null;
+    if (from && (from.tier !== 2 || from.academyOf || from.playerIds.length <= 5 || from.id === userClubId(g))) return false;
+    if (isImport(g, p, t)) return false;
+    return computeCA(p) >= 130 && perceivedPA(p, t.id) >= 155;
+  }).map((p) => ({ p, s: clubEye(p, g.date, t.id) + rng.range(-4, 4) })).sort((a, b) => b.s - a.s).slice(0, 3);
+  for (const { p } of cands) {
+    const from = p.teamId ? g.teams[p.teamId] : null;
+    const value = marketValue(p, g.date);
+    const ask = from ? clubResponse(g, p, value) : { ok: true as const };
+    const fee = from ? (ask.ok ? value : ask.counter ?? Infinity) : 0;
+    const offer: ContractOffer = { wage: Math.max(50000, wageDemand(p, g.date, t.reputation)), years: rng.int(2, 3), signingBonus: 0, buyout: value * 2.5, starter: false, streaming: false };
+    if (!Number.isFinite(fee) || t.balance - fee < offer.wage * 1.5) continue;
+    if (!playerDecision(g, p, t, offer).ok && !rng.chance(0.35)) continue;
+    signPlayer(g, rng, p, t, fee, offer);
+    return `${t.name} mengontrak talenta muda ${p.handle} (${ageOn(p.birth, g.date)} th)${from ? ` dari ${from.name}` : ""}.`;
+  }
+  return null;
+}
+
 /** Daily market for AI clubs. */
 export function aiMarketDay(g: GameState, rng: Rng) {
   if (g.date.slice(5) === "11-02") marketListings(g, rng);
@@ -181,6 +210,11 @@ export function aiMarketDay(g: GameState, rng: Rng) {
   const off = isOffseason(g.date);
   const y = new Date(`${g.date}T00:00:00Z`); y.setUTCDate(y.getUTCDate() - 1);
   if (!off && g.comps.some((c) => c.kind === "league" && !c.thirdParty && c.end === y.toISOString().slice(0, 10))) midSeasonReview(g, rng);
+  if (rng.chance(off ? 0.6 : 0.12)) {
+    const t = rng.pick(Object.values(g.teams).filter((x) => !x.tier && x.id !== userClubId(g)));
+    const news = t && signProspect(g, rng, t);
+    if (news && t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: news, body: news, link: `/team/${t.id}` });
+  }
   const teams = Object.values(g.teams).filter((t) => !t.tier && t.id !== userClubId(g) && t.playerIds.length >= 5 &&
     (!t.lastBuy || daysBetween(t.lastBuy, g.date) > (off ? (g.aiRebuild?.[t.id] ? 6 : 20) : 60)));
   const reacting = !off && teams.some((t) => g.aiRebuild?.[t.id]);

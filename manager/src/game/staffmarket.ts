@@ -2,7 +2,7 @@
 // after a few seasons the market held almost no aim coaches, psychologists, GMs or scouts, and
 // little a small club could afford. Each month new names enter (ex-players, tier-2 coaches,
 // analysts from other games): enough of every role, at least half at a level a tier-2 club can
-// hire. Free staff past 62 retire so the save does not grow.
+// hire. Free staff past 62 retire, and a crowded role loses its oldest names, so the save does not grow.
 import { ageOn } from "./dates";
 import type { Rng } from "./rng";
 import type { GameState, RegionId, StaffRole } from "./types";
@@ -19,6 +19,12 @@ const AFFORDABLE = 40;
 export function staffMarketTopUp(g: GameState, rng: Rng, maxPerRole = 3) {
   for (const s of Object.values(g.staff)) if (!s.teamId && ageOn(s.birth, g.date) > 62) delete g.staff[s.id];
   const free = Object.values(g.staff).filter((s) => !s.teamId);
+  // people let go by folded or cost-cutting clubs pile up: past 1.5 times the wanted number the oldest leave
+  // the scene (former players, whose names the user may know, stay)
+  for (const [role, per] of Object.entries(PER_REGION) as [StaffRole, number][]) {
+    const all = free.filter((s) => s.role === role && !s.name.includes('"')).sort((a, b) => a.birth.localeCompare(b.birth));
+    for (const s of all.slice(0, Math.max(0, all.length - Math.round(per * REGIONS.length * 1.5)))) { delete g.staff[s.id]; free.splice(free.indexOf(s), 1); }
+  }
   const gen = new IdGen(g.idCounter);
   for (const [role, per] of Object.entries(PER_REGION) as [StaffRole, number][]) {
     const want = per * REGIONS.length;

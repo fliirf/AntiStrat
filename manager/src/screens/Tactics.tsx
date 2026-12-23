@@ -4,18 +4,26 @@ import { CLASS_LABEL } from "../game/player";
 import { mapStrength } from "../game/sim";
 import { useG, useGame } from "../game/store";
 import { autoComp, SLIDERS } from "../game/tactics";
-import { Attr, Bar, PageHead, Panel, Tabs } from "../components/ui";
+import { Attr, Bar, PageHead, Panel, Portrait, Tabs } from "../components/ui";
 import { StyleMatchup } from "../components/StyleMatchup";
 import { GamePlanEditor } from "../components/GamePlan";
-import { INSTRUCTIONS, PLAN_GROUPS, ROUND_PLANS } from "../game/style";
-import { oppReport, planLabel } from "../game/talks";
-import type { Instruction } from "../game/types";
+import { INSTRUCTIONS } from "../game/style";
+import { Choice } from "../components/RoundCard";
+import type { Instruction, SliderKey } from "../game/types";
 import { nextUserFixture } from "../game/competition";
+
+/** Whole identities in one click; the sliders stay available for fine tuning. */
+const PRESETS: { label: string; help: string; s: Record<SliderKey, number> }[] = [
+  { label: "Seimbang", help: "Tidak menonjol, sulit dibaca lawan.", s: { tempo: 50, agresiDefense: 45, utilityUse: 50, info: 55, rotasi: 50, jarakTrade: 40, lurk: 35, ekonomi: 55, operator: 50 } },
+  { label: "Menekan", help: "Attack cepat, defense maju. Bagus lawan tim pasif.", s: { tempo: 80, agresiDefense: 75, utilityUse: 75, info: 40, rotasi: 60, jarakTrade: 35, lurk: 25, ekonomi: 35, operator: 45 } },
+  { label: "Sabar", help: "Main info, tunggu lawan salah. Bagus lawan tim agresif.", s: { tempo: 22, agresiDefense: 28, utilityUse: 35, info: 80, rotasi: 35, jarakTrade: 35, lurk: 45, ekonomi: 70, operator: 60 } },
+  { label: "Licik", help: "Lurk dan pancingan. Bagus lawan tim yang cepat rotasi.", s: { tempo: 40, agresiDefense: 45, utilityUse: 45, info: 65, rotasi: 45, jarakTrade: 55, lurk: 80, ekonomi: 55, operator: 50 } },
+];
 
 export function Tactics() {
   const g = useG();
   const act = useGame((s) => s.act);
-  const [tab, setTab] = useState<"comp" | "gameplan" | "veto" | "identity" | "playbook">("comp");
+  const [tab, setTab] = useState<"cards" | "comp" | "roles" | "veto" | "identity">("cards");
   const team = g.teams[g.userTeamId];
   const t = team.tactics;
   const [map, setMap] = useState(t.mapPriority[0]);
@@ -26,9 +34,9 @@ export function Tactics() {
   const classes = agentsUsed.map(agentClass);
   return (
     <>
-      <PageHead title="Strategi" sub="Komposisi agent per map, prioritas pick-ban, dan identitas tim" />
-      <Tabs tabs={[["comp", "Komposisi agent"], ["gameplan", "Game plan"], ["veto", "Pick-ban & map pool"], ["identity", "Identitas tim"], ["playbook", "Playbook & instruksi"]]} value={tab} onChange={setTab} />
-      {tab === "gameplan" && (
+      <PageHead title="Strategi" sub="Pilih kartu andalan per map. IGL memanggilnya saat match, dan kamu bisa memilih sendiri tiap ronde dari bangku." />
+      <Tabs tabs={[["cards", "Kartu taktik"], ["comp", "Komposisi agent"], ["roles", "Peran pemain"], ["veto", "Pick-ban"], ["identity", "Gaya tim"]]} value={tab} onChange={setTab} />
+      {tab === "cards" && (
         <>
           <div className="row" style={{ gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
             {t.mapPriority.map((m) => <button key={m} className={`btn sm ${m === map ? "primary" : "ghost"}`} onClick={() => setMap(m)}>{MAP_NAMES[m]}</button>)}
@@ -89,7 +97,7 @@ export function Tactics() {
       {tab === "veto" && (
         <Panel title="Prioritas map (atas = paling ingin dipick, bawah = dibanned)" tight>
           <table className="t">
-            <thead><tr><th>#</th><th>Map</th><th>Kekuatan tim</th><th>Familiaritas playbook</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>Map</th><th>Kekuatan tim</th><th>Familiaritas map</th><th></th></tr></thead>
             <tbody>
               {t.mapPriority.map((m, i) => (
                 <tr key={m}>
@@ -104,70 +112,37 @@ export function Tactics() {
               ))}
             </tbody>
           </table>
-          <div className="panel-b faint" style={{ fontSize: 13 }}>Dipakai sebagai saran di layar veto hari pertandingan. Familiaritas naik dari sesi playbook dan scrim di Training.</div>
+          <div className="panel-b faint" style={{ fontSize: 13 }}>Dipakai sebagai saran di layar veto hari pertandingan. Familiaritas naik dari latihan dan scrim.</div>
         </Panel>
       )}
-      {tab === "playbook" && (() => {
-        const f = nextUserFixture(g);
-        const rep = f ? oppReport(g, team, g.teams[f.home === team.id ? f.away : f.home]) : null;
-        const planOpts = (gi: number) => PLAN_GROUPS[gi].keys.map((k) => <option key={k} value={k === "identitas" ? "" : k}>{ROUND_PLANS.find((x) => x.key === k)!.label}</option>);
-        return (
-          <div className="grid g-side">
-            <Panel title="Playbook per map" right={<span className="faint" style={{ fontSize: 13 }}>Rencana default tiap side, ditimpa kalau kamu memanggil rencana saat match</span>} tight>
-              <table className="t">
-                <thead><tr><th>Map</th><th>Attack</th><th>Defense</th><th className="num">Familiaritas</th></tr></thead>
-                <tbody>
-                  {t.mapPriority.map((m) => {
-                    const pb = t.playbook?.[m] ?? {};
-                    const set = (side: "atk" | "def", v: string) => act((d) => { const tt = d.teams[d.userTeamId].tactics; tt.playbook ??= {}; tt.playbook[m] = { ...(tt.playbook[m] ?? {}), [side]: v || undefined }; }, { save: true });
-                    return (
-                      <tr key={m}>
-                        <td><b>{MAP_NAMES[m]}</b></td>
-                        <td><select value={pb.atk ?? ""} onChange={(e) => set("atk", e.target.value)} title="Rencana attack default di map ini">{planOpts(0)}</select></td>
-                        <td><select value={pb.def ?? ""} onChange={(e) => set("def", e.target.value)} title="Rencana defense default di map ini">{planOpts(1)}</select></td>
-                        <td className="num mono" title="Rencana ekstrem butuh familiaritas ≥ 60 supaya eksekusinya rapi">{Math.round(t.familiarity[m] ?? 0)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-              <div className="panel-b faint" style={{ fontSize: 13 }}>Rencana yang tajam (eksekusi cepat, lurk, defense agresif) lebih mudah berantakan di map dengan familiaritas rendah dan lebih mudah dibaca analis lawan.</div>
-            </Panel>
-            <div className="col" style={{ gap: 14 }}>
-              <Panel title="Instruksi pemain" tight>
-                <table className="t"><tbody>
-                  {starters.map((p) => (
-                    <tr key={p.id}>
-                      <td><b>{p.handle}</b><div className="faint" style={{ fontSize: 13 }}>Agresi {Math.round(p.attrs.agresi)} · Teamwork {Math.round(p.attrs.teamwork)} · Composure {Math.round(p.attrs.composure)}</div></td>
-                      <td className="right">
-                        <select style={{ maxWidth: 170 }} value={t.instructions?.[p.id] ?? "bebas"} title={INSTRUCTIONS.find((x) => x.key === (t.instructions?.[p.id] ?? "bebas"))?.help}
-                          onChange={(e) => act((d) => { const tt = d.teams[d.userTeamId].tactics; tt.instructions ??= {}; tt.instructions[p.id] = e.target.value as Instruction; }, { save: true })}>
-                          {INSTRUCTIONS.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
-                        </select>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody></table>
-                <div className="panel-b col" style={{ gap: 3, fontSize: 13 }}>
-                  {INSTRUCTIONS.slice(1).map((x) => <div key={x.key} className="faint"><b>{x.label}:</b> {x.help}</div>)}
+      {tab === "roles" && (
+        <div className="roles">
+          {starters.map((p) => {
+            const ins = t.instructions?.[p.id] ?? "bebas";
+            return (
+              <div key={p.id} className="role">
+                <Portrait p={p} size={56} />
+                <div><b>{p.handle}</b><div className="faint">Agresi {Math.round(p.attrs.agresi)} · Teamwork {Math.round(p.attrs.teamwork)} · Composure {Math.round(p.attrs.composure)}</div></div>
+                <div className="col" style={{ gap: 5 }}>
+                  <Choice<Instruction> label={`Peran ${p.handle}`} value={ins} options={INSTRUCTIONS.map((x) => [x.key, x.label])}
+                    onChange={(v) => act((d) => { const tt = d.teams[d.userTeamId].tactics; tt.instructions ??= {}; tt.instructions[p.id] = v; }, { save: true })} />
+                  <span className="muted">{INSTRUCTIONS.find((x) => x.key === ins)?.help}</span>
                 </div>
-              </Panel>
-              <Panel title="Saran analis">
-                {!rep ? <div className="empty">Rekrut analis untuk saran rencana melawan lawan berikutnya.</div> : (
-                  <div className="col" style={{ gap: 4, fontSize: 13 }}>
-                    <div>Attack: <b>{planLabel(rep.attackPlan)}</b></div>
-                    <div>Defense: <b>{planLabel(rep.defensePlan)}</b></div>
-                    <div className="faint" style={{ fontSize: 13 }}>Untuk map {MAP_NAMES[t.mapPriority[0]]}. Akurasi {Math.round(rep.quality * 100)}%.</div>
-                  </div>
-                )}
-              </Panel>
-            </div>
-          </div>
-        );
-      })()}
+              </div>
+            );
+          })}
+        </div>
+      )}
       {tab === "identity" && (
         <div className="grid g-side">
-        <Panel title="Identitas tim" right={<span className="faint" style={{ fontSize: 13 }}>Dipakai engine: gaya saling melawan, tidak ada setelan terbaik</span>}>
+        <Panel title="Gaya tim">
+          <div className="presets">
+            {PRESETS.map((x) => {
+              const on = (Object.keys(x.s) as SliderKey[]).every((k) => t.sliders[k] === x.s[k]);
+              return <button key={x.label} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => act((d) => { Object.assign(d.teams[d.userTeamId].tactics.sliders, x.s); }, { save: true })}><b>{x.label}</b><span>{x.help}</span></button>;
+            })}
+          </div>
+          <details className="more"><summary>Atur sendiri secara rinci</summary>
           <div className="grid g2" style={{ gap: 18 }}>
             {SLIDERS.map((s) => (
               <div key={s.key} className="col" style={{ gap: 4 }}>
@@ -178,6 +153,7 @@ export function Tactics() {
               </div>
             ))}
           </div>
+          </details>
         </Panel>
         <Panel title="Lawan berikutnya">
           {(() => {
@@ -186,7 +162,6 @@ export function Tactics() {
             const opp = g.teams[f.home === team.id ? f.away : f.home];
             return <StyleMatchup g={g} me={team} opp={opp} mapId={map} />;
           })()}
-          <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Ekonomi mengatur kapan tim force buy, jarak trade mengatur trade vs duel pembuka, operator memperkuat hold defense. Gaya ekstrem lebih mudah dibaca analis lawan dan butuh familiaritas playbook ≥ 60.</div>
         </Panel>
         </div>
       )}

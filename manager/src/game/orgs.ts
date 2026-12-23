@@ -34,6 +34,8 @@ export function tier2Monthly(g: GameState, rng: Rng) {
 
 function disband(g: GameState, t: Team, why: string) {
   for (const id of [...t.playerIds]) { const p = g.players[id]; if (p) releasePlayer(g, p, false); }
+  for (const id of t.staffIds) if (g.staff[id]) g.staff[id].teamId = null;
+  t.staffIds = [];
   t.tier = 3;
   t.defunct = g.date;
   t.starters = [];

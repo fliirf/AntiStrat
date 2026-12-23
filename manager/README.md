@@ -1,27 +1,16 @@
 # VM26 Manager (UI)
 
 Game manajemen tim VALORANT untuk dimainkan sendiri, dibangun dari GDD proyek. Ini aplikasi
-web (Vite + React + TypeScript) yang memuat seluruh lapisan manajemen; round dimainkan oleh
-engine Python mode Cepat (`engine/antistrat/quick`) lewat API kecil, dengan simulator
-TypeScript sebagai cadangan kalau API tidak jalan.
+web (Vite + React + TypeScript) yang memuat seluruh lapisan manajemen dan match engine-nya
+(`src/game/sim.ts`). Engine Python mode Cepat (`engine/antistrat/quick`) hanya acuan kalibrasi.
 
 ## Menjalankan
 
 ```bash
-# 1) engine (opsional tapi disarankan)
-cd engine
-pip install -e .
-uvicorn antistrat.quick.service:app --port 8000
-
-# 2) UI
 cd manager
 npm install
-npm run dev          # http://localhost:5173, /api diproksikan ke :8000
+npm run dev          # http://localhost:5173
 ```
-
-Tanpa langkah 1, match hari pertandingan tetap jalan memakai simulator TypeScript, dan layar
-match menampilkan engine mana yang dipakai. Match AI vs AI selalu memakai simulator TypeScript
-supaya memajukan waktu tetap cepat.
 
 ```bash
 npm test             # kalibrasi simulator TS + simulasi satu musim penuh
@@ -38,9 +27,7 @@ npm run dist:win     # installer Windows (.exe, NSIS); juga dist:mac / dist:linu
 ```
 
 Aplikasi desktop menyajikan hasil build dari server lokal di port tetap (47826) supaya save tetap
-di tempat yang sama, dan meneruskan `/api` ke engine Python di `:8000` kalau jalan. Set
-`VM26_ENGINE_DIR=<repo>/engine` supaya engine ikut dinyalakan otomatis; tanpa itu game memakai
-simulator TypeScript.
+di tempat yang sama.
 
 ### Save ke file
 
@@ -74,7 +61,7 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 | Inbox | Pesan owner, Riot, staf, scout, pemain; tawaran transfer bisa diterima/ditolak |
 | Roster | Starter (maks. 5), atribut, kontrak & planner, kepatuhan aturan (4 lokal, umur 18, ukuran roster) |
 | Profil pemain | 20 atribut (rentang untuk pemain yang belum dikenal), peran, agent pool, map, kepribadian, kontrak, statistik, tren CA, fokus latihan, asal-usul regen |
-| Strategi | Komposisi agent per map, prioritas pick-ban, slider identitas tim, playbook per map/side, instruksi pemain |
+| Strategi | Kartu taktik andalan per map (attack dan defense), komposisi agent, peran pemain, pick-ban, gaya tim |
 | Training | Jadwal mingguan 7×2 sesi, intensitas, unit perhatian coach, fatigue, cedera |
 | Dynamics | Heatmap chemistry per pasangan, hierarki & lingkaran inti, bahasa, konflik peran |
 | Staf | Staf per peran dengan atribut, pasar staf, batas aturan liga, tugas scout |
@@ -87,7 +74,7 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 | Akademi | Skuad akademi, kandidat remaja, Challengers bulanan, promosi ke tim utama, upgrade level |
 | Organisasi & Owner | Target owner berlapis, kepercayaan owner, permintaan ke owner (dana, fasilitas, target), mood fans, reputasi liga |
 | Bandingkan | Dua pemain berdampingan: atribut (rentang kalau belum di-scout), peran, map, statistik |
-| Hari pertandingan | Lineup + cek aturan → pick-ban interaktif → "Pimpin dari bangku" (round per round, rencana round, timeout) atau "Tonton saja" → box score |
+| Hari pertandingan | Lineup + cek aturan → pick-ban interaktif → "Pimpin dari bangku" (pilih kartu tiap ronde, atur beli, timeout, replay) atau "Biarkan IGL memimpin" → box score dan grafik detak jantung |
 
 ## Sistem yang sudah jalan
 
@@ -137,7 +124,7 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   double elimination 8 tim; juara grup lawan runner-up grup lain, grand final Bo5.
 - Patch meta tiap tiga bulan (buff/nerf agent). Karier manajer: reputasi, dipecat tanpa game over,
   tawaran kerja dari klub lain.
-- Slider identitas tim masuk ke kedua engine sebagai keunggulan duel per sisi yang saling melawan
+- Slider identitas tim masuk ke engine sebagai keunggulan duel per sisi yang saling melawan
   (tempo vs agresi defense, lurk vs rotasi, utility selaras tempo), plus ambang force buy, jarak trade
   dan operator. Gaya ekstrem dibaca analis lawan dan butuh familiaritas playbook. Tim AI punya gaya
   sendiri; layar Strategi dan hari pertandingan menampilkan matchup gaya.
@@ -148,8 +135,15 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 - Sponsor: tawaran lewat Inbox dengan nilai, target prestasi + bonus, dan jam kewajiban per minggu
   (mengurangi fokus latihan, menambah fatigue). Kepuasan sponsor naik-turun dari hasil; di bawah 25
   kontrak diputus, di atas 55 ada perpanjangan. Pemain bintang bisa dapat sponsor personal.
-- Mode manajer di match: main round per round dengan simulator TS, rencana attack/defense/ekonomi
-  (override slider sementara), 2 timeout per map, dan tilt saat kalah beruntun (AI juga timeout).
+- Kartu ronde (`gameplan.ts`): attack Rush, Default, Split, Fake, Lurk ke site pilihan; defense Standar,
+  Stack A/B/C, Dorong, Retake. Kartu menentukan posisi, rotasi, dan siapa yang ada saat duel, jadi stack
+  B berarti empat orang memang di B. Tiap kartu kuat dan lemah terhadap kartu tertentu, dan hasil latihan
+  (`tactics.mastery`) memperkuatnya. IGL (lawan juga) membaca ronde sebelumnya dan menyesuaikan, jadi
+  kartu yang diulang terus terbaca. `scripts/calibrate/cards.ts` mengukur nilainya: dengan roster
+  seimbang, manajer yang membaca lawan menang sekitar 2 dari 3 map, yang mengulang satu kartu 1 dari 3.
+- Emosi (`mood.ts`): tiap pemain punya percaya diri, tekanan, dan detak jantung yang bergerak tiap ronde
+  dari hasil, clutch, dan kepribadian, dan memengaruhi duelnya. 2 timeout per map: tenangkan, bakar
+  semangat, atau baca lawan.
 - Negosiasi agen: tiap pemain punya agen dengan gaya dan kesabaran; agen membalas dengan gaji,
   release clause, bonus tanda tangan, bonus per seri menang; tawaran rendah menghabiskan kesabaran,
   agen bisa walk out 30 hari; fee agen dibayar saat tanda tangan.
@@ -160,10 +154,9 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 - Akademi: remaja ≤20 tanpa tim bisa direkrut, berlatih dengan staf tim utama, main blok Challengers
   bulanan, dipromosikan mulai 18 tahun; intake regen tiap musim, level 1–3 menentukan kapasitas & mutu.
 
-- Replay 2D per round (peta abstrak, posisi direkonstruksi dari urutan kill, plant/defuse), team talk
+- Replay 2D per round memakai posisi, rotasi, dan urutan kill dari engine, team talk
   sebelum match dan di half-time, laporan analis lawan dengan saran rencana.
-- Playbook: rencana attack/defense default per map; rencana yang dipanggil saat match menimpanya.
-  Instruksi pemain (duel pembuka, main aman, lurk, Operator) menggeser atribut efektif di kedua engine,
+- Instruksi pemain (duel pembuka, main aman, lurk, Operator) menggeser atribut efektif,
   dengan bonus/penalti kecocokan.
 - Pinjaman keluar/masuk sampai akhir musim, pra-kontrak gratis untuk pemain yang kontraknya habis,
   sell-on clause (saat beli dan saat menjual), negosiasi gaji/durasi staf, kontrak staf bisa habis.
@@ -192,7 +185,3 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   `_terang`). Kalau index atau berkasnya tidak ada, tampil lambang warna dan inisial. Game tidak
   memuat gambar langsung dari Liquipedia. Kredit (CC-BY-SA) ditautkan ke halaman file Commons.
   Tampilan bisa dimatikan lewat centang "Foto & logo" di sidebar (default nyala).
-
-## Belum ada (berikutnya)
-
-- Rencana round live di engine Python (mode manajer memakai simulator TS).

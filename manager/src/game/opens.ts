@@ -16,6 +16,7 @@ import { recordResult } from "./history";
 import { addMsg, ledger, newId } from "./inbox";
 import { onTier2Done } from "./tier2events";
 import { isHomeResident, laneOf, MIN_LANE_RESIDENTS, teamHome } from "./subregions";
+import { shedVctWages } from "./clubfinance";
 import { computeCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { IdGen, makeStaff, userClubId } from "./world";
@@ -42,6 +43,7 @@ function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
   if (vct) delete t.tier; else t.tier = 2;
   for (const id of t.playerIds) { const p = g.players[id]; if (p) p.tier = vct ? "tier1" : "challengers"; }
   if (vct && t.id !== userClubId(g)) leagueStaff(g, rng, t);
+  if (!vct && t.id !== userClubId(g) && t.balance < 0) shedVctWages(g, t);
 }
 
 /** League rules require a head coach and a general manager: a club that qualifies hires the ones it lacks. */

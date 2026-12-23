@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
+import type { MapPlan } from "./gameplan";
 import { Rng } from "./rng";
 import { MapSim, simulateMap, type EngineAttrs, type SimTeam } from "./sim";
+
+/** A mixed deck, like the AI clubs use. */
+const PLAN: MapPlan = { atk: { approach: "split", sites: { A: 60, B: 40, C: 40 }, call: "tengah", mix: { split: 2, default: 1, rush: 1, fake: 1 } },
+  def: { setup: "standar", rotate: "sabar", adapt: true, mix: { standar: 2, stackA: 1, stackB: 1, stackC: 1, agresif: 1, retake: 1 } } };
 
 function team(id: string, rng: Rng, shift = 0): SimTeam {
   const attrs: EngineAttrs[] = [];
@@ -8,14 +13,14 @@ function team(id: string, rng: Rng, shift = 0): SimTeam {
     const g = () => Math.min(20, Math.max(1, rng.gauss(13, 2) + shift));
     attrs.push({ aim: g(), reaksi: g(), headshot: g(), spray: g(), movement: g(), positioning: g(), trading: g(), teamwork: g(), clutch: g(), composure: g(), konsistensi: 12, agresi: g() });
   }
-  return { id, name: id, ids: [0, 1, 2, 3, 4].map((i) => `${id}${i}`), names: [], attrs };
+  return { id, name: id, ids: [0, 1, 2, 3, 4].map((i) => `${id}${i}`), names: [], attrs, plan: structuredClone(PLAN) };
 }
 
 export function calibrate(n = 1500, shift = 0) {
   const rng = new Rng(11);
   const c = { rounds: 0, atk: 0, planted: 0, ppN: 0, ppAtk: 0, r2n: 0, r2: 0, ecoN: 0, eco: 0, bWin: 0, clN: 0, cl: 0, ot: 0, fbN: 0, fb: 0 };
   for (let i = 0; i < n; i++) {
-    const m = simulateMap(rng, team("a", rng), team("b", rng, shift), "haven");
+    const m = simulateMap(rng, team("a", rng), team("b", rng, shift), "bind");
     if (m.score[1] > m.score[0]) c.bWin++;
     if (m.overtime) c.ot++;
     m.rounds.forEach((r, idx) => {
