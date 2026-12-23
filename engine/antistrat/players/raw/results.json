@@ -1,0 +1,5973 @@
+{
+"fetched": "2026-11-29",
+"source": "liquipedia prize pools + participants",
+"events": {
+"VCL/2025/Ascension/Americas": {
+"tanggal": "2025-10-26",
+"placements": [
+[
+"1",
+"ENVY",
+2026
+],
+[
+"2",
+"TSM",
+0
+],
+[
+"3",
+"Team Solid",
+0
+],
+[
+"4",
+"Winthrop University",
+0
+],
+[
+"5-6",
+"9z Team",
+0
+],
+[
+"5-6",
+"Stellae Gaming",
+0
+],
+[
+"7-8",
+"ShindeN",
+0
+],
+[
+"7-8",
+"Six Karma",
+0
+]
+]
+},
+"VCL/2025/Ascension/China": {
+"tanggal": "2025-10-19",
+"placements": [
+[
+"1",
+"Dragon Ranger Gaming",
+2026
+],
+[
+"2",
+"Rare Atom",
+0
+],
+[
+"3",
+"Any Questions",
+0
+],
+[
+"4",
+"Octagonal Disposition Gaming",
+0
+],
+[
+"5-6",
+"Zhu Chao Gaming",
+0
+],
+[
+"5-6",
+"Ambitious Legend Gaming",
+0
+],
+[
+"7-8",
+"Thunder Gaming",
+0
+],
+[
+"7-8",
+"Chosen Clique Gaming",
+0
+]
+]
+},
+"VCL/2025/Ascension/EMEA": {
+"tanggal": "2025-10-26",
+"placements": [
+[
+"1-2",
+"ULF Esports",
+2026
+],
+[
+"1-2",
+"BBL PCIFIC",
+0
+],
+[
+"3-4",
+"Mandatory",
+0
+],
+[
+"3-4",
+"DNSTY",
+0
+],
+[
+"5-6",
+"Joblife",
+0
+],
+[
+"5-6",
+"Twisted Minds",
+0
+],
+[
+"7-8",
+"Enterprise Esports",
+0
+],
+[
+"7-8",
+"FOKUS",
+0
+]
+]
+},
+"VCL/2025/Ascension/Pacific": {
+"tanggal": "2025-10-26",
+"placements": [
+[
+"1",
+"SLT",
+2026
+],
+[
+"2",
+"Nongshim RedForce",
+2026
+],
+[
+"3",
+"BOOM Esports",
+0
+],
+[
+"4",
+"Motiv Esports",
+0
+],
+[
+"5-6",
+"NAOS Esports",
+0
+],
+[
+"5-6",
+"Velocity Gaming",
+0
+],
+[
+"7-8",
+"Team NKT",
+0
+],
+[
+"7-8",
+"FULL SENSE",
+0
+],
+[
+"9-10",
+"E-KING",
+0
+],
+[
+"9-10",
+"RIDDLE",
+0
+]
+]
+},
+"VCL/2026/Brazil/Stage 1": {
+"tanggal": "2026-03-29",
+"placements": [
+[
+"1",
+"Team Solid",
+0
+],
+[
+"2",
+"2GAME Esports",
+0
+],
+[
+"3",
+"Elevate",
+0
+],
+[
+"4",
+"TBK Esports",
+0
+],
+[
+"5-6",
+"MIBR Academy",
+0
+],
+[
+"5-6",
+"INTZ",
+0
+],
+[
+"7",
+"RED Canids",
+0
+],
+[
+"8",
+"PEEK",
+0
+],
+[
+"9-10",
+"FURIA Academy",
+0
+],
+[
+"9-10",
+"Equipe Caos",
+0
+],
+[
+"11-12",
+"HOLY",
+0
+],
+[
+"11-12",
+"Paysandu E-Sports",
+0
+],
+[
+"13-14",
+"REMO E-Sports",
+0
+],
+[
+"13-14",
+"F4TALITY eSports",
+0
+]
+]
+},
+"VCL/2026/Brazil/Stage 2": {
+"tanggal": "2026-07-12",
+"placements": [
+[
+"1",
+"La Masia",
+0
+],
+[
+"2",
+"2GAME Esports",
+0
+],
+[
+"3",
+"Team Solid",
+0
+],
+[
+"4",
+"RED Canids",
+0
+],
+[
+"5-6",
+"MIBR Academy",
+0
+],
+[
+"5-6",
+"FURIA Academy",
+0
+],
+[
+"7",
+"F4TALITY eSports",
+0
+],
+[
+"8",
+"INTZ",
+0
+],
+[
+"9-10",
+"Elevate",
+0
+],
+[
+"9-10",
+"TBK Esports",
+0
+],
+[
+"11-12",
+"Team TRIBE",
+0
+],
+[
+"11-12",
+"EGO",
+0
+],
+[
+"13-14",
+"PEEK",
+0
+],
+[
+"13-14",
+"Team Liquid Brazil",
+0
+]
+]
+},
+"VCL/2026/DACH/Stage 1": {
+"tanggal": "2026-03-01",
+"placements": [
+[
+"1",
+"CGN Esports",
+0
+],
+[
+"2",
+"Eintracht Frankfurt",
+0
+],
+[
+"3",
+"FOKUS",
+0
+],
+[
+"4",
+"Dortmund eSports",
+0
+],
+[
+"5-6",
+"6GPA",
+0
+],
+[
+"5-6",
+"ALTERNATE aTTaX",
+0
+],
+[
+"7",
+"RIZON",
+0
+],
+[
+"8",
+"Bodax Gaming",
+0
+]
+]
+},
+"VCL/2026/DACH/Stage 2": {
+"tanggal": "2026-05-10",
+"placements": [
+[
+"1",
+"CGN Esports",
+0
+],
+[
+"2",
+"FOKUS",
+0
+],
+[
+"3-4",
+"RIZON",
+0
+],
+[
+"3-4",
+"Eintracht Frankfurt",
+0
+],
+[
+"5",
+"Dortmund eSports",
+0
+],
+[
+"6",
+"ALTERNATE aTTaX",
+0
+],
+[
+"7",
+"AKA HERO",
+0
+],
+[
+"8",
+"eSports Cologne",
+0
+]
+]
+},
+"VCL/2026/EMEA/Stage 1": {
+"tanggal": "2026-03-29",
+"placements": [
+[
+"1",
+"Enterprise Esports",
+0
+],
+[
+"2",
+"Mandatory",
+0
+],
+[
+"3",
+"UCAM Esports",
+0
+],
+[
+"4",
+"Misa Esports",
+0
+],
+[
+"5-8",
+"Team Liquid Academy",
+0
+],
+[
+"5-8",
+"FOKUS",
+0
+],
+[
+"5-8",
+"Pixel Lumina",
+0
+],
+[
+"5-8",
+"S2G Esports",
+0
+],
+[
+"9-12",
+"Eintracht Frankfurt",
+0
+],
+[
+"9-12",
+"Barça eSports",
+0
+],
+[
+"9-12",
+"Joblife",
+0
+],
+[
+"9-12",
+"GnG Amazigh",
+0
+],
+[
+"13-14",
+"Stallions Esports",
+0
+],
+[
+"13-14",
+"MIR",
+0
+]
+]
+},
+"VCL/2026/EMEA/Stage 2": {
+"tanggal": "2026-05-28",
+"placements": [
+[
+"1",
+"REBORN",
+0
+],
+[
+"2",
+"NAVI Junior",
+0
+],
+[
+"3",
+"UCAM Esports",
+0
+],
+[
+"4",
+"Joblife",
+0
+],
+[
+"5-8",
+"CGN Esports",
+0
+],
+[
+"5-8",
+"FOKUS",
+0
+],
+[
+"5-8",
+"AlQadsiah Esports",
+0
+],
+[
+"5-8",
+"Team Liquid Academy",
+0
+],
+[
+"9-12",
+"Beşiktaş Esports",
+0
+],
+[
+"9-12",
+"Enterprise Esports",
+0
+],
+[
+"9-12",
+"MIR",
+0
+],
+[
+"9-12",
+"Ghools Esports",
+0
+],
+[
+"13-14",
+"WIP Esports",
+0
+],
+[
+"13-14",
+"Barça eSports",
+0
+]
+]
+},
+"VCL/2026/EMEA/Stage 3": {
+"tanggal": "2026-07-05",
+"placements": [
+[
+"1",
+"Enterprise Esports",
+0
+],
+[
+"2",
+"REBORN",
+0
+],
+[
+"3",
+"Joblife",
+0
+],
+[
+"4",
+"FOKUS",
+0
+],
+[
+"5-6",
+"Misa Esports",
+0
+],
+[
+"5-6",
+"NAVI Junior",
+0
+],
+[
+"7-8",
+"Mandatory",
+0
+],
+[
+"7-8",
+"MIR",
+0
+],
+[
+"9-12",
+"Beşiktaş Esports",
+0
+],
+[
+"9-12",
+"Barça eSports",
+0
+],
+[
+"9-12",
+"UCAM Esports",
+0
+],
+[
+"9-12",
+"Ghools Esports",
+0
+],
+[
+"13-16",
+"AlQadsiah Esports",
+0
+],
+[
+"13-16",
+"CGN Esports",
+0
+],
+[
+"13-16",
+"Pixel Lumina",
+0
+],
+[
+"13-16",
+"Team Liquid Academy",
+0
+]
+]
+},
+"VCL/2026/France/Stage 1": {
+"tanggal": "2026-02-11",
+"placements": [
+[
+"1",
+"Joblife",
+0
+],
+[
+"2",
+"Mandatory",
+0
+],
+[
+"3",
+"WIP Esports",
+0
+],
+[
+"4",
+"Galions",
+0
+],
+[
+"5",
+"Caldya Esport",
+0
+],
+[
+"6",
+"Esprit Shōnen",
+0
+],
+[
+"7",
+"Erah Esport",
+0
+],
+[
+"8",
+"F9 EICAR",
+0
+]
+]
+},
+"VCL/2026/France/Stage 2": {
+"tanggal": "2026-05-12",
+"placements": [
+[
+"1",
+"Joblife",
+0
+],
+[
+"2",
+"WIP Esports",
+0
+],
+[
+"3",
+"Mandatory",
+0
+],
+[
+"4",
+"F9 EICAR",
+0
+],
+[
+"5",
+"Galions",
+0
+],
+[
+"6",
+"Caldya Esport",
+0
+],
+[
+"7",
+"Nuxeria Esport",
+0
+],
+[
+"8",
+"Esprit Shōnen",
+0
+]
+]
+},
+"VCL/2026/Japan/Season Finals": {
+"tanggal": "2026-07-26",
+"placements": [
+[
+"1",
+"QT DIG∞",
+0
+],
+[
+"2",
+"REJECT",
+0
+],
+[
+"3-4",
+"IGZIST",
+0
+],
+[
+"3-4",
+"FENNEL",
+0
+],
+[
+"5-6",
+"RIDDLE",
+0
+],
+[
+"5-6",
+"Crest Gaming Zst",
+0
+]
+]
+},
+"VCL/2026/Japan/Split 1": {
+"tanggal": "2026-04-16",
+"placements": [
+[
+"1",
+"Crest Gaming Zst",
+0
+],
+[
+"2",
+"FENNEL",
+0
+],
+[
+"3-4",
+"INSOMNIA",
+0
+],
+[
+"3-4",
+"QT DIG∞",
+0
+],
+[
+"5",
+"REJECT",
+0
+],
+[
+"6",
+"RIDDLE",
+0
+],
+[
+"7-8",
+"MURASH GAMING",
+0
+],
+[
+"7-8",
+"AGELITE",
+0
+],
+[
+"9-10",
+"REIGNITE FOXX",
+0
+],
+[
+"9-10",
+"WEC C",
+0
+]
+]
+},
+"VCL/2026/Japan/Split 2": {
+"tanggal": "2026-06-28",
+"placements": [
+[
+"1",
+"REJECT",
+0
+],
+[
+"2",
+"QT DIG∞",
+0
+],
+[
+"3",
+"RIDDLE",
+0
+],
+[
+"4",
+"FENNEL",
+0
+],
+[
+"5",
+"Crest Gaming Zst",
+0
+],
+[
+"6",
+"IGZIST",
+0
+],
+[
+"7",
+"AGELITE",
+0
+],
+[
+"8",
+"INSOMNIA",
+0
+]
+]
+},
+"VCL/2026/Korea/Split 1": {
+"tanggal": "2026-04-16",
+"placements": [
+[
+"1",
+"ONSIDE GAMING",
+0
+],
+[
+"2",
+"Gen.G Global Academy",
+0
+],
+[
+"3",
+"T1 Academy",
+0
+],
+[
+"4",
+"Dplus",
+0
+],
+[
+"5-6",
+"DRX Academy",
+0
+],
+[
+"5-6",
+"ARETE",
+0
+],
+[
+"7",
+"Mir Gaming",
+0
+],
+[
+"8",
+"FEARX",
+0
+]
+]
+},
+"VCL/2026/Korea/Split 2": {
+"tanggal": "2026-07-15",
+"placements": [
+[
+"1",
+"ONSIDE GAMING",
+0
+],
+[
+"2",
+"ARETE",
+0
+],
+[
+"3",
+"Dplus",
+0
+],
+[
+"4",
+"X-CAST",
+0
+],
+[
+"5",
+"DRX Academy",
+0
+],
+[
+"6",
+"T1 Academy",
+0
+],
+[
+"7",
+"Gen.G Global Academy",
+0
+],
+[
+"8",
+"So:sweet",
+0
+]
+]
+},
+"VCL/2026/Latin America/North/Stage 1": {
+"tanggal": "2026-03-29",
+"placements": [
+[
+"1",
+"LYON",
+0
+],
+[
+"2",
+"Contra",
+0
+],
+[
+"3",
+"Tezcat Gaming",
+0
+],
+[
+"4",
+"Chivas esports",
+0
+],
+[
+"5",
+"LAZER",
+0
+],
+[
+"6",
+"Fuego",
+0
+],
+[
+"7",
+"AB3 Esports",
+0
+],
+[
+"8",
+"FUSION",
+0
+]
+]
+},
+"VCL/2026/Latin America/North/Stage 2": {
+"tanggal": "2026-07-11",
+"placements": [
+[
+"1",
+"Contra",
+0
+],
+[
+"2",
+"Fuego",
+0
+],
+[
+"3",
+"LYON",
+0
+],
+[
+"4",
+"STREAMER ARENA",
+0
+],
+[
+"5",
+"Chivas esports",
+0
+],
+[
+"6",
+"LAZER",
+0
+],
+[
+"7",
+"FUSION",
+0
+],
+[
+"8",
+"Stray Kittens",
+0
+]
+]
+},
+"VCL/2026/Latin America/South/Stage 1": {
+"tanggal": "2026-03-29",
+"placements": [
+[
+"1",
+"Melser Kindergarten",
+0
+],
+[
+"2",
+"ShindeN",
+0
+],
+[
+"3",
+"Leviatán Academy",
+0
+],
+[
+"4",
+"OXEN",
+0
+],
+[
+"5",
+"9z Team",
+0
+],
+[
+"6",
+"ALT F4",
+0
+],
+[
+"7",
+"Aura",
+0
+],
+[
+"8",
+"KRÜ Spark",
+0
+]
+]
+},
+"VCL/2026/Latin America/South/Stage 2": {
+"tanggal": "2026-07-12",
+"placements": [
+[
+"1",
+"BESTIA",
+0
+],
+[
+"2",
+"KRÜ Spark",
+0
+],
+[
+"3",
+"9z Team",
+0
+],
+[
+"4",
+"University War",
+0
+],
+[
+"5",
+"ShindeN",
+0
+],
+[
+"6",
+"Leviatán Academy",
+0
+],
+[
+"7",
+"OXEN",
+0
+],
+[
+"8",
+"KRÜ Blaze",
+0
+]
+]
+},
+"VCL/2026/MENA/Kickoff": {
+"tanggal": "2026-03-07",
+"placements": [
+[
+"1",
+"Stallions Esports",
+0
+],
+[
+"2",
+"Fraggerz",
+0
+],
+[
+"3",
+"AlQadsiah Esports",
+0
+],
+[
+"4",
+"Mayhem",
+0
+],
+[
+"5",
+"yung",
+0
+],
+[
+"6",
+"Howlers",
+0
+],
+[
+"7",
+"VillianArc",
+0
+],
+[
+"8",
+"NOBLES",
+0
+],
+[
+"1",
+"GnG Amazigh",
+0
+],
+[
+"2",
+"One More Esports",
+0
+],
+[
+"3",
+"Ghools Esports",
+0
+],
+[
+"4",
+"Team RA'AD",
+0
+],
+[
+"5",
+"Gamax Esports",
+0
+],
+[
+"6",
+"RAFHA eSPORTS",
+0
+],
+[
+"7",
+"BAAM Esports",
+0
+],
+[
+"8",
+"Vibranium Esports",
+0
+]
+]
+},
+"VCL/2026/NORTH EAST/Kickoff": {
+"tanggal": "2026-02-02",
+"placements": [
+[
+"1",
+"Enterprise Esports",
+0
+],
+[
+"2",
+"Pixel Lumina",
+0
+],
+[
+"3-4",
+"Formulation Gaming",
+0
+],
+[
+"3-4",
+"FULL BOX 200",
+0
+],
+[
+"5-8",
+"MIR",
+0
+],
+[
+"5-8",
+"BONK",
+0
+],
+[
+"5-8",
+"Team Liquid Academy",
+0
+],
+[
+"5-8",
+"Boars Gaming",
+0
+],
+[
+"9-16",
+"Coalesce",
+0
+],
+[
+"9-16",
+"Twisted Saints Esports",
+0
+],
+[
+"9-16",
+"Metizport",
+0
+],
+[
+"9-16",
+"EVOPLAY",
+0
+],
+[
+"9-16",
+"LEO",
+0
+],
+[
+"9-16",
+"CTRL Esports",
+0
+],
+[
+"9-16",
+"FRG",
+0
+],
+[
+"9-16",
+"VR2",
+0
+],
+[
+"17-19",
+"UNIWAY",
+0
+],
+[
+"17-19",
+"Bitfix Gaming",
+0
+],
+[
+"17-19",
+"MANIA Esports",
+0
+],
+[
+"20-22",
+"Boogeymen",
+0
+],
+[
+"20-22",
+"VINFO Esports",
+0
+],
+[
+"20-22",
+"Extreme Gaming",
+0
+],
+[
+"23-24",
+"BUNKURS 13",
+0
+],
+[
+"23-24",
+"UBE",
+0
+]
+]
+},
+"VCL/2026/NORTH EAST/Stage 1": {
+"tanggal": "2026-03-08",
+"placements": [
+[
+"1",
+"Enterprise Esports",
+0
+],
+[
+"2",
+"Team Liquid Academy",
+0
+],
+[
+"3",
+"Pixel Lumina",
+0
+],
+[
+"4",
+"MIR",
+0
+],
+[
+"5-6",
+"Formulation Gaming",
+0
+],
+[
+"5-6",
+"VR2",
+0
+],
+[
+"7-8",
+"BONK",
+0
+],
+[
+"7-8",
+"EVOPLAY",
+0
+],
+[
+"9-10",
+"Boars Gaming",
+0
+],
+[
+"9-10",
+"CTRL Esports",
+0
+],
+[
+"11-12",
+"Coalesce",
+0
+],
+[
+"11-12",
+"LEO",
+0
+],
+[
+"13-14",
+"FULL BOX 200",
+0
+],
+[
+"13-14",
+"FRG",
+0
+],
+[
+"15-16",
+"Twisted Saints Esports",
+0
+],
+[
+"15-16",
+"UNIWAY",
+0
+]
+]
+},
+"VCL/2026/NORTH EAST/Stage 2": {
+"tanggal": "2026-05-14",
+"placements": [
+[
+"1",
+"Enterprise Esports",
+0
+],
+[
+"2",
+"Team Liquid Academy",
+0
+],
+[
+"3",
+"NAVI Junior",
+0
+],
+[
+"4",
+"MIR",
+0
+],
+[
+"5",
+"Bitfix Gaming",
+0
+],
+[
+"6",
+"BONK",
+0
+],
+[
+"7-8",
+"Formulation Gaming",
+0
+],
+[
+"7-8",
+"EVOPLAY",
+0
+],
+[
+"9-10",
+"Lost Puppies",
+0
+],
+[
+"9-10",
+"VR2",
+0
+],
+[
+"11-12",
+"Pixel Lumina",
+0
+],
+[
+"11-12",
+"UNIWAY",
+0
+],
+[
+"13-14",
+"baigiau",
+0
+],
+[
+"13-14",
+"XtremeDogs",
+0
+],
+[
+"15-16",
+"LEO",
+0
+],
+[
+"15-16",
+"FULL BOX 200",
+0
+]
+]
+},
+"VCL/2026/North America/Stage 1": {
+"tanggal": "2026-02-26",
+"placements": [
+[
+"1",
+"QoR",
+0
+],
+[
+"2",
+"Shopify Rebellion Black",
+0
+],
+[
+"3",
+"SaD Esports",
+0
+],
+[
+"4",
+"sleepers",
+0
+],
+[
+"5-6",
+"M80",
+0
+],
+[
+"5-6",
+"NRG Academy",
+0
+],
+[
+"7-8",
+"Team Evictix",
+0
+],
+[
+"7-8",
+"Evil Geniuses Academy",
+0
+],
+[
+"9-11",
+"YFP",
+0
+],
+[
+"9-11",
+"Azure Dragon Gaming",
+0
+],
+[
+"9-11",
+"Alliance Guardians",
+0
+],
+[
+"12-13",
+"Pigeons",
+0
+],
+[
+"12-13",
+"Nightblood Gaming",
+0
+],
+[
+"14-15",
+"Rise of the Scarlet Empire",
+0
+],
+[
+"14-15",
+"Winthrop University",
+0
+],
+[
+"16",
+"Blue Otter",
+0
+]
+]
+},
+"VCL/2026/North America/Stage 2": {
+"tanggal": "2026-05-07",
+"placements": [
+[
+"1",
+"M80",
+0
+],
+[
+"2",
+"Shopify Rebellion Black",
+0
+],
+[
+"3",
+"Division One",
+0
+],
+[
+"4",
+"FlyQuest",
+0
+],
+[
+"5-6",
+"Evil Geniuses Academy",
+0
+],
+[
+"5-6",
+"YFP",
+0
+],
+[
+"7-8",
+"Azure Dragon Gaming",
+0
+],
+[
+"7-8",
+"QoR",
+0
+],
+[
+"9-11",
+"Nightblood Gaming",
+0
+],
+[
+"9-11",
+"NRG Academy",
+0
+],
+[
+"9-11",
+"Pigeons",
+0
+],
+[
+"12-13",
+"SaD Esports",
+0
+],
+[
+"12-13",
+"Alliance Guardians",
+0
+],
+[
+"14-15",
+"Team Evictix",
+0
+],
+[
+"14-15",
+"Rise of the Scarlet Empire",
+0
+],
+[
+"16",
+"Shopify Rebellion Gold",
+0
+]
+]
+},
+"VCL/2026/North America/Stage 3": {
+"tanggal": "2026-07-12",
+"placements": [
+[
+"1",
+"M80",
+0
+],
+[
+"2",
+"Shopify Rebellion Black",
+0
+],
+[
+"3",
+"SaD Esports",
+0
+],
+[
+"4",
+"NRG Academy",
+0
+],
+[
+"5-6",
+"QoR",
+0
+],
+[
+"5-6",
+"Nightblood Gaming",
+0
+],
+[
+"7-8",
+"YFT",
+0
+],
+[
+"7-8",
+"Evil Geniuses Academy",
+0
+],
+[
+"9-11",
+"Azure Dragon Gaming",
+0
+],
+[
+"9-11",
+"Division One",
+0
+],
+[
+"9-11",
+"Team Evictix",
+0
+],
+[
+"12-13",
+"Alliance Guardians",
+0
+],
+[
+"12-13",
+"Pigeons",
+0
+],
+[
+"14-15",
+"FlyQuest",
+0
+],
+[
+"14-15",
+"Rise of the Scarlet Empire",
+0
+],
+[
+"16",
+"Dynamo Esports",
+0
+]
+]
+},
+"VCL/2026/South Asia/Split 1": {
+"tanggal": "2026-04-09",
+"placements": [
+[
+"1",
+"S8UL Esports",
+0
+],
+[
+"2",
+"Revenant XSpark",
+0
+],
+[
+"3-4",
+"Asterisk",
+0
+],
+[
+"3-4",
+"Gods Reign",
+0
+],
+[
+"5",
+"The Rad Syndicate",
+0
+],
+[
+"6",
+"Leosun Esports",
+0
+],
+[
+"7",
+"xCrew Esports",
+0
+],
+[
+"8",
+"DOT EXE",
+0
+]
+]
+},
+"VCL/2026/South Asia/Split 2": {
+"tanggal": "2026-06-28",
+"placements": [
+[
+"1",
+"No Salary Peek",
+0
+],
+[
+"2",
+"S8UL Esports",
+0
+],
+[
+"3",
+"Revenant XSpark",
+0
+],
+[
+"4",
+"Asterisk",
+0
+],
+[
+"5",
+"SIGN Esports",
+0
+],
+[
+"6",
+"The Rad Syndicate",
+0
+],
+[
+"7",
+"XØ Ind",
+0
+],
+[
+"8",
+"Leosun Esports",
+0
+]
+]
+},
+"VCL/2026/Southeast Asia/Split 1": {
+"tanggal": "2026-03-29",
+"placements": [
+[
+"1",
+"Motiv Esports",
+0
+],
+[
+"2",
+"Sharper Esports",
+0
+],
+[
+"3",
+"555",
+0
+],
+[
+"4",
+"Fancy United Esports",
+0
+],
+[
+"5-6",
+"Oasis Gaming",
+0
+],
+[
+"5-6",
+"Trinity",
+0
+],
+[
+"7-8",
+"NAOS Esports",
+0
+],
+[
+"7-8",
+"Rival Esports",
+0
+],
+[
+"9-12",
+"BOOM Esports",
+0
+],
+[
+"9-12",
+"Alter Ego",
+0
+],
+[
+"9-12",
+"Kadiliman Esports",
+0
+],
+[
+"9-12",
+"4 shurima",
+0
+]
+]
+},
+"VCL/2026/Southeast Asia/Split 2": {
+"tanggal": "2026-07-05",
+"placements": [
+[
+"1",
+"Sharper Esports",
+0
+],
+[
+"2",
+"555",
+0
+],
+[
+"3",
+"Jade Lions",
+0
+],
+[
+"4",
+"Fancy United Esports",
+0
+],
+[
+"5-6",
+"Trinity",
+0
+],
+[
+"5-6",
+"Oasis Gaming",
+0
+],
+[
+"7-8",
+"Looking For Home",
+0
+],
+[
+"7-8",
+"BOOM Esports",
+0
+],
+[
+"9",
+"Alter Ego",
+0
+],
+[
+"10",
+"Xipto Esports",
+0
+],
+[
+"11",
+"ROY Esports",
+0
+],
+[
+"12",
+"Xiao Long Bao",
+0
+]
+]
+},
+"VCL/2026/Spain/Stage 1": {
+"tanggal": "2026-02-08",
+"placements": [
+[
+"1",
+"UCAM Esports",
+0
+],
+[
+"2",
+"NOVO Esports",
+0
+],
+[
+"3-4",
+"Barça eSports",
+0
+],
+[
+"3-4",
+"DNSTY",
+0
+],
+[
+"5",
+"Ramboot Club",
+0
+],
+[
+"6",
+"Otakar Esports",
+0
+],
+[
+"7",
+"FALKE ESPORTS",
+0
+],
+[
+"8",
+"KPI Gaming",
+0
+]
+]
+},
+"VCL/2026/Spain/Stage 2": {
+"tanggal": "2026-03-08",
+"placements": [
+[
+"1",
+"Barça eSports",
+0
+],
+[
+"2",
+"DNSTY",
+0
+],
+[
+"3-4",
+"Otakar Esports",
+0
+],
+[
+"3-4",
+"UCAM Esports",
+0
+],
+[
+"5-6",
+"KPI Gaming",
+0
+],
+[
+"5-6",
+"NOVO Esports",
+0
+],
+[
+"7-8",
+"Ramboot Club",
+0
+],
+[
+"7-8",
+"FALKE ESPORTS",
+0
+]
+]
+},
+"VCL/2026/Türkiye/Kickoff": {
+"tanggal": "2026-03-08",
+"placements": [
+[
+"1",
+"Misa Esports",
+0
+],
+[
+"2",
+"S2G Esports",
+0
+],
+[
+"3",
+"Beşiktaş Esports",
+0
+],
+[
+"4",
+"Fire Flux Esports",
+0
+],
+[
+"5",
+"Eternal Fire",
+0
+],
+[
+"6",
+"Galatasaray Esports",
+0
+],
+[
+"7",
+"FUT Academy",
+0
+],
+[
+"8",
+"Bushido Wildcats",
+0
+]
+]
+},
+"VCL/2026/Türkiye/Stage 2": {
+"tanggal": "2026-05-14",
+"placements": [
+[
+"1",
+"REBORN",
+0
+],
+[
+"2",
+"Beşiktaş Esports",
+0
+],
+[
+"3",
+"Misa Esports",
+0
+],
+[
+"4",
+"FUT Academy",
+0
+],
+[
+"5-6",
+"Fire Flux Esports",
+0
+],
+[
+"5-6",
+"Galatasaray Esports",
+0
+],
+[
+"7-8",
+"Eternal Fire Passion",
+0
+],
+[
+"7-8",
+"Dark Passage",
+0
+],
+[
+"9-10",
+"Bushido Wildcats",
+0
+],
+[
+"9-10",
+"Ghosts",
+0
+]
+]
+},
+"VCT/2024/Americas League/Kickoff": {
+"tanggal": "2024-03-03",
+"placements": [
+[
+"1",
+"Sentinels",
+0
+],
+[
+"2",
+"LOUD",
+0
+],
+[
+"3-4",
+"Evil Geniuses",
+0
+],
+[
+"3-4",
+"NRG",
+0
+],
+[
+"5",
+"G2 Esports",
+0
+],
+[
+"6",
+"MIBR",
+0
+],
+[
+"7-9",
+"Cloud9",
+0
+],
+[
+"7-9",
+"Leviatán",
+0
+],
+[
+"7-9",
+"KRÜ Esports",
+0
+],
+[
+"10-11",
+"FURIA Esports",
+0
+],
+[
+"10-11",
+"100 Thieves",
+0
+]
+]
+},
+"VCT/2024/Americas League/Stage 1": {
+"tanggal": "2024-05-12",
+"placements": [
+[
+"1",
+"100 Thieves",
+0
+],
+[
+"2",
+"G2 Esports",
+0
+],
+[
+"3",
+"Leviatán",
+0
+],
+[
+"4",
+"KRÜ Esports",
+0
+],
+[
+"5-6",
+"Cloud9",
+0
+],
+[
+"5-6",
+"LOUD",
+0
+],
+[
+"7-8",
+"Sentinels",
+0
+],
+[
+"7-8",
+"Evil Geniuses",
+0
+],
+[
+"9-10",
+"NRG",
+0
+],
+[
+"9-10",
+"FURIA",
+0
+],
+[
+"11",
+"MIBR",
+0
+]
+]
+},
+"VCT/2024/Americas League/Stage 2": {
+"tanggal": "2024-07-21",
+"placements": [
+[
+"1",
+"Leviatán",
+0
+],
+[
+"2",
+"G2 Esports",
+0
+],
+[
+"3",
+"KRÜ Esports",
+0
+],
+[
+"4",
+"100 Thieves",
+0
+],
+[
+"5-6",
+"Cloud9",
+0
+],
+[
+"5-6",
+"Sentinels",
+0
+],
+[
+"7",
+"Evil Geniuses",
+0
+],
+[
+"8",
+"NRG",
+0
+],
+[
+"9",
+"LOUD",
+0
+],
+[
+"10",
+"FURIA",
+0
+],
+[
+"11",
+"MIBR",
+0
+]
+]
+},
+"VCT/2024/Champions": {
+"tanggal": "2024-08-25",
+"placements": [
+[
+"1",
+"EDward Gaming",
+1000000
+],
+[
+"2",
+"Team Heretics",
+400000
+],
+[
+"3",
+"Leviatán",
+250000
+],
+[
+"4",
+"Sentinels",
+130000
+],
+[
+"5-6",
+"DRX",
+85000
+],
+[
+"5-6",
+"Fnatic",
+0
+],
+[
+"7-8",
+"Trace Esports",
+50000
+],
+[
+"7-8",
+"G2 Esports",
+0
+],
+[
+"9-12",
+"KRÜ Esports",
+30000
+],
+[
+"9-12",
+"Gen.G Esports",
+0
+],
+[
+"9-12",
+"Team Vitality",
+0
+],
+[
+"9-12",
+"Paper Rex",
+0
+],
+[
+"13-16",
+"Bilibili Gaming",
+20000
+],
+[
+"13-16",
+"FunPlus Phoenix",
+0
+],
+[
+"13-16",
+"TALON",
+0
+],
+[
+"13-16",
+"FUT Esports",
+0
+]
+],
+"roster": {
+"Leviatán": [
+"kiNgg",
+"Mazino",
+"aspas",
+"tex",
+"C0M"
+],
+"G2 Esports": [
+"JonahP",
+"trent",
+"valyn",
+"leaf",
+"icy"
+],
+"KRÜ Esports": [
+"Melser",
+"keznitdeuS",
+"Shyy",
+"heat",
+"mta"
+],
+"Sentinels": [
+"zekken",
+"Sacy",
+"TenZ",
+"johnqt",
+"Zellsis"
+],
+"EDward Gaming": [
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy",
+"S1Mon"
+],
+"FunPlus Phoenix": [
+"AAAAY",
+"BerLIN",
+"Lysoar",
+"autumn",
+"Life"
+],
+"Trace Esports": [
+"FengF",
+"HeiB",
+"Kai",
+"LuoK1ng",
+"Biank"
+],
+"Bilibili Gaming": [
+"whzy",
+"Knight",
+"yosemite",
+"nephh",
+"Flex1n"
+],
+"Fnatic": [
+"Boaster",
+"Derke",
+"Alfajer",
+"Chronicle",
+"hiro"
+],
+"Team Vitality": [
+"ceNder",
+"runneR",
+"Kicks",
+"Sayf",
+"trexx"
+],
+"Team Heretics": [
+"Boo",
+"benjyfishy",
+"MiniBoo",
+"RieNs",
+"Wo0t"
+],
+"FUT Esports": [
+"MrFaliN",
+"qRaxs",
+"ATA KAPTAN",
+"yetujey",
+"cNed"
+],
+"Gen.G Esports": [
+"Meteor",
+"t3xture",
+"Lakia",
+"Munchkin",
+"Karon"
+],
+"DRX": [
+"BuZz",
+"MaKo",
+"Foxy9",
+"BeYN",
+"Flashback"
+],
+"Paper Rex": [
+"mindfreak",
+"f0rsakeN",
+"d4v41",
+"something",
+"Jinggg"
+],
+"TALON": [
+"Crws",
+"JitboyS",
+"ban",
+"Governor",
+"Primmie"
+]
+}
+},
+"VCT/2024/China League/Kickoff": {
+"tanggal": "2024-03-02",
+"placements": [
+[
+"1",
+"EDward Gaming",
+0
+],
+[
+"2",
+"FunPlus Phoenix",
+0
+],
+[
+"3-4",
+"Dragon Ranger Gaming",
+0
+],
+[
+"3-4",
+"Trace Esports",
+0
+],
+[
+"5",
+"Bilibili Gaming",
+0
+],
+[
+"6",
+"Titan Esports Club",
+0
+],
+[
+"7-9",
+"Nova Esports",
+0
+],
+[
+"7-9",
+"JD Gaming",
+0
+],
+[
+"7-9",
+"Wolves Esports",
+0
+],
+[
+"10-11",
+"TYLOO",
+0
+],
+[
+"10-11",
+"All Gamers",
+0
+]
+]
+},
+"VCT/2024/China League/Stage 1": {
+"tanggal": "2024-05-12",
+"placements": [
+[
+"1",
+"EDward Gaming",
+0
+],
+[
+"2",
+"FunPlus Phoenix",
+0
+],
+[
+"3",
+"Dragon Ranger Gaming",
+0
+],
+[
+"4",
+"Trace Esports",
+0
+],
+[
+"5-6",
+"All Gamers",
+0
+],
+[
+"5-6",
+"Nova Esports",
+0
+],
+[
+"7-8",
+"Bilibili Gaming",
+0
+],
+[
+"7-8",
+"TYLOO",
+0
+],
+[
+"9-10",
+"Wolves Esports",
+0
+],
+[
+"9-10",
+"Titan Esports Club",
+0
+],
+[
+"11",
+"JD Gaming",
+0
+]
+]
+},
+"VCT/2024/China League/Stage 2": {
+"tanggal": "2024-07-20",
+"placements": [
+[
+"1",
+"EDward Gaming",
+0
+],
+[
+"2",
+"FunPlus Phoenix",
+0
+],
+[
+"3",
+"Trace Esports",
+0
+],
+[
+"4",
+"Bilibili Gaming",
+0
+],
+[
+"5-6",
+"All Gamers",
+0
+],
+[
+"5-6",
+"JD Gaming",
+0
+],
+[
+"7",
+"Nova Esports",
+0
+],
+[
+"8",
+"TYLOO",
+0
+],
+[
+"9",
+"Wolves Esports",
+0
+],
+[
+"10",
+"Dragon Ranger Gaming",
+0
+],
+[
+"11",
+"Titan Esports Club",
+0
+]
+]
+},
+"VCT/2024/EMEA League/Kickoff": {
+"tanggal": "2024-03-01",
+"placements": [
+[
+"1",
+"Karmine Corp",
+0
+],
+[
+"2",
+"Team Heretics",
+0
+],
+[
+"3-4",
+"Natus Vincere",
+0
+],
+[
+"3-4",
+"Fnatic",
+0
+],
+[
+"5",
+"Team Vitality",
+0
+],
+[
+"6",
+"KOI",
+0
+],
+[
+"7-9",
+"FUT Esports",
+0
+],
+[
+"7-9",
+"Team Liquid",
+0
+],
+[
+"7-9",
+"Gentle Mates",
+0
+],
+[
+"10-11",
+"GIANTX",
+0
+],
+[
+"10-11",
+"BBL Esports",
+0
+]
+]
+},
+"VCT/2024/EMEA League/Stage 1": {
+"tanggal": "2024-05-12",
+"placements": [
+[
+"1",
+"Fnatic",
+0
+],
+[
+"2",
+"Team Heretics",
+0
+],
+[
+"3",
+"FUT Esports",
+0
+],
+[
+"4",
+"Karmine Corp",
+0
+],
+[
+"5-6",
+"Team Liquid",
+0
+],
+[
+"5-6",
+"Natus Vincere",
+0
+],
+[
+"7-8",
+"BBL Esports",
+0
+],
+[
+"7-8",
+"Gentle Mates",
+0
+],
+[
+"9-10",
+"Team Vitality",
+0
+],
+[
+"9-10",
+"GIANTX",
+0
+],
+[
+"11",
+"KOI",
+0
+]
+]
+},
+"VCT/2024/EMEA League/Stage 2": {
+"tanggal": "2024-07-20",
+"placements": [
+[
+"1",
+"Fnatic",
+0
+],
+[
+"2",
+"Team Vitality",
+0
+],
+[
+"3",
+"Team Heretics",
+0
+],
+[
+"4",
+"FUT Esports",
+0
+],
+[
+"5-6",
+"Natus Vincere",
+0
+],
+[
+"5-6",
+"Karmine Corp",
+0
+],
+[
+"7",
+"BBL Esports",
+0
+],
+[
+"8",
+"Team Liquid",
+0
+],
+[
+"9",
+"Gentle Mates",
+0
+],
+[
+"10",
+"GIANTX",
+0
+],
+[
+"11",
+"KOI",
+0
+]
+]
+},
+"VCT/2024/Pacific League/Kickoff": {
+"tanggal": "2024-02-25",
+"placements": [
+[
+"1",
+"Gen.G Esports",
+0
+],
+[
+"2",
+"Paper Rex",
+0
+],
+[
+"3-4",
+"T1",
+0
+],
+[
+"3-4",
+"DRX",
+0
+],
+[
+"5",
+"Team Secret",
+0
+],
+[
+"6",
+"ZETA DIVISION",
+0
+],
+[
+"7-9",
+"Global Esports",
+0
+],
+[
+"7-9",
+"TALON",
+0
+],
+[
+"7-9",
+"Rex Regum Qeon",
+0
+],
+[
+"10-11",
+"Bleed Esports",
+0
+],
+[
+"10-11",
+"DetonatioN FocusMe",
+0
+]
+]
+},
+"VCT/2024/Pacific League/Stage 1": {
+"tanggal": "2024-05-12",
+"placements": [
+[
+"1",
+"Paper Rex",
+0
+],
+[
+"2",
+"Gen.G Esports",
+0
+],
+[
+"3",
+"T1",
+0
+],
+[
+"4",
+"DRX",
+0
+],
+[
+"5-6",
+"Team Secret",
+0
+],
+[
+"5-6",
+"TALON",
+0
+],
+[
+"7-8",
+"Global Esports",
+0
+],
+[
+"7-8",
+"Rex Regum Qeon",
+0
+],
+[
+"9-11",
+"Bleed Esports",
+0
+],
+[
+"9-11",
+"ZETA DIVISION",
+0
+],
+[
+"9-11",
+"DetonatioN FocusMe",
+0
+]
+]
+},
+"VCT/2024/Pacific League/Stage 2": {
+"tanggal": "2024-07-21",
+"placements": [
+[
+"1",
+"Gen.G Esports",
+0
+],
+[
+"2",
+"DRX",
+0
+],
+[
+"3",
+"Paper Rex",
+0
+],
+[
+"4",
+"TALON",
+0
+],
+[
+"5-6",
+"Rex Regum Qeon",
+0
+],
+[
+"5-6",
+"Team Secret",
+0
+],
+[
+"7",
+"T1",
+0
+],
+[
+"8",
+"ZETA DIVISION",
+0
+],
+[
+"9",
+"Global Esports",
+0
+],
+[
+"10",
+"DetonatioN FocusMe",
+0
+],
+[
+"11",
+"Bleed Esports",
+0
+]
+]
+},
+"VCT/2024/Stage 1/Masters": {
+"tanggal": "2024-03-24",
+"placements": [
+[
+"1",
+"Sentinels",
+0
+],
+[
+"2",
+"Gen.G Esports",
+0
+],
+[
+"3",
+"Paper Rex",
+0
+],
+[
+"4",
+"LOUD",
+0
+],
+[
+"5-6",
+"EDward Gaming",
+0
+],
+[
+"5-6",
+"Karmine Corp",
+0
+],
+[
+"7-8",
+"FunPlus Phoenix",
+0
+],
+[
+"7-8",
+"Team Heretics",
+0
+]
+],
+"roster": {
+"Sentinels": [
+"zekken",
+"Sacy",
+"TenZ",
+"johnqt",
+"Zellsis"
+],
+"LOUD": [
+"Less",
+"Saadhak",
+"cauanzin",
+"tuyz",
+"qck"
+],
+"EDward Gaming": [
+"Haodong",
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy"
+],
+"FunPlus Phoenix": [
+"AAAAY",
+"BerLIN",
+"Lysoar",
+"Autumn",
+"Life"
+],
+"Karmine Corp": [
+"Shin",
+"Magnum",
+"marteen",
+"N4RRATE",
+"tomaszy"
+],
+"Team Heretics": [
+"Boo",
+"benjyfishy",
+"MiniBoo",
+"RieNs",
+"paTiTek"
+],
+"Gen.G Esports": [
+"Meteor",
+"t3xture",
+"Lakia",
+"Munchkin",
+"Karon"
+],
+"Paper Rex": [
+"mindfreak",
+"f0rsakeN",
+"d4v41",
+"something",
+"Monyet"
+]
+}
+},
+"VCT/2024/Stage 2/Masters": {
+"tanggal": "2024-06-09",
+"placements": [
+[
+"1",
+"Gen.G Esports",
+0
+],
+[
+"2",
+"Team Heretics",
+0
+],
+[
+"3",
+"G2 Esports",
+0
+],
+[
+"4",
+"100 Thieves",
+0
+],
+[
+"5-6",
+"Paper Rex",
+0
+],
+[
+"5-6",
+"FUT Esports",
+0
+],
+[
+"7-8",
+"EDward Gaming",
+0
+],
+[
+"7-8",
+"Fnatic",
+0
+],
+[
+"9-10",
+"FunPlus Phoenix",
+0
+],
+[
+"9-10",
+"Leviatán",
+0
+],
+[
+"11-12",
+"Dragon Ranger Gaming",
+0
+],
+[
+"11-12",
+"T1",
+0
+]
+],
+"roster": {
+"100 Thieves": [
+"Asuna",
+"bang",
+"Cryocells",
+"eeiu",
+"Boostio"
+],
+"EDward Gaming": [
+"Haodong",
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy"
+],
+"Fnatic": [
+"Boaster",
+"Derke",
+"Alfajer",
+"Leo",
+"Chronicle"
+],
+"Paper Rex": [
+"mindfreak",
+"f0rsakeN",
+"d4v41",
+"something",
+"Jinggg"
+],
+"G2 Esports": [
+"JonahP",
+"trent",
+"valyn",
+"leaf",
+"icy"
+],
+"FunPlus Phoenix": [
+"AAAAY",
+"BerLIN",
+"Lysoar",
+"autumn",
+"Life"
+],
+"Team Heretics": [
+"Boo",
+"benjyfishy",
+"RieNs",
+"Wo0t",
+"paTiTek"
+],
+"Gen.G Esports": [
+"Meteor",
+"t3xture",
+"Lakia",
+"Munchkin",
+"Karon"
+],
+"Leviatán": [
+"kiNgg",
+"Mazino",
+"aspas",
+"tex",
+"C0M"
+],
+"Dragon Ranger Gaming": [
+"TvirusLuke",
+"Nicc",
+"vo0kashu",
+"TZH",
+"Shion7"
+],
+"FUT Esports": [
+"MrFaliN",
+"qRaxs",
+"ATA KAPTAN",
+"yetujey",
+"cNed"
+],
+"T1": [
+"Sayaplayer",
+"Carpe",
+"xccurate",
+"iZu",
+"Rossy"
+]
+}
+},
+"VCT/2025/Americas League/Kickoff": {
+"tanggal": "2025-02-08",
+"placements": [
+[
+"1",
+"G2 Esports",
+0
+],
+[
+"2",
+"Sentinels",
+0
+],
+[
+"3",
+"MIBR",
+0
+],
+[
+"4",
+"KRÜ Esports",
+0
+],
+[
+"5-6",
+"Leviatán",
+0
+],
+[
+"5-6",
+"LOUD",
+0
+],
+[
+"7-8",
+"Evil Geniuses",
+0
+],
+[
+"7-8",
+"NRG",
+0
+],
+[
+"9-12",
+"FURIA",
+0
+],
+[
+"9-12",
+"Cloud9",
+0
+],
+[
+"9-12",
+"100 Thieves",
+0
+],
+[
+"9-12",
+"2GAME Esports",
+0
+]
+]
+},
+"VCT/2025/Americas League/Stage 1": {
+"tanggal": "2025-05-04",
+"placements": [
+[
+"1",
+"G2 Esports",
+0
+],
+[
+"2",
+"Sentinels",
+0
+],
+[
+"3",
+"MIBR",
+0
+],
+[
+"4",
+"Evil Geniuses",
+0
+],
+[
+"5-6",
+"100 Thieves",
+0
+],
+[
+"5-6",
+"KRÜ Esports",
+0
+],
+[
+"7-8",
+"NRG",
+0
+],
+[
+"7-8",
+"Cloud9",
+0
+],
+[
+"9-10",
+"2GAME Esports",
+0
+],
+[
+"9-10",
+"Leviatán",
+0
+],
+[
+"11-12",
+"LOUD",
+0
+],
+[
+"11-12",
+"FURIA",
+0
+]
+]
+},
+"VCT/2025/Americas League/Stage 2": {
+"tanggal": "2025-08-31",
+"placements": [
+[
+"1",
+"G2 Esports",
+0
+],
+[
+"2",
+"NRG",
+0
+],
+[
+"3",
+"Sentinels",
+0
+],
+[
+"4",
+"Cloud9",
+0
+],
+[
+"5-6",
+"Leviatán",
+0
+],
+[
+"5-6",
+"100 Thieves",
+0
+],
+[
+"7-8",
+"KRÜ Esports",
+0
+],
+[
+"7-8",
+"Evil Geniuses",
+0
+],
+[
+"9-10",
+"2GAME Esports",
+0
+],
+[
+"9-10",
+"MIBR",
+0
+],
+[
+"11-12",
+"FURIA",
+0
+],
+[
+"11-12",
+"LOUD",
+0
+]
+]
+},
+"VCT/2025/Ascension/Pacific": {
+"tanggal": null,
+"placements": []
+},
+"VCT/2025/Champions": {
+"tanggal": "2025-10-05",
+"placements": [
+[
+"1",
+"NRG",
+1000000
+],
+[
+"2",
+"Fnatic",
+400000
+],
+[
+"3",
+"DRX",
+250000
+],
+[
+"4",
+"Paper Rex",
+130000
+],
+[
+"5-6",
+"MIBR",
+85000
+],
+[
+"5-6",
+"Team Heretics",
+0
+],
+[
+"7-8",
+"G2 Esports",
+50000
+],
+[
+"7-8",
+"GIANTX",
+0
+],
+[
+"9-12",
+"XLG Esports",
+30000
+],
+[
+"9-12",
+"Rex Regum Qeon",
+0
+],
+[
+"9-12",
+"Team Liquid",
+0
+],
+[
+"9-12",
+"T1",
+0
+],
+[
+"13-16",
+"Sentinels",
+20000
+],
+[
+"13-16",
+"Bilibili Gaming",
+0
+],
+[
+"13-16",
+"EDward Gaming",
+0
+],
+[
+"13-16",
+"Dragon Ranger Gaming",
+0
+]
+],
+"roster": {
+"G2 Esports": [
+"JonahP",
+"trent",
+"valyn",
+"leaf",
+"jawgemo"
+],
+"NRG": [
+"Ethan",
+"s0m",
+"mada",
+"brawk",
+"skuba"
+],
+"Sentinels": [
+"zekken",
+"johnqt",
+"Zellsis",
+"bang",
+"N4RRATE"
+],
+"MIBR": [
+"artziN",
+"xenom",
+"cortezia",
+"aspas",
+"Verno"
+],
+"Bilibili Gaming": [
+"whzy",
+"Knight",
+"Levius",
+"nephh",
+"rushia"
+],
+"<span style=\"font-size:83%\">Dragon Ranger Gaming</span>": [
+"Nicc",
+"SpiritZ1",
+"Flex1n",
+"Akeman",
+"Demon1"
+],
+"EDward Gaming": [
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy",
+"Jieni7"
+],
+"XLG Esports": [
+"Rarga",
+"happywei",
+"coconut",
+"Viva",
+"NoMan"
+],
+"Team Liquid": [
+"nAts",
+"keiko",
+"kamo",
+"paTiTek",
+"trexx"
+],
+"GIANTX": [
+"Cloud",
+"westside",
+"Flickless",
+"ara",
+"GRUBINHO"
+],
+"Fnatic": [
+"Boaster",
+"Alfajer",
+"Chronicle",
+"kaajak",
+"crashies"
+],
+"Team Heretics": [
+"Boo",
+"benjyfishy",
+"MiniBoo",
+"RieNs",
+"Wo0t"
+],
+"Paper Rex": [
+"d4v41",
+"f0rsakeN",
+"something",
+"Jinggg",
+"PatMen"
+],
+"Rex Regum Qeon": [
+"xffero",
+"Jemkin",
+"monyet",
+"Kushy",
+"crazyguy"
+],
+"T1": [
+"iZu",
+"stax",
+"Meteor",
+"BuZz",
+"DH"
+],
+"DRX": [
+"MaKo",
+"free1ng",
+"HYUNMIN",
+"BeYN",
+"Flashback"
+]
+}
+},
+"VCT/2025/China League/Kickoff": {
+"tanggal": "2025-01-25",
+"placements": [
+[
+"1",
+"EDward Gaming",
+0
+],
+[
+"2",
+"Trace Esports",
+0
+],
+[
+"3",
+"Bilibili Gaming",
+0
+],
+[
+"4",
+"Dragon Ranger Gaming",
+0
+],
+[
+"5-6",
+"FunPlus Phoenix",
+0
+],
+[
+"5-6",
+"XLG Esports",
+0
+],
+[
+"7-8",
+"Nova Esports",
+0
+],
+[
+"7-8",
+"JD Gaming",
+0
+],
+[
+"9-12",
+"Wolves Esports",
+0
+],
+[
+"9-12",
+"TYLOO",
+0
+],
+[
+"9-12",
+"Titan Esports Club",
+0
+],
+[
+"9-12",
+"All Gamers",
+0
+]
+]
+},
+"VCT/2025/China League/Stage 1": {
+"tanggal": "2025-05-04",
+"placements": [
+[
+"1",
+"XLG Esports",
+0
+],
+[
+"2",
+"Bilibili Gaming",
+0
+],
+[
+"3",
+"Wolves Esports",
+0
+],
+[
+"4",
+"EDward Gaming",
+0
+],
+[
+"5-6",
+"Dragon Ranger Gaming",
+0
+],
+[
+"5-6",
+"Trace Esports",
+0
+],
+[
+"7-8",
+"Titan Esports Club",
+0
+],
+[
+"7-8",
+"Nova Esports",
+0
+],
+[
+"9-10",
+"FunPlus Phoenix",
+0
+],
+[
+"9-10",
+"JD Gaming",
+0
+],
+[
+"11-12",
+"TYLOO",
+0
+],
+[
+"11-12",
+"All Gamers",
+0
+]
+]
+},
+"VCT/2025/China League/Stage 2": {
+"tanggal": "2025-08-24",
+"placements": [
+[
+"1",
+"Bilibili Gaming",
+0
+],
+[
+"2",
+"Dragon Ranger Gaming",
+0
+],
+[
+"3",
+"EDward Gaming",
+0
+],
+[
+"4",
+"XLG Esports",
+0
+],
+[
+"5-6",
+"All Gamers",
+0
+],
+[
+"5-6",
+"TYLOO",
+0
+],
+[
+"7-8",
+"FunPlus Phoenix",
+0
+],
+[
+"7-8",
+"Trace Esports",
+0
+],
+[
+"9-10",
+"JD Gaming",
+0
+],
+[
+"9-10",
+"Nova Esports",
+0
+],
+[
+"11-12",
+"Titan Esports Club",
+0
+],
+[
+"11-12",
+"Wolves Esports",
+0
+]
+]
+},
+"VCT/2025/EMEA League/Kickoff": {
+"tanggal": "2025-02-09",
+"placements": [
+[
+"1",
+"Team Vitality",
+0
+],
+[
+"2",
+"Team Liquid",
+0
+],
+[
+"3",
+"Team Heretics",
+0
+],
+[
+"4",
+"FUT Esports",
+0
+],
+[
+"5-6",
+"Fnatic",
+0
+],
+[
+"5-6",
+"BBL Esports",
+0
+],
+[
+"7-8",
+"Gentle Mates",
+0
+],
+[
+"7-8",
+"GIANTX",
+0
+],
+[
+"9-12",
+"KOI",
+0
+],
+[
+"9-12",
+"Natus Vincere",
+0
+],
+[
+"9-12",
+"Karmine Corp",
+0
+],
+[
+"9-12",
+"Apeks",
+0
+]
+]
+},
+"VCT/2025/EMEA League/Stage 1": {
+"tanggal": "2025-05-18",
+"placements": [
+[
+"1",
+"Fnatic",
+0
+],
+[
+"2",
+"Team Heretics",
+0
+],
+[
+"3",
+"Team Liquid",
+0
+],
+[
+"4",
+"BBL Esports",
+0
+],
+[
+"5-6",
+"Natus Vincere",
+0
+],
+[
+"5-6",
+"FUT Esports",
+0
+],
+[
+"7-8",
+"Karmine Corp",
+0
+],
+[
+"7-8",
+"Team Vitality",
+0
+],
+[
+"9-10",
+"GIANTX",
+0
+],
+[
+"9-10",
+"KOI",
+0
+],
+[
+"11-12",
+"Apeks",
+0
+],
+[
+"11-12",
+"Gentle Mates",
+0
+]
+]
+},
+"VCT/2025/EMEA League/Stage 2": {
+"tanggal": "2025-08-31",
+"placements": [
+[
+"1",
+"Team Liquid",
+0
+],
+[
+"2",
+"GIANTX",
+0
+],
+[
+"3",
+"BBL Esports",
+0
+],
+[
+"4",
+"Natus Vincere",
+0
+],
+[
+"5-6",
+"Fnatic",
+0
+],
+[
+"5-6",
+"Team Heretics",
+0
+],
+[
+"7-8",
+"Karmine Corp",
+0
+],
+[
+"7-8",
+"Team Vitality",
+0
+],
+[
+"9-10",
+"FUT Esports",
+0
+],
+[
+"9-10",
+"KOI",
+0
+],
+[
+"11-12",
+"Gentle Mates",
+0
+],
+[
+"11-12",
+"Apeks",
+0
+]
+]
+},
+"VCT/2025/Pacific League/Kickoff": {
+"tanggal": "2025-02-09",
+"placements": [
+[
+"1",
+"DRX",
+0
+],
+[
+"2",
+"T1",
+0
+],
+[
+"3",
+"Gen.G Esports",
+0
+],
+[
+"4",
+"TALON",
+0
+],
+[
+"5-6",
+"Nongshim RedForce",
+0
+],
+[
+"5-6",
+"DetonatioN FocusMe",
+0
+],
+[
+"7-8",
+"Rex Regum Qeon",
+0
+],
+[
+"7-8",
+"Paper Rex",
+0
+],
+[
+"9-12",
+"BOOM Esports",
+0
+],
+[
+"9-12",
+"Team Secret",
+0
+],
+[
+"9-12",
+"Global Esports",
+0
+],
+[
+"9-12",
+"ZETA DIVISION",
+0
+]
+]
+},
+"VCT/2025/Pacific League/Stage 1": {
+"tanggal": "2025-05-11",
+"placements": [
+[
+"1",
+"Rex Regum Qeon",
+0
+],
+[
+"2",
+"Gen.G Esports",
+0
+],
+[
+"3",
+"Paper Rex",
+0
+],
+[
+"4",
+"DRX",
+0
+],
+[
+"5-6",
+"TALON",
+0
+],
+[
+"5-6",
+"BOOM Esports",
+0
+],
+[
+"7-8",
+"Nongshim RedForce",
+0
+],
+[
+"7-8",
+"T1",
+0
+],
+[
+"9-10",
+"Global Esports",
+0
+],
+[
+"9-10",
+"TALON",
+0
+],
+[
+"11-12",
+"DetonatioN FocusMe",
+0
+],
+[
+"11-12",
+"Team Secret",
+0
+]
+]
+},
+"VCT/2025/Pacific League/Stage 2": {
+"tanggal": "2025-08-31",
+"placements": [
+[
+"1",
+"Paper Rex",
+0
+],
+[
+"2",
+"Rex Regum Qeon",
+0
+],
+[
+"3",
+"TALON",
+0
+],
+[
+"4",
+"T1",
+0
+],
+[
+"5-6",
+"Nongshim RedForce",
+0
+],
+[
+"5-6",
+"DRX",
+0
+],
+[
+"7-8",
+"DetonatioN FocusMe",
+0
+],
+[
+"7-8",
+"Gen.G Esports",
+0
+],
+[
+"9-10",
+"Team Secret",
+0
+],
+[
+"9-10",
+"ZETA DIVISION",
+0
+],
+[
+"11-12",
+"Global Esports",
+0
+],
+[
+"11-12",
+"BOOM Esports",
+0
+]
+]
+},
+"VCT/2025/Stage 1/Masters": {
+"tanggal": "2025-03-02",
+"placements": [
+[
+"1",
+"T1",
+0
+],
+[
+"2",
+"G2 Esports",
+0
+],
+[
+"3",
+"EDward Gaming",
+0
+],
+[
+"4",
+"Team Vitality",
+0
+],
+[
+"5-6",
+"DRX",
+0
+],
+[
+"5-6",
+"Team Liquid",
+0
+],
+[
+"7-8",
+"Sentinels",
+0
+],
+[
+"7-8",
+"Trace Esports",
+0
+]
+],
+"roster": {
+"G2 Esports": [
+"JonahP",
+"trent",
+"valyn",
+"leaf",
+"jawgemo"
+],
+"Sentinels": [
+"zekken",
+"johnqt",
+"Zellsis",
+"bang",
+"N4RRATE"
+],
+"EDward Gaming": [
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy",
+"S1Mon"
+],
+"Trace Esports": [
+"FengF",
+"HeiB",
+"Kai",
+"LuoK1ng",
+"Biank"
+],
+"Team Vitality": [
+"Kicks",
+"Sayf",
+"trexx",
+"Less",
+"Derke"
+],
+"Team Liquid": [
+"nAts",
+"keiko",
+"kamo",
+"kamyk",
+"paTiTek"
+],
+"DRX": [
+"MaKo",
+"Flashback",
+"free1ng",
+"HYUNMIN",
+"BeYN"
+],
+"T1": [
+"iZu",
+"stax",
+"Sylvan",
+"Meteor",
+"BuZz"
+]
+}
+},
+"VCT/2025/Stage 2/Masters": {
+"tanggal": "2025-06-22",
+"placements": [
+[
+"1",
+"Paper Rex",
+0
+],
+[
+"2",
+"Fnatic",
+0
+],
+[
+"3",
+"Wolves Esports",
+0
+],
+[
+"4",
+"G2 Esports",
+0
+],
+[
+"5-6",
+"Gen.G Esports",
+0
+],
+[
+"5-6",
+"Sentinels",
+0
+],
+[
+"7-8",
+"XLG Esports",
+0
+],
+[
+"7-8",
+"Rex Regum Qeon",
+0
+],
+[
+"9-10",
+"Bilibili Gaming",
+0
+],
+[
+"9-10",
+"Team Liquid",
+0
+],
+[
+"11-12",
+"Team Heretics",
+0
+],
+[
+"11-12",
+"MIBR",
+0
+]
+],
+"roster": {
+"G2 Esports": [
+"JonahP",
+"trent",
+"valyn",
+"leaf",
+"jawgemo"
+],
+"XLG Esports": [
+"Rarga",
+"happywei",
+"coconut",
+"Viva",
+"Midi"
+],
+"Fnatic": [
+"Boaster",
+"Alfajer",
+"Chronicle",
+"kaajak",
+"crashies"
+],
+"Rex Regum Qeon": [
+"xffero",
+"Jemkin",
+"monyet",
+"Kushy",
+"crazyguy"
+],
+"Sentinels": [
+"zekken",
+"johnqt",
+"Zellsis",
+"bang",
+"N4RRATE"
+],
+"MIBR": [
+"artziN",
+"xenom",
+"cortezia",
+"aspas",
+"Verno"
+],
+"Bilibili Gaming": [
+"whzy",
+"Knight",
+"Levius",
+"nephh",
+"rushia"
+],
+"Wolves Esports": [
+"Spring",
+"Yuicaw",
+"SiuFatBB",
+"Lysoar",
+"juicy"
+],
+"Team Heretics": [
+"Boo",
+"benjyfishy",
+"MiniBoo",
+"RieNs",
+"Wo0t"
+],
+"Team Liquid": [
+"nAts",
+"keiko",
+"kamo",
+"paTiTek",
+"Serial"
+],
+"Gen.G Esports": [
+"t3xture",
+"Karon",
+"Munchkin",
+"Ash",
+"Foxy9"
+],
+"Paper Rex": [
+"d4v41",
+"f0rsakeN",
+"something",
+"Jinggg",
+"PatMen"
+]
+}
+},
+"VCT/2026/Americas League/Kickoff": {
+"tanggal": "2026-02-15",
+"placements": [
+[
+"1",
+"FURIA",
+0
+],
+[
+"2",
+"G2 Esports",
+0
+],
+[
+"3",
+"NRG",
+0
+],
+[
+"4",
+"MIBR",
+0
+],
+[
+"5",
+"100 Thieves",
+0
+],
+[
+"6",
+"Cloud9",
+0
+],
+[
+"7-8",
+"Evil Geniuses",
+0
+],
+[
+"7-8",
+"Leviatán",
+0
+],
+[
+"9-10",
+"ENVY",
+0
+],
+[
+"9-10",
+"Sentinels",
+0
+],
+[
+"11-12",
+"LOUD",
+0
+],
+[
+"11-12",
+"KRÜ Esports",
+0
+]
+]
+},
+"VCT/2026/Americas League/Stage 1": {
+"tanggal": "2026-05-24",
+"placements": [
+[
+"1",
+"G2 Esports",
+0
+],
+[
+"2",
+"Leviatán",
+0
+],
+[
+"3",
+"NRG",
+0
+],
+[
+"4",
+"100 Thieves",
+0
+],
+[
+"5-6",
+"KRÜ Esports",
+0
+],
+[
+"5-6",
+"MIBR",
+0
+],
+[
+"7-8",
+"FURIA",
+0
+],
+[
+"7-8",
+"LOUD",
+0
+],
+[
+"9-10",
+"ENVY",
+0
+],
+[
+"9-10",
+"Sentinels",
+0
+],
+[
+"11-12",
+"Cloud9",
+0
+],
+[
+"11-12",
+"Evil Geniuses",
+0
+]
+]
+},
+"VCT/2026/Americas League/Stage 2": {
+"tanggal": "2026-09-06",
+"placements": [
+[
+"1",
+"100 Thieves",
+0
+],
+[
+"2",
+"LOUD",
+0
+],
+[
+"3",
+"NRG",
+0
+],
+[
+"4",
+"G2 Esports",
+0
+],
+[
+"5-6",
+"Leviatán",
+0
+],
+[
+"5-6",
+"MIBR",
+0
+],
+[
+"7-8",
+"FURIA",
+0
+],
+[
+"7-8",
+"Evil Geniuses",
+0
+],
+[
+"9-10",
+"ENVY",
+0
+],
+[
+"9-10",
+"KRÜ Esports",
+0
+],
+[
+"11-12",
+"BESTIA",
+0
+],
+[
+"11-12",
+"Sentinels",
+0
+],
+[
+"13-16",
+"Cloud9",
+0
+],
+[
+"13-16",
+"M80",
+0
+],
+[
+"13-16",
+"2GAME Esports",
+0
+],
+[
+"13-16",
+"Fluxo W7M",
+0
+]
+]
+},
+"VCT/2026/Champions": {
+"tanggal": "2026-10-18",
+"placements": [
+[
+"1",
+"LOUD",
+1000000
+],
+[
+"2",
+"Team Vitality",
+400000
+],
+[
+"3",
+"100 Thieves",
+250000
+],
+[
+"4",
+"G2 Esports",
+130000
+],
+[
+"5-6",
+"NRG",
+85000
+],
+[
+"5-6",
+"T1",
+0
+],
+[
+"7-8",
+"Nongshim RedForce",
+50000
+],
+[
+"7-8",
+"Paper Rex",
+0
+],
+[
+"9-12",
+"FUT Esports",
+30000
+],
+[
+"9-12",
+"Global Esports",
+0
+],
+[
+"9-12",
+"Team Liquid",
+0
+],
+[
+"9-12",
+"Karmine Corp",
+0
+],
+[
+"13-16",
+"JD Gaming",
+20000
+],
+[
+"13-16",
+"EDward Gaming",
+0
+],
+[
+"13-16",
+"TYLOO",
+0
+],
+[
+"13-16",
+"XLG Esports",
+0
+]
+],
+"roster": {
+"100 Thieves": [
+"Asuna",
+"Cryocells",
+"Timotino",
+"vora",
+"bang"
+],
+"TYLOO": [
+"slowly",
+"Scales",
+"Splash",
+"Erv",
+"SiuFatBB"
+],
+"Karmine Corp": [
+"avez",
+"SUYGETSU",
+"dos9",
+"LêwN",
+"N4RRATE"
+],
+"Global Esports": [
+"Kr1stal",
+"UdoTan",
+"autumn",
+"xavi8k",
+"PatMen"
+],
+"LOUD": [
+"lukxo",
+"Darker",
+"erde",
+"tkzin",
+"DaviH"
+],
+"JD Gaming": [
+"jkuro",
+"Yuicaw",
+"zhe",
+"BerLIN",
+"crownfisher"
+],
+"Team Liquid": [
+"nAts",
+"kamo",
+"Kicks",
+"trexx",
+"GSR"
+],
+"Nongshim RedForce": [
+"Xross",
+"Dambi",
+"Francis",
+"Ivy",
+"Rb"
+],
+"NRG": [
+"Ethan",
+"mada",
+"brawk",
+"skuba",
+"keiko"
+],
+"EDward Gaming": [
+"CHICHOO",
+"nobody",
+"ZmjjKK",
+"Smoggy",
+"stew"
+],
+"FUT Esports": [
+"yetujey",
+"xeus",
+"KROSTALY",
+"s0pp",
+"sociablEE"
+],
+"Paper Rex": [
+"d4v41",
+"f0rsakeN",
+"something",
+"Jinggg",
+"invy"
+],
+"G2 Esports": [
+"trent",
+"valyn",
+"leaf",
+"jawgemo",
+"babybay"
+],
+"XLG Esports": [
+"Rarga",
+"happywei",
+"NoMan",
+"Lysoar",
+"WsLeo"
+],
+"Team Vitality": [
+"Derke",
+"Sayonara",
+"Chronicle",
+"Jamppi",
+"PROFEK"
+],
+"T1": [
+"iZu",
+"stax",
+"Meteor",
+"BuZz",
+"Munchkin"
+]
+}
+},
+"VCT/2026/China League/Kickoff": {
+"tanggal": "2026-02-09",
+"placements": [
+[
+"1",
+"All Gamers",
+0
+],
+[
+"2",
+"XLG Esports",
+0
+],
+[
+"3",
+"EDward Gaming",
+0
+],
+[
+"4",
+"Bilibili Gaming",
+0
+],
+[
+"5",
+"Dragon Ranger Gaming",
+0
+],
+[
+"6",
+"TYLOO",
+0
+],
+[
+"7-8",
+"Trace Esports",
+0
+],
+[
+"7-8",
+"JD Gaming",
+0
+],
+[
+"9-10",
+"Wolves Esports",
+0
+],
+[
+"9-10",
+"Titan Esports Club",
+0
+],
+[
+"11-12",
+"Nova Esports",
+0
+],
+[
+"11-12",
+"FunPlus Phoenix",
+0
+]
+]
+},
+"VCT/2026/China League/Stage 1": {
+"tanggal": "2026-05-10",
+"placements": [
+[
+"1",
+"EDward Gaming",
+0
+],
+[
+"2",
+"XLG Esports",
+0
+],
+[
+"3",
+"Dragon Ranger Gaming",
+0
+],
+[
+"4",
+"All Gamers",
+0
+],
+[
+"5-6",
+"TYLOO",
+0
+],
+[
+"5-6",
+"JD Gaming",
+0
+],
+[
+"7-8",
+"Titan Esports Club",
+0
+],
+[
+"7-8",
+"Trace Esports",
+0
+],
+[
+"9-10",
+"Bilibili Gaming",
+0
+],
+[
+"9-10",
+"Nova Esports",
+0
+],
+[
+"11-12",
+"FunPlus Phoenix",
+0
+],
+[
+"11-12",
+"Wolves Esports",
+0
+]
+]
+},
+"VCT/2026/China League/Stage 2": {
+"tanggal": "2026-08-23",
+"placements": [
+[
+"1",
+"TYLOO",
+0
+],
+[
+"2",
+"JD Gaming",
+0
+],
+[
+"3",
+"Bilibili Gaming",
+0
+],
+[
+"4",
+"Nova Esports",
+0
+],
+[
+"5-6",
+"XLG Esports",
+0
+],
+[
+"5-6",
+"All Gamers",
+0
+],
+[
+"7-8",
+"Titan Esports Club",
+0
+],
+[
+"7-8",
+"Trace Esports",
+0
+],
+[
+"9-10",
+"EDward Gaming",
+0
+],
+[
+"9-10",
+"Dragon Ranger Gaming",
+0
+],
+[
+"11-12",
+"Wolves Esports",
+0
+],
+[
+"11-12",
+"FunPlus Phoenix",
+0
+],
+[
+"13-14",
+"A Team",
+0
+],
+[
+"13-14",
+"KeepBest Gaming",
+0
+]
+]
+},
+"VCT/2026/EMEA League/Kickoff": {
+"tanggal": "2026-02-15",
+"placements": [
+[
+"1",
+"BBL Esports",
+0
+],
+[
+"2",
+"Gentle Mates",
+0
+],
+[
+"3",
+"Team Liquid",
+0
+],
+[
+"4",
+"Fnatic",
+0
+],
+[
+"5",
+"Team Vitality",
+0
+],
+[
+"6",
+"Team Heretics",
+0
+],
+[
+"7-8",
+"Natus Vincere",
+0
+],
+[
+"7-8",
+"GIANTX",
+0
+],
+[
+"9-10",
+"Karmine Corp",
+0
+],
+[
+"9-10",
+"ULF Esports",
+0
+],
+[
+"11-12",
+"FUT Esports",
+0
+],
+[
+"11-12",
+"PCIFIC Esports",
+0
+]
+]
+},
+"VCT/2026/EMEA League/Stage 1": {
+"tanggal": "2026-05-17",
+"placements": [
+[
+"1",
+"Team Heretics",
+0
+],
+[
+"2",
+"Team Vitality",
+0
+],
+[
+"3",
+"FUT Esports",
+0
+],
+[
+"4",
+"Eternal Fire",
+0
+],
+[
+"5-6",
+"Fnatic",
+0
+],
+[
+"5-6",
+"Gentle Mates",
+0
+],
+[
+"7-8",
+"BBL Esports",
+0
+],
+[
+"7-8",
+"Team Liquid",
+0
+],
+[
+"9-10",
+"Natus Vincere",
+0
+],
+[
+"9-10",
+"GIANTX",
+0
+],
+[
+"11-12",
+"Karmine Corp",
+0
+],
+[
+"11-12",
+"PCIFIC Esports",
+0
+]
+]
+},
+"VCT/2026/EMEA League/Stage 2": {
+"tanggal": "2026-08-30",
+"placements": [
+[
+"1",
+"Karmine Corp",
+0
+],
+[
+"2",
+"Team Liquid",
+0
+],
+[
+"3",
+"FUT Esports",
+0
+],
+[
+"4",
+"Fire Flux Esports",
+0
+],
+[
+"5-6",
+"Enterprise Esports",
+0
+],
+[
+"5-6",
+"BBL Esports",
+0
+],
+[
+"7-8",
+"Eintracht Frankfurt",
+0
+],
+[
+"7-8",
+"Team Vitality",
+0
+],
+[
+"9-10",
+"Eternal Fire",
+0
+],
+[
+"9-10",
+"Joblife",
+0
+],
+[
+"11-12",
+"Team Heretics",
+0
+],
+[
+"11-12",
+"Fnatic",
+0
+],
+[
+"13-16",
+"Gentle Mates",
+0
+],
+[
+"13-16",
+"Natus Vincere",
+0
+],
+[
+"13-16",
+"PCIFIC Esports",
+0
+],
+[
+"13-16",
+"GIANTX",
+0
+]
+]
+},
+"VCT/2026/Pacific League/Kickoff": {
+"tanggal": "2026-02-15",
+"placements": [
+[
+"1",
+"Nongshim RedForce",
+0
+],
+[
+"2",
+"T1",
+0
+],
+[
+"3",
+"Paper Rex",
+0
+],
+[
+"4",
+"Rex Regum Qeon",
+0
+],
+[
+"5",
+"DetonatioN FocusMe",
+0
+],
+[
+"6",
+"DRX",
+0
+],
+[
+"7-8",
+"FULL SENSE",
+0
+],
+[
+"7-8",
+"Global Esports",
+0
+],
+[
+"9-10",
+"ZETA DIVISION",
+0
+],
+[
+"9-10",
+"Gen.G Esports",
+0
+],
+[
+"11-12",
+"Team Secret",
+0
+],
+[
+"11-12",
+"VARREL",
+0
+]
+]
+},
+"VCT/2026/Pacific League/Stage 1": {
+"tanggal": "2026-05-17",
+"placements": [
+[
+"1",
+"Paper Rex",
+0
+],
+[
+"2",
+"FULL SENSE",
+0
+],
+[
+"3",
+"Global Esports",
+0
+],
+[
+"4",
+"T1",
+0
+],
+[
+"5-6",
+"Rex Regum Qeon",
+0
+],
+[
+"5-6",
+"DRX",
+0
+],
+[
+"7-8",
+"DetonatioN FocusMe",
+0
+],
+[
+"7-8",
+"Nongshim RedForce",
+0
+],
+[
+"9-10",
+"Team Secret",
+0
+],
+[
+"9-10",
+"ZETA DIVISION",
+0
+],
+[
+"11-12",
+"Gen.G Esports",
+0
+],
+[
+"11-12",
+"VARREL",
+0
+]
+]
+},
+"VCT/2026/Pacific League/Stage 2": {
+"tanggal": "2026-09-06",
+"placements": [
+[
+"1",
+"Global Esports",
+0
+],
+[
+"2",
+"Nongshim RedForce",
+0
+],
+[
+"3",
+"T1",
+0
+],
+[
+"4",
+"VARREL",
+0
+],
+[
+"5-6",
+"Paper Rex",
+0
+],
+[
+"5-6",
+"Gen.G Esports",
+0
+],
+[
+"7-8",
+"ONSIDE GAMING",
+0
+],
+[
+"7-8",
+"DRX",
+0
+],
+[
+"9-10",
+"Sharper Esports",
+0
+],
+[
+"9-10",
+"DetonatioN FocusMe",
+0
+],
+[
+"11-12",
+"FULL SENSE",
+0
+],
+[
+"11-12",
+"ZETA DIVISION",
+0
+],
+[
+"13-16",
+"Team Secret",
+0
+],
+[
+"13-16",
+"Rex Regum Qeon",
+0
+],
+[
+"13-16",
+"QT DIG∞",
+0
+],
+[
+"13-16",
+"Xipto Esports",
+0
+]
+]
+},
+"VCT/2026/Stage 1/Masters": {
+"tanggal": "2026-03-15",
+"placements": [
+[
+"1",
+"Nongshim RedForce",
+0
+],
+[
+"2",
+"Paper Rex",
+0
+],
+[
+"3",
+"NRG",
+0
+],
+[
+"4",
+"G2 Esports",
+0
+],
+[
+"5-6",
+"All Gamers",
+0
+],
+[
+"5-6",
+"BBL Esports",
+0
+],
+[
+"7-8",
+"Gentle Mates",
+0
+],
+[
+"7-8",
+"FURIA",
+0
+],
+[
+"9-10",
+"Team Liquid",
+0
+],
+[
+"9-10",
+"T1",
+0
+],
+[
+"11-12",
+"XLG Esports",
+0
+],
+[
+"11-12",
+"EDward Gaming",
+0
+]
+],
+"roster": {
+"FURIA": [
+"Nerve",
+"Koalanoob",
+"Eeiu",
+"Artzin",
+"Alym"
+],
+"All Gamers": [
+"Shr1mp",
+"K1ra",
+"Iamgrq",
+"F4ngeer",
+"Au1"
+],
+"BBL Esports": [
+"Rosé",
+"Lovers rock",
+"Loita",
+"Lar0k",
+"Crewen"
+],
+"Nongshim RedForce": [
+"Xross",
+"Rb",
+"Ivy (Korean player)",
+"Francis",
+"Dambi"
+],
+"G2 Esports": [
+"Valyn",
+"Trent",
+"Leaf",
+"Jawgemo",
+"Babybay"
+],
+"NRG": [
+"Skuba",
+"Mada",
+"Keiko",
+"Ethan",
+"Brawk"
+],
+"XLG Esports": [
+"WsLeo",
+"Rarga",
+"NoMan",
+"Lysoar",
+"Happywei"
+],
+"EDward Gaming": [
+"ZmjjKK",
+"Smoggy",
+"Nobody",
+"Cb",
+"CHICHOO"
+],
+"Gentle Mates": [
+"Starxo",
+"Minny",
+"Marteen",
+"GLYPH",
+"Bipo"
+],
+"Team Liquid": [
+"Wayne",
+"Purp0",
+"NAts",
+"MiniBoo",
+"Kamo"
+],
+"T1": [
+"Stax",
+"Munchkin",
+"Meteor",
+"IZu",
+"BuZz"
+],
+"Paper Rex": [
+"Something",
+"Jinggg",
+"Invy",
+"F0rsakeN",
+"D4v41"
+]
+}
+},
+"VCT/2026/Stage 2/Masters": {
+"tanggal": "2026-06-21",
+"placements": [
+[
+"1",
+"Leviatán",
+0
+],
+[
+"2",
+"Paper Rex",
+0
+],
+[
+"3",
+"EDward Gaming",
+0
+],
+[
+"4",
+"Team Vitality",
+0
+],
+[
+"5-6",
+"FUT Esports",
+0
+],
+[
+"5-6",
+"XLG Esports",
+0
+],
+[
+"7-8",
+"G2 Esports",
+0
+],
+[
+"7-8",
+"Team Heretics",
+0
+],
+[
+"9-10",
+"NRG",
+0
+],
+[
+"9-10",
+"Global Esports",
+0
+],
+[
+"11-12",
+"Dragon Ranger Gaming",
+0
+],
+[
+"11-12",
+"FULL SENSE",
+0
+]
+],
+"roster": {
+"G2 Esports": [
+"Valyn",
+"Trent",
+"Leaf",
+"Jawgemo",
+"Babybay"
+],
+"EDward Gaming": [
+"CHICHOO",
+"Nobody",
+"ZmjjKK",
+"Smoggy",
+"Jieni7"
+],
+"Team Heretics": [
+"Wo0t",
+"RieNs",
+"Koshmaras",
+"Boo",
+"Benjyfishy"
+],
+"Paper Rex": [
+"Invy",
+"D4v41",
+"F0rsakeN",
+"Jinggg",
+"Something"
+],
+"Leviatán": [
+"SpikeziN",
+"Sato",
+"Neon (Argentine player)",
+"KiNgg",
+"Blowz"
+],
+"NRG": [
+"Brawk",
+"Ethan",
+"Keiko",
+"Mada",
+"Skuba"
+],
+"XLG Esports": [
+"Rarga",
+"Happywei",
+"NoMan",
+"Lysoar",
+"WsLeo"
+],
+"Dragon Ranger Gaming": [
+"Vo0kashu",
+"Life",
+"Nicc",
+"SpiritZ1",
+"Flex1n"
+],
+"Team Vitality": [
+"Sayonara",
+"PROFEK",
+"Jamppi",
+"Derke",
+"Chronicle"
+],
+"FUT Esports": [
+"Yetujey",
+"Xeus",
+"KROSTALY",
+"S0pp",
+"SociablEE"
+],
+"FULL SENSE": [
+"Leviathan (Thai player)",
+"JitboyS",
+"Killua",
+"Primmie",
+"Crws"
+],
+"Global Esports": [
+"Kr1stal",
+"UdoTan",
+"Autumn (Australian player)",
+"Xavi8k",
+"PatMen"
+]
+}
+}
+},
+"note": "placements from rendered prize-pool tables; usd 0 = unknown/none (tied rows share the prize above); roster only for Masters/Champions"
+}

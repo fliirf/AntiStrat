@@ -1,0 +1,7 @@
+{
+  "_catatan": "Trait kurasi manual untuk pemain asli: handle -> daftar id trait dari skills.TRAITS (main_<agent>, spesialis_<map>, operator, sheriff, ...). Selalu dipasang dan diberi sumber 'manual'. Tambah sesukanya.",
+  "f0rsakeN": ["flex_agent"],
+  "yay": ["main_chamber", "operator"],
+  "something": ["operator"],
+  "d4v41": ["sheriff"]
+}

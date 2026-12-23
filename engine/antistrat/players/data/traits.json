@@ -1,0 +1,405 @@
+{
+ "meta": {
+  "versi_skema": null,
+  "catatan": "Katalog trait. id dengan {x} adalah template per agent (main_{x}) atau map (spesialis_{x})."
+ },
+ "traits": [
+  {
+   "id": "main_{x}",
+   "nama": "{X} main",
+   "deskripsi": "Agent andalan: hampir selalu main {X} kalau ada di komposisi.",
+   "grup": "agent",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "flex_agent",
+   "nama": "Flexibel agent",
+   "deskripsi": "Nyaman di beberapa kelas agent, gampang ditaruh di komposisi apa pun.",
+   "grup": "agent",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "pool_luas",
+   "nama": "Pool agent luas",
+   "deskripsi": "Punya banyak agent siap tanding dalam satu kelas.",
+   "grup": "agent",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "sentinel_agresif",
+   "nama": "Sentinel agresif",
+   "deskripsi": "Main sentinel tapi suka ambil duel pembuka dan space.",
+   "grup": "agent",
+   "latih": true,
+   "konflik": [
+    "anchor_kokoh"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "duelis_pendukung",
+   "nama": "Duelis pendukung",
+   "deskripsi": "Duelis yang lebih banyak buka jalan dan utility untuk rekan daripada cari kill.",
+   "grup": "agent",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "operator",
+   "nama": "Operator",
+   "deskripsi": "AWPer tim: nyaman pegang Operator dan memenangkan angle panjang.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "sheriff",
+   "nama": "Sheriff",
+   "deskripsi": "Berbahaya di pistol dan eco dengan Sheriff one-tap.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "outlaw_marshal",
+   "nama": "Outlaw / Marshal",
+   "deskripsi": "Suka sniper murah untuk force buy dan off-angle.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "judge_dekat",
+   "nama": "Judge / jarak dekat",
+   "deskripsi": "Pakai Judge atau Bucky untuk hold sudut sempit dan retake.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "spray_transfer",
+   "nama": "Spray transfer",
+   "deskripsi": "Bisa ambil beberapa kill beruntun dalam satu spray.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "ronde_pistol",
+   "nama": "Spesialis ronde pistol",
+   "deskripsi": "Statistik ronde pistol di atas rata-rata.",
+   "grup": "senjata",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "pembuka_agresif",
+   "nama": "Cari duel pembuka",
+   "deskripsi": "Selalu jadi yang pertama kontak di awal ronde.",
+   "grup": "duel",
+   "latih": true,
+   "konflik": [
+    "lurker"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "raja_duel",
+   "nama": "Raja duel pembuka",
+   "deskripsi": "Menang duel pembuka jauh lebih sering daripada kalah.",
+   "grup": "duel",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "suka_overpeek",
+   "nama": "Suka overpeek",
+   "deskripsi": "Sering mati duluan karena peek berlebihan (bisa dihilangkan lewat latihan).",
+   "grup": "duel",
+   "latih": true,
+   "negatif": true,
+   "konflik": []
+  },
+  {
+   "id": "flick",
+   "nama": "Flick / one-tap",
+   "deskripsi": "Headshot rate sangat tinggi, mematikan di peluru pertama.",
+   "grup": "aim",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "jiggle_peek",
+   "nama": "Jiggle dan movement",
+   "deskripsi": "Movement licin: jiggle, counter-strafe, dan swing yang susah dibaca.",
+   "grup": "aim",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "wide_swing",
+   "nama": "Wide swing",
+   "deskripsi": "Suka wide swing bareng rekan untuk menang duel 2v1.",
+   "grup": "aim",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "pemburu_kill",
+   "nama": "Pemburu kill",
+   "deskripsi": "Kill per ronde di papan atas, pusat damage tim.",
+   "grup": "output",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "mesin_damage",
+   "nama": "Mesin damage",
+   "deskripsi": "ADR tinggi: selalu melukai walau tidak dapat kill.",
+   "grup": "output",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "selalu_berguna",
+   "nama": "Selalu berkontribusi",
+   "deskripsi": "KAST tinggi, jarang ronde kosong.",
+   "grup": "output",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "partner_trade",
+   "nama": "Partner trade",
+   "deskripsi": "Selalu dekat rekan untuk trade kill.",
+   "grup": "output",
+   "latih": true,
+   "konflik": [
+    "lurker"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "multikill",
+   "nama": "Multikill",
+   "deskripsi": "Sering dapat 3K-4K dalam satu ronde.",
+   "grup": "output",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "lurker",
+   "nama": "Lurker",
+   "deskripsi": "Jarang ambil duel pembuka tapi tetap dapat kill: main sisi sepi dan timing.",
+   "grup": "posisi",
+   "latih": true,
+   "konflik": [
+    "pembuka_agresif",
+    "partner_trade"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "anchor_kokoh",
+   "nama": "Anchor kokoh",
+   "deskripsi": "Tahan satu site sendirian dan jarang mati duluan.",
+   "grup": "posisi",
+   "latih": true,
+   "konflik": [
+    "sentinel_agresif"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "spesialis_retake",
+   "nama": "Spesialis retake",
+   "deskripsi": "Kuat di retake post-plant.",
+   "grup": "posisi",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "off_angle",
+   "nama": "Off-angle",
+   "deskripsi": "Suka posisi tak terduga yang bikin lawan kaget.",
+   "grup": "posisi",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "support_utility",
+   "nama": "Pemain utility",
+   "deskripsi": "Assist tinggi: flash, info, dan setup buat rekan.",
+   "grup": "utility",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "lineup",
+   "nama": "Lineup",
+   "deskripsi": "Hafal lineup panjang untuk post-plant dan retake.",
+   "grup": "utility",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "timing_smoke",
+   "nama": "Timing smoke",
+   "deskripsi": "Smoke selalu tepat waktu dan tempat.",
+   "grup": "utility",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "pencari_info",
+   "nama": "Pencari info",
+   "deskripsi": "Utility info dipakai cerdas, tim jarang buta informasi.",
+   "grup": "utility",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "igl_terstruktur",
+   "nama": "IGL terstruktur",
+   "deskripsi": "Playbook rapi dan default disiplin.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [
+    "igl_mid_round"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "igl_mid_round",
+   "nama": "IGL mid-round",
+   "deskripsi": "Kuat baca situasi dan ubah rencana di tengah ronde.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [
+    "igl_terstruktur"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "fake",
+   "nama": "Jago fake",
+   "deskripsi": "Suka fake eksekusi dan mind game.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "eco_ninja",
+   "nama": "Raja eco",
+   "deskripsi": "Berbahaya di ronde eco dan force buy.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "tempo_cepat",
+   "nama": "Tempo cepat",
+   "deskripsi": "Suka rush dan eksekusi cepat.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [
+    "sabar"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "sabar",
+   "nama": "Sabar",
+   "deskripsi": "Main lambat, menunggu lawan buat kesalahan.",
+   "grup": "taktik",
+   "latih": true,
+   "konflik": [
+    "tempo_cepat"
+   ],
+   "negatif": false
+  },
+  {
+   "id": "clutch",
+   "nama": "Clutch",
+   "deskripsi": "Tenang di situasi 1vX, menang clutch di atas rata-rata.",
+   "grup": "mental",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "big_match",
+   "nama": "Pemain big match",
+   "deskripsi": "Main lebih bagus di Masters dan Champions.",
+   "grup": "mental",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "konsisten",
+   "nama": "Konsisten",
+   "deskripsi": "Jarang main jelek, performa stabil tiap map.",
+   "grup": "mental",
+   "latih": false,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "mudah_tilt",
+   "nama": "Mudah tilt",
+   "deskripsi": "Performa turun setelah kalah beberapa ronde beruntun.",
+   "grup": "mental",
+   "latih": true,
+   "negatif": true,
+   "konflik": []
+  },
+  {
+   "id": "pembakar_semangat",
+   "nama": "Pembakar semangat",
+   "deskripsi": "Komunikasi positif yang menaikkan moral tim.",
+   "grup": "mental",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  },
+  {
+   "id": "spesialis_{x}",
+   "nama": "Spesialis {X}",
+   "deskripsi": "Jauh lebih kuat di {X} daripada map lain.",
+   "grup": "map",
+   "latih": true,
+   "konflik": [],
+   "negatif": false
+  }
+ ]
+}

@@ -1,0 +1,1612 @@
+{
+"fetched": "2026-11-29",
+"source": "vlr.gg/stats (VCT 2025-26, >=200 rounds, not on a roster) + Liquipedia search insource:vlr=<id>",
+"players": {
+"11": {
+"handle": "Zyppan",
+"page": "Zyppan",
+"infobox": {
+"id": "Zyppan",
+"name": "Pontus Eek",
+"birth_date": "2002-07-17",
+"country": "Sweden",
+"status": "Active",
+"vlr": "11",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"53": {
+"handle": "Inspire",
+"page": "Inspire",
+"infobox": {
+"id": "inspire",
+"name": "Hunter Schline",
+"birth_date": "1998-09-11",
+"country": "United States",
+"status": "Active",
+"vlr": "53",
+"years_active": "2020 - Present",
+"ids": "BabyJ"
+},
+"rostered": false
+},
+"101": {
+"handle": "soulcas",
+"page": "Soulcas",
+"infobox": {
+"id": "soulcas",
+"name": "Dom Sulcas",
+"birth_date": "2000-01-02",
+"country": "United Kingdom",
+"country2": "Lithuania",
+"status": "Active",
+"vlr": "101",
+"years_active": "2020 - Present",
+"ids": "dOMM"
+},
+"rostered": false
+},
+"109": {
+"handle": "ANGE1",
+"page": "ANGE1",
+"infobox": {
+"id": "ANGE1",
+"romanized_name": "Kyrylo Karasov",
+"name": "Кирило Карасьов",
+"birth_date": "1989-09-10",
+"country": "Ukraine",
+"status": "Active",
+"roles": "Coach",
+"vlr": "109",
+"years_active": "2020 - 2025"
+},
+"rostered": false
+},
+"172": {
+"handle": "vakk",
+"page": "Vakk",
+"infobox": {
+"id": "vakk",
+"name": "Vakaris Bebravičius",
+"birth_date": "2000-07-07",
+"country": "Lithuania",
+"status": "Active",
+"vlr": "172",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"309": {
+"handle": "paTiTek",
+"page": "PaTiTek",
+"infobox": {
+"id": "paTiTek",
+"name": "Patryk Fabrowski",
+"birth_date": "1999-09-07",
+"country": "Poland",
+"status": "Active",
+"vlr": "309",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"312": {
+"handle": "Sayf",
+"page": "Sayf",
+"infobox": {
+"id": "Sayf",
+"name": "Saif Jibraeel",
+"birth_date": "2001-01-01",
+"country": "Sweden",
+"status": "Active",
+"vlr": "312",
+"years_active": "2020 — Present"
+},
+"rostered": false
+},
+"424": {
+"handle": "Dep",
+"page": null
+},
+"573": {
+"handle": "cNed",
+"page": "CNed",
+"infobox": {
+"id": "cNed",
+"name": "Mehmet Yağız İpek",
+"birth_date": "2002-01-18",
+"country": "Turkey",
+"status": "Active",
+"vlr": "573",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"604": {
+"handle": "Boostio",
+"page": "Boostio",
+"infobox": {
+"id": "Boostio",
+"name": "Kelden Elric Pupello",
+"birth_date": "2000-11-14",
+"country": "United States",
+"status": "Inactive",
+"roles": "igl",
+"vlr": "604",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"612": {
+"handle": "mitch",
+"page": "Mitch",
+"infobox": {
+"id": "mitch",
+"name": "Mitchell Semago",
+"birth_date": "1996-7-31",
+"country": "United States",
+"status": "Active",
+"roles": "Coach",
+"vlr": "612",
+"years_active": "2020 - 2026"
+},
+"rostered": false
+},
+"619": {
+"handle": "C0M",
+"page": "C0M",
+"infobox": {
+"id": "C0M",
+"name": "Corbin Daniel Lee",
+"birth_date": "2000-05-10",
+"country": "United States",
+"status": "Active",
+"vlr": "619",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"725": {
+"handle": "nzr",
+"page": "Nozwerr",
+"infobox": {
+"id": "Nozwerr",
+"name": "Agustin Ibarra",
+"birth_date": "1998-05-08",
+"country": "Argentina",
+"status": "Active",
+"vlr": "725",
+"years_active": "2020 - Present",
+"ids": "nzr"
+},
+"rostered": false
+},
+"727": {
+"handle": "saadhak",
+"page": "Saadhak",
+"infobox": {
+"id": "Saadhak",
+"name": "Matias Delipetro",
+"birth_date": "1997-03-08",
+"country": "Argentina",
+"status": "Active",
+"roles": "igl",
+"vlr": "727",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"773": {
+"handle": "Lakia",
+"page": null
+},
+"817": {
+"handle": "FiNESSE",
+"page": "FNS",
+"infobox": {
+"id": "FNS",
+"name": "Pujan Mehta",
+"birth_date": "1992-3-19",
+"country": "Canada",
+"status": "Active",
+"role": "Streamer",
+"vlr": "817",
+"years_active": "2020 - 2025",
+"ids": "FiNESSE"
+},
+"rostered": false
+},
+"826": {
+"handle": "supamen",
+"page": "Supamen",
+"infobox": {
+"id": "supamen",
+"name": "Phat Le",
+"birth_date": "1997-07-16",
+"country": "United States",
+"status": "Active",
+"vlr": "826",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"872": {
+"handle": "Autumn",
+"page": "Autumn (Australian player)",
+"infobox": {
+"id": "autumn",
+"name": "Kale Dunne",
+"birth_date": "2001-11-9",
+"country": "Australia",
+"status": "Active",
+"vlr": "872",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"1139": {
+"handle": "qRaxs",
+"page": "QRaxs",
+"infobox": {
+"id": "qRaxs",
+"name": "Doğukan Balaban",
+"birth_date": "2000-05-02",
+"country": "Turkey",
+"status": "Active",
+"vlr": "1139",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"1369": {
+"handle": "doma",
+"page": "Doma",
+"infobox": {
+"id": "Doma",
+"name": "Domagoj Fancev",
+"birth_date": "2003-07-29",
+"country": "Croatia",
+"status": "Active",
+"vlr": "1369",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"1507": {
+"handle": "AvovA",
+"page": "AvovA",
+"infobox": {
+"id": "AvovA",
+"name": "Auni Chahade",
+"birth_date": "1998-11-05",
+"country": "Denmark",
+"status": "Active",
+"vlr": "1507",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"1711": {
+"handle": "Khalil",
+"page": "Khalil",
+"infobox": {
+"id": "khalil",
+"name": "Khalil Schmidt Faour Auad",
+"birth_date": "2004-06-11",
+"country": "Brazil",
+"status": "Active",
+"vlr": "1711",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"1916": {
+"handle": "free1ng",
+"page": "Freeing",
+"infobox": {
+"id": "free1ng",
+"romanized_name": "No Ha-jun",
+"name": "노하준",
+"birth_date": "2001-11-24",
+"country": "South Korea",
+"status": "Active",
+"vlr": "1916",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"2149": {
+"handle": "C1ndeR",
+"page": "VCL/2024/Ascension/China",
+"rostered": false
+},
+"2170": {
+"handle": "BABYBAY",
+"page": null
+},
+"2190": {
+"handle": "baddyG",
+"page": "BaddyG",
+"infobox": {
+"id": "baddyG",
+"name": "Kamil Graniczka",
+"birth_date": "2001-10-09",
+"country": "Poland",
+"status": "Active",
+"vlr": "2190",
+"years_active": "2020 – Present",
+"ids": "baddyg"
+},
+"rostered": false
+},
+"2334": {
+"handle": "JessieVash",
+"page": "JessieVash",
+"infobox": {
+"id": "JessieVash",
+"name": "Jessie Cristy Angeles Cuyco",
+"birth_date": "1990-02-21",
+"country": "Philippines",
+"status": "Active",
+"roles": "igl",
+"vlr": "2334",
+"years_active": "2020 - 20252025 - Present",
+"ids": "Vash, JcVash"
+},
+"rostered": false
+},
+"2348": {
+"handle": "Famouz",
+"page": "Famouz",
+"infobox": {
+"id": "famouz",
+"name": "Fikri Zaki Hamdani",
+"birth_date": "1998-06-03",
+"country": "Indonesia",
+"status": "Active",
+"vlr": "2348",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"2489": {
+"handle": "Munchkin",
+"page": "Munchkin",
+"infobox": {
+"id": "Munchkin",
+"romanized_name": "Byeon Sang-beom",
+"name": "변상범",
+"birth_date": "1998-03-27",
+"country": "South Korea",
+"status": "Active",
+"roles": "igl",
+"vlr": "2489",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"2615": {
+"handle": "CLZ",
+"page": "CLZ",
+"infobox": {
+"id": "CLZ",
+"name": "Hikaru Mizutani",
+"birth_date": "2002-01-27",
+"country": "Japan",
+"status": "Active",
+"vlr": "2615",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"3017": {
+"handle": "nobody",
+"page": null
+},
+"3021": {
+"handle": "Biank",
+"page": null
+},
+"3028": {
+"handle": "Life",
+"page": null
+},
+"3049": {
+"handle": "sword9",
+"page": "VUKC/2026/Cups/June",
+"rostered": false
+},
+"3520": {
+"handle": "ZmjjKK",
+"page": "ZmjjKK",
+"infobox": {
+"id": "ZmjjKK",
+"romanized_name": "Zheng Yongkang",
+"name": "郑永康",
+"birth_date": "2004-03-03",
+"country": "China",
+"status": "Active",
+"vlr": "3520",
+"years_active": "2020 - Present",
+"ids": "KK, KangKang"
+},
+"rostered": false
+},
+"3722": {
+"handle": "koalanoob",
+"page": "Koalanoob",
+"infobox": {
+"id": "koalanoob",
+"name": "GianFranco Potestio",
+"birth_date": "2003-01-15",
+"country": "Canada",
+"country2": "Italy",
+"status": "Active",
+"vlr": "3722",
+"years_active": "2020 - Present",
+"ids": "gianny"
+},
+"rostered": false
+},
+"3741": {
+"handle": "vo0kashu",
+"page": "Vo0kashu",
+"infobox": {
+"id": "vo0kashu",
+"romanized_name": "Ilya Ushakov",
+"name": "Илья Ушаков",
+"birth_date": "2002-08-02",
+"country": "Russia",
+"status": "Active",
+"vlr": "3741",
+"years_active": "2020 – Present",
+"ids": "wadexzoi, aimzerro"
+},
+"rostered": true
+},
+"3977": {
+"handle": "Crws",
+"page": "Crws",
+"infobox": {
+"id": "Crws",
+"romanized_name": "Thanamethk Mahatthananuyut",
+"name": "ธนเมธส์ มหัทธนานุยุตติ",
+"birth_date": "1996-11-15",
+"country": "Thailand",
+"status": "Active",
+"roles": "coach",
+"vlr": "3977",
+"years_active": "2020 – 20252026"
+},
+"rostered": false
+},
+"3983": {
+"handle": "Virtyy",
+"page": "Virtyy",
+"infobox": {
+"id": "Virtyy",
+"name": "Leandro Moreno",
+"birth_date": "2002-07-03",
+"country": "Dominican Republic",
+"status": "Active",
+"vlr": "3983",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"4004": {
+"handle": "zekken",
+"page": "Zekken",
+"infobox": {
+"id": "zekken",
+"name": "Zachary Jude Patrone",
+"birth_date": "2005-03-19",
+"country": "United States",
+"country2": "Philippines",
+"status": "Active",
+"vlr": "4004",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"4122": {
+"handle": "Persia",
+"page": "Persia",
+"infobox": {
+"id": "Persia",
+"romanized_name": "Yang Zi-on",
+"name": "양지온",
+"birth_date": "1998-05-15",
+"country": "South Korea",
+"status": "Active",
+"role": "Coach",
+"vlr": "4122",
+"years_active": "2020 - 2026"
+},
+"rostered": false
+},
+"4402": {
+"handle": "o0o0o",
+"page": "O0o0o",
+"infobox": {
+"id": "o0o0o",
+"romanized_name": "Ye Xiaodong",
+"name": "叶晓栋",
+"birth_date": "1997-06-07",
+"country": "China",
+"status": "Retired",
+"roles": "IGL",
+"vlr": "4402",
+"years_active": "2020 – 2025"
+},
+"rostered": false
+},
+"4426": {
+"handle": "Klaus",
+"page": "Klaus (Korean player)",
+"infobox": {
+"id": "Klaus",
+"romanized_name": "Kim Min-hyuk",
+"name": "김민혁",
+"birth_date": "2007-02-05",
+"country": "South Korea",
+"status": "Active",
+"vlr": "4426",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"4521": {
+"handle": "UNFAKE",
+"page": "UNFAKE",
+"infobox": {
+"id": "UNFAKE",
+"name": "Bartosz Bernacki",
+"birth_date": "1997-06-01",
+"country": "Poland",
+"status": "Active",
+"vlr": "4521",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"4581": {
+"handle": "JonahP",
+"page": "JonahP",
+"infobox": {
+"id": "JonahP",
+"name": "Jonah Pulice",
+"birth_date": "2000-03-31",
+"country": "Canada",
+"country2": "Italy",
+"status": "Active",
+"vlr": "4581",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"4678": {
+"handle": "BeYN",
+"page": "BeYN",
+"infobox": {
+"id": "BeYN",
+"romanized_name": "Kang Ha-bin",
+"name": "강하빈",
+"birth_date": "2003-09-05",
+"country": "South Korea",
+"status": "Active",
+"role": "IGL",
+"vlr": "4678"
+},
+"rostered": false
+},
+"4710": {
+"handle": "YOU",
+"page": null
+},
+"4720": {
+"handle": "Haodong",
+"page": null
+},
+"4874": {
+"handle": "BerserX",
+"page": "Berserx",
+"infobox": {
+"id": "BerserX",
+"name": "Rizkie Adla Kusuma",
+"birth_date": "2003-07-25",
+"country": "Indonesia",
+"status": "Active",
+"vlr": "4874",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"4885": {
+"handle": "whzy",
+"page": null
+},
+"4927": {
+"handle": "NaturE",
+"page": "NaturE",
+"infobox": {
+"id": "NaturE",
+"name": "Nicholas Garrison",
+"birth_date": "2001-12-02",
+"country": "United States",
+"status": "Active",
+"vlr": "4927",
+"years_active": "2020 - Present",
+"ids": "CSNaturE"
+},
+"rostered": false
+},
+"5129": {
+"handle": "ban",
+"page": "Ban",
+"infobox": {
+"id": "ban",
+"name": "Joseph Oh Seung-min",
+"birth_date": "2000-01-27",
+"country": "South Korea",
+"status": "Banned",
+"vlr": "5129",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"5395": {
+"handle": "cortezia",
+"page": "Cortezia",
+"infobox": {
+"id": "cortezia",
+"name": "Gabriel Araujo Lobo Cortez",
+"birth_date": "2004-12-16",
+"country": "Brazil",
+"status": "Active",
+"vlr": "5395",
+"years_active": "2021 - Present",
+"ids": "cortez"
+},
+"rostered": false
+},
+"5550": {
+"handle": "grubinho",
+"page": "GRUBINHO",
+"infobox": {
+"id": "GRUBINHO",
+"name": "Grzegorz Ryczko",
+"birth_date": "2003-09-03",
+"country": "Poland",
+"status": "Active",
+"vlr": "5550",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"5796": {
+"handle": "Kr1stal",
+"page": "Kr1stal",
+"infobox": {
+"id": "Kr1stal",
+"romanized_name": "Savva Fedorov",
+"name": "Савва Фёдоров",
+"birth_date": "2003-04-03",
+"country": "Russia",
+"status": "Active",
+"vlr": "5796",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"5957": {
+"handle": "artzin",
+"page": "Artzin",
+"infobox": {
+"id": "artzin",
+"name": "Arthur Araujo",
+"birth_date": "2003-11-29",
+"country": "Brazil",
+"status": "Active",
+"role": "igl",
+"vlr": "5957",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"6510": {
+"handle": "AtaKaptan",
+"page": "ATA KAPTAN",
+"infobox": {
+"id": "ATA KAPTAN",
+"name": "Ata Tan",
+"birth_date": "2001-07-06",
+"country": "Turkey",
+"status": "Retired",
+"vlr": "6510",
+"years_active": "2021 – 2026"
+},
+"rostered": false
+},
+"6668": {
+"handle": "SugarZ3ro",
+"page": "SugarZ3ro",
+"infobox": {
+"id": "SugarZ3ro",
+"romanized_name": "Shota Watanabe",
+"name": "渡邊 翔太",
+"birth_date": "2003-03-18",
+"country": "Japan",
+"status": "Active",
+"vlr": "6668"
+},
+"rostered": false
+},
+"6672": {
+"handle": "Meiy",
+"page": "Meiy",
+"infobox": {
+"id": "Meiy",
+"romanized_name": "Ibuki Seki",
+"name": "関 芽生",
+"birth_date": "2003-04-08",
+"country": "Japan",
+"status": "Active",
+"vlr": "6672",
+"years_active": "2020 - Present",
+"ids": "MAIYINSANE"
+},
+"rostered": false
+},
+"7105": {
+"handle": "qpert",
+"page": "Ex0Tik Gaming",
+"rostered": false
+},
+"7135": {
+"handle": "zjc",
+"page": null
+},
+"7437": {
+"handle": "kellyS",
+"page": "KellyS",
+"infobox": {
+"id": "kellyS",
+"name": "Kelly Kent Pansoy Sedillo",
+"birth_date": "2000-01-07",
+"country": "Philippines",
+"status": "Active",
+"roles": "igl",
+"vlr": "7437",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"7716": {
+"handle": "penny",
+"page": "Penny",
+"infobox": {
+"id": "penny",
+"name": "Erik Penny",
+"birth_date": "2003-01-07",
+"country": "Canada",
+"status": "Active",
+"vlr": "7716",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"7754": {
+"handle": "xavi8k",
+"page": "Xavi8k",
+"infobox": {
+"id": "xavi8k",
+"name": "Xavier Juan",
+"birth_date": "2001-10-28",
+"country": "Philippines",
+"country2": "USA",
+"status": "Active",
+"roles": "igl",
+"vlr": "7754",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"7841": {
+"handle": "TvirusLuke",
+"page": null
+},
+"7857": {
+"handle": "BerLIN",
+"page": null
+},
+"7866": {
+"handle": "Click",
+"page": "Click (German player)",
+"infobox": {
+"id": "Click",
+"name": "Haydem Ali",
+"birth_date": "2006-04-03",
+"country": "Germany",
+"country2": "Turkey",
+"status": "Active",
+"vlr": "7866",
+"years_active": "2020 – Present",
+"ids": "ClickAbi"
+},
+"rostered": false
+},
+"7987": {
+"handle": "KovaQ",
+"page": "KovaQ",
+"infobox": {
+"id": "kovaQ",
+"name": "Blendi Kovaci",
+"birth_date": "2003-11-28",
+"country": "Switzerland",
+"country2": "Albania",
+"status": "Active",
+"vlr": "7987",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"8376": {
+"handle": "seven",
+"page": "Seven",
+"infobox": {
+"id": "seven",
+"name": "Johann Hernandez",
+"birth_date": "2005-08-13",
+"country": "Mexico",
+"status": "Active",
+"vlr": "8376",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"8419": {
+"handle": "Reduxx",
+"page": "Reduxx",
+"infobox": {
+"id": "reduxx",
+"name": "Yassin Ibrahim Aboulalazm",
+"birth_date": "2007-04-23",
+"country": "United States",
+"country2": "Morocco",
+"status": "Active",
+"vlr": "8419",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"8549": {
+"handle": "kiNgg",
+"page": "KiNgg",
+"infobox": {
+"id": "kiNgg",
+"name": "Francisco Alberto Aravena",
+"birth_date": "2001-10-23",
+"country": "Chile",
+"status": "Active",
+"roles": "IGL",
+"vlr": "8549",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"8873": {
+"handle": "dgzin",
+"page": "Dgzin",
+"infobox": {
+"id": "dgzin",
+"name": "Douglas De Santana Da Silva",
+"birth_date": "2000-07-06",
+"country": "Brazil",
+"status": "Active",
+"vlr": "8873",
+"years_active": "2021 – Present",
+"ids": "dgz"
+},
+"rostered": false
+},
+"9800": {
+"handle": "mindfreak",
+"page": "Mindfreak (Indonesian player)",
+"infobox": {
+"id": "mindfreak",
+"name": "Alessandro Aaron Leonhart",
+"birth_date": "1999-10-04",
+"country": "Indonesia",
+"status": "Active",
+"vlr": "9800",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"9803": {
+"handle": "d4v41",
+"page": "D4v41",
+"infobox": {
+"id": "d4v41",
+"name": "Ahmad Khalish Rusyaidee bin Nordin",
+"birth_date": "1998-10-14",
+"country": "Malaysia",
+"status": "Active",
+"role": "igl",
+"vlr": "9803",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"10338": {
+"handle": "Lime",
+"page": "Lime",
+"infobox": {
+"id": "Lime",
+"name": "Jacob Foster",
+"birth_date": "2001-03-30",
+"country": "United Kingdom",
+"status": "Active",
+"vlr": "10338",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"10557": {
+"handle": "Darker",
+"page": "Darker",
+"infobox": {
+"id": "Darker",
+"name": "Juan Sebastián Castro Cicuamia",
+"birth_date": "2005-03-25",
+"country": "Colombia",
+"status": "Active",
+"vlr": "10557",
+"years_active": "2021 – Present"
+},
+"rostered": false
+},
+"10627": {
+"handle": "Art",
+"page": "Art",
+"infobox": {
+"id": "Art",
+"romanized_name": "Koki Kagami",
+"birth_date": "1999-04-02",
+"country": "Japan",
+"status": "Active",
+"roles": "Coach",
+"vlr": "10627",
+"years_active": "2020 - 20232024 - 2026",
+"ids": "Ibaraki Ninja"
+},
+"rostered": false
+},
+"11332": {
+"handle": "ara",
+"page": "Ara",
+"infobox": {
+"id": "ara",
+"name": "Eduard-George Hanceriuc",
+"birth_date": "2005-03-31",
+"country": "Romania",
+"status": "Active",
+"vlr": "11332",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"13002": {
+"handle": "Akame",
+"page": "Akame",
+"infobox": {
+"id": "akame",
+"romanized_name": "Yu Gwang-hui",
+"name": "유광희",
+"birth_date": "2003-12-20",
+"country": "South Korea",
+"status": "Active",
+"vlr": "13002",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"13258": {
+"handle": "CyvOph",
+"page": "CyvOph",
+"infobox": {
+"id": "CyvOph",
+"name": "Clément Millard",
+"birth_date": "2004-10-14",
+"country": "France",
+"status": "Active",
+"vlr": "13258",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"14125": {
+"handle": "Spring",
+"page": null
+},
+"14439": {
+"handle": "FFs",
+"page": "FFs",
+"infobox": {
+"id": "FFs",
+"romanized_name": "Leong Cheok Nam",
+"name": "梁卓南",
+"birth_date": "1998-09-04",
+"country": "Macao",
+"status": "Active",
+"vlr": "14439",
+"years_active": "2021 – Present",
+"ids": "Toplay"
+},
+"rostered": false
+},
+"14441": {
+"handle": "aluba",
+"page": null
+},
+"15302": {
+"handle": "Babyblue",
+"page": "Babyblue",
+"infobox": {
+"id": "Babyblue",
+"romanized_name": "Geng Haoran",
+"name": "耿浩然",
+"birth_date": "2002-10-05",
+"country": "China",
+"status": "Active",
+"vlr": "15302",
+"years_active": "2021 – Present"
+},
+"rostered": false
+},
+"15639": {
+"handle": "chloric",
+"page": "Chloric",
+"infobox": {
+"id": "chloric",
+"name": "Caide Heaton",
+"birth_date": "2002-04-24",
+"country": "United States",
+"status": "Active",
+"vlr": "15639",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"16459": {
+"handle": "Elite",
+"page": "Elite",
+"infobox": {
+"id": "Elite",
+"name": "Efe Teber",
+"birth_date": "2005-04-06",
+"country": "Turkey",
+"status": "Active",
+"vlr": "16459",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"19530": {
+"handle": "AAAAY",
+"page": null
+},
+"20871": {
+"handle": "Kada",
+"page": "KAdavra",
+"infobox": {
+"id": "kAdavra",
+"name": "Thomas Johner",
+"birth_date": "2000-04-05",
+"country": "France",
+"status": "Active",
+"roles": "igl",
+"vlr": "20871",
+"years_active": "2020 - 2025",
+"ids": "kAAda, kAda, KADA, Kada, K4DAVRA"
+},
+"rostered": false
+},
+"21659": {
+"handle": "Sato",
+"page": "Sato",
+"infobox": {
+"id": "Sato",
+"name": "Eduardo Kenzo Nagahama Sato",
+"birth_date": "2007-02-07",
+"country": "Brazil",
+"status": "Active",
+"vlr": "21659",
+"years_active": "2021 - Present"
+},
+"rostered": false
+},
+"22047": {
+"handle": "Rarga",
+"page": "Rarga",
+"infobox": {
+"id": "Rarga",
+"romanized_name": "Arthur Churyumov",
+"name": "Артур Чурюмов",
+"birth_date": "2001-11-20",
+"country": "Russia",
+"status": "Active",
+"vlr": "22047",
+"years_active": "2020 – Present"
+},
+"rostered": false
+},
+"24628": {
+"handle": "wayne",
+"page": "Wayne",
+"infobox": {
+"id": "wayne",
+"name": "Wayne Chang Wei Jie",
+"birth_date": "2007-03-27",
+"country": "Singapore",
+"status": "Active",
+"vlr": "24628",
+"years_active": "2022 – Present"
+},
+"rostered": false
+},
+"25081": {
+"handle": "yoman",
+"page": "Yoman",
+"infobox": {
+"id": "yoman",
+"romanized_name": "Chae Young-mun",
+"name": "채영문",
+"birth_date": "1996-07-11",
+"country": "South Korea",
+"status": "Active",
+"roles": "Coach",
+"vlr": "25081",
+"years_active": "2022 - 2026"
+},
+"rostered": false
+},
+"25743": {
+"handle": "raafa",
+"page": "Raafa",
+"infobox": {
+"id": "raafa",
+"name": "Rafael Lima",
+"birth_date": "1994-03-28",
+"country": "Brazil",
+"status": "Active",
+"roles": "IGL",
+"vlr": "25743",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"25906": {
+"handle": "alexiiik",
+"page": "Alexiiik",
+"infobox": {
+"id": "alexiiik",
+"name": "Alex Hawlasek",
+"birth_date": "2005-12-02",
+"country": "Czech Republic",
+"status": "Active",
+"vlr": "25906",
+"years_active": "2020 - Present"
+},
+"rostered": false
+},
+"28400": {
+"handle": "HYUNMIN",
+"page": "HYUNMIN",
+"infobox": {
+"id": "HYUNMIN",
+"romanized_name": "Song Hyun-min",
+"name": "송현민",
+"birth_date": "2006-02-27",
+"country": "south korea",
+"status": "Active",
+"vlr": "28400",
+"years_active": "2022 – Present"
+},
+"rostered": false
+},
+"28716": {
+"handle": "lukxo",
+"page": "Lukxo",
+"infobox": {
+"id": "lukxo",
+"name": "Lucca Travaioli",
+"birth_date": "2007-03-07",
+"country": "Brazil",
+"status": "Active",
+"vlr": "28716",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"28948": {
+"handle": "NINJA",
+"page": "NINJA",
+"infobox": {
+"id": "NINJA",
+"name": "Patryk Koczyba",
+"birth_date": "2006-02-16",
+"country": "Poland",
+"status": "Active",
+"vlr": "28948",
+"years_active": "2022 – Present",
+"ids": "M4lyninja"
+},
+"rostered": false
+},
+"29242": {
+"handle": "erde",
+"page": "Erde",
+"infobox": {
+"id": "erde",
+"name": "Roberto Daniel Lobos Parada",
+"birth_date": "2008-02-12",
+"country": "Chile",
+"status": "Active",
+"role": "igl",
+"vlr": "29242",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"29867": {
+"handle": "hiro",
+"page": "Hiro",
+"infobox": {
+"id": "hiro",
+"name": "Emirhan Kat",
+"birth_date": "2006-03-10",
+"country": "Netherlands",
+"country2": "Turkey",
+"status": "Active",
+"vlr": "29867",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"31207": {
+"handle": "carpe",
+"page": "Carpe",
+"infobox": {
+"id": "carpe",
+"romanized_name": "Lee Jae-hyeok",
+"name": "이재혁",
+"birth_date": "1998-10-14",
+"country": "South Korea",
+"status": "Active",
+"vlr": "31207",
+"years_active": "2022 – Present"
+},
+"rostered": false
+},
+"33576": {
+"handle": "margaret",
+"page": "Margaret",
+"infobox": {
+"id": "margaret",
+"romanized_name": "Kim Ji-woo",
+"name": "김지우",
+"birth_date": "2006-11-18",
+"country": "South Korea",
+"status": "Active",
+"vlr": "33576",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"34400": {
+"handle": "bao",
+"page": "Bao (Vietnamese player)",
+"infobox": {
+"id": "bao",
+"name": "Bao Nguyen",
+"birth_date": "2006-11-16",
+"country": "Vietnam",
+"status": "Active",
+"vlr": "34400",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"34926": {
+"handle": "oonzmlp",
+"page": "Oonzmlp",
+"infobox": {
+"id": "oonzmlp",
+"romanized_name": "Shin Sang-beom",
+"name": "신상범",
+"birth_date": "2006-10-08",
+"country": "South Korea",
+"status": "Active",
+"vlr": "34926",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"35013": {
+"handle": "Flashback",
+"page": "Flashback",
+"infobox": {
+"id": "Flashback",
+"romanized_name": "Cho Min-hyuk",
+"name": "조민혁",
+"birth_date": "2005-11-15",
+"country": "South Korea",
+"status": "Retired",
+"vlr": "35013",
+"years_active": "2023 - 2026"
+},
+"rostered": false
+},
+"36415": {
+"handle": "Viva",
+"page": null
+},
+"36670": {
+"handle": "OBONE",
+"page": null
+},
+"37017": {
+"handle": "Midi",
+"page": "Midi",
+"infobox": {
+"id": "Midi",
+"romanized_name": "Zhang Jiajun",
+"name": "张嘉俊",
+"birth_date": "2002-03-05",
+"country": "China",
+"status": "Active",
+"vlr": "37017",
+"years_active": "2020 - Present",
+"ids": "Midi3"
+},
+"rostered": false
+},
+"37354": {
+"handle": "basic",
+"page": "Basic",
+"infobox": {
+"id": "basic",
+"name": "Luiz Henrique Ferlin Tessaro",
+"birth_date": "2006-07-19",
+"country": "Brazil",
+"status": "Active",
+"vlr": "37354",
+"years_active": "2023 - Present"
+},
+"rostered": false
+},
+"37532": {
+"handle": "Zexy",
+"page": "Zexy",
+"infobox": {
+"id": "zexy",
+"romanized_name": "Jang Suk-hyun",
+"name": "장석현",
+"birth_date": "2006-06-15",
+"country": "South Korea",
+"status": "Active",
+"vlr": "37532",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"37674": {
+"handle": "MrCANI",
+"page": "MrCANI",
+"infobox": {
+"id": "MrCANI",
+"romanized_name": "Chen Ting-hsun",
+"name": "陳廷訓",
+"birth_date": "1996-06-14",
+"country": "Taiwan",
+"status": "Active",
+"vlr": "37674",
+"years_active": "2023 - Present"
+},
+"rostered": false
+},
+"39485": {
+"handle": "Scales",
+"page": "Scales",
+"infobox": {
+"id": "Scales",
+"romanized_name": "Zhang Zhen",
+"name": "张震",
+"birth_date": "2004-10-20",
+"country": "China",
+"status": "Active",
+"vlr": "39485",
+"years_active": "2023 - Present"
+},
+"rostered": false
+},
+"40845": {
+"handle": "Levius",
+"page": null
+},
+"41135": {
+"handle": "Dantedeu5",
+"page": "Dantedeu5",
+"infobox": {
+"id": "Dantedeu5",
+"name": "Jesús Federico Larrosa",
+"birth_date": "2007-06-02",
+"country": "Argentina",
+"status": "Active",
+"vlr": "41135",
+"years_active": "2022 - Present"
+},
+"rostered": false
+},
+"42537": {
+"handle": "HanChe",
+"page": null
+},
+"42901": {
+"handle": "thyy",
+"page": "Thyy",
+"infobox": {
+"id": "thyy",
+"romanized_name": "Anupong Preamsak",
+"birth_date": "2006-12-15",
+"country": "Thailand",
+"status": "Active",
+"vlr": "42901",
+"years_active": "2024 - Present"
+},
+"rostered": false
+},
+"44842": {
+"handle": "Jackk",
+"page": "Jackk",
+"infobox": {
+"id": "Jackk",
+"name": "Jack Foote",
+"birth_date": "2006-08-22",
+"country": "United States",
+"status": "Active",
+"vlr": "44842",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"46040": {
+"handle": "Youze",
+"page": "Youze",
+"infobox": {
+"id": "Youze",
+"romanized_name": "Lai You-ze",
+"name": "赖右泽",
+"birth_date": "2007-07-14",
+"country": "Taiwan",
+"status": "Active",
+"vlr": "46040",
+"years_active": "2023 – Present"
+},
+"rostered": false
+},
+"46135": {
+"handle": "Zeus",
+"page": "Zeus (Filipino player)",
+"infobox": {
+"id": "Zeus",
+"name": "Jhian Zeus Dela Vega",
+"birth_date": "2008-04-19",
+"country": "Philippines",
+"status": "Active",
+"vlr": "46135"
+},
+"rostered": false
+},
+"46527": {
+"handle": "Cangshu",
+"page": "Cangshu",
+"infobox": {
+"id": "Cangshu",
+"romanized_name": "Cheng Yu-chun",
+"name": "郑宇峻",
+"birth_date": "2005-07-05",
+"country": "Taiwan",
+"status": "Active",
+"vlr": "46527",
+"years_active": "2024 – Present"
+},
+"rostered": false
+},
+"47101": {
+"handle": "5CM",
+"page": null
+},
+"47102": {
+"handle": "waituu",
+"page": "Waituu",
+"infobox": {
+"id": "Waituu",
+"romanized_name": "Xu Yinze",
+"name": "许寅泽",
+"birth_date": "2003-04-30",
+"country": "China",
+"status": "Active",
+"vlr": "47102",
+"years_active": "2024 - Present"
+},
+"rostered": false
+},
+"48577": {
+"handle": "gyen",
+"page": "Gyen",
+"infobox": {
+"id": "gyen",
+"romanized_name": "Koki Nakamura",
+"birth_date": "2006-03-06",
+"country": "Japan",
+"status": "Active",
+"vlr": "48577",
+"years_active": "2024 - Present"
+},
+"rostered": false
+},
+"50080": {
+"handle": "Lsn",
+"page": null
+},
+"51249": {
+"handle": "FKEY",
+"page": null
+},
+"52101": {
+"handle": "Bai",
+"page": "Bai",
+"infobox": {
+"id": "Bai",
+"romanized_name": "Zhang Zeyang",
+"name": "张泽洋",
+"birth_date": "2004-11-27",
+"country": "China",
+"status": "Active",
+"vlr": "52101",
+"years_active": "2025 – Present"
+},
+"rostered": false
+},
+"55038": {
+"handle": "Au1",
+"page": null
+},
+"55823": {
+"handle": "Ben1Ley",
+"page": null
+},
+"57336": {
+"handle": "Jamelinho213",
+"page": "Jamelinho213",
+"infobox": {
+"id": "Jamelinho213",
+"name": "Ryad Bentot",
+"birth_date": "2009-09-10",
+"country": "France",
+"status": "Active",
+"vlr": "57336",
+"years_active": "2024 – Present"
+},
+"rostered": false
+},
+"58013": {
+"handle": "Zhubibi",
+"page": null
+}
+}
+}
