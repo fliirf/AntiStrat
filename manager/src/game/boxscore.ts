@@ -8,7 +8,7 @@
 import type { BoxLine, GameState, MapPlay } from "./types";
 
 /** Chance a kill gets an assist from a living teammate (fitted by scripts/calibrate.ts to the VCT assist rate). */
-export const BOX = { ASSIST_P: 0.43 };
+export const BOX = { ASSIST_P: 0.45 };
 const KILL_BONUS = [60, 70, 80, 90, 100]; // combat score for a kill with n enemies alive (1..5), scaled to pro ACS
 const MULTI_BONUS = 25;                // per extra kill in the same round
 

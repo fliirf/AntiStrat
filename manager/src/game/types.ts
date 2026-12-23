@@ -310,6 +310,9 @@ export interface RoundLog {
   site?: string;                  // site the attackers went for (gameplan.ts)
   plan?: [string, string];        // [attack approach, defense setup]
   read?: boolean;                 // the defense was stacked on that site
+  kit?: number[];                 // both lineups after the buy: credits, gun tier, shields (roundeco.ts unpackKit)
+  saved?: 0 | 1;                  // this team gave the round up to keep its guns
+  ults?: string[];                // players who used their ultimate
 }
 
 export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }
