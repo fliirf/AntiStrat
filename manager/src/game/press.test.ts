@@ -7,7 +7,8 @@ import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
 import type { GameState } from "./types";
 import { newGame } from "./world";
 
-const game = (seed = 41) => newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: 2, seed });
+/** The save id salts daily events and comes from the clock, so it is pinned to make every run the same. */
+const game = (seed = 41, saveId = "press-test") => Object.assign(newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: 2, seed }), { saveId });
 
 function day(g: GameState, rng: Rng) {
   const r = advanceDay(g, rng);
