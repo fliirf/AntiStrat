@@ -29,7 +29,7 @@ function checkDaily(g: GameState, issues: Issue[], seen: Set<string>) {
       if (owner.has(id)) add("two-teams", `${p.handle} on ${owner.get(id)} and ${t.name}`);
       owner.set(id, t.name);
       if (p.teamId !== t.id) add("teamid-mismatch", `${p.handle} in ${t.name} roster but teamId=${p.teamId}`);
-      if (!p.contract && !t.academyOf) add("no-contract", `${p.handle} (${t.name}) has no contract`);
+      if (!p.contract && !t.academyOf && !t.youth) add("no-contract", `${p.handle} (${t.name}) has no contract`);
       if (p.contract && p.contract.end < g.date) add("expired-contract", `${p.handle} (${t.name}) contract ended ${p.contract.end}`);
       if (p.contract && p.contract.teamId !== t.id && !p.loan) add("contract-team", `${p.handle} contract with ${p.contract.teamId} but plays for ${t.id}`);
     }
@@ -204,6 +204,20 @@ function seasonReport(g: GameState, _from: number): string {
   const sizes = vct.map((t) => t.playerIds.length);
   const imports = vct.map((t) => t.playerIds.filter((id) => g.players[id].residency !== t.region).length);
   out.push(`VCT roster sizes ${Math.min(...sizes)}..${Math.max(...sizes)}  teams with >1 import on roster ${imports.filter((x) => x > 1).length}  >2 ${imports.filter((x) => x > 2).length}`);
+  // generation turnover: a healthy world keeps its age and level, and gives teenagers a way in
+  {
+    const st = vct.flatMap((t) => t.starters.map((id) => g.players[id])).filter(Boolean);
+    const avg = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / Math.max(1, xs.length);
+    const ages = st.map((p) => ageOn(p.birth, g.date)), cas = st.map(computeCA).sort((a, b) => b - a);
+    const share = (f: (a: number) => boolean) => pct(ages.filter(f).length / ages.length);
+    const elite = [...st].sort((a, b) => computeCA(b) - computeCA(a)).slice(0, 30);
+    out.push(`VCT starters: age ${avg(ages).toFixed(1)} (<=19 ${share((a) => a <= 19)}, 20-22 ${share((a) => a >= 20 && a <= 22)}, 26+ ${share((a) => a >= 26)})  CA avg ${avg(cas).toFixed(1)} top30 ${avg(cas.slice(0, 30)).toFixed(1)} bottom30 ${avg(cas.slice(-30)).toFixed(1)}  top-30 age ${avg(elite.map((p) => ageOn(p.birth, g.date))).toFixed(1)}  regens among starters ${pct(st.filter((p) => p.regenSeason !== undefined).length / st.length)}`);
+    const part = vct.filter((t) => t.partner), np = vct.filter((t) => !t.partner);
+    const wages = (t: (typeof vct)[number]) => t.playerIds.reduce((x, id) => x + (g.players[id].contract?.wage ?? 0), 0) + t.staffIds.reduce((x, id) => x + (g.staff[id]?.wage ?? 0), 0);
+    const k = (x: number) => Math.round(x / 1000) + "k";
+    const sorted = (ts: typeof vct) => ts.map((t) => t.balance).sort((x, y) => x - y);
+    out.push(`money: partners [${[.1, .5, .9].map((x) => k(q(sorted(part), x))).join(" ")}] wages ${k(avg(part.map(wages)))}  non-partners [${[.1, .5, .9].map((x) => k(q(sorted(np), x))).join(" ")}] wages ${k(avg(np.map(wages)))}  richest ${[...vct].sort((x, y) => y.balance - x.balance).slice(0, 4).map((t) => `${t.short}:${k(t.balance)}`).join(" ")}`);
+  }
   // free agents who are better than the median starter
   const starters = vct.flatMap((t) => t.starters.map((id) => computeCA(g.players[id]))).sort((a, b) => a - b);
   const med = q(starters, .5);

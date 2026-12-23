@@ -10,7 +10,7 @@ import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
 import { addXp, LEVEL } from "./growth";
 import { addMsg } from "./inbox";
-import { caFromDesign, computeCA, designCA } from "./player";
+import { computeCA, designCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { releasePlayer } from "./transfers";
 import type { GameState, Player, RegionId, StaffRole } from "./types";
@@ -24,8 +24,8 @@ export const isProspect = (p: Player) => !p.teamId && !p.academyOf && p.tier ===
 /** Base yearly retirement chance by age. */
 export function retireBase(age: number): number {
   if (age < 24) return age >= 22 ? 0.005 : 0;
-  const t: Record<number, number> = { 24: 0.02, 25: 0.05, 26: 0.1, 27: 0.17, 28: 0.25, 29: 0.33, 30: 0.42 };
-  return t[age] ?? 0.5;
+  const t: Record<number, number> = { 24: 0.06, 25: 0.12, 26: 0.19, 27: 0.27, 28: 0.34, 29: 0.4, 30: 0.46 };
+  return t[age] ?? 0.55;
 }
 
 /** This season's retirement chance for a player, with the reasons that moved it. */
@@ -230,10 +230,15 @@ export function openCircuitWeekly(g: GameState) {
 
 type Source = "premier" | "akademi" | "gc" | "convert";
 
+/** Regen talent on the calibrated CA scale. STAR: share who can become VCT starters. Fitted so the world
+ * keeps the age pyramid of the real database (about 35-45 players a year who can reach CA 150+; the old
+ * intake had about 10, so VCT clubs kept the same people until they were 27). Prospects arrive GAP below
+ * their ceiling: a star is around CA 138 at 17, clearly short of a VCT starter (~151). */
+export const REGEN = { STAR: 0.24, STAR_PA: [163, 10], PA: [139, 9], GAP: [23, 7] } as const;
+
 /**
- * New players for every region. Calibrated to real players aged <=18 (CA 125±23, PA 147±24 on the
- * real scale, about 1 in 14 with PA >= 180), mapped onto this game's scale (tier-1 ~130, Challengers ~105)
- * and pulled down a little because regens are unsigned prospects, not already-signed pros.
+ * New players for every region, on the scale of the calibrated database: real players aged 17-18 there
+ * average CA 132, PA 151, but they are already signed; regens are unsigned, so they start lower.
  */
 export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, number>) {
   const gen = new IdGen(g.idCounter);
@@ -247,10 +252,10 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
     for (let i = 0; i < n; i++) {
       const src: Source = rng.weighted([["premier", 60], ["akademi", 15], ["gc", 10], ["convert", 15]] as [Source, number][]);
       const age = src === "convert" ? rng.int(19, 23) : rng.int(16, 18);
-      const ca = Math.round(clamp(rng.gauss(src === "convert" ? 100 : 94, 13), 68, 135));
-      const star = rng.chance(1 / 14);
-      const pa = Math.round(clamp(star ? rng.gauss(162, 10) : rng.gauss(123, 15), ca + 4, 195));
-      const p = makePlayer(rng, gen, used, { region: r, ca: caFromDesign(ca), age, tier: "challengers", pa: caFromDesign(pa), date: g.date });
+      const star = rng.chance(REGEN.STAR);
+      const pa = Math.round(clamp(star ? rng.gauss(...REGEN.STAR_PA) : rng.gauss(...REGEN.PA), 118, 192));
+      const ca = Math.round(clamp(pa - Math.max(6, rng.gauss(...REGEN.GAP)) - (18 - Math.min(age, 18)) * 2, 105, 148));
+      const p = makePlayer(rng, gen, used, { region: r, ca, age, tier: "challengers", pa, date: g.date });
       const c = COUNTRIES[p.nationality]?.name ?? "";
       if (src === "convert") {
         for (const k of ["aim", "reaksi", "headshot", "spray"] as const) p.attrs[k] = clamp(p.attrs[k] + 2.5, 1, 20);
