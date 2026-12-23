@@ -36,7 +36,7 @@ import { analystReport, prepDaily } from "./prep";
 import { progressThirdParty, startThirdParty, thirdPartyComps } from "./thirdparty";
 import { awardsSeries, seasonAwards } from "./awards";
 import { gprSeries, gprWeekly } from "./gpr";
-import { opensDaily, opensSeasonStart } from "./opens";
+import { leagueStaff, opensDaily, opensSeasonStart } from "./opens";
 import { progressTier2, scheduleTier2 } from "./tier2events";
 import { isHomeResident, isImport, MIN_LANE_RESIDENTS, opensCycleOfFixture, teamHome } from "./subregions";
 import { play as lightSeries } from "./challengers";
@@ -57,7 +57,7 @@ import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, spons
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
 import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
-import { SESSION_LOAD } from "./tactics";
+import { defaultTactics, SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
 import type { AttrKey, ChSeries, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
@@ -450,6 +450,8 @@ function monthly(g: GameState, rng: Rng) {
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
   staffMarketTopUp(g, rng);
+  // the league requires a head coach and a GM: a club left without one (poached by a manager move, a sacking) hires
+  for (const t of Object.values(g.teams)) if (!t.tier && t.id !== userClubId(g)) leagueStaff(g, rng, t);
   contentMonthly(g);
   for (const t of Object.values(g.teams)) {
     if (t.tier && t.id === user.id) {
@@ -970,6 +972,12 @@ export function pruneSave(g: GameState) {
     if (!g.players[a] || !g.players[b] || (!mate.has(k) && v < 60)) delete g.chemistry[k];
   }
   for (const id of Object.keys(g.knowledge)) if (!g.players[id]) delete g.knowledge[id];
+  // a club that folded more than a season ago keeps its name, colours and history, not its playbook
+  for (const t of Object.values(g.teams)) if (t.tier === 3 && !t.academyOf && t.id !== g.userTeamId && t.defunct && t.defunct < `${g.season - 1}-12-01`) {
+    t.tactics = defaultTactics([]); t.tactics.comps = {};
+    for (const id of t.staffIds) if (g.staff[id]) g.staff[id].teamId = null;
+    t.staffIds = [];
+  }
 }
 
 function newSeason(g: GameState, rng: Rng) {

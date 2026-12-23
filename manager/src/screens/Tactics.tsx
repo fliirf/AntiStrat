@@ -162,7 +162,6 @@ export function Tactics() {
             const opp = g.teams[f.home === team.id ? f.away : f.home];
             return <StyleMatchup g={g} me={team} opp={opp} mapId={map} />;
           })()}
-          <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Ekonomi mengatur kapan tim force buy, jarak trade mengatur trade vs duel pembuka, operator memperkuat hold defense. Gaya ekstrem lebih mudah dibaca analis lawan dan butuh familiaritas map ≥ 60.</div>
         </Panel>
         </div>
       )}

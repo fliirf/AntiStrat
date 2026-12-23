@@ -1,7 +1,8 @@
 // What the round cards are worth. Prints the attack round win rate of every approach against every
 // setup, and how many maps a manager who reads the opponent wins against one who leaves it to the IGL
 // or keeps calling the same thing, for equal rosters and across CA gaps.
-//   npx vite-node scripts/calibrate/cards.ts [maps per cell]     K_LOCAL=0.3 tries other constants
+//   npx vite-node scripts/calibrate/cards.ts [maps per cell]     --maps policies only, --even equal rosters only,
+//   K_LOCAL=0.3 in front tries other constants
 import { APPROACHES, readSites, SETUPS, sitesOf, type Approach, type AtkCall, type DefCall, type Setup } from "../../src/game/gameplan";
 import { computeCA } from "../../src/game/player";
 import { Rng } from "../../src/game/rng";
@@ -81,7 +82,7 @@ function play(rng: Rng, s: MapSim, p: Policy) {
   return s.score[0] > s.score[1];
 }
 console.log("\nmap win % for the managed team, by its average CA minus the opponent's");
-const gaps: [number, number][] = [[-30, -15], [-15, -6], [-3, 3], [6, 15], [15, 30]];
+const gaps: [number, number][] = process.argv.includes("--even") ? [[-3, 3]] : [[-30, -15], [-15, -6], [-3, 3], [6, 15], [15, 30]];
 console.log("".padEnd(9), gaps.map((x) => x.join("..").padStart(10)).join(""));
 const maps = ["ascent", "lotus", "haven", "split"];
 for (const p of (ONLY ? ["igl", "baca"] : ["igl", "baca", "acak", "monoton"]) as Policy[]) {

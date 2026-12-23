@@ -26,6 +26,7 @@ function measure(maps: string[], n: number, seed: number) {
     const a = rng.pick(vct), pool = vct.filter((t) => t.region === a.region && t.id !== a.id), b = rng.pick(pool), map = maps[i % maps.length];
     const m = simulateMap(rng, simTeam(g, a, lineupFor(g, a), map), simTeam(g, b, lineupFor(g, b), map), map, 0, styleBias(g, a, b, map));
     add("overtime", m.overtime); add("rounds/map", m.rounds.length); add("13-0..13-3", Math.min(...m.score) <= 3);
+    add("kills/player/round", m.rounds.reduce((s, r) => s + (r.feed?.length ?? 0), 0) / 10, m.rounds.length);
     add("saves/map", m.rounds.filter((r) => r.saved !== undefined).length);
     add("ults/map", m.rounds.reduce((s, r) => s + (r.ults?.length ?? 0), 0));
     m.rounds.forEach((r, j) => {
@@ -65,4 +66,4 @@ if (process.argv.includes("--fit")) {
   console.log(JSON.stringify(MAP_BIAS));
 }
 const s = measure(Object.keys(ATTACK_TARGET), N, 9);
-for (const [k, v] of Object.entries(s).sort()) console.log(k.padEnd(30), /\/map/.test(k) ? v.toFixed(2) : (100 * v).toFixed(1) + "%", GOAL[k] ? `  target ${GOAL[k]}` : "");
+for (const [k, v] of Object.entries(s).sort()) console.log(k.padEnd(30), /\/(map|round)/.test(k) ? v.toFixed(2) : (100 * v).toFixed(1) + "%", GOAL[k] ? `  target ${GOAL[k]}` : "");
