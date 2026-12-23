@@ -3,6 +3,7 @@
 // team's buy type and the kills, so the economy is replayed with the same rules the engine uses
 // (sim.ts buy()): rewards for wins, loss streaks, kills and plants, a reset at the half and 5000 in
 // overtime. Per-player numbers are an estimate consistent with what the team bought.
+import { unpackKit } from "./roundeco";
 import type { RoundLog } from "./types";
 
 export interface HudLine { k: number; d: number; credits: number; weapon: string; wclass: "pistol" | "smg" | "shotgun" | "rifle" | "sniper"; shield: 0 | 25 | 50 }
@@ -42,6 +43,15 @@ export function hudAt(rounds: RoundLog[], idx: number, lineups: [string[], strin
         if (w === "Operator") op = true;
         const spend = b === "full" && w === "Operator" ? 5700 : Math.min(credits[id], COST[b] ?? 0) + (b === "full" ? Math.min(400, Math.max(0, credits[id] - 3900)) : 0);
         const left = Math.max(0, credits[id] - spend);
+        // rounds that carry the engine's own economy show it: only the exact gun of a tier is a guess
+        const pk = r.kit?.[t * 5 + lineups[t].indexOf(id)];
+        if (pk !== undefined) {
+          const kit = unpackKit(pk);
+          const [kw, kc] = kit.tier === 3 ? [w === "Operator" ? w : h(id + r.no) % 2 ? "Vandal" : "Phantom", w === "Operator" ? "sniper" as const : "rifle" as const] : gun(kit.tier === 2 ? "force" : r.buys[t] === "pistol" ? "pistol" : "eco", id, r.no, undefined, true);
+          out[id] = { k: kd[id][0], d: kd[id][1], credits: kit.credits, weapon: kw, wclass: kc, shield: ([0, 25, 50] as const)[kit.armor] };
+          credits[id] = kit.credits;
+          continue;
+        }
         out[id] = { k: kd[id][0], d: kd[id][1], credits: left, weapon: w, wclass: c, shield: s };
         credits[id] = left;
       }

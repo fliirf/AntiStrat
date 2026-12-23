@@ -8,10 +8,9 @@ import { computeCA } from "../game/player";
 import { Rng } from "../game/rng";
 import { lineupIssues } from "../game/rules";
 import {
-  aiVetoChoice, engineOnline, lineupFor, MapSim, mapStrength, modifiers, pickAgents, simTeam, simulateSeriesLocal, simulateSeriesRemote, teamChemistry, VETO_ORDER,
+  aiVetoChoice, lineupFor, mapStrength, modifiers, simulateSeriesLocal, teamChemistry, VETO_ORDER,
 } from "../game/sim";
-import { PLAN_GROUPS, playParams, ROUND_PLANS, styleBias, withPlan } from "../game/style";
-import { APPROACHES, SETUPS, tendencies, type Approach, type Setup } from "../game/gameplan";
+import { cardLabel, verdict } from "../game/gameplan";
 import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
@@ -20,10 +19,10 @@ import { MatchPoster } from "../components/MatchPoster";
 import { StyleMatchup } from "../components/StyleMatchup";
 import { RoundReplay } from "../components/RoundReplay";
 import { applyPrep, PREP_FOCUS } from "../game/prep";
-import { giveTalk, halftimeEdge, oppReport, planLabel, reactionLabel, talkContext, TONES, type Tone } from "../game/talks";
-
-const BUY: Record<string, string> = { pistol: "P", eco: "E", force: "F", bonus: "B", full: "" };
-const HOW: Record<string, string> = { elim: "eliminasi", detonate: "spike meledak", defuse: "defuse", time: "waktu habis" };
+import { giveTalk, oppReport, reactionLabel, talkContext, TONES } from "../game/talks";
+import { agentMap, HOW, nameMap, photoMap, Timeline } from "../components/matchbits";
+import { HeartChart } from "../components/Vitals";
+import { BenchLive } from "./BenchLive";
 
 export function MatchDay() {
   const { id } = useParams();
@@ -110,15 +109,12 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
   const [step, setStep] = useState<"lineup" | "veto" | "play">("lineup");
   const [veto, setVeto] = useState<VetoStep[]>([]);
   const [res, setRes] = useState<SeriesResult | null>(null);
-  const [online, setOnline] = useState<boolean | null>(null);
-  const [busy, setBusy] = useState(false);
   const [manager, setManager] = useState(false);
   const order = VETO_ORDER[f.bestOf];
   const remaining = MAP_POOL.filter((m) => !veto.some((v) => v.map === m));
   const vetoDone = veto.length > order.length;
   const issues = lineupIssues(g, me, me.starters, f.compId);
 
-  useEffect(() => { engineOnline().then(setOnline); }, []);
   // AI makes its veto moves
   useEffect(() => {
     if (step !== "veto" || vetoDone) return;
@@ -135,23 +131,18 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
   const myTurn = step === "veto" && !vetoDone && veto.length < order.length && veto.length % 2 === us;
   const pick = (m: string) => { if (myTurn && remaining.includes(m)) setVeto([...veto, { team: us, action: order[veto.length], map: m }]); };
 
-  const play = async () => {
-    setBusy(true);
+  const play = () => {
     const lineups: [string[], string[]] = [lineupFor(g, teams[0]), lineupFor(g, teams[1])];
-    let r: SeriesResult | null = null;
-    if (online) r = await simulateSeriesRemote(g, teams[0], teams[1], f.bestOf, veto, lineups, g.rngSeed);
-    if (!r) r = simulateSeriesLocal(g, new Rng(g.rngSeed ^ 0x5bd1e995), teams[0], teams[1], f.bestOf, veto, lineups, /^(masters|champions)/.test(f.compId));
-    setRes(r);
-    setBusy(false);
+    setRes(simulateSeriesLocal(g, new Rng(g.rngSeed ^ 0x5bd1e995), teams[0], teams[1], f.bestOf, veto, lineups, /^(masters|champions)/.test(f.compId)));
   };
 
-  if (manager) return <ManagerLive g={g} f={f} veto={veto} onDone={(r) => { finishMatch(f.id, r); nav(`/match/${f.id}`); }} />;
+  if (manager) return <BenchLive g={g} f={f} veto={veto} onDone={(r) => { finishMatch(f.id, r); nav(`/match/${f.id}`); }} />;
   if (res) return <Live g={g} f={f} res={res} onDone={() => { finishMatch(f.id, res); nav(`/match/${f.id}`); }} />;
 
   const vetoMaps = veto.filter((v) => v.action !== "ban").map((v) => v.map);
   return (
     <>
-      <PageHead title="Hari pertandingan" sub={fmtLong(f.date)} right={<span className={`badge ${online ? "good" : "warn"}`}>{online === null ? "Cek engine…" : online ? "Engine Python (mode Cepat)" : "Engine Python offline · pakai simulator TS"}</span>} />
+      <PageHead title="Hari pertandingan" sub={fmtLong(f.date)}  />
       <Header g={g} f={f} />
       <div className="row" style={{ marginBottom: 14, gap: 6 }}>
         {(["lineup", "veto", "play"] as const).map((s, i) => <span key={s} className={`badge ${step === s ? "accent" : ""}`}>{i + 1}. {s === "lineup" ? "Lineup" : s === "veto" ? "Pick-ban" : "Main"}</span>)}
@@ -258,11 +249,10 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
             <div className="muted">Map: {vetoMaps.map((m) => MAP_NAMES[m]).join(" → ")}</div>
             <div className="row">
               <button className="btn primary lg" onClick={() => setManager(true)}>Pimpin dari bangku ▶</button>
-              <button className="btn lg" disabled={busy} onClick={play}>{busy ? "Menyimulasikan…" : "Tonton saja"}</button>
+              <button className="btn lg" onClick={play}>Biarkan IGL memimpin</button>
             </div>
-            <div className="faint" style={{ fontSize: 13 }}>
-              "Pimpin dari bangku": main round per round, ganti rencana attack/defense/ekonomi, dan panggil timeout (2 per map). Memakai simulator TS supaya bisa dihentikan di tiap round.{" "}
-              "Tonton saja": {online ? "round dimainkan oleh engine Python mode Cepat dengan atribut efektif dari layar manajemen." : "Engine Python tidak terdeteksi di /api, jadi match dimainkan simulator TypeScript (logika sama, koefisien terkalibrasi). Jalankan `uvicorn antistrat.quick.service:app` untuk memakai engine Python."}
+            <div className="faint" style={{ fontSize: 14, maxWidth: "70ch" }}>
+              Dari bangku, kamu pilih kartu tiap ronde (Stack B, Rush A, dan lainnya), atur beli, dan panggil timeout. Kalau diserahkan, IGL memilih dari kartu andalan di layar <Link to="/tactics" style={{ textDecoration: "underline" }}>Strategi</Link>.
             </div>
           </div>
         </Panel>
@@ -277,7 +267,8 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
   const total = res.maps.reduce((s, m) => s + m.rounds.length, 0);
   const [shown, setShown] = useState(0);
   const [view2d, setView2d] = useState(true);
-  const [speed, setSpeed] = useState(2600);
+  const [speed, setSpeed] = useState(5600);
+  const us: 0 | 1 = f.home === g.userTeamId ? 0 : 1;
   const timer = useRef<number | null>(null);
   useEffect(() => {
     if (shown >= total) return;
@@ -302,15 +293,15 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
     <>
       <PageHead title="Live" sub={`${MAP_NAMES[cur.map] ?? cur.map} · map ${mi + 1}`} right={
         <>
-          <label className="row" style={{ fontSize: 12.5 }}><input type="checkbox" checked={view2d} onChange={(e) => { setView2d(e.target.checked); setSpeed(e.target.checked ? 2600 : 220); }} /> Tampilan 2D</label>
-          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>{(view2d ? [[4200, "Lambat"], [2600, "Normal"], [1100, "Cepat"]] : [[500, "Lambat"], [220, "Normal"], [60, "Cepat"]]).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+          <label className="row" style={{ fontSize: 12.5 }}><input type="checkbox" checked={view2d} onChange={(e) => { setView2d(e.target.checked); setSpeed(e.target.checked ? 5600 : 220); }} /> Tampilan 2D</label>
+          <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>{(view2d ? [[9000, "Lambat"], [5600, "Normal"], [2200, "Cepat"]] : [[500, "Lambat"], [220, "Normal"], [60, "Cepat"]]).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
           {shown < total ? <button className="btn" onClick={() => setShown(total)}>Lewati ke hasil</button> : <button className="btn primary" onClick={onDone}>Selesai ▶</button>}
         </>
       } />
       <Header g={g} f={f} score={seriesScore} />
       <div className="grid g-side">
         <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{sc[0]} : {sc[1]}</span></span>}>
-          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.9} /></div>}
+          {view2d && cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, cur.map, cur.agents)} duration={speed * 0.55} us={us} /></div>}
           <Timeline m={cur} teams={teams} />
         </Panel>
         <Panel title="Jalannya round" tight>
@@ -321,6 +312,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
                 <b style={{ color: teams[r.winner].colors[0] === "#ffffff" ? undefined : undefined }}>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
                 {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
                 <div className="faint" style={{ fontSize: 13 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.firstBlood !== null ? ` · first blood ${teams[r.firstBlood].short}` : ""}</div>
+                {(() => { const v = verdict(r, us); return v && <div className={v.tone === "good" ? "good" : v.tone === "bad" ? "bad" : "muted"} style={{ fontSize: 13 }}>{v.title}: {v.why}</div>; })()}
               </span>
             </div>
           ))}
@@ -331,39 +323,6 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
   );
 }
 
-function Timeline({ m, teams, onPick, picked }: { m: MapPlay; teams: Team[]; onPick?: (no: number) => void; picked?: number }) {
-  return (
-    <div className="col" style={{ gap: 6 }}>
-      {[0, 1].map((t) => (
-        <div key={t} className="timeline-row">
-          <span style={{ width: 44, fontWeight: 700 }}>{teams[t].short}</span>
-          <div className="rounds">
-            {m.rounds.map((r) => {
-              const won = r.winner === t;
-              return (
-                <div key={r.no} className={`rd ${r.no === 12 ? "half" : ""} ${onPick ? "click" : ""} ${picked === r.no ? "picked" : ""}`} title={`R${r.no}: ${HOW[r.how] ?? r.how}, ${r.buys[t]}`} onClick={() => onPick?.(r.no)}
-                  style={{ background: won ? (r.attacker === t ? "rgba(240,97,109,0.75)" : "rgba(90,167,255,0.75)") : "var(--panel-2)", color: won ? "#fff" : "var(--faint)" }}>
-                  {won ? (r.how === "defuse" ? "D" : r.how === "detonate" ? "✸" : "✕") : BUY[r.buys[t]] ?? ""}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-      <div className="faint" style={{ fontSize: 13 }}>Merah = menang di attack, biru = menang di defense. ✕ eliminasi, ✸ spike meledak, D defuse. Huruf di kotak kalah: P pistol, E eco, F force, B bonus.</div>
-    </div>
-  );
-}
-
-/** Agents per player for the 2D replay: the map's own record, else each team's comp for that map. */
-const agentMap = (teams: Team[], lineups: [string[], string[]], mapId: string, given?: Record<string, string>) => {
-  const out: Record<string, string> = { ...pickAgents(teams[0], mapId, lineups[0]), ...pickAgents(teams[1], mapId, lineups[1]) };
-  for (const [id, a] of Object.entries(given ?? {})) if (a && a !== "?") out[id] = a;
-  return out;
-};
-const photoMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].flatMap((id) => { const u = g.players[id]?.photo?.[0]; return u ? [[id, u]] : []; }));
-const nameMap = (g: GameState, lineups: [string[], string[]]) => Object.fromEntries([...lineups[0], ...lineups[1]].map((id) => [id, g.players[id]?.handle ?? "?"]));
-
 // ------------------------------------------------------------------ result
 
 function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult }) {
@@ -371,6 +330,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   const [pick, setPick] = useState<number | null>(null);
   const teams = [g.teams[f.home], g.teams[f.away]];
   const m = res?.maps[mi];
+  const mine: 0 | 1 | undefined = f.home === g.userTeamId ? 0 : f.away === g.userTeamId ? 1 : undefined;
   const rows = useMemo(() => {
     if (!m || !res) return [];
     enrichSeries(g, res, f.id);
@@ -378,7 +338,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   }, [m, res]);
   return (
     <>
-      <PageHead title="Hasil match" sub={`${fmtLong(f.date)}${res ? ` · engine: ${res.engine === "python-quick" ? "Python mode Cepat" : "simulator TS"}` : ""}`} right={<Link className="btn" to="/home">Kembali ke Beranda</Link>} />
+      <PageHead title="Hasil match" sub={fmtLong(f.date)} right={<Link className="btn" to="/home">Kembali ke Beranda</Link>} />
       <Header full g={g} f={f} score={f.result!.score} />
       {!res || !m ? (
         <Panel title="Ringkasan">{f.result!.maps.map((x) => <div key={x.map} className="row between"><span>{MAP_NAMES[x.map]}</span><span className="mono">{x.score.join(" - ")}</span></div>)}</Panel>
@@ -387,8 +347,9 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
           <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
           <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 13 }}>Klik round untuk replay 2D</span>}>
             <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
-            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay key={`${mi}-${pick}`} mapId={m.map} round={m.rounds[pick - 1]} rounds={m.rounds} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
+            {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay key={`${mi}-${pick}`} mapId={m.map} round={m.rounds[pick - 1]} rounds={m.rounds} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} us={mine} duration={4500} /></div>}
           </Panel>
+          {m.rounds.some((r) => r.hr) && <><div className="sp" /><Panel title="Detak jantung tim"><HeartChart g={g} m={m} teams={teams} lineups={res.lineups} /></Panel></>}
           <div className="sp" />
           <div className="grid g2">
             {rows.map((r, t) => (
@@ -423,165 +384,6 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   );
 }
 
-// ------------------------------------------------------------------ interactive (manager mode)
-
-function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: VetoStep[]; onDone: (r: SeriesResult) => void }) {
-  const us: 0 | 1 = f.home === g.userTeamId ? 0 : 1;
-  const teams: [Team, Team] = [g.teams[f.home], g.teams[f.away]];
-  const maps = useMemo(() => veto.filter((v) => v.action !== "ban").map((v) => v.map), [veto]);
-  const lineups = useMemo<[string[], string[]]>(() => [lineupFor(g, teams[0]), lineupFor(g, teams[1])], [g, teams]);
-  const rng = useRef(new Rng(g.rngSeed ^ 0x2c1b3c6d));
-  const [, setGpTick] = useState(0);   // re-render after a live game-plan change
-  const [plans, setPlans] = useState<string[]>(() => {
-    const rep = oppReport(g, teams[us], teams[1 - us]);
-    return rep ? [rep.attackPlan, rep.defensePlan, "identitas"] : ["identitas", "identitas", "identitas"];
-  });
-  const [played, setPlayed] = useState<MapPlay[]>([]);
-  const [halftime, setHalftime] = useState<Record<string, string>>({});   // map -> talk summary
-  const [, bump] = useState(0);
-  const need = Math.floor(f.bestOf / 2) + 1;
-  const series: [number, number] = [0, 0];
-  for (const m of played) series[m.score[0] > m.score[1] ? 0 : 1]++;
-  const over = Math.max(...series) >= need;
-  const mapId = maps[played.length];
-  const styled = (pk: string[]) => {
-    const mine = withPlan(teams[us], pk);
-    const pair: [Team, Team] = us === 0 ? [mine, teams[1]] : [teams[0], mine];
-    return { tb: styleBias(g, pair[0], pair[1], mapId), pp: playParams(mine) };
-  };
-  const simRef = useRef<{ map: string; sim: MapSim } | null>(null);
-  if (!over && mapId && simRef.current?.map !== mapId) {
-    const big = /^(masters|champions)/.test(f.compId);
-    const A = simTeam(g, teams[0], lineups[0], mapId, big), B = simTeam(g, teams[1], lineups[1], mapId, big);
-    const auto: [boolean, boolean] = us === 0 ? [false, true] : [true, false];
-    const sim = new MapSim(rng.current, A, B, mapId, 0, styleBias(g, teams[0], teams[1], mapId), auto);
-    simRef.current = { map: mapId, sim };
-    const s = styled(plans); sim.teamBias = s.tb; sim.teams[us].pp = s.pp;
-  }
-  const sim = simRef.current?.sim;
-  const setPlan = (i: number, k: string) => {
-    const np = plans.map((x, j) => (j === i ? k : x));
-    setPlans(np);
-    if (sim) { const s = styled(np); sim.teamBias = s.tb; sim.teams[us].pp = s.pp; }
-  };
-  const needTalk = !!sim && !sim.done && sim.rounds.length === 12 && !halftime[sim.mapId];
-  const run = (n: number) => {
-    if (!sim) return;
-    for (let i = 0; i < n && !sim.done; i++) {
-      sim.step(rng.current);
-      if (sim.rounds.length === 12 && !halftime[sim.mapId]) break;   // stop for the half-time talk
-    }
-    bump((x) => x + 1);
-  };
-  const nextMap = () => {
-    if (!sim) return;
-    const mp = sim.result();
-    mp.agents = { ...pickAgents(teams[0], mp.map, lineups[0]), ...pickAgents(teams[1], mp.map, lineups[1]) };
-    setPlayed((p) => [...p, mp]);
-  };
-  const finish = () => onDone({ engine: "ts-interaktif", teams: [teams[0].id, teams[1].id], lineups, maps: played, score: series, winner: series[0] > series[1] ? 0 : 1, veto });
-  const cur = sim?.result();
-  const att = sim && !sim.done ? sim.nextAttacker() : null;
-  const opp = (1 - us) as 0 | 1;
-  const edge = sim ? sim.teamBias[us] * 75 : 0, edgeOpp = sim ? sim.teamBias[opp] * 75 : 0;
-  const feed = (cur?.rounds ?? []).slice(-8).reverse();
-  const tips: string[] = [];
-  if (sim && !sim.done) {
-    if (sim.lossRun[us] >= 3) tips.push(`Kalah ${sim.lossRun[us]} round beruntun: tim mulai goyah. Timeout akan menenangkan mereka.`);
-    if (edge < -1 && att === us) tips.push("Rencana attack kita sedang dibaca lawan. Coba ganti gaya attack.");
-    if (edgeOpp > 1 && att === opp) tips.push("Attack lawan unggul melawan setup defense kita. Coba ganti rencana defense.");
-  }
-  return (
-    <>
-      <PageHead title="Live · mode manajer" sub={mapId ? `${MAP_NAMES[mapId]} · map ${played.length + 1}` : "Seri selesai"} right={over
-        ? <button className="btn primary" onClick={finish}>Selesai ▶</button>
-        : <span className="badge">Simulator TS round per round</span>} />
-      <Header g={g} f={f} score={series} />
-      {!over && sim && cur && (
-        <div className="grid g-side">
-          <div className="col" style={{ gap: 14 }}>
-            <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
-              right={att !== null ? <span className="faint" style={{ fontSize: 13 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
-              {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={lineups} teams={teams} names={nameMap(g, lineups)} photos={photoMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
-              <Timeline m={cur} teams={teams} />
-              <div className="sp" />
-              <div className="row wrap">
-                {sim.done ? <button className="btn primary" onClick={nextMap}>{series[cur.score[0] > cur.score[1] ? 0 : 1] + 1 >= need ? "Akhiri seri ▶" : "Map berikutnya ▶"}</button> : <>
-                  <button className="btn primary" disabled={needTalk} onClick={() => run(1)}>Round berikut</button>
-                  <button className="btn" disabled={needTalk} onClick={() => run(3)}>3 round</button>
-                  <button className="btn" disabled={needTalk} onClick={() => run(99)}>Sampai akhir map</button>
-                  <button className="btn" disabled={sim.timeouts[us] <= 0} onClick={() => { sim.timeout(us); bump((x) => x + 1); }}>Timeout ({sim.timeouts[us]})</button>
-                </>}
-              </div>
-              {tips.map((t, i) => <div key={i} className="note" style={{ marginTop: 8 }}>{t}</div>)}
-              {halftime[cur.map] && <div className="note" style={{ marginTop: 8 }}>{halftime[cur.map]}</div>}
-            </Panel>
-            {needTalk && <HalftimeTalk g={g} lineup={lineups[us]} ctx={{ ...talkContext(g, teams[us], teams[opp]), losing: cur.score[us] < cur.score[opp] }}
-              onPick={(tone, edge, per) => {
-                sim.extra[us] = edge;
-                const good = Object.values(per).filter((x) => x > 0).length;
-                setHalftime((h) => ({ ...h, [cur.map]: `Team talk half: "${TONES.find((t) => t.key === tone)!.label}". ${good}/5 pemain merespons positif (${edge >= 0 ? "+" : ""}${(edge * 75).toFixed(1)}% round di half kedua).` }));
-              }} />}
-            <Panel title="Rencana round">
-              <div className="grid g3" style={{ gap: 10 }}>
-                {PLAN_GROUPS.map((gr, i) => (
-                  <label key={gr.label} className="f">{gr.label}
-                    <select value={plans[i]} onChange={(e) => setPlan(i, e.target.value)}>
-                      {gr.keys.map((k) => <option key={k} value={k}>{ROUND_PLANS.find((p) => p.key === k)!.label}</option>)}
-                    </select>
-                  </label>
-                ))}
-              </div>
-              <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
-              {sim.teams[us].plan && (() => {
-                const mine = sim.teams[us].plan!, theirs = tendencies(sim.rounds, opp);
-                return (
-                  <div className="grid g2" style={{ gap: 10, marginTop: 10 }}>
-                    <label className="f">Game plan attack
-                      <select value={mine.atk.approach} onChange={(e) => { mine.atk.approach = e.target.value as Approach; setGpTick((x) => x + 1); }}>
-                        {(Object.keys(APPROACHES) as Approach[]).map((k) => <option key={k} value={k}>{APPROACHES[k].label}</option>)}
-                      </select>
-                    </label>
-                    <label className="f">Setup defense
-                      <select value={mine.def.setup} onChange={(e) => { mine.def.setup = e.target.value as Setup; setGpTick((x) => x + 1); }}>
-                        {(Object.keys(SETUPS) as Setup[]).map((k) => <option key={k} value={k}>{SETUPS[k].label}</option>)}
-                      </select>
-                    </label>
-                    <div className="faint" style={{ fontSize: 13, gridColumn: "1 / -1" }}>
-                      {theirs.n >= 3 ? `Kebiasaan attack ${teams[opp].short}: ${theirs.sites.map(([s, n]) => `site ${s} ${Math.round(100 * n / theirs.n)}%`).join(", ")} · ${theirs.approaches.map(([a, n]) => `${APPROACHES[a as Approach]?.label ?? a} ${n}x`).join(", ")}.` : "Kebiasaan lawan terbaca setelah beberapa ronde attack mereka."}
-                      {sim.planLog.filter((x) => x.team === opp).slice(-1).map((x, i) => <span key={i} className="warn"> {teams[opp].short} ganti rencana di R{x.round}.</span>)}
-                    </div>
-                  </div>
-                );
-              })()}
-              <div className="kv" style={{ marginTop: 8 }}>
-                <span>Keunggulan gaya saat kita attack</span><span className={`mono ${edge >= 0 ? "good" : "bad"}`}>{edge >= 0 ? "+" : ""}{edge.toFixed(1)}% round</span>
-                <span>Keunggulan gaya saat lawan attack</span><span className={`mono ${edgeOpp <= 0 ? "good" : "bad"}`}>{edgeOpp >= 0 ? "+" : ""}{edgeOpp.toFixed(1)}% round</span>
-                <span>Timeout lawan tersisa</span><span className="mono">{sim.timeouts[opp]}</span>
-              </div>
-            </Panel>
-          </div>
-          <Panel title="Jalannya round" tight>
-            {feed.map((r) => (
-              <div key={r.no} className="list-item" style={{ fontSize: 13 }}>
-                <span className="mono faint" style={{ width: 28 }}>R{r.no}</span>
-                <span className="grow">
-                  <b>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
-                  {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
-                  {sim.timeoutLog.filter((t) => t.round === r.no).map((t, i) => <span key={i} className="faint"> · timeout {teams[t.team].short}</span>)}
-                  <div className="faint" style={{ fontSize: 13 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.site ? ` · ${teams[r.attacker].short} ke site ${r.site} (${APPROACHES[r.plan![0] as Approach]?.label ?? r.plan![0]} vs ${SETUPS[r.plan![1] as Setup]?.label ?? r.plan![1]})${r.read ? " · defense sudah stack di sana" : ""}` : ""}</div>
-                </span>
-              </div>
-            ))}
-            {!feed.length && <div className="empty">Pistol round menunggu. Atur rencana lalu mainkan.</div>}
-          </Panel>
-        </div>
-      )}
-      {over && <Panel title="Seri selesai"><div className="muted">{teams[series[0] > series[1] ? 0 : 1].name} menang {Math.max(...series)}-{Math.min(...series)}. Tekan Selesai untuk melihat laporan.</div></Panel>}
-    </>
-  );
-}
-
 // ------------------------------------------------------------------ analyst report & team talk
 
 function OppReportPanel({ g, me, opp }: { g: GameState; me: Team; opp: Team }) {
@@ -594,7 +396,7 @@ function OppReportPanel({ g, me, opp }: { g: GameState; me: Team; opp: Team }) {
         <span>Map kuat</span><span>{r.strongMaps.map((m) => MAP_NAMES[m]).join(", ")}</span>
         <span>Map lemah</span><span>{r.weakMaps.map((m) => MAP_NAMES[m]).join(", ")}</span>
         {r.threats.map((t) => <Fragment key={t.id}><span>Waspadai</span><span><b>{g.players[t.id].handle}</b> <span className="faint">({t.why})</span></span></Fragment>)}
-        <span>Saran rencana</span><span>Attack: {planLabel(r.attackPlan)} · Defense: {planLabel(r.defensePlan)}</span>
+        <span>Kartu yang cocok</span><span>Attack: {cardLabel(r.attackPlan)} · Defense: {cardLabel(r.defensePlan)}</span>
       </div>
       {r.notes.map((n, i) => <div key={i} className="faint" style={{ fontSize: 13, marginTop: 4 }}>• {n}</div>)}
     </Panel>
@@ -623,17 +425,6 @@ function TalkPanel({ g, f, me, opp }: { g: GameState; f: Fixture; me: Team; opp:
           {Object.entries(res).map(([id, d]) => <div key={id} className="row between"><span>{g.players[id].handle}</span><span className={d > 0 ? "good" : d < 0 ? "bad" : "faint"}>{reactionLabel(d)} ({d > 0 ? "+" : ""}{d} morale)</span></div>)}
         </div>
       ) : <div className="muted">Team talk sudah diberikan.</div>}
-    </Panel>
-  );
-}
-
-function HalftimeTalk({ g, lineup, ctx, onPick }: { g: GameState; lineup: string[]; ctx: ReturnType<typeof talkContext>; onPick: (tone: Tone, edge: number, per: Record<string, number>) => void }) {
-  return (
-    <Panel title="Jeda half: team talk">
-      <div className="row wrap">
-        {TONES.map((t) => <button key={t.key} className="btn" onClick={() => { const r = halftimeEdge(g, lineup, t.key, ctx); onPick(t.key, r.edge, r.per); }}>{t.label}</button>)}
-      </div>
-      <div className="faint" style={{ fontSize: 13, marginTop: 6 }}>Reaksi pemain menentukan performa di half kedua. {ctx.losing ? "Kita tertinggal." : "Kita unggul atau imbang."}</div>
     </Panel>
   );
 }

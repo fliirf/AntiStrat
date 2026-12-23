@@ -123,7 +123,7 @@ export function migrate(g: GameState): GameState {
   }
   // the old per-map playbook became round cards: keep what the manager had chosen
   for (const t of Object.values(g.teams)) {
-    const old = (t.tactics as { playbook?: Record<string, { atk?: string; def?: string }> }).playbook;
+    const old = (t.tactics as { playbook?: Record<string, { atk?: string; def?: string }> } | undefined)?.playbook;
     if (!old) continue;
     for (const [m, pb] of Object.entries(old)) if (!t.tactics.plans?.[m]) {
       const p = defaultPlan(t, m);

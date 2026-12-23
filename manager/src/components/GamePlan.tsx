@@ -1,93 +1,85 @@
-import { MAP_NAMES } from "../game/data/agents";
-import { APPROACHES, buyOf, CALLS, planOf, SETUPS, sitesOf, type Approach, type BuyRules, type Call, type MapPlan, type Setup, type Site } from "../game/gameplan";
+// Strategi > Kartu taktik: which cards the IGL may call on this map, who does what, and buy rules.
+import { atkMix, buyOf, CALLS, defCallLabel, defMix, masteryOf, planOf, sitesOf, toDefCall, type Approach, type BuyRules, type Call, type DefCard, type Freq, type MapPlan, type Site } from "../game/gameplan";
 import { useG, useGame } from "../game/store";
+import { Choice, RoundCard } from "./RoundCard";
 import { Panel } from "./ui";
 
-/** Per-map attack/defense game plan and the team's buy rules (Strategi > Game plan). */
+const FREQ: [Freq, string][] = [[2, "Andalan"], [1, "Kadang"], [0, "Jangan"]];
+const SITE: [number, string][] = [[15, "Jarang"], [50, "Normal"], [90, "Sering"]];
+const near = (v: number) => SITE.map(([x]) => x).sort((a, b) => Math.abs(a - v) - Math.abs(b - v))[0];
+
 export function GamePlanEditor({ map }: { map: string }) {
   const g = useG();
   const act = useGame((s) => s.act);
   const team = g.teams[g.userTeamId];
-  const plan = planOf(team, map);
-  const buy = buyOf(team);
+  const plan = planOf(team, map), buy = buyOf(team), sites = sitesOf(map), st = team.tactics.cardStats;
   const starters = team.starters.map((id) => g.players[id]).filter(Boolean);
   const set = (fn: (p: MapPlan) => void) => act((d) => {
-    const t = d.teams[d.userTeamId];
-    const p = structuredClone(planOf(t, map));
+    const t = d.teams[d.userTeamId], p = structuredClone(planOf(t, map));
     fn(p);
     t.tactics.plans = { ...(t.tactics.plans ?? {}), [map]: p };
   }, { save: true });
   const setBuy = (patch: Partial<BuyRules>) => act((d) => { const t = d.teams[d.userTeamId]; t.tactics.buy = { ...buyOf(t), ...patch }; }, { save: true });
-  const who = (value: string | undefined, onChange: (v: string | undefined) => void, none = "Otomatis") => (
-    <select value={value ?? ""} onChange={(e) => onChange(e.target.value || undefined)}>
-      <option value="">{none}</option>
-      {starters.map((p) => <option key={p.id} value={p.id}>{p.handle}</option>)}
-    </select>
-  );
-  const sites = sitesOf(map);
-  const fam = team.tactics.familiarity[map] ?? 50;
-  const row = (label: string, el: React.ReactNode, help?: string) => (
-    <div className="row" style={{ gap: 10, alignItems: "flex-start", padding: "6px 0", borderTop: "1px solid var(--line)" }}>
-      <div style={{ width: 130, flexShrink: 0 }} className="muted">{label}</div>
-      <div className="grow">{el}{help && <div className="faint" style={{ fontSize: 13, marginTop: 3 }}>{help}</div>}</div>
-    </div>
+  const am = atkMix(plan.atk), dm = defMix(plan.def, map);
+  // the plan's own approach and setup follow the go-to card (scouts and AI timeouts read them)
+  const setAtk = (a: Approach, v: Freq) => set((p) => {
+    p.atk.mix = { ...atkMix(p.atk), [a]: v };
+    const mix = atkMix(p.atk);
+    if (!mix[p.atk.approach] || (v === 2 && mix[p.atk.approach] < 2)) p.atk.approach = (Object.keys(mix) as Approach[]).sort((x, y) => mix[y] - mix[x])[0];
+  });
+  const setDef = (c: DefCard, v: Freq) => set((p) => {
+    p.def.mix = { ...defMix(p.def, map), [c]: v };
+    const best = (Object.entries(p.def.mix) as [DefCard, Freq][]).sort((x, y) => y[1] - x[1])[0][0], call = toDefCall(best);
+    p.def.setup = call.setup; if (call.stackSite) p.def.stackSite = call.stackSite;
+  });
+  const count = (xs: Freq[]) => xs.filter((x) => x > 0).length;
+  const who = (label: string, value: string | undefined, onChange: (v: string | undefined) => void, help: string, none = "Otomatis") => (
+    <div className="setting"><b>{label}</b><div><Choice<string> label={label} value={value && starters.some((p) => p.id === value) ? value : ""} options={[["", none], ...starters.map((p) => [p.id, p.handle] as [string, string])]} onChange={(v) => onChange(v || undefined)} /><span className="muted">{help}</span></div></div>
   );
   return (
-    <div className="grid g2">
-      <Panel title={`Attack · ${MAP_NAMES[map]}`} right={<span className="faint" style={{ fontSize: 13 }}>Familiaritas playbook {Math.round(fam)}</span>}>
-        {row("Pendekatan", <select value={plan.atk.approach} onChange={(e) => set((p) => { p.atk.approach = e.target.value as Approach; })}>
-          {(Object.keys(APPROACHES) as Approach[]).map((k) => <option key={k} value={k}>{APPROACHES[k].label}</option>)}
-        </select>, APPROACHES[plan.atk.approach].help)}
-        {row("Pilihan site", <div className="col" style={{ gap: 4 }}>
-          {sites.map((s) => (
-            <div key={s} className="row" style={{ gap: 8 }}>
-              <span className="mono" style={{ width: 14 }}>{s}</span>
-              <input type="range" min={0} max={100} step={5} value={plan.atk.sites[s] ?? 50} className="grow" onChange={(e) => set((p) => { p.atk.sites = { ...p.atk.sites, [s as Site]: Number(e.target.value) }; })} />
-              <span className="mono faint" style={{ width: 36, textAlign: "right" }}>{Math.round(100 * (plan.atk.sites[s] ?? 50) / Math.max(1, sites.reduce((a, x) => a + (plan.atk.sites[x] ?? 50), 0)))}%</span>
-            </div>
+    <div className="col" style={{ gap: 14 }}>
+      <Panel title="Kartu attack" right={<span className="muted">{count(Object.values(am))} kartu aktif. Makin beragam, makin sulit dibaca.</span>}>
+        <div className="deck">
+          {(Object.keys(am) as Approach[]).map((a) => (
+            <RoundCard key={a} mapId={map} atk={{ approach: a }} on={am[a] === 2} off={am[a] === 0} mastery={masteryOf(team, a)} record={st?.[a]}>
+              <Choice<Freq> label={`Seberapa sering ${a}`} value={am[a]} options={FREQ} onChange={(v) => { if (v || count(Object.values(am)) > 1) setAtk(a, v); }} />
+            </RoundCard>
           ))}
-        </div>, "Terlalu sering satu site akan dibaca: defense adaptif mulai stack di sana.")}
-        {row("Mid-round call", <select value={plan.atk.call} onChange={(e) => set((p) => { p.atk.call = e.target.value as Call; })}>
-          {(Object.keys(CALLS) as Call[]).map((k) => <option key={k} value={k}>{CALLS[k]}</option>)}
-        </select>, "Call cepat menghukum rotasi sabar. Call telat memancing defense agresif kehilangan kesabaran.")}
-        {row("Entry", who(plan.atk.entry, (v) => set((p) => { p.atk.entry = v; })), "Lebih sering mengambil duel pertama.")}
-        {row("Lurker", who(plan.atk.lurker, (v) => set((p) => { p.atk.lurker = v; }), "Tidak ada"), "Menghukum rotasi saat tim tinggal sedikit.")}
-        {row("Pembawa spike", who(plan.atk.carrier, (v) => set((p) => { p.atk.carrier = v; })), "Kalau dia mati sebelum plant, peluang plant turun. Pilih pemain yang jarang entry.")}
-      </Panel>
-      <Panel title={`Defense · ${MAP_NAMES[map]}`}>
-        {row("Setup", <select value={plan.def.setup} onChange={(e) => set((p) => { p.def.setup = e.target.value as Setup; })}>
-          {(Object.keys(SETUPS) as Setup[]).map((k) => <option key={k} value={k}>{SETUPS[k].label}</option>)}
-        </select>, SETUPS[plan.def.setup].help)}
-        {plan.def.setup === "stack" && row("Site yang di-stack", <select value={plan.def.stackSite ?? "A"} onChange={(e) => set((p) => { p.def.stackSite = e.target.value as Site; })}>
-          {sites.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>)}
-        {row("Rotasi", <select value={plan.def.rotate} onChange={(e) => set((p) => { p.def.rotate = e.target.value as "cepat" | "sabar"; })}>
-          <option value="cepat">Cepat bereaksi</option><option value="sabar">Sabar</option>
-        </select>, "Rotasi cepat membantu retake, tapi termakan fake dan lurk.")}
-        {row("Pemegang Operator", who(plan.def.op, (v) => set((p) => { p.def.op = v; }), "Tidak ada"), "Menahan angle pertama di ronde full buy.")}
-        {row("Adaptasi", <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={plan.def.adapt} onChange={(e) => set((p) => { p.def.adapt = e.target.checked; })} /> Stack site yang paling sering diserang lawan</label>)}
-      </Panel>
-      <Panel title="Aturan beli (semua map)">
-        {row("Pistol", <select value={buy.pistol} onChange={(e) => setBuy({ pistol: e.target.value as BuyRules["pistol"] })}>
-          <option value="armor">Light shield</option><option value="utility">Utility penuh</option>
-        </select>, "Shield unggul di duel. Utility membantu eksekusi dan retake.")}
-        {row("Kalah pistol", <select value={buy.afterPistolLoss} onChange={(e) => setBuy({ afterPistolLoss: e.target.value as BuyRules["afterPistolLoss"] })}>
-          <option value="eco">Eco, full buy ronde 3</option><option value="force">Force ronde 2</option>
-        </select>)}
-        {row("Force setelah", <select value={buy.forceAfter} onChange={(e) => setBuy({ forceAfter: Number(e.target.value) as BuyRules["forceAfter"] })}>
-          <option value={1}>1 kekalahan</option><option value={2}>2 kekalahan beruntun</option><option value={3}>3 kekalahan beruntun</option><option value={9}>Jangan pernah (kecuali match point)</option>
-        </select>, "Force sering menjaga tekanan, tapi menunda full buy.")}
-      </Panel>
-      <Panel title="Lingkaran counter">
-        <div className="muted" style={{ fontSize: 13, lineHeight: 1.7 }}>
-          Eksekusi cepat › Standar dan Retake · kalah oleh Agresif<br />
-          Default › Agresif · lambat lawan Retake<br />
-          Split › Standar · berat lawan Stack<br />
-          Fake dan Lurk › rotasi cepat · sia-sia lawan rotasi sabar<br />
-          Stack menebak site: tepat berarti menang besar, salah berarti site lain kosong.<br />
-          Tim AI mengganti rencana saat timeout kalau rencananya terus kalah. Efek rencana makin besar kalau familiaritas playbook tinggi.
         </div>
       </Panel>
+      <Panel title="Kartu defense" right={<span className="muted">Stack dipilih IGL kalau dia menduga site-nya.</span>}>
+        <div className="deck">
+          {(Object.keys(dm) as DefCard[]).map((c) => {
+            const call = toDefCall(c), v = dm[c]!;
+            return (
+              <RoundCard key={c} mapId={map} def={call} on={v === 2} off={v === 0} mastery={masteryOf(team, call.setup)} record={st?.[call.setup]}>
+                <Choice<Freq> label={`Seberapa sering ${defCallLabel(call)}`} value={v} options={FREQ} onChange={(x) => { if (x || count(Object.values(dm) as Freq[]) > 1) setDef(c, x); }} />
+              </RoundCard>
+            );
+          })}
+        </div>
+      </Panel>
+      <div className="grid g2">
+        <Panel title="Attack: siapa dan ke mana">
+          {sites.map((s) => <div key={s} className="setting"><b>Site {s}</b><div><Choice<number> label={`Seberapa sering ke site ${s}`} value={near(plan.atk.sites[s] ?? 50)} options={SITE} onChange={(v) => set((p) => { p.atk.sites = { ...p.atk.sites, [s as Site]: v }; })} /></div></div>)}
+          <div className="setting"><b>Waktu masuk</b><div><Choice<Call> label="Waktu masuk" value={plan.atk.call} options={Object.entries(CALLS) as [Call, string][]} onChange={(v) => set((p) => { p.atk.call = v; })} /></div></div>
+          {who("Entry", plan.atk.entry, (v) => set((p) => { p.atk.entry = v; }), "Mengambil duel pertama.")}
+          {who("Lurker", plan.atk.lurker, (v) => set((p) => { p.atk.lurker = v; }), "Menyelinap sendirian dari sisi lain.")}
+          {who("Pembawa spike", plan.atk.carrier, (v) => set((p) => { p.atk.carrier = v; }), "Kalau dia mati duluan, lebih susah plant.")}
+        </Panel>
+        <div className="col" style={{ gap: 14 }}>
+          <Panel title="Defense: cara main">
+            <div className="setting"><b>Rotasi</b><div><Choice<"cepat" | "sabar"> label="Rotasi" value={plan.def.rotate} options={[["cepat", "Cepat"], ["sabar", "Sabar"]]} onChange={(v) => set((p) => { p.def.rotate = v; })} /><span className="muted">{plan.def.rotate === "cepat" ? "Bantuan cepat datang, tapi gampang kena Fake dan Lurk." : "Tidak termakan Fake, tapi bantuan datang belakangan."}</span></div></div>
+            {who("Operator", plan.def.op, (v) => set((p) => { p.def.op = v; }), "Menahan sudut jauh saat full buy.", "Tidak ada")}
+            <div className="setting"><b>Baca lawan</b><div><Choice<string> label="Baca lawan" value={plan.def.adapt ? "ya" : "tidak"} options={[["ya", "IGL menyesuaikan"], ["tidak", "Ikuti kartu saja"]]} onChange={(v) => set((p) => { p.def.adapt = v === "ya"; })} /></div></div>
+          </Panel>
+          <Panel title="Aturan beli (semua map)">
+            <div className="setting"><b>Pistol</b><div><Choice<BuyRules["pistol"]> label="Pistol" value={buy.pistol} options={[["armor", "Perisai"], ["utility", "Utility"]]} onChange={(v) => setBuy({ pistol: v })} /></div></div>
+            <div className="setting"><b>Kalah pistol</b><div><Choice<BuyRules["afterPistolLoss"]> label="Kalah pistol" value={buy.afterPistolLoss} options={[["eco", "Hemat dulu"], ["force", "Langsung force"]]} onChange={(v) => setBuy({ afterPistolLoss: v })} /></div></div>
+            <div className="setting"><b>Force setelah</b><div><Choice<BuyRules["forceAfter"]> label="Force setelah kalah beruntun" value={buy.forceAfter} options={[[1, "1 kalah"], [2, "2 kalah"], [3, "3 kalah"], [9, "Tidak pernah"]]} onChange={(v) => setBuy({ forceAfter: v })} /></div></div>
+          </Panel>
+        </div>
+      </div>
     </div>
   );
 }

@@ -48,7 +48,7 @@ export const APPROACHES: Record<Approach, { label: string; help: string; beats: 
   lurk: { label: "Lurk", help: "Empat masuk, satu menyelinap dari sisi lain.", beats: "Rotasi cepat", loses: "Dorong" },
 };
 export const SETUPS: Record<Setup, { label: string; help: string; beats: string; loses: string }> = {
-  standar: { label: "Standar", help: "Jaga semua site dengan jumlah rata.", beats: "Aman lawan apa saja", loses: "Split, Rush tipis-tipis" },
+  standar: { label: "Standar", help: "Jaga semua site dengan jumlah rata.", beats: "Serba aman", loses: "Split, Rush" },
   stack: { label: "Stack", help: "Numpuk di satu site. Tebakan benar menang besar, salah berarti site lain kosong.", beats: "Tebakan tepat", loses: "Tebakan salah, Fake" },
   agresif: { label: "Dorong", help: "Maju ke depan site, ambil duel lebih dulu.", beats: "Rush, Lurk", loses: "Default" },
   retake: { label: "Retake", help: "Lepas site, kumpul, lalu rebut bareng.", beats: "Default, Fake", loses: "Rush, Split" },
