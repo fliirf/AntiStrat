@@ -4,9 +4,10 @@
 // regens, mostly from the club's home sub-region. In VCT 2027 the academy side plays the Youth & Campus
 // circuit (youth.ts), not the Opens, unless Riot grants an exception to enter it as a separate team.
 import { addXp, LEVEL } from "./growth";
-import { ageOn } from "./dates";
+import { addDays, ageOn, fmtDate } from "./dates";
 import { COUNTRIES, TALENT_MAP } from "./data/countries";
 import { countryHome, isImport, teamHome } from "./subregions";
+import { academyCapacity, academyLevel, ACADEMY, itemUpkeep } from "./infra";
 import { addMsg, ledger } from "./inbox";
 import { caFromDesign, computeCA, designCA } from "./player";
 import { clamp, Rng, sigmoid } from "./rng";
@@ -22,10 +23,23 @@ export const academyOpen = (g: GameState) => !!g.academy?.open;
 export const OPEN_COST = 150000;
 export const EXC_FEE = 15000;
 export const academyPlayers = (g: GameState) => Object.values(g.players).filter((p) => p.academyOf === g.userTeamId);
-export const capacity = (g: GameState) => 4 + academy(g).level * 2;
-export const upgradeCost = (level: number) => (level === 1 ? 150000 : level === 2 ? 300000 : 0);
-export const monthlyCost = (g: GameState) => academy(g).level * 8000 + academyPlayers(g).length * 1500;
-export const academyAttention = (g: GameState) => 0.45 + academy(g).level * 0.1;
+export const capacity = (g: GameState) => academyCapacity(academyLevel(g, "asrama"));
+export const monthlyCost = (g: GameState) => ACADEMY.reduce((s, k) => s + itemUpkeep(g, k, academyLevel(g, k)), 0) + academyPlayers(g).length * 1500;
+/** Coaching an academy player gets: the PC room carries aim work, the tactics class the rest. */
+export function academyAttention(g: GameState, p?: Player) {
+  const pc = academyLevel(g, "apc"), cl = academyLevel(g, "kelas"), f = p?.focus ?? "umum";
+  return 0.45 + 0.1 * (f === "aim" ? pc : f === "umum" || f === "istirahat" ? (pc + cl) / 2 : cl);
+}
+
+/** Where the club looks for teenagers. It shapes both the season intake and open trials. */
+export type TalentSource = "terbuka" | "ranked" | "sekolah" | "kampus";
+export const SOURCES: Record<TalentSource, { label: string; help: string; age: [number, number]; ca: number; pa: number }> = {
+  terbuka: { label: "Seleksi terbuka", help: "Umur 16-17, serba rata.", age: [16, 17], ca: 0, pa: 0 },
+  ranked: { label: "Papan atas ranked", help: "Umur 16-18, aim tajam, kerja sama tim mentah.", age: [16, 18], ca: 3, pa: -3 },
+  sekolah: { label: "Sekolah & warnet lokal", help: "Umur 16, masih mentah, potensi lebih tinggi.", age: [16, 16], ca: -6, pa: 6 },
+  kampus: { label: "Tim kampus", help: "Umur 18-20, lebih siap pakai, potensi lebih rendah.", age: [18, 20], ca: 8, pa: -10 },
+};
+export const TRIAL_COST = 12000, TRIAL_COOLDOWN = 120, TRIAL_DAYS = 14;
 
 /**
  * The academy's Challengers side. In the real world (with tier 2) the academy is a club of its own:
@@ -64,7 +78,7 @@ export function ensureAcademyTeam(g: GameState): Team | undefined {
     t = {
       id: academyTeamId(g), name: `${parent.name} Academy`, short: `${parent.short}A`.slice(0, 5), region: parent.region,
       colors: parent.colors, reputation: Math.round(Math.max(900, parent.reputation * 0.15)), partner: false, balance: 0, fans: Math.round(parent.fans * 0.05),
-      facilities: parent.facilities, playerIds: [], starters: [], staffIds: [], tactics: defaultTactics([]), aiStyle: "pengembang", champPoints: 0,
+      facilities: Math.min(5, academyLevel(g, "asrama") + 1), playerIds: [], starters: [], staffIds: [], tactics: defaultTactics([]), aiStyle: "pengembang", champPoints: 0,
       country: parent.country, tier: 2, academyOf: parent.id,
       ...(parent.subregion ? { subregion: parent.subregion } : {}), ...(parent.logo ? { logo: parent.logo } : {}),
     } as Team;
@@ -139,6 +153,7 @@ export function requestOpensException(g: GameState, name: string): string {
 /** Daily: Riot answers a pending exception request. */
 export function academyDaily(g: GameState, rng: Rng) {
   const a = g.academy, side = academyTeam(g);
+  if (a?.trial && g.date > a.trial.until) a.trial = undefined;
   if (!a?.exc || g.date < a.exc.decide) return;
   const { name } = a.exc;
   a.exc = undefined;
@@ -180,7 +195,7 @@ export const academyCandidates = (g: GameState) => Object.values(g.players).filt
 export function joinAcademy(g: GameState, p: Player): string {
   if (!academyOpen(g)) return "Klub belum punya akademi.";
   if (p.teamId || p.academyOf) return "Pemain ini tidak tersedia.";
-  if (academyPlayers(g).length >= capacity(g)) return `Akademi penuh (${capacity(g)} pemain). Tingkatkan level untuk menambah kapasitas.`;
+  if (academyPlayers(g).length >= capacity(g)) return `Akademi penuh (${capacity(g)} pemain). Perbesar asrama untuk menambah tempat.`;
   if (designCA(computeCA(p)) >= 140) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
   const parent = g.teams[g.userTeamId];
   if (parent && isImport(g, p, parent)) {
@@ -217,17 +232,56 @@ export function promote(g: GameState, rng: Rng, p: Player): string {
   return `${p.handle} dipromosikan.`;
 }
 
-export function upgradeAcademy(g: GameState): string {
-  const a = academy(g);
-  const cost = upgradeCost(a.level);
-  const t = g.teams[g.userTeamId];
-  if (!cost) return "Akademi sudah level maksimum.";
-  if (t.balance < cost) return "Saldo tidak cukup.";
-  t.balance -= cost;
-  ledger(g, "Akademi", -cost, `Upgrade ke level ${a.level + 1}`);
-  a.level++;
-  return `Akademi naik ke level ${a.level}.`;
+/** A youngster found through the academy's current channel (shared by the intake and trials). */
+function youngster(g: GameState, rng: Rng, gen: IdGen, used: Set<string>, nationality: string): Player {
+  const a = academy(g), pr = a.prestige ?? 0, src = SOURCES[a.source ?? "terbuka"];
+  const ca = Math.round(clamp(rng.gauss(88 + academyLevel(g, "pencarian") * 4 + pr * 0.6 + src.ca, 8), 65, 118 + pr));
+  const pa = 120 + academyLevel(g, "pencarian") * 5 + academyLevel(g, "sekolah") * 3 + pr * 1.5 + src.pa;
+  const p = makePlayer(rng, gen, used, { region: g.region, nationality, ca: caFromDesign(ca), age: rng.int(...src.age), tier: "challengers", date: g.date,
+    // a class the club asks for turns up more often, not always
+    ...(a.cls && rng.chance(0.65) ? { cls: a.cls } : {}),
+    pa: caFromDesign(Math.round(clamp(rng.gauss(pa, 20), ca + 10, 195))) });
+  if (a.source === "ranked") {
+    for (const k of ["aim", "reaksi", "headshot"] as const) p.attrs[k] = clamp(p.attrs[k] + 1.2, 1, 20);
+    for (const k of ["teamwork", "komunikasi", "trading"] as const) p.attrs[k] = clamp(p.attrs[k] - 1.2, 1, 20);
+  }
+  return p;
 }
+
+export function trialBlock(g: GameState): string | null {
+  const a = academy(g);
+  if (!academyOpen(g)) return "Buka akademi dulu.";
+  if (a.trial) return "Hasil seleksi terakhir belum kamu putuskan.";
+  const next = a.lastTrial && addDays(a.lastTrial, TRIAL_COOLDOWN);
+  if (next && next > g.date) return `Seleksi berikutnya bisa mulai ${fmtDate(next)}.`;
+  return g.teams[g.userTeamId].balance < TRIAL_COST ? "Saldo tidak cukup." : null;
+}
+
+/** Hold a trial day now: four youngsters show up and the user has TRIAL_DAYS to pick. The rest stay
+ * in the open circuit like any other unsigned prospect. */
+export function holdTrial(g: GameState, rng: Rng): string {
+  const bad = trialBlock(g);
+  if (bad) return bad;
+  const a = academy(g), parent = g.teams[g.userTeamId];
+  parent.balance -= TRIAL_COST;
+  ledger(g, "Akademi", -TRIAL_COST, `Seleksi pemain: ${SOURCES[a.source ?? "terbuka"].label}`);
+  const gen = new IdGen(g.idCounter), used = new Set(Object.values(g.players).map((p) => p.handle)), ids: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const p = youngster(g, rng, gen, used, homeNationality(g, rng, parent));
+    p.club = "Tanpa tim (Premier)";
+    p.story = [`Ikut seleksi akademi ${parent.short}.`];
+    g.players[p.id] = p;
+    g.knowledge[p.id] = 45;
+    ids.push(p.id);
+  }
+  g.idCounter = gen.n;
+  a.trial = { date: g.date, until: addDays(g.date, TRIAL_DAYS), ids };
+  a.lastTrial = g.date;
+  return "Empat pemain ikut seleksi. Pilih siapa yang masuk akademi.";
+}
+
+/** Youngsters from the last trial who are still free to join. */
+export const trialPlayers = (g: GameState) => (g.academy?.trial?.ids ?? []).map((id) => g.players[id]).filter((p) => p && !p.teamId && !p.academyOf);
 
 /** Monthly: running costs and a block of four Challengers matches. */
 export function academyMonthly(g: GameState, rng: Rng) {
@@ -286,7 +340,7 @@ export function academyIntake(g: GameState, rng: Rng, first = false) {
   if (!academyOpen(g)) return;
   const a = academy(g);
   if (!first) a.season = { w: 0, l: 0 };
-  const slots = Math.min(1 + a.level, capacity(g) - academyPlayers(g).length);
+  const slots = Math.min(1 + academyLevel(g, "pencarian"), capacity(g) - academyPlayers(g).length);
   if (slots <= 0) return;
   const gen = new IdGen(g.idCounter);
   const used = new Set(Object.values(g.players).map((p) => p.handle));
@@ -296,12 +350,10 @@ export function academyIntake(g: GameState, rng: Rng, first = false) {
   // youth titles make the academy a draw for the best local teenagers (youth.ts)
   const pr = a.prestige ?? 0;
   for (let i = 0; i < slots; i++) {
-    const ca = Math.round(clamp(rng.gauss(88 + a.level * 4 + pr * 0.6, 8), 65, 118 + pr));
     // intake is scouted at home: mostly local, an outsider only while locals stay a clear majority
     const outsider = imp < 2 && imp + 1 < home && rng.chance(0.2);
     const nationality = outsider ? rng.weighted(TALENT_MAP[parent.region]) : homeNationality(g, rng, parent);
-    const p = makePlayer(rng, gen, used, { region: g.region, nationality, ca: caFromDesign(ca), age: rng.int(16, 17), tier: "challengers", date: g.date,
-      pa: caFromDesign(Math.round(clamp(rng.gauss(120 + a.level * 8 + pr * 1.5, 20), ca + 10, 195))) });
+    const p = youngster(g, rng, gen, used, nationality);
     if (isImport(g, p, parent)) imp++; else home++;
     p.story = [`Lulus seleksi akademi ${g.teams[g.userTeamId].short} dari ${COUNTRIES[p.nationality].name}.`];
     p.academyOf = g.userTeamId;

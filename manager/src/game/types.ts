@@ -174,6 +174,7 @@ export interface Team {
   balance: number;
   fans: number;
   facilities: number;           // 1-5
+  infra?: import("./infra").Infra;     // the user's club: facilities item by item (infra.ts); facilities is its rating
   playerIds: string[];
   starters: string[];
   staffIds: string[];
@@ -377,7 +378,10 @@ export interface GameState {
   chemistry: Record<string, number>;
   reports: Record<string, SeriesResult>;
   sponsors?: SponsorDeal[];
-  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string; open?: boolean; prestige?: number; exc?: { name: string; decide: string } };
+  academy?: { level: number; season: { w: number; l: number }; lastMonth?: string; open?: boolean; prestige?: number; exc?: { name: string; decide: string };
+    fac?: Record<import("./infra").AcademyKey, number>;   // its facilities one by one (infra.ts); level is their average
+    source?: import("./academy").TalentSource; cls?: AgentClass;   // where the club looks for teenagers, and for which class
+    trial?: { date: string; until: string; ids: string[] }; lastTrial?: string };
   scrimSettings?: ScrimSettings;
   talkDone?: string;
   unemployed?: { since: string; from: string };

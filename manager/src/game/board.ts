@@ -5,6 +5,7 @@
 import { trust } from "./owner";
 import { addDays } from "./dates";
 import { addMsg, ledger } from "./inbox";
+import { downsizeAll, giveGrant, grantCap, GRANT_SHARE } from "./infra";
 import { clamp, type Rng } from "./rng";
 import type { GameState } from "./types";
 
@@ -12,10 +13,10 @@ export type BoardAsk = "budget" | "facilities" | "patience" | "wagecut" | "downs
 
 export const BOARD_ASKS: { key: BoardAsk; label: string; help: string; cooldown: number }[] = [
   { key: "budget", label: "Minta tambahan anggaran transfer", help: "Owner menyuntik dana. Ekspektasi naik: kepercayaan turun sedikit walau disetujui.", cooldown: 90 },
-  { key: "facilities", label: "Minta upgrade fasilitas", help: "Gaming house dan PC lebih baik: pemulihan fatigue dan perkembangan pemain lebih cepat, biaya bulanan naik.", cooldown: 180 },
+  { key: "facilities", label: "Minta bantuan biaya fasilitas", help: "Kalau setuju, owner menanggung 70% satu proyek pilihanmu di halaman Fasilitas (berlaku 60 hari).", cooldown: 180 },
   { key: "patience", label: "Minta target yang lebih realistis", help: "Satu target wajib diturunkan jadi diharapkan. Owner akan mengingatnya.", cooldown: 365 },
   { key: "wagecut", label: "Minta pemain potong gaji", help: "Krisis keuangan: pemain bergaji tinggi diminta turun gaji 15%. Yang setia dan profesional lebih mau; semua kehilangan morale.", cooldown: 180 },
-  { key: "downsize", label: "Turunkan fasilitas (hemat biaya)", help: "Pindah ke gaming house yang lebih murah: biaya bulanan turun $14rb per level, pemulihan dan latihan sedikit lebih lambat. Tidak perlu persetujuan owner.", cooldown: 90 },
+  { key: "downsize", label: "Pindah ke paket fasilitas lebih murah", help: "Krisis keuangan: gedung, peralatan dan ruangan sekaligus turun satu tingkat tanpa uang kembali. Untuk mengurangi satu per satu, pakai halaman Fasilitas.", cooldown: 90 },
 ];
 
 export const board = (g: GameState) => (g.board ??= { asked: {}, fanMood: 60 });
@@ -42,9 +43,9 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
   const o = g.owner;
   if (k === "downsize") {
     if (t.facilities <= 1) { b.asked[k] = undefined; return { ok: false, text: "Fasilitas sudah di level paling dasar." }; }
-    t.facilities -= 1;
+    downsizeAll(g);
     b.fanMood = clamp(b.fanMood - 3, 0, 100);
-    const text = `Klub pindah ke fasilitas level ${t.facilities}. Biaya bulanan turun sekitar $14rb.`;
+    const text = `Klub pindah ke paket fasilitas level ${t.facilities}. Biaya bulanan turun.`;
     addMsg(g, { from: "Manajemen", kind: "board", subject: "Fasilitas diturunkan", body: text, link: "/finances" });
     return { ok: true, text };
   }
@@ -86,13 +87,8 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
     trust(g, -2, "Suntikan dana owner");
     text = `Owner menyetujui tambahan $${amt.toLocaleString("id-ID")}. Ia menunggu hasilnya.`;
   } else if (k === "facilities") {
-    if (t.facilities >= 5) { text = "Fasilitas sudah level tertinggi."; b.asked[k] = undefined; return { ok: false, text }; }
-    t.facilities += 1;
-    const cost = 150000 * t.facilities;
-    const clubPart = Math.round(cost * 0.3);
-    t.balance -= clubPart;
-    ledger(g, "Upgrade fasilitas", -clubPart, `Level ${t.facilities} (owner menanggung 70%)`);
-    text = `Owner setuju: fasilitas naik ke level ${t.facilities}. Klub membayar 30% ($${clubPart.toLocaleString("id-ID")}).`;
+    giveGrant(g);
+    text = `Owner setuju menanggung ${GRANT_SHARE * 100}% proyek fasilitas berikutnya, paling banyak $${grantCap(t).toLocaleString("id-ID")}. Pilih proyeknya di halaman Fasilitas dalam 60 hari.`;
   } else {
     const tg = o.targets.find((x) => x.level === "wajib" && x.status === "berjalan" && x.key !== "profit") ?? o.targets.find((x) => x.level === "wajib" && x.status === "berjalan");
     if (!tg) { text = "Tidak ada target wajib yang bisa diturunkan."; return { ok: false, text }; }
@@ -100,7 +96,7 @@ export function askBoard(g: GameState, rng: Rng, k: BoardAsk): { ok: boolean; te
     trust(g, -6, "Target diturunkan");
     text = `Owner setuju: "${tg.label}" sekarang target diharapkan, bukan wajib. Kepercayaan turun.`;
   }
-  addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Permintaan disetujui", body: text, link: "/club" });
+  addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Permintaan disetujui", body: text, link: k === "facilities" ? "/facilities" : "/club" });
   return { ok, text };
 }
 

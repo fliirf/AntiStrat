@@ -4,6 +4,7 @@ import type { GameState, Team } from "./types";
 import { ledger } from "./inbox";
 import { userSponsorYearly } from "./sponsors";
 import { fanMerchMul } from "./board";
+import { arenaNet, clubFx, infraUpkeep } from "./infra";
 
 export const FIN = {
   // VCT 2027 partners get $600k to $5M a year: a base payment, a performance bonus and team
@@ -15,7 +16,7 @@ export const FIN = {
   bonusPerCP: 50000,            // season-end performance bonus per Championship Point
   sponsorPerRep: 60,            // sponsor value per year per reputation point
   merchPerFan: 0.45,            // merch & content per fan per year
-  facilityMonthly: 12000,       // per facility level per month
+  facilityMonthly: 12000,       // per facility level per month (AI clubs; the user pays per item, infra.ts)
   travelMonthly: 8000,          // base travel & bootcamp per month
   travelPerFacility: 2000,
 };
@@ -26,8 +27,8 @@ export function monthlyFlows(t: Team, g?: GameState) {
   return {
     partner: Math.round((t.partner ? FIN.partnerBase + FIN.capsuleBase + t.reputation * FIN.capsulePerRep : FIN.nonPartnerLeague) / 12),
     sponsor: Math.round(sponsorYear / 12),
-    merch: Math.round((t.fans * FIN.merchPerFan * (g && t.id === g.userTeamId ? fanMerchMul(g.board?.fanMood ?? 60) : 1)) / 12),
-    facilities: -t.facilities * FIN.facilityMonthly,
+    merch: Math.round((t.fans * FIN.merchPerFan * (g && t.id === g.userTeamId ? fanMerchMul(g.board?.fanMood ?? 60) * clubFx(g, t).content : 1)) / 12),
+    facilities: g && t.id === g.userTeamId ? -infraUpkeep(t) : -t.facilities * FIN.facilityMonthly,
     travel: -(FIN.travelMonthly + t.facilities * FIN.travelPerFacility),
   };
 }
@@ -42,7 +43,7 @@ export function annualWages(g: GameState, t: Team) {
 export function projectedYear(g: GameState, t: Team) {
   const m = monthlyFlows(t, g);
   const w = annualWages(g, t);
-  const income = (m.partner + m.sponsor + m.merch) * 12;
+  const income = (m.partner + m.sponsor + m.merch + (t.id === g.userTeamId ? arenaNet(g, t) : 0)) * 12;
   const costs = -(m.facilities + m.travel) * 12 + w.players + w.staff;
   return { income, costs, net: income - costs };
 }

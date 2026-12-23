@@ -9,7 +9,7 @@ export const SECTIONS: Section[] = [
   { key: "team", label: "Tim", icon: "team", pages: [["/roster", "Roster"], ["/tactics", "Strategi"], ["/training", "Training"], ["/dynamics", "Dynamics"], ["/academy", "Akademi"], ["/staff", "Staf"]] },
   { key: "comp", label: "Kompetisi", icon: "cup", pages: [["/schedule", "Jadwal"], ["/competitions", "Kompetisi"], ["/challengers", "Challengers"], ["/rankings", "Power Ranking"], ["/datahub", "Data Hub"], ["/history", "Sejarah"]] },
   { key: "market", label: "Bursa", icon: "scout", pages: [["/scouting", "Scouting"], ["/transfers", "Transfer"], ["/compare", "Bandingkan"]] },
-  { key: "club", label: "Klub", icon: "club", pages: [["/club", "Organisasi & Owner"], ["/finances", "Keuangan"], ["/career", "Karier"]] },
+  { key: "club", label: "Klub", icon: "club", pages: [["/club", "Organisasi & Owner"], ["/facilities", "Fasilitas"], ["/finances", "Keuangan"], ["/career", "Karier"]] },
 ];
 
 const within = (path: string, to: string) => path === to || path.startsWith(`${to}/`);

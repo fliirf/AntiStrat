@@ -1,6 +1,7 @@
 // What the dashboard shows, worked out from the game state (read only).
 import { isMine } from "../game/competition";
 import { addDays, daysBetween, fmtDate, fmtShort, weekday } from "../game/dates";
+import { infraTodos } from "../game/infra";
 import { nextUserFixture } from "../game/competition";
 import { lineupIssues, rosterIssues } from "../game/rules";
 import { SESSION_LABEL } from "../game/tactics";
@@ -31,6 +32,8 @@ export function todos(g: GameState): Todo[] {
     if (nf && daysBetween(g.date, nf.date) === 1 && !(g.prep?.fixture === nf.id && g.prep.focus))
       out.push({ key: "prep", icon: "flag", tone: "accent", title: "Pilih sesi terakhir sebelum match", sub: "Bedah lawan, latihan map pick, atau istirahat", to: `/match/${nf.id}` });
   }
+  if (!g.unemployed) for (const x of infraTodos(g)) out.push({ ...x, icon: "home", to: "/facilities" });
+  if (!g.unemployed && g.academy?.trial) out.push({ key: "trial", icon: "team", tone: "accent", title: "Hasil seleksi akademi menunggu", sub: `Pilih pemain sebelum ${fmtShort(g.academy.trial.until)}`, to: "/academy" });
   if (g.press?.open) out.push({ key: "press", icon: "mic", tone: "accent", title: "Konferensi pers menunggu", sub: "Wartawan sudah siap dengan pertanyaan", to: "/press" });
   for (const m of g.inbox) {
     const a = m.action && !m.resolved ? ACTION[m.action.type] : undefined;

@@ -9,6 +9,7 @@ import { ledger } from "./inbox";
 import { planOf, type WeekPlan } from "./programs";
 import { clamp, type Rng } from "./rng";
 import { teamChemistry } from "./sim";
+import { clubFx } from "./infra";
 import { sponsorHours } from "./sponsors";
 import { playScrim, scrimsLeftThisWeek } from "./scrims";
 import { SESSION_LABEL } from "./tactics";
@@ -97,7 +98,7 @@ export function chargeBudget(g: GameState) {
 export function recovery(g: GameState) {
   const t = me(g);
   const perf = t.staffIds.map((id) => g.staff[id]).find((s) => s?.role === "performanceCoach");
-  return { mul: [0.8, 1, 1.25][g.daily?.budget.fisik ?? 1], coach: ((perf?.attrs.kebugaran ?? 5) - 10) * 0.05, club: 1 + 0.08 * t.facilities };
+  return { mul: [0.8, 1, 1.25][g.daily?.budget.fisik ?? 1], coach: ((perf?.attrs.kebugaran ?? 5) - 10) * 0.05, club: clubFx(g, t).daily, room: clubFx(g, t).weekly / 7 };
 }
 
 /**
@@ -105,7 +106,7 @@ export function recovery(g: GameState) {
  * that to everybody). Tired bodies recover faster, so a week's load has a level it settles at:
  * about 30 for a balanced week, 45 for a scrim-heavy one, under 15 for match preparation.
  */
-export const fatigueDay = (f: number, load: number, r: ReturnType<typeof recovery>) => load * 1.54 - (3 + 0.1 * f) * r.mul - r.coach;
+export const fatigueDay = (f: number, load: number, r: ReturnType<typeof recovery>) => load * 1.54 - (3 + 0.1 * f) * r.mul - r.coach - r.room;
 
 /** Fatigue a week from now for a normal-load player who starts at f0. */
 export function weekAhead(g: GameState, week: SessionKind[][], intensity: number, f0: number): number {
@@ -148,7 +149,7 @@ export function trainingDay(g: GameState, rng: Rng) {
   const k = intensity / 60;
   const plan = planOf(slots, intensity);
   const ps = squad(g);
-  const r = recovery(g), oblig = (sponsorHours(g) * 0.5) / 7;
+  const fx = clubFx(g, t), r = recovery(g), oblig = (sponsorHours(g) * 0.5) / 7;
   const active: Player[] = [];
   for (const p of ps) {
     if (isOut(g, p)) { p.fatigue = clamp(p.fatigue - 15 / 7, 0, 100); continue; }
@@ -163,7 +164,7 @@ export function trainingDay(g: GameState, rng: Rng) {
   const focus = d.mapFocus && pool.includes(d.mapFocus) ? d.mapFocus : undefined;
   for (const m of pool) {
     const f = t.tactics.familiarity[m] ?? 50;
-    t.tactics.familiarity[m] = clamp(f + books * k * (focus ? (m === focus ? 3 : 0.35) : 0.8) - fade(f), 0, 100);
+    t.tactics.familiarity[m] = clamp(f + books * k * fx.playbook * (focus ? (m === focus ? 3 : 0.35) : 0.8) - fade(f), 0, 100);
   }
   if (match) return;
   d.done.push(...slots);
@@ -180,7 +181,7 @@ export function trainingDay(g: GameState, rng: Rng) {
   }
   for (let i = 0; i < active.length; i++) for (let j = i + 1; j < active.length; j++) {
     const both = t.starters.includes(active[i].id) && t.starters.includes(active[j].id) ? 1 : 0.5;
-    if (scrims) bond(g, active[i], active[j], 0.28 * scrims * both * (d.scrim?.goal === "serius" ? 1.4 : 1));
+    if (scrims) bond(g, active[i], active[j], 0.28 * fx.scrim * scrims * both * (d.scrim?.goal === "serius" ? 1.4 : 1));
   }
   if (scrims && !camp && !scrimsLeftThisWeek(g)) d.marks.scrimReview = mondayOf(g.date);
 }

@@ -485,3 +485,32 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 14px; colo
 .rp-callout.real { font-size: 1.75px; font-weight: 700; fill: #2a2622; opacity: 0.8; paint-order: stroke; stroke: rgba(255,250,240,0.7); stroke-width: 0.35px; letter-spacing: 0.02px; }
 .m2d-name.real { font-size: 2px; stroke-width: 0.6px; }
 .rp-mollyr { mix-blend-mode: screen; }
+
+/* facilities: the building as a floor plan, walls are the gaps */
+.fp, .ac-items { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; padding: 6px; background: var(--line-2); border-radius: var(--radius); }
+.fp-room { flex: 1 1 180px; appearance: none; border: 0; border-radius: 0; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; padding: 14px 16px; min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.fp-room > b { font-size: 16px; }
+.fp-room > span:not(.lvdots) { font-size: 14px; color: var(--muted); }
+.fp-room > span.good { color: var(--good); } .fp-room > span.warn { color: var(--warn); } .fp-room > span.bad { color: var(--bad); } .fp-room > span.info { color: var(--info); }
+.fp-room:hover { background: var(--panel-2); }
+.fp-room.on { background: color-mix(in oklab, var(--club) 42%, var(--panel)); }
+.fp-room.on > span:not(.lvdots), .fp-room.on .fp-name span { color: var(--text); }
+.fp-room:focus-visible { outline-offset: -3px; }
+.fp-head { flex-basis: 100%; min-height: 0; flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.fp-head > b { font: 800 24px/1 var(--poster); }
+.fp-team { flex: 1 1 100%; background: var(--panel); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding-top: 12px; }
+.fp-name { grid-column: 1 / -1; padding: 0 16px 6px; display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; }
+.fp-name b { font-size: 16px; } .fp-name span { color: var(--faint); font-size: 14px; }
+.fp-empty { background: repeating-linear-gradient(135deg, var(--bg-2) 0 9px, var(--bg) 9px 18px); }
+.fp-arena { flex: none; border-radius: var(--radius); min-height: 0; width: 100%; }
+.lvdots { display: inline-flex; gap: 3px; }
+.lvdots i { width: 15px; height: 6px; background: var(--line-2); border-radius: 1px; }
+.lvdots i.on { background: var(--accent); }
+.fp-room.on .lvdots i:not(.on) { background: rgba(255, 255, 255, 0.25); }
+.fac-now { display: grid; gap: 2px; }
+.fac-now > div { background: var(--panel-2); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.fac-tip { width: 100%; background: none; border-width: 0 0 1px; text-align: left; cursor: pointer; }
+.fac-tip:hover { background: rgba(255, 255, 255, 0.035); }
+.info { color: var(--info); }
+.ac-items { align-self: start; }
+@media (max-width: 760px) { .fp-room { flex-basis: 130px; } .fp-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fp-room { padding: 12px; } }

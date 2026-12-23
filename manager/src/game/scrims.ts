@@ -7,6 +7,7 @@ import { LEVEL, recordMap } from "./growth";
 import { MAP_NAMES, MAP_POOL } from "./data/agents";
 import { delegated, dutySkill, dutyStaff } from "./delegate";
 import { addDays, daysBetween, weekday } from "./dates";
+import { clubFx } from "./infra";
 import { computeCA } from "./player";
 import { clamp, Rng } from "./rng";
 import { lineupFor, MapSim, simTeam } from "./sim";
@@ -132,6 +133,11 @@ export function playScrim(g: GameState, rng: Rng, where: "week" | "camp"): { won
   const pool = MAP_POOL as readonly string[];
   const n = scrimLog(g).length;
   const map = b.map !== "auto" && pool.includes(b.map) ? b.map : us.tactics.mapPriority.filter((m) => pool.includes(m))[n % 3] ?? rng.pick(MAP_POOL);
+  const fx = clubFx(g, us);
+  if (where === "week" && fx.drop && rng.chance(fx.drop)) {
+    scrimLog(g).unshift({ date: g.date, partner: partner.id, map: "-", score: [0, 0], note: `Scrim ${MAP_NAMES[map] ?? map} batal: koneksi internet kita putus.` });
+    return { won: false, text: `Scrim lawan ${partner.short} batal karena internet kita putus. Perbaiki di Fasilitas supaya tidak terulang.` };
+  }
   const sim = new MapSim(rng, simTeam(g, us, lu[0], map), simTeam(g, partner, lu[1], map), map, 0, styleBias(g, us, partner, map));
   while (sim.step(rng)) { /* play */ }
   const mp = sim.result();
@@ -139,7 +145,7 @@ export function playScrim(g: GameState, rng: Rng, where: "week" | "camp"): { won
   const class_ = clamp(1 + (strength(g, partner) - strength(g, us)) / 60, 0.75, 1.4) * (goal === "serius" ? 1.25 : 1) * (goal === "tertutup" ? 0.8 : 1);
   for (const id of lu[0]) { const p = g.players[id]; if (p) recordMap(p, mp.box[id], mp.rounds.length, LEVEL.scrim * class_ * gain); }
   const won = sim.score[0] > sim.score[1];
-  const fam = (won ? 2 : 1.4) * gain * (goal === "strategi" ? 1.5 : goal === "tertutup" ? 0.6 : 1);
+  const fam = (won ? 2 : 1.4) * gain * (goal === "strategi" ? 1.5 : goal === "tertutup" ? 0.6 : 1) * fx.scrim;
   us.tactics.familiarity[map] = clamp((us.tactics.familiarity[map] ?? 50) + fam, 0, 100);
   if (goal !== "tertutup") partner.tactics.familiarity[map] = clamp((partner.tactics.familiarity[map] ?? 50) + 1, 0, 100);
   for (const id of partner.playerIds) g.knowledge[id] = clamp((g.knowledge[id] ?? 0) + 5 * gain, 0, 95);
