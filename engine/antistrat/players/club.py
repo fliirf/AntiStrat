@@ -218,23 +218,25 @@ def staff_ratings(staff: list[dict], teams: list[dict], results: dict | None, se
 
     rng = random.Random(seed)
     team_of = {t["id"]: t for t in teams}
+    by_name = {_key(t["nama"]): t for t in teams}
     events = []
     for page, ev in (results or {}).items():
         kind = event_kind(page)
         w = {"champions": 1.0, "masters": 0.7, "league": 0.35, "kickoff": 0.3, "ascension": 0.25, "challengers": 0.12}[kind]
         events.append((ev.get("tanggal") or page.split("/")[1] + "-12-31", w, {_key(t): place for place, t, _u in ev["placements"]}))
     for s in staff:
-        t = team_of.get(s["tim"]) or {}
+        # between jobs: judged on the last club, a little lower than somebody who kept the job
+        t = team_of.get(s["tim"]) or by_name.get(_key(s.get("tim_terakhir") or "")) or {}
         job = (s.get("jabatan") or "").lower()
         base = next((v for k, v in STAFF_BASE.items() if k == job), None) or next(
             (v for k, v in STAFF_BASE.items() if k in job), 8.5)
         rep = t.get("reputasi") or 900
         joined = (s.get("bergabung") or "0000")[:10]
-        key = _key(t.get("nama") or "")
+        key = _key(t.get("nama") or s.get("tim_terakhir") or "")
         won = sum(w * place_factor(places[key]) for end, w, places in events if key in places and end >= joined)
         level = 4 * max(-0.5, min(1.0, (rep - 3000) / 5000))
         form = 4 * (1 - math.exp(-won / 1.2))
-        q = base + level + form
+        q = base + level + form - (0 if s["tim"] else 1)
 
         def r(bias=0.0, spread=2.0):
             return int(max(1, min(20, round(q + bias + rng.uniform(-spread, spread)))))

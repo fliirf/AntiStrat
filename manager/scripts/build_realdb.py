@@ -43,11 +43,13 @@ for t in T["teams"]:
         # pseudo-team of unattached players: not a club; its players go to the market
         free[t["region"].lower()] = t["pemain"]
         continue
+    if t.get("bubar") and not t["pemain"]:
+        continue  # organisation left the scene this offseason; its players are elsewhere or in the pools
     k = t.get("keuangan") or {}
     lg = t.get("logo") or {}
     teams.append({
         "id": t["id"], "n": t["nama"], "r": t["region"].lower(), "sr": t.get("subregion"), "t": t["tier"],
-        "p26": t.get("partner_2026", False), "p27": t.get("partner_2027", False), "tipe": t.get("tipe"),
+        "p26": t.get("partner_2026", False), "p27": t.get("partner_2027", False), "k27": t.get("kickoff_2027", False), "tipe": t.get("tipe"),
         "rep": t.get("reputasi") or 1000, "fans": t.get("fans") or 0, "fas": t.get("fasilitas") or 1, "saldo": t.get("saldo") or 0,
         "lg": media(lg.get("gelap") or lg.get("terang")),
         "cc": (t.get("markas") or {}).get("negara") or t.get("pasar"), "city": (t.get("markas") or {}).get("kota"),
@@ -86,7 +88,7 @@ for p in P["players"]:
 
 SATTR = ["taktik", "latih_mekanik", "latih_taktik", "latih_muda", "manajemen_pemain", "analisis", "motivasi"]
 staff = [{"id": s["id"], "n": s["nama"], "fn": s.get("nama_lengkap"), "nat": s.get("negara"), "natn": s.get("negara_nama"),
-          "tm": s["tim"], "j": s["jabatan"], "end": s.get("kontrak_habis"),
+          "tm": s["tim"], **({} if s["tim"] else {"last": s["tim_terakhir"], "r": s["region"].lower()}), "j": s["jabatan"], "end": s.get("kontrak_habis"),
           "a": [(s.get("atribut") or {}).get(k) for k in SATTR] if s.get("atribut") else None, "rep": s.get("reputasi")} for s in S["staff"]]
 
 out = {"meta": {"dibuat": meta.get("dibuat"), "snapshot": meta.get("snapshot"), "atribusi": meta.get("atribusi"), "lisensi": meta.get("lisensi"), "gambar": meta.get("gambar"),

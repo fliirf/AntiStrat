@@ -5,15 +5,15 @@
     python -m antistrat.players.build                                   # then build
 
 Writes antistrat/players/raw/{teams,players,vlr}.json. The Riot GCD sheet is
-read as CSV (gcd.tsv). A full first run takes ~30 min because Liquipedia
+saved as gcd.tsv. A full first run takes ~30 min because Liquipedia
 allows one page render per 30 s; later runs reuse the cache.
 """
 from __future__ import annotations
 
 import argparse
-import csv
-import io
+import html
 import json
+import re
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
 SEASONS = (2026, 2027)
 GCD_BASE = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vRmmWiBmMMD43m5VtZq54nKlmj0ZtythsA1qCpegwx-"
-            "iRptx2HEsG0T3cQlG1r2AIiKxBWnaurJZQ9Q/pub?output=csv&single=true&gid=")
+            "iRptx2HEsG0T3cQlG1r2AIiKxBWnaurJZQ9Q/pubhtml/sheet?headers=false&gid=")
 GCD_TABS = ("0", "1474170664", "1819901194", "1856086064")  # EMEA, CN, PACIFIC, AMERICAS
 
 
@@ -90,17 +90,28 @@ def fetch_vlr(vc: VlrClient, players: dict) -> dict:
     return {"fetched": date.today().isoformat(), "source": "vlr.gg", "timespan": "all", "players": out}
 
 
+def gcd_rows(html_text: str) -> list[list[str]]:
+    """Cell texts of one published-sheet page (row numbers are <th>, so only real cells are returned)."""
+    return [[html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html_text, re.S)]
+
+
 def fetch_gcd() -> str:
-    lines = ["# Riot Games VCT Global Contract Database (public sheet). Contact info and legal names dropped.",
+    # The HTML view is served by docs.google.com itself; the CSV export redirects to per-request hosts
+    # that restricted networks (the cloud container) block.
+    lines = ["# Riot Games VCT Global Contract Database (public sheet), fetched "
+             f"{date.today().isoformat()}. Contact info and legal names dropped.",
              "# '#<date>' lines = \"Last Update\" of the next league tab. Columns: league tag team handle role end resident status"]
     for gid in GCD_TABS:
         with urllib.request.urlopen(GCD_BASE + gid, timeout=60) as r:
-            rows = list(csv.reader(io.StringIO(r.read().decode("utf-8"))))
+            rows = [c for c in gcd_rows(r.read().decode("utf-8")) if any(c)]
+        if len(rows) < 3 or not rows[0][0].startswith("Last Update"):
+            raise ValueError(f"GCD tab {gid}: unexpected layout")
         lines.append("#" + rows[0][1])
         for c in rows[2:]:
             c = c + [""] * 11
-            if c[2].strip():
-                lines.append("\t".join(x.strip().replace("\t", " ") for x in (c[0], c[9], c[1], c[2], c[3], c[6], c[7], c[8])))
+            if c[2]:
+                lines.append("\t".join(re.sub(r"\s+", " ", x) for x in (c[0], c[9], c[1], c[2], c[3], c[6], c[7], c[8])))
     return "\n".join(lines) + "\n"
 
 
@@ -110,8 +121,12 @@ def main() -> None:
     ap.add_argument("--raw", type=Path, default=RAW)
     ap.add_argument("--skip-vlr", action="store_true")
     ap.add_argument("--skip-gcd", action="store_true")
+    ap.add_argument("--only-gcd", action="store_true", help="refresh the Riot contract list and nothing else")
     args = ap.parse_args()
     args.raw.mkdir(parents=True, exist_ok=True)
+    if args.only_gcd:
+        (args.raw / "gcd.tsv").write_text(fetch_gcd(), encoding="utf-8")
+        return
     lp = LiquipediaClient(args.cache / "liquipedia")
     teams = fetch_teams(lp)
     (args.raw / "teams.json").write_text(json.dumps(teams, ensure_ascii=False, indent=0), encoding="utf-8")

@@ -1,7 +1,7 @@
 // The real 2027 world, from the player database built in engine/antistrat/players (Liquipedia, vlr.gg,
 // Riot's contract database). manager/scripts/build_realdb.py trims it into data/realdb.json.
-// VCT leagues keep twelve teams per region: the 2027 partners first, then the strongest remaining
-// organisations. Everyone else is a tier-2 (Challengers) club. Offseason rosters in the database are
+// VCT leagues keep twelve teams per region: the 2027 partners first, then the clubs that really qualified
+// for Kickoff 2027 through the Opens, then the strongest remaining organisations. Everyone else is a tier-2 (Challengers) club. Offseason rosters in the database are
 // incomplete, so league teams with fewer than five players sign the best tier-2 players of their
 // region, and small tier-2 clubs are topped up with unsigned Premier talent.
 import { wageMarket } from "./subregions";
@@ -19,7 +19,7 @@ import type { AgentClass, AttrKey, HiddenKey, Player, RegionId, Staff, StaffAttr
 import { ATTR_KEYS, HIDDEN_KEYS } from "./types";
 import { type BuildCtx, makePlayer, makeStaff, pairKey } from "./world";
 
-interface DbTeam { id: string; n: string; r: string; sr: string | null; t: number; p26: boolean; p27: boolean; tipe: string | null;
+interface DbTeam { id: string; n: string; r: string; sr: string | null; t: number; p26: boolean; p27: boolean; k27?: boolean; tipe: string | null;
   rep: number; fans: number; fas: number; saldo: number; cc: string | null; city: string | null; fin: number[]; res: string[][]; pl: string[]; st: string[]; lg: Media }
 interface DbPlayer { id: string; h: string; fn: string | null; b: string | null; age: number | null; nat: string | null; natn: string | null;
   res: string | null; tm: string; st: string; cls: string; sh: string | null; igl: boolean; rf: number[]; a: number[]; hd: number[];
@@ -35,6 +35,15 @@ const db = DB as unknown as Db;
 const CALIBRATED = (CAL as unknown as { players: Record<string, [number[], number, number]> }).players;
 export const REAL_META = db.meta;
 export const LEAGUE_SIZE = 12;
+
+/** The twelve league clubs of a region, partners first (each group strongest first). */
+function leagueClubs(region: RegionId): DbTeam[] {
+  const pool = db.teams.filter((t) => t.r === region);
+  const partners = pool.filter((t) => t.p27).sort((a, b) => b.rep - a.rep);
+  const rest = pool.filter((t) => !t.p27 && t.pl.length >= 4)
+    .sort((a, b) => Number(b.k27 ?? false) - Number(a.k27 ?? false) || Number(b.p26) - Number(a.p26) || b.rep - a.rep);
+  return [...partners, ...rest].slice(0, LEAGUE_SIZE);
+}
 
 const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
 const ROLES: TeamRole[] = ["entry", "lurk", "anchor", "support", "igl", "flex"];
@@ -93,6 +102,7 @@ const LOOK: Record<string, [string, string, string]> = {
   "Team Secret": ["TS", "#111111", "#ffffff"], "ZETA DIVISION": ["ZETA", "#111111", "#d4d4d4"], "FULL SENSE": ["FS", "#e3262f", "#111111"],
   "Nongshim RedForce": ["NS", "#d52b1e", "#ffffff"], "VARREL": ["VL", "#17b0a5", "#111111"], "Crazy Raccoon": ["CR", "#e60033", "#111111"],
   "GAM Esports": ["GAM", "#1a1a1a", "#d8b75b"],
+  "Barça eSports": ["FCB", "#a50044", "#004d98"],
 };
 
 const PALETTE = ["#d6453d", "#3d7bd6", "#e07a2f", "#1fa2a6", "#8e5bd6", "#2e9d57", "#c43c7a", "#d1a32c", "#4b6fa8", "#a8503b", "#5b8f2e", "#7a7a8c"];
@@ -196,13 +206,11 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
   const league = {} as Record<RegionId, string[]>;
   const tier1 = new Set<string>();
   for (const r of REGIONS) {
-    const pool = db.teams.filter((t) => t.r === r);
-    const partners = pool.filter((t) => t.p27).sort((a, b) => b.rep - a.rep);
-    const rest = pool.filter((t) => !t.p27 && t.pl.length >= 4).sort((a, b) => Number(b.p26) - Number(a.p26) || b.rep - a.rep);
-    const ids = [...partners, ...rest].slice(0, LEAGUE_SIZE).map((t) => t.id);
+    const clubs = leagueClubs(r);
+    const ids = clubs.map((t) => t.id);
     league[r] = ids;
     ids.forEach((id) => tier1.add(id));
-    const extra = ids.filter((id) => !partners.some((t) => t.id === id)).map((id) => db.teams.find((t) => t.id === id)!.n);
+    const extra = clubs.filter((t) => !t.p27 && !t.k27).map((t) => t.n);
     if (extra.length) notes.push(`${r}: ${extra.join(", ")} mengisi slot liga yang belum diumumkan.`);
   }
   // teams
@@ -251,7 +259,8 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
     p.story = [...p.story.slice(0, 2), from ? `Pindah dari ${from.name} di offseason 2027.` : "Direkrut dari status bebas transfer di offseason 2027."];
     if (!from) { free.delete(p.id); p.club = undefined; p.tier = "tier1"; }
   };
-  // league rosters below six (five starters and a sub): sign the best tier-2 players of the region
+  // league rosters below five sign the best tier-2 player or free agent of the region; the sixth man (the sub)
+  // comes from free agents only, so real tier-2 rosters stay whole
   const t1Teams = Object.values(teams).filter((t) => !t.tier).sort((a, b) => b.reputation - a.reputation);
   for (const t of t1Teams) {
     while (t.playerIds.length < 6) {
@@ -259,7 +268,7 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
       // free agents cost no fee, so a club takes one unless a tier-2 player is clearly better
       const score = (p: Player) => ca(p.id) + (free.has(p.id) ? 4 : 0);
       for (const p of Object.values(players)) {
-        const ok = p.teamId ? !!teams[p.teamId].tier && teams[p.teamId].region === t.region : free.has(p.id) && p.residency === t.region;
+        const ok = p.teamId ? t.playerIds.length < 5 && !!teams[p.teamId].tier && teams[p.teamId].region === t.region : free.has(p.id) && p.residency === t.region;
         if (ok && (!best || score(p) > score(best))) best = p;
       }
       if (!best) break;
@@ -291,7 +300,10 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
     // with an IGL and a controller in the five (lineup.ts)
     const own = (id: string) => (dbPlayers.get(id)?.st === "starter" && dbPlayers.get(id)?.tm === t.id ? 1 : 0);
     const order = [...t.playerIds].sort((a, b) => own(b) - own(a) || ca(b) - ca(a));
-    t.starters = balancedFive(t.playerIds.map((id) => players[id]), order);
+    // a club that announced its five opens the season with it; a later signing starts on the bench
+    const announced = order.filter((id) => own(id));
+    const pick = announced.length >= 5 ? announced : order;
+    t.starters = balancedFive(pick.map((id) => players[id]), pick);
     t.tactics = defaultTactics(t.starters.map((id) => players[id]));
     t.tactics.sliders = randomSliders(rng, t.aiStyle);
     const ids = t.playerIds;
@@ -340,10 +352,7 @@ export function realTier2Teams(region: RegionId, n = 40) {
 }
 
 export function realLeagueTeams(region: RegionId) {
-  const pool = db.teams.filter((t) => t.r === region);
-  const partners = pool.filter((t) => t.p27).sort((a, b) => b.rep - a.rep);
-  const rest = pool.filter((t) => !t.p27 && t.pl.length >= 4).sort((a, b) => Number(b.p26) - Number(a.p26) || b.rep - a.rep);
-  return [...partners, ...rest].slice(0, LEAGUE_SIZE).map((t, i) => {
+  return leagueClubs(region).map((t, i) => {
     const [short, c1, c2] = LOOK[t.n] ?? [shortOf(t.n), PALETTE[hash(t.n) % PALETTE.length], "#f0f0f0"];
     return { name: t.n, short, colors: [c1, c2] as [string, string], index: i, rep: t.rep, partner: t.p27, id: t.id };
   });

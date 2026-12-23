@@ -1,7 +1,8 @@
 """Offline tests for the player-database pipeline (parsers, attributes, build)."""
+import copy
 import json
 
-from antistrat.players import attributes, build, liquipedia, vlr
+from antistrat.players import attributes, build, fetch, liquipedia, offseason, vlr
 
 VLR_TABLE = (
     '<table class="st-table mod-agent-rows"><thead><tr><th></th><th>Use</th><th>Rnd</th><th>R</th><th>ACS</th>'
@@ -331,3 +332,104 @@ def test_roster_status_uses_gcd_reserve():
     assert build.roster_status(e) == "starter"
     assert build.roster_status(e, {"role": "RESERVE PLAYER", "status": "Reserve"}) == "cadangan"
     assert build.roster_status(e, {"role": "PLAYER", "status": "Active"}) == "starter"
+
+
+def test_gcd_html_rows():
+    page = ('<table><tr><th>1</th><td class="s0">Last Update: 07/12/2026</td></tr>'
+            '<tr><th>2</th><td>EMEA</td><td><b>Gentle &amp; Mates</b></td><td></td></tr></table>')
+    assert fetch.gcd_rows(page) == [["Last Update: 07/12/2026"], ["EMEA", "Gentle & Mates", ""]]
+
+
+def test_clean_birth():
+    assert build.clean_birth("2002-8-16") == "2002-08-16"
+    assert build.clean_birth("29/08/2002") == "2002-08-29"
+    assert build.clean_birth("????-03-20") is None and build.clean_birth(None) is None
+    assert build.clean_birth("2002-02-30") is None
+
+
+def test_tag_fits():
+    assert build.tag_fits("YDG", "Yellow Dragon Gaming") and build.tag_fits("NXT", "Next")
+    assert not build.tag_fits("SEN", "Fnatic") and not build.tag_fits("", "Fnatic")
+
+
+ISO = {"us": "United States", "ca": "Canada", "br": "Brazil"}
+
+
+def _club(name, *players):
+    return {"team": name, "region": "Americas", "tables": [{"h2": "Player Roster", "h3": "Active", "h4": "", "hdr": [], "rows": [
+        {"page": p, "id": p, "flag": "United States", "cells": ["", "", "2025-01-01"]} for p in players]}]}
+
+
+def _event(name, *players):
+    return {"team": name, "region": "Americas", "subregion": "North America", "source": "x", "edate": "2026-07-01",
+            "persons": [{"id": p, "flag": "ca"} for p in players]}
+
+
+def _world():
+    return {"teams": [_club("Alpha", "Ann", "Bob"), _club("Gone", "Cat", "Dan")],
+            "tier2": [_event("Beta", "Eve", "Fay"), _event("bta", "Gil")]}
+
+
+def _pages(team):
+    return [r["page"] for r in build.roster_entries(team)[0]]
+
+
+def test_offseason_moves_releases_and_dissolved_clubs():
+    raw, info = _world(), {}
+    rep = offseason.apply(raw, info, {
+        "diperiksa": "2026-12-20", "sumber": {"s": "https://example.com"},
+        "tim": [{"tim": "Alpha", "per": "2026-12-01", "sumber": ["s"], "pemain": ["Ann", "eve"], "kabar": ["Cat"]}],
+        "kontrak": {"Ann": 2028}, "bubar": [{"tim": "Gone", "tanggal": "2026-12", "sumber": "s"}], "gabung": [["bta", "Beta"]],
+    }, ISO)
+    alpha, gone = raw["teams"]
+    rows = {r["page"]: r for r in alpha["tables"][0]["rows"]}
+    assert list(rows) == ["Ann", "Eve", "Cat"]
+    assert rows["Ann"]["end"] == 2028 and rows["Eve"]["cells"][-1] == "2026-12-01"
+    assert rows["Cat"]["kabar"] and not rows["Eve"]["kabar"]
+    assert gone["bubar"] and gone["tables"] == []
+    # Eve left Beta, the duplicate entry is gone, and nobody disappears: the rest are free agents
+    assert [(t["team"], [p["id"] for p in t["persons"]]) for t in raw["tier2"]] == [("Beta", ["Fay"])]
+    assert set(rep["dilepas"]) == {"Bob", "Dan", "Gil"} and not rep["tidak_ditemukan"]
+
+
+def test_offseason_refuses_ambiguous_handles():
+    raw = _world()
+    raw["tier2"][1]["persons"] = [{"id": "Ann", "link": "Ann_(Canada)", "flag": "ca"}]
+    change = {"sumber": {"s": "u"}, "tim": [{"tim": "Beta", "per": "2026-12-01", "sumber": ["s"], "pemain": ["Ann"]}]}
+    try:
+        offseason.apply(copy.deepcopy(raw), {}, change, ISO)
+        raise AssertionError("expected an ambiguity error")
+    except ValueError as err:
+        assert "ambiguous" in str(err)
+    change["halaman"] = {"Beta/Ann": "Ann_(Canada)"}
+    offseason.apply(raw, {}, change, ISO)
+    assert [r["page"] for r in raw["tier2"][0]["roster"]] == ["Ann_(Canada)"]
+
+
+def test_built_data_is_consistent():
+    """The committed files: every club of Kickoff 2027 can field a team and nobody plays twice."""
+    data = {n: json.loads((build.HERE / "data" / f"{n}.json").read_text(encoding="utf-8")) for n in ("teams", "players", "staff")}
+    teams, players = data["teams"]["teams"], {p["id"]: p for p in data["players"]["players"]}
+    seen = [i for t in teams for i in t["pemain"]]
+    assert len(seen) == len(set(seen)) and set(seen) == set(players)
+    assert all(players[i]["tim"] == t["id"] for t in teams for i in t["pemain"])
+    vlr_ids = [p["sumber"]["vlr_id"] for p in players.values() if p["sumber"]["vlr_id"]]
+    assert len(vlr_ids) == len(set(vlr_ids))
+    assert all(len(t["pemain"]) >= 5 for t in teams if t["partner_2027"])
+    assert sum(t["kickoff_2027"] for t in teams) >= 48
+    pools = {t["id"] for t in teams if t["tipe"] == "free_agent"}
+    coaches = {(s["nama"].lower(), s["nama_lengkap"]) for s in data["staff"]["staff"] if s["nama_lengkap"]}
+    assert not [p["nama"] for p in players.values() if p["tim"] in pools and (p["nama"].lower(), p["nama_lengkap"]) in coaches]
+    assert not [p["nama"] for p in players.values() if (p["kontrak"]["habis"] or "2027") < "2027"]
+
+
+def test_free_staff():
+    entry = {"full_name": "", "position": "Head Coach", "page": None, "region": "EMEA"}
+    before = [{**entry, "handle": "Ann", "flag": "Canada", "team": "Gone"}, {**entry, "handle": "ann", "flag": "Canada", "team": "Older"},
+              {**entry, "handle": "Bob", "flag": "Canada", "team": "Gone"}, {**entry, "handle": "Cat", "flag": "Canada", "team": "Gone"}]
+    staff = [{"id": "s_bob", "nama": "Bob", "negara": "CA"}]
+    players = [{"id": "p_cat", "nama": "Cat", "negara": "US"}]  # a player with the same handle from another country
+    announced = [{"id": "Dee", "nama": "D. Dee", "jabatan": "Analyst", "tim_terakhir": "Alpha", "region": "Pacific"}]
+    free = build.free_staff(before, announced, staff, players)
+    assert [(s["id"], s["tim"], s["tim_terakhir"], s["jabatan"]) for s in free] == [
+        ("s_dee", None, "Alpha", "Analyst"), ("s_ann", None, "Gone", "Head Coach"), ("s_cat", None, "Gone", "Head Coach")]

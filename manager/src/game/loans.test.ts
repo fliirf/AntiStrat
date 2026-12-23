@@ -70,7 +70,8 @@ describe("loans, pre-contracts, sell-on and staff talks", () => {
     const rng = new Rng(3);
     const user = g.teams[g.userTeamId];
     const [a, b] = Object.values(g.teams).filter((t) => t.region === g.region && t.id !== user.id);
-    const p = g.players[a.playerIds.find((id) => !a.starters.includes(id))!];
+    // the club's best player: a cheap sub's price rounds to the same 5k step with or without the clause
+    const p = a.playerIds.map((id) => g.players[id]).sort((x, y) => computeCA(y) - computeCA(x))[0];
     const r0 = clubResponse(g, p, 0, 0), r1 = clubResponse(g, p, 0, 25);
     if (!r0.ok && !r1.ok) expect(r1.counter ?? 0).toBeLessThan(r0.counter ?? 0);
     const offer = { wage: 60000, years: 2, signingBonus: 0, buyout: 1e6, starter: false, streaming: false };

@@ -1,7 +1,8 @@
 # Database pemain VCT asli (VM26)
 
 Dataset pemain, tim, dan staf nyata tier 1 dan tier 2 untuk game manajer VALORANT
-(GDD bagian "Model pemain" dan "Format data"). Snapshot: 29 November 2026 (offseason).
+(GDD bagian "Model pemain" dan "Format data"). Snapshot: 29 November 2026 (statistik dan halaman
+Liquipedia), roster tier 1 dan peserta Kickoff 2027 dicek ulang 23 Desember 2026.
 
 ```
 data/teams.json     tim tier 1 + tier 2, roster, staf, markas
@@ -39,7 +40,8 @@ cd engine && python -m antistrat.players.build --csv ../out/csv
 | Sumber | Isi | Cara akses |
 | --- | --- | --- |
 | Liquipedia VALORANT | daftar tim partner, roster, staf, profil pemain (tanggal lahir, negara, IGL, id vlr), daftar peserta Challengers | API MediaWiki resmi: 1 request/2 dtk, 1 `parse`/30 dtk, cache disk |
-| Riot Global Contract Database | tahun habis kontrak dan status resident tim partner | Google Sheet publik (CSV) |
+| Riot Global Contract Database | tahun habis kontrak dan status resident tim partner | Google Sheet publik (tampilan HTML, bisa dibuka dari cloud): `fetch --only-gcd` |
+| Pengumuman klub (sheepesports, halaman tim vlr.gg) | transfer, staf, dan klub bubar setelah snapshot | `raw/offseason.json`, diisi tangan dengan tanggal dan sumber |
 | vlr.gg | statistik karier per agent (ronde, rating, ACS, KAST, ADR, K/D/A, first kill/death) | halaman pemain, 1 request/3 dtk, cache disk |
 
 ```
@@ -63,6 +65,27 @@ lalu ubah jadi file `raw/` dengan `ingest.py` (hanya pemain yang dipakai build y
 
 Urutan: roster Liquipedia + GCD (`fetch.py`) → `build` → statistik/map/media → `build` lagi.
 Tiap musim baru: geser tanggal di `SETS`/`FROM`/`TO`, tambah map baru di `MAPS`.
+
+### Transfer offseason (`raw/offseason.json`, `offseason.py`)
+
+Diterapkan paling akhir, di atas Liquipedia dan GCD. Tiap entri `tim` adalah roster **lengkap** klub itu
+pada tanggal `per`: `pemain`, `cadangan`, `tidak_aktif`, dan `kabar` (baru dilaporkan media, belum
+diumumkan; pemainnya ditandai `roster_kabar: true`). Kunci lain:
+
+| Kunci | Isi |
+| --- | --- |
+| `sumber` | id sumber → URL, dirujuk dari tiap entri |
+| `halaman` | `"Tim/handle"` → halaman Liquipedia, untuk handle yang dipakai lebih dari satu orang (`"@Tim"` = yang sekarang di tim itu) |
+| `profil` | identitas pemain yang tidak ada atau salah di Liquipedia (id vlr, tanggal lahir, negara, IGL) |
+| `kontrak` | tahun habis kontrak yang diumumkan klub |
+| `gabung`, `nama`, `bubar` | entri ganda satu klub, ganti nama, klub yang keluar dari VALORANT |
+| `bebas` | pemain bebas transfer yang tidak ada di roster mana pun |
+| `staf_bebas` | staf yang diumumkan keluar dan belum punya klub baru |
+| `lolos_kickoff` | tim nonpartner yang lolos Kickoff 2027 (`kickoff_2027` di `teams.json`) |
+
+Pemain yang tidak lagi terdaftar di klubnya dan tidak pindah ke mana pun masuk bebas transfer. Handle yang
+ambigu membuat build gagal, jadi tidak ada pemain yang tertukar diam-diam. Setelah halaman Liquipedia
+di-fetch ulang, hapus entri yang sudah sama.
 
 ### Koreksi roster (`roster_fix.py`)
 
@@ -101,6 +124,9 @@ Folder itu tidak di-commit.
 `staff.json` mendapat `atribut` 1–20 (taktik, latih_mekanik, latih_taktik, latih_muda,
 manajemen_pemain, analisis, motivasi) dan `reputasi` 0–10000, diperkirakan dari jabatan, reputasi tim,
 dan hasil tim sejak staf itu bergabung (`atribut_estimasi: true`).
+
+Staf yang tidak punya klub sekarang ikut masuk dengan `tim: null`, `tim_terakhir`, dan `region`: yang diumumkan
+keluar (`staf_bebas` di `raw/offseason.json`), staf klub yang bubar, dan pelatih yang posisinya sudah diganti.
 
 ## Dari statistik ke atribut
 

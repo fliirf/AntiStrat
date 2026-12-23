@@ -8,7 +8,7 @@ export interface Meta {
   schema_version: 1;
   dibuat: string; // ISO date the files were built
   musim_mulai: string; // reference date for ages, "2027-01-01"
-  snapshot: { liquipedia: string | null; vlr: string | null; gcd: string[] };
+  snapshot: { liquipedia: string | null; vlr: string | null; gcd: string[]; offseason: string | null }; // offseason = date raw/offseason.json was checked
   atribusi: string[]; // show these in the UI (Liquipedia is CC-BY-SA 3.0)
   lisensi: string;
   gambar?: string; // rules for foto/logo: credit, cache on device, don't redistribute
@@ -31,6 +31,8 @@ export interface Team {
   roster_sumber: { halaman: string; tanggal: string | null }; // Liquipedia page the roster came from
   partner_2026: boolean;
   partner_2027: boolean;
+  kickoff_2027: boolean; // partner, or qualified for VCT 2027 Kickoff through the Opens
+  bubar: boolean; // left VALORANT this offseason: no players or staff, kept for its history
   tipe: string | null; // "Partner" | "Ascended" | "free_agent" (per-region pool "Bebas transfer (<region>)")
   musim_pertama: string | null;
   pemilik: string | null;
@@ -82,6 +84,7 @@ export interface Player {
   tier: 1 | 2; // tier of the team
   foto: Media | null;
   status_roster: "starter" | "cadangan" | "tidak_aktif" | "dipinjamkan" | "stand_in" | "bebas"; // bebas = free agent
+  roster_kabar: boolean; // the move to this club is reported, not announced
   bergabung: string | null; // join date
   peran_utama: RoleClass;
   peran: string[]; // e.g. ["controller", "igl"]
@@ -97,8 +100,8 @@ export interface Player {
   trait: PlayerTrait[]; // max 5, most distinctive first; catalog in data/traits.json
   kontrak: {
     tim: string | null; // null for free agents (gaji_tahunan is then the asking wage)
-    habis: string | null; // "2028-12" (season end) from Riot GCD, null if unknown
-    sumber: "riot_gcd" | null;
+    habis: string | null; // "2028-12" (season end), null if unknown or already past
+    sumber: "riot_gcd" | "pengumuman" | null; // pengumuman = the club said so (raw/offseason.json)
     gcd_diperbarui: string | null;
     gaji_tahunan: number; // USD, estimate
     gaji_estimasi: true;
@@ -133,7 +136,9 @@ export interface Staff {
   nama_lengkap: string | null;
   negara: string | null;
   negara_nama: string | null;
-  tim: string;
+  tim: string | null; // null = between jobs (free staff market)
+  tim_terakhir?: string; // only when tim is null: name of the last club
+  region?: Region; // only when tim is null: region of the last club
   jabatan: string; // "Head Coach", "Analyst", ...
   bergabung: string | null;
   kontrak_habis: string | null;

@@ -47,6 +47,10 @@ const ready = (g: GameState, t: Team) => t.playerIds.filter((id) => ageOn(g.play
  * one event at a time. */
 function invite(g: GameState, rng: Rng, c: Competition, d: Def): string[] {
   const busy = new Set(g.comps.filter((x) => x.thirdParty && x.id !== c.id && x.seeds && x.start <= c.end && x.end >= c.start).flatMap((x) => x.seeds!));
+  // a place the user's club already confirmed at an overlapping event comes before this invitation
+  const promised = !c.requested?.includes(g.userTeamId)
+    && g.comps.some((x) => x.thirdParty && x.id !== c.id && x.status !== "done" && x.requested?.includes(g.userTeamId) && x.start <= c.end && x.end >= c.start);
+  if (promised) busy.add(g.userTeamId);
   const pick: string[] = [];
   const pool = (r: RegionId) => Object.values(g.teams).filter((t) => t.region === r && t.tier !== 3 && !t.academyOf && (d.tier2 ? !t.partner : !t.tier) && !busy.has(t.id) && !pick.includes(t.id) && ready(g, t))
     .map((t) => ({ t, s: t.reputation * rng.range(0.75, 1.25) })).sort((a, b) => b.s - a.s).map((x) => x.t.id);

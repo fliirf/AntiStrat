@@ -13,13 +13,16 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from .reference import COUNTRIES
+from . import offseason
+from .reference import country_info
 
 FREE_AGENT_TEAM = "Bebas transfer ({region})"
 
 
 def _n(s: str | None) -> str:
-    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
+    s = s or ""
+    ascii_ = re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+    return ascii_ or re.sub(r"\s+", "", s.lower())  # handles in Thai/Japanese/Chinese script keep their own key
 
 
 def _gcd_team(gcd_row: dict, teams: list[dict]) -> dict | None:
@@ -56,8 +59,10 @@ def _drop_player(teams_raw: dict, handle: str, keep: dict) -> None:
         t2["persons"] = [p for p in t2["persons"] if p.get("type") == "staff" or _n(p["id"]) != h]
 
 
-def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | None) -> dict:
-    """Mutates ``teams_raw`` and ``infobox``. Returns a report {gcd_moves, free_agents, vlr_linked}."""
+def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | None, changes: dict | None = None,
+          iso: dict[str, str] | None = None) -> dict:
+    """Mutates ``teams_raw`` and ``infobox``. ``changes`` = raw/offseason.json, ``iso`` = flag code -> country name.
+    Returns a report {gcd_moves, free_agents, vlr_linked, offseason}."""
     report = {"gcd_pindah": [], "bebas_transfer": 0, "vlr_ditautkan": []}
     page_by_handle: dict[str, str] = {}
     for page, ib in infobox.items():
@@ -112,13 +117,17 @@ def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | N
         })
         report["gcd_pindah"].append(f"{g['handle']} -> {team['team']}")
 
+    # Announced moves newer than both snapshots, on top of everything above.
+    off = report["offseason"] = offseason.apply(teams_raw, infobox, changes, iso or {})
+
     # 2. Free agents: whoever is still on no roster.
     rostered = set()
     for t in teams_raw["teams"]:
         rostered |= _active_ids(t) | {_n(r["id"]) for tab in t.get("tables", []) if tab["h2"] == "Player Roster"
                                        for r in tab["rows"]}
     for t2 in teams_raw.get("tier2", []):
-        rostered |= {_n(p["id"]) for p in t2["persons"] if p.get("type") != "staff"}
+        rostered |= {_n(p["id"]) for p in t2["persons"] if p.get("type") != "staff"} | {_n(r["id"]) for r in t2.get("roster", [])}
+    coaches = _coaches(teams_raw, iso or {})
     by_region: dict[str, list[dict]] = {}
     for vid, f in fa.items():
         ib = f.get("infobox") or {}
@@ -126,7 +135,9 @@ def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | N
         if _n(handle) in rostered or (f.get("page") and f["page"] in infobox and f.get("rostered")):
             continue
         country = ib.get("country")
-        region = (COUNTRIES.get(country) or (None, None))[1] or f.get("region")
+        if _is_coach(coaches, handle, country):
+            continue  # stopped playing: works as a coach now
+        region = country_info(country)[1] or f.get("region")
         if not region:
             continue
         by_region.setdefault(region, []).append({
@@ -136,6 +147,13 @@ def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | N
             infobox.setdefault(handle, {"id": handle, "vlr": vid})
         rostered.add(_n(handle))
         report["bebas_transfer"] += 1
+    pooled = {r["page"] for rows in by_region.values() for r in rows}
+    for page, r in off["dilepas"].items():  # released by a club in the offseason file
+        region = offseason.region_of({**r, "flag": r.get("flag") or (infobox.get(page) or {}).get("country")})
+        if not region or page in pooled or _is_coach(coaches, r["id"], r.get("flag")):
+            continue
+        by_region.setdefault(region, []).append({"page": page, "id": r["id"], "flag": r.get("flag"), "cells": [r["name"], "", None]})
+        report["bebas_transfer"] += 1
     for region, rows in sorted(by_region.items()):
         teams_raw["teams"].append({
             "region": region, "team": FREE_AGENT_TEAM.format(region=region), "type": "free_agent",
@@ -144,6 +162,28 @@ def apply(teams_raw: dict, infobox: dict, gcd: list[dict], free_agents: dict | N
                         "rows": rows}],
         })
     return report
+
+
+def _coaches(teams_raw: dict, iso: dict[str, str]) -> dict[str, list[str | None]]:
+    """Normalized handle -> countries of the coaches and analysts who use it."""
+    out: dict[str, list[str | None]] = {}
+    for t in teams_raw["teams"]:
+        for tab in t.get("tables", []):
+            if tab["h2"] != "Player Roster":
+                for r in tab["rows"]:
+                    if r.get("id") and any(k in str(c).lower() for c in r.get("cells", []) for k in ("coach", "analyst", "instructor")):
+                        out.setdefault(_n(r["id"]), []).append(country_info(r.get("flag"))[0])
+    for t in teams_raw.get("tier2", []):
+        for p in t["persons"]:
+            if p.get("type") == "staff":
+                out.setdefault(_n(p["id"]), []).append(country_info(iso.get((p.get("flag") or "").lower()))[0])
+    return out
+
+
+def _is_coach(coaches: dict[str, list[str | None]], handle: str, country: str | None) -> bool:
+    """Same handle and the same (or an unstated) country."""
+    mine = country_info(country)[0]
+    return any(c is None or mine is None or c == mine for c in coaches.get(_n(handle), []))
 
 
 def _gcd_date(d: str | None) -> str | None:

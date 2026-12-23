@@ -16,11 +16,12 @@ import csv
 import json
 import re
 import unicodedata
+import zlib
 from datetime import date
 from pathlib import Path
 
 from . import club, liquipedia, vlr
-from . import roster_fix, skills
+from . import offseason, roster_fix, skills
 from .attributes import build_attributes, growth_trend, level_offsets, pool_seasons, primary_role, region_offsets, season_row
 from .reference import COUNTRIES, FLAG_CODES, country_info
 
@@ -35,17 +36,49 @@ OUT = HERE / "data"
 SEASON_START = date(2027, 1, 1)
 SCHEMA_VERSION = 1
 
-STAFF_KEYWORDS = ("coach", "analyst", "manager", "performance", "psycholog", "scout", "strateg", "director")
+STAFF_KEYWORDS = ("coach", "analyst", "manager", "performance", "psycholog", "scout", "strateg", "director",
+                  "instructor", "team leader", "head of esports", "head of fps")
 MIN_SALARY = 50_000
 
 
 def slug(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+    """ASCII id part; a name with no Latin letters or digits at all gets a stable hash ("u1a2b3c4d")."""
+    ascii_ = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "_", ascii_.lower()).strip("_") or f"u{zlib.crc32(s.encode()):08x}"
 
 
 def norm_handle(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+    return roster_fix._n(s)
+
+
+def clean_birth(d: str | None) -> str | None:
+    """'2002-8-16' and '29/08/2002' -> ISO; partly unknown dates ('????-03-20') -> None."""
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", (d or "").strip())
+    if m:
+        y, mo, day = m.groups()
+    else:
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", (d or "").strip())
+        if not m:
+            return None
+        day, mo, y = m.groups()
+    try:
+        return date(int(y), int(mo), int(day)).isoformat()
+    except ValueError:
+        return None
+
+
+def tag_fits(tag: str | None, team: str) -> bool:
+    """Whether a vlr team tag abbreviates a team name ('YDG' ~ 'Yellow Dragon Gaming', 'NXT' ~ 'Next')."""
+    t, full = norm_handle(tag or ""), norm_handle(team)
+    if len(t) < 2:
+        return False
+    initials = "".join(re.findall(r"[A-Z0-9]|(?<=\s)[a-z]|^[a-z]", team)).lower()
+    if full.startswith(t) or initials.startswith(t):
+        return True
+    if len(t) < 3 or not full.startswith(t[0]):
+        return False
+    it = iter(full)
+    return all(ch in it for ch in t)
 
 
 def _age(birth: str | None, on: date) -> int | None:
@@ -56,6 +89,13 @@ def _age(birth: str | None, on: date) -> int | None:
     if not mo or not d:
         return on.year - y
     return on.year - y - ((on.month, on.day) < (mo, d))
+
+
+LEAGUE_REGION = {"EMEA": "EMEA", "CN": "China", "PACIFIC": "Pacific", "AMERICAS": "Americas"}
+
+
+def _league_region(league: str) -> str | None:
+    return LEAGUE_REGION.get(league.strip().upper())
 
 
 def _years_since(d: str | None, on: date) -> float | None:
@@ -117,6 +157,7 @@ def roster_entries(team: dict) -> tuple[list[dict], list[dict]]:
                 "page": r.get("page"), "handle": r["id"], "flag": r.get("flag"),
                 "full_name": _col(t, r, "Name"), "joined": (_col(t, r, "Join Date") or "").split(" ")[0] or None,
                 "position": _position(t, r), "section": section,
+                "status": r.get("status"), "kabar": r.get("kabar", False), "end": r.get("end"),
             }
             if t["h2"] == "Player Roster":
                 players.append(entry)
@@ -131,6 +172,8 @@ def tier2_as_team(t2: dict) -> dict:
         return ISO_TO_COUNTRY.get((code or "").lower()) or None
 
     players, staff = [], []
+    if "roster" in t2:  # set by offseason.py
+        players = offseason.roster_table(t2["roster"])["rows"]
     for p in t2["persons"]:
         page = p.get("link") or (p["id"][:1].upper() + p["id"][1:])
         if p.get("type") == "staff":
@@ -142,13 +185,54 @@ def tier2_as_team(t2: dict) -> dict:
     hdr = ["ID", "Name", "", "Join Date"]
     return {
         "team": t2["team"], "region": t2["region"], "subregion": t2.get("subregion"), "tier": 2,
-        "roster_source": {"halaman": t2["source"], "tanggal": t2["edate"]},
+        "roster_source": {"halaman": t2["source"], "tanggal": t2.get("roster_per") or t2["edate"]},
         "tables": [{"h2": "Player Roster", "h3": "Active", "hdr": hdr, "rows": players},
                    {"h2": "Organization", "h3": "Active", "hdr": hdr, "rows": staff}],
     }
 
 
+def staff_listings(teams_raw: dict) -> list[dict]:
+    """Every coach/analyst/manager entry of the raw snapshot, before any roster change, freshest club first."""
+    out = []
+    for t in teams_raw["teams"] + [tier2_as_team(t2) for t2 in sorted(teams_raw.get("tier2", []), key=lambda x: x["edate"], reverse=True)]:
+        out += [{**e, "team": t["team"], "region": t["region"]} for e in roster_entries(t)[1]]
+    return out
+
+
+def free_staff(before: list[dict], announced: list[dict], staff: list[dict], players: list[dict]) -> list[dict]:
+    """Staff between jobs: announced departures (offseason.json) first, then everybody the snapshot listed at a
+    club who is on no staff list or roster now. ``tim`` is null, ``tim_terakhir`` names the last club."""
+    taken: dict[str, list[str | None]] = {}
+    for x in staff + players:
+        taken.setdefault(norm_handle(x["nama"]), []).append(x["negara"])
+    rows = [{"handle": a["id"], "full_name": a.get("nama"), "flag": a.get("negara"), "position": a["jabatan"], "page": None,
+             "team": a["tim_terakhir"], "region": a["region"]} for a in announced] + before
+    known = {}
+    for e in before:
+        known.setdefault(norm_handle(e["handle"]), e)
+    ids = {s["id"] for s in staff}
+    out = []
+    for e in rows:
+        h = norm_handle(e["handle"])
+        old = known.get(h, {})
+        iso, _ = country_info(e["flag"] or old.get("flag"))
+        if any(iso is None or c is None or c == iso for c in taken.get(h, [])):
+            continue
+        taken.setdefault(h, []).append(iso)
+        sid = "s_" + slug(e["handle"])
+        if sid in ids:
+            sid += f"_{(iso or 'xx').lower()}"
+        ids.add(sid)
+        out.append({"id": sid, "nama": e["handle"], "nama_lengkap": e["full_name"] or old.get("full_name"), "negara": iso,
+                    "negara_nama": e["flag"] or old.get("flag"), "tim": None, "tim_terakhir": e["team"], "region": e["region"],
+                    "jabatan": e["position"], "bergabung": None, "kontrak_habis": None,
+                    "sumber": {"liquipedia": e["page"] or old.get("page")}})
+    return out
+
+
 def roster_status(entry: dict, gcd_row: dict | None = None) -> str:
+    if entry.get("status"):
+        return entry["status"]
     pos, sec = entry["position"].lower(), entry["section"]
     if gcd_row and ("RESERVE" in gcd_row["role"] or gcd_row["status"].lower() == "reserve"):
         return "cadangan"  # Riot registers the player as reserve
@@ -177,8 +261,12 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
     vlr_raw = json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8"))["players"]
     gcd = load_gcd(raw_dir / "gcd.tsv")
     fa_path = raw_dir / "free_agents.json"
-    roster_report = roster_fix.apply(teams_raw, infobox, gcd,
-                                     json.loads(fa_path.read_text(encoding="utf-8")) if fa_path.exists() else None)
+    off_path = raw_dir / "offseason.json"
+    changes = json.loads(off_path.read_text(encoding="utf-8")) if off_path.exists() else None
+    staff_before = staff_listings(teams_raw)
+    roster_fix.apply(teams_raw, infobox, gcd, json.loads(fa_path.read_text(encoding="utf-8")) if fa_path.exists() else None,
+                     changes, ISO_TO_COUNTRY)
+    kickoff = {norm_handle(n) for n in (changes or {}).get("lolos_kickoff", {}).get("tim", [])}
     season_path = raw_dir / "vlr_season.json"
     season_raw = json.loads(season_path.read_text(encoding="utf-8")) if season_path.exists() else {"data": {}}
     season_sets = season_raw["data"]
@@ -201,7 +289,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                   if tab["h2"] == "Player Roster" for r in tab["rows"]}
     tier2 = []
     for t2 in sorted(teams_raw.get("tier2", []), key=lambda x: x["edate"], reverse=True):
-        names = [norm_handle(p["id"]) for p in t2["persons"] if p.get("type") != "staff"]
+        names = [norm_handle(p["id"]) for p in t2.get("roster") or t2["persons"] if p.get("type") != "staff"]
         if norm_handle(t2["team"]) in t1_names or sum(n in t1_players for n in names) >= 3:
             continue  # a partner team (or its roster) listed in a qualifier: the team page is fresher
         tier2.append(tier2_as_team(t2))
@@ -222,11 +310,11 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             "roster_sumber": t.get("roster_source") or {"halaman": t.get("resolved") or t["team"], "tanggal": None},
             "partner_2026": t.get("partner_2026", False),
             "partner_2027": t.get("partner_2027", False), "tipe": t.get("type"),
+            "kickoff_2027": bool(t.get("partner_2027")) or norm_handle(t["team"]) in kickoff, "bubar": t.get("bubar", False),
             "musim_pertama": t.get("first"), "pemilik": t.get("owner"),
             "markas": {"kota": t.get("hq_city"), "negara": hq_iso}, "pemain": [], "staf": [],
         }
         ps, ss = roster_entries(t)
-        team_norm = norm_handle(t["team"])
         for e in ps:
             page = e["page"] or e["handle"]
             if "page does not exist" in page:
@@ -237,14 +325,24 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             pid = "p_" + slug(ib.get("id") or e["handle"])
             if any(p["id"] == pid for p in players):
                 pid += "_" + slug(page)
-            country_name = ib.get("country") or e["flag"]
+            country_name = next((c for c in (ib.get("country"), e["flag"], ib.get("country2")) if country_info(c)[0]),
+                                ib.get("country") or e["flag"])
             iso, home_region = country_info(country_name)
             extra = [country_info(ib[k])[0] or ib[k] for k in ("country2", "country3") if ib.get(k)]
             g_rows = gcd_by_handle.get(norm_handle(e["handle"]), [])
-            g = next((x for x in g_rows if "PLAYER" in x["role"] and (
-                norm_handle(x["team"]) in team_norm or team_norm in norm_handle(x["team"]) or
-                x["league"].lower().startswith(t["region"].lower()[:4]))), None)
-            resident = g["resident"] if g else None
+            g_rows = [x for x in g_rows if "PLAYER" in x["role"]]
+            # contract: only a row of this very club (the sheet keeps old clubs for months after a move);
+            # residency: any row of the same league
+            g = next((x for x in g_rows if t.get("partner_2027") and roster_fix._gcd_team(x, [t])), None)
+            if g is None and t.get("partner_2027"):  # short form of the handle on the same club ("Cryo", "whzy")
+                h = norm_handle(e["handle"])
+                near = [x for x in gcd if "PLAYER" in x["role"] and len(norm_handle(x["handle"])) >= 3 and roster_fix._gcd_team(x, [t])
+                        and (h.startswith(norm_handle(x["handle"])) or norm_handle(x["handle"]).startswith(h))]
+                g = near[0] if len(near) == 1 else None
+            g_league = g or next((x for x in g_rows if _league_region(x["league"]) == t["region"]), None)
+            resident = g_league["resident"] if g_league else None
+            # an end date before the season starts is an extension Riot has not entered yet
+            end = e["end"] or (g["end_year"] if g and (g["end_year"] or 0) >= SEASON_START.year else None)
             if resident is None:
                 resident = home_region == t["region"] if home_region else None
             residency = t["region"] if resident else home_region
@@ -253,6 +351,9 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             igl = "igl" in roles_lp.lower() or "in-game leader" in roles_lp.lower()
             if not vid:
                 cand = by_name.get(norm_handle(ib.get("id") or e["handle"]), set())
+                if len(cand) > 1:  # several players share the handle: the one whose vlr team tag fits this club
+                    cand = {v for v in cand if any(k.startswith("2026") and v in rows and tag_fits(rows[v][1], t["team"])
+                                                   for k, rows in season_sets.items())}
                 vid = next(iter(cand)) if len(cand) == 1 else None
                 vid_matched = bool(vid)
             else:
@@ -273,17 +374,18 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             p = {
                 "id": pid, "nama": ib.get("id") or e["handle"],
                 "nama_lengkap": ib.get("romanized_name") or e["full_name"] or ib.get("name"),
-                "tanggal_lahir": ib.get("birth_date") if re.match(r"\d{4}-\d{2}-\d{2}", ib.get("birth_date", "")) else None,
-                "umur": _age(ib.get("birth_date"), SEASON_START),
+                "tanggal_lahir": clean_birth(ib.get("birth_date")),
+                "umur": _age(clean_birth(ib.get("birth_date")) or ib.get("birth_date"), SEASON_START),
                 "negara": iso, "negara_nama": country_name, "kewarganegaraan_lain": extra,
                 "residensi": residency, "status_impor": (residency != t["region"]) if residency else None,
                 "tim": tid, "tier": t["tier"], "status_roster": "bebas" if t.get("type") == "free_agent" else roster_status(e, g), "bergabung": e["joined"],
+                "roster_kabar": e["kabar"],
                 "peran_utama": prole, "peran": [prole] + (["igl"] if igl else []), "igl": igl,
                 "agent": {}, "map": {},
                 "kontrak": {
                     "tim": tid,
-                    "habis": f"{g['end_year']}-12" if g and g["end_year"] else None,
-                    "sumber": "riot_gcd" if g and g["end_year"] else None,
+                    "habis": f"{end}-12" if end else None,
+                    "sumber": None if not end else "pengumuman" if e["end"] else "riot_gcd",
                     "gcd_diperbarui": g["updated"] if g else None,
                     "gaji_tahunan": None, "gaji_estimasi": True, "buyout": None,
                 },
@@ -302,11 +404,14 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
             team["pemain"].append(pid)
         for e in ss:
             sid = "s_" + slug(e["handle"])
+            iso, _ = country_info(e["flag"])
             if sid in seen_staff:
-                continue
+                twin = next(s for s in staff if s["id"] == sid)
+                if iso is None or twin["negara"] in (None, iso) or f"{sid}_{iso.lower()}" in seen_staff:
+                    continue
+                sid += f"_{iso.lower()}"  # another person with the same handle
             seen_staff.add(sid)
             g = next((x for x in gcd_by_handle.get(norm_handle(e["handle"]), []) if "PLAYER" not in x["role"]), None)
-            iso, _ = country_info(e["flag"])
             staff.append({
                 "id": sid, "nama": e["handle"], "nama_lengkap": e["full_name"], "negara": iso,
                 "negara_nama": e["flag"], "tim": tid, "jabatan": e["position"], "bergabung": e["joined"],
@@ -314,10 +419,33 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
                 "sumber": {"liquipedia": e["page"]},
             })
             team["staf"].append(sid)
+        own = [s for s in staff if s["tim"] == tid]
+        if own and not any("head coach" in s["jabatan"].lower() for s in own):
+            # Liquipedia often just says "Coach": the one Riot registers as head coach, else the only one
+            coaches = [s for s in own if s["jabatan"].lower() == "coach"]
+            head = [s for s in own if any(x["role"] == "HEAD COACH" and roster_fix._gcd_team(x, [t])
+                                          for x in gcd_by_handle.get(norm_handle(s["nama"]), []))]
+            for s in (head or (coaches if len(coaches) == 1 else []))[:1]:
+                s["jabatan"] = "Head Coach"
         if team["pemain"] or team["tier"] == 1 or team["partner_2026"]:
             teams.append(team)
         else:  # every player already belongs to another team: drop the empty shell and its staff
+            seen_staff -= {s["id"] for s in staff if s["tim"] == tid}
             staff = [s for s in staff if s["tim"] != tid]
+
+    # One person under two Liquipedia pages (same real name and birth date): keep the first, fresher roster.
+    seen_person: dict[tuple, str] = {}
+    twins = set()
+    for p in players:
+        if p["nama_lengkap"] and p["tanggal_lahir"]:
+            key = (p["nama_lengkap"].lower(), p["tanggal_lahir"], norm_handle(p["nama"]))
+            if seen_person.setdefault(key, p["id"]) != p["id"]:
+                twins.add(p["id"])
+    players = [p for p in players if p["id"] not in twins]
+    for t in teams:
+        t["pemain"] = [i for i in t["pemain"] if i not in twins]
+
+    staff += free_staff(staff_before, (changes or {}).get("staf_bebas", []), staff, players)
 
     # A vlr id matched by handle only counts if no other player claims the same id.
     vid_count: dict[str, int] = {}
@@ -463,7 +591,7 @@ def build(raw_dir: Path = RAW, out_dir: Path = OUT, csv_dir: Path | None = None)
         "musim_mulai": SEASON_START.isoformat(),
         "snapshot": {
             "liquipedia": teams_raw.get("fetched"), "vlr": json.loads((raw_dir / "vlr.json").read_text(encoding="utf-8")).get("fetched"),
-            "gcd": sorted({g["updated"] for g in gcd if g["updated"]}),
+            "gcd": sorted({g["updated"] for g in gcd if g["updated"]}), "offseason": (changes or {}).get("diperiksa"),
         },
         "kekuatan_region": {r: round(v["rating"], 3) for r, v in sorted(reg_off.items())},
         "results_snapshot": json.loads(results_path.read_text(encoding="utf-8")).get("fetched") if results_path.exists() else None,

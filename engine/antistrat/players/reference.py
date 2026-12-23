@@ -65,7 +65,11 @@ COUNTRIES = {
 FLAG_CODES = {"uk": "GB", "ptbr": "BR"}
 
 
+_BY_LOWER = {k.lower(): v for k, v in COUNTRIES.items()}
+
+
 def country_info(name: str | None) -> tuple[str | None, str | None]:
+    """Liquipedia writes some countries in lower case ("thailand", "South korea")."""
     if not name:
         return None, None
-    return COUNTRIES.get(name.strip(), (None, None))
+    return COUNTRIES.get(name.strip()) or _BY_LOWER.get(name.strip().lower(), (None, None))

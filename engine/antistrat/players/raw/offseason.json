@@ -1,0 +1,1307 @@
+{
+ "_catatan": "Perubahan roster yang lebih baru dari snapshot Liquipedia/GCD, disusun tangan dari sumber di bawah. 'pemain' + 'cadangan' + 'tidak_aktif' + 'kabar' adalah roster LENGKAP tim itu; sisanya jadi bebas transfer. 'kabar' = belum resmi, dipakai supaya tim tidak kosong. Hapus entri yang sudah tercakup setelah snapshot Liquipedia baru diambil.",
+ "diperiksa": "2026-12-23",
+ "sumber": {
+  "gcd": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRmmWiBmMMD43m5VtZq54nKlmj0ZtythsA1qCpegwx-iRptx2HEsG0T3cQlG1r2AIiKxBWnaurJZQ9Q/pubhtml",
+  "spike": "https://www.thespike.gg/valorant/news/vct-2027-roster-changes/9236",
+  "pley": "https://pley.gg/valorant/transfers/",
+  "vlr_cn": "https://www.vlr.gg/804985/vct-china-kickoff-opening-matches-drawn",
+  "vlr_gam": "https://www.vlr.gg/team/23700/gam-esports",
+  "vlr_drg": "https://www.vlr.gg/team/11981/dragon-ranger-gaming",
+  "sheep_tyl": "https://www.sheepesports.com/fr/articles/tyloo-completed-roster-for-vct-china-2027/en",
+  "sheep_te": "https://www.sheepesports.com/fr/articles/sources-nicc-set-to-join-trace-esports-for-2027/en",
+  "sheep_rrq": "https://www.sheepesports.com/us/articles/rex-regum-qeon-completed-roster-for-vct-pacific-2027/en",
+  "pley_edg": "https://pley.gg/valorant/edg-sign-rossy-iamgrq-yosemite-vct-2027/",
+  "pley_kru": "https://pley.gg/valorant/kru-sign-darker-shyy-beng-raised-david-vct-2027/",
+  "spike_aur": "https://www.thespike.gg/valorant/news/aurora-gaming-sign-new-roster/9437",
+  "talk": "https://www.talkesport.com/news/valorant/vct-2027-rosters/",
+  "strafe48": "https://www.strafe.com/news/read/vct-2027-kickoff-all-48-teams-confirmed/",
+  "vlr_envy": "https://www.vlr.gg/team/427/envy",
+  "q_latam": "https://www.vlr.gg/event/3188/vct-2027-america-kickoff-latam-final",
+  "q_am_lcq": "https://www.vlr.gg/event/3180/vct-2027-america-kickoff-last-chance-qualifier",
+  "q_br": "https://www.vlr.gg/event/3183/vct-2027-america-kickoff-brazil-qualifier",
+  "q_eu": "https://www.vlr.gg/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs",
+  "q_tr": "https://www.vlr.gg/event/3177/",
+  "q_kr": "https://www.vlr.gg/event/3211/vct-2027-pacific-kickoff-korea-qualifier",
+  "q_jp": "https://www.vlr.gg/event/3210/vct-2027-pacific-kickoff-japan-qualifier",
+  "q_sea": "https://www.vlr.gg/event/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs",
+  "q_sa": "https://www.vlr.gg/event/3206/vct-2027-pacific-kickoff-south-asia-qualifier",
+  "q_pac_lcq": "https://www.vlr.gg/event/3236/vct-2027-pacific-kickoff-last-chance",
+  "q_cn": "https://www.vlr.gg/event/3219/china-national-tournament-season-7-finals",
+  "vlr_igl": "https://www.vlr.gg/post/6426708/all-igls",
+  "sheep_nrg": "https://www.sheepesports.com/de/articles/nrg-completed-roster-for-vct-americas-2027/en",
+  "vlr_warbirds": "https://www.vlr.gg/757192/warbirds-set-to-leave-the-rex-regum-qeon-flock",
+  "vlr_zeta": "https://www.vlr.gg/794054/zeta-division-parts-ways-with-ryota-mini-and-sugarz3ro",
+  "vlr_thinkii": "https://www.vlr.gg/757961/thinkii-set-to-leave-pcific-esports",
+  "spilled_frost": "https://spilled.gg/global-esports-head-coach-frost-valorant-run/"
+ },
+ "tim": [
+  {
+   "tim": "KRÜ Esports",
+   "per": "2026-12-19",
+   "sumber": [
+    "pley_kru",
+    "gcd"
+   ],
+   "pemain": [
+    "Darker",
+    "Shyy",
+    "benG",
+    "raised",
+    "david"
+   ],
+   "tidak_aktif": [
+    "Less"
+   ],
+   "staf": [
+    [
+     "ZONYK",
+     "Head Coach"
+    ],
+    [
+     "Fadeout",
+     "Assistant Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "MIBR",
+   "per": "2026-12-22",
+   "sumber": [
+    "pley",
+    "gcd"
+   ],
+   "pemain": [
+    "Mazino",
+    "Verno"
+   ],
+   "kabar": [
+    "dgzin",
+    "Kring",
+    "turkish"
+   ],
+   "staf_keluar": [
+    "fRoD"
+   ],
+   "catatan": "MIBR belum mengumumkan lineup. Mazino dan Verno masih terikat kontrak; dgzin, Kring, dan turkish baru kabar (pley.gg: likely)."
+  },
+  {
+   "tim": "ENVY",
+   "per": "2026-11-21",
+   "sumber": [
+    "spike",
+    "vlr_envy"
+   ],
+   "pemain": [
+    "Xeppaa",
+    "ion2x",
+    "v1c",
+    "Paincakes",
+    "exa"
+   ],
+   "staf": [
+    [
+     "Stunner",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Rex Regum Qeon",
+   "per": "2026-12-01",
+   "sumber": [
+    "sheep_rrq",
+    "pley"
+   ],
+   "pemain": [
+    "Jemkin",
+    "xffero",
+    "monyet",
+    "autumn",
+    "xavi8k"
+   ],
+   "tidak_aktif": [
+    "Kushy"
+   ],
+   "staf": [
+    [
+     "Faded",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "GAM Esports",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_gam",
+    "pley"
+   ],
+   "pemain": [
+    "crazyguy",
+    "Mihlog",
+    "gin",
+    "Suka",
+    "K1LLERS"
+   ],
+   "staf": [
+    [
+     "Platoon",
+     "Head Coach"
+    ],
+    [
+     "Aimix Strange",
+     "Assistant Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Gen.G Esports",
+   "per": "2026-12-22",
+   "sumber": [
+    "pley",
+    "spike",
+    "gcd"
+   ],
+   "pemain": [
+    "Karon",
+    "t3xture",
+    "Dambi",
+    "MaKo",
+    "Ray"
+   ],
+   "tidak_aktif": [
+    "ZynX",
+    "Xiesta"
+   ]
+  },
+  {
+   "tim": "Team Heretics",
+   "per": "2026-12-17",
+   "sumber": [
+    "spike"
+   ],
+   "pemain": [
+    "RieNs",
+    "benjyfishy",
+    "hiro",
+    "chloric",
+    "Jamelinho213"
+   ]
+  },
+  {
+   "tim": "Team Liquid",
+   "per": "2026-12-16",
+   "sumber": [
+    "spike"
+   ],
+   "pemain": [
+    "nAts",
+    "Kicks",
+    "kamo",
+    "GSR",
+    "Kachoww"
+   ]
+  },
+  {
+   "tim": "Fnatic",
+   "per": "2026-12-05",
+   "sumber": [
+    "talk",
+    "spike",
+    "gcd"
+   ],
+   "pemain": [
+    "kaajak",
+    "marteen",
+    "valyn",
+    "Minny",
+    "Cloud"
+   ],
+   "staf": [
+    [
+     "ANGE1",
+     "Head Coach"
+    ],
+    [
+     "ShadoW",
+     "Assistant Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "All Gamers",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "pley"
+   ],
+   "pemain": [
+    "K1ra",
+    "Shr1mp",
+    "Jinggg",
+    "f4ngeer",
+    "Spring"
+   ],
+   "staf": [
+    [
+     "Fayde",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Bilibili Gaming",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "pley"
+   ],
+   "pemain": [
+    "whz",
+    "alvinboy",
+    "nephh",
+    "Knight",
+    "Smoggy"
+   ],
+   "cadangan": [
+    "rushia",
+    "FT"
+   ],
+   "staf": [
+    [
+     "itopata",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "EDward Gaming",
+   "per": "2026-12-21",
+   "sumber": [
+    "pley_edg",
+    "vlr_cn"
+   ],
+   "pemain": [
+    "Rossy",
+    "iamgrq",
+    "yosemite",
+    "Jieni7",
+    "stew"
+   ],
+   "staf": [
+    [
+     "Autumn",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Trace Esports",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "sheep_te"
+   ],
+   "pemain": [
+    "Kai",
+    "deLb",
+    "nobody",
+    "CHICHOO",
+    "Nicc"
+   ],
+   "cadangan": [
+    "LuoK1ng",
+    "FengF"
+   ],
+   "staf": [
+    [
+     "YIYEE",
+     "Assistant Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "TYLOO",
+   "per": "2026-12-20",
+   "sumber": [
+    "sheep_tyl",
+    "vlr_cn"
+   ],
+   "pemain": [
+    "slowly",
+    "Sharks",
+    "SiuFatBB",
+    "Splash",
+    "sunfloweR"
+   ],
+   "cadangan": [
+    "xihe"
+   ],
+   "staf": [
+    [
+     "pipsoN",
+     "Head Coach"
+    ],
+    [
+     "hypnotizing",
+     "Assistant Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Weibo Gaming",
+   "per": "2026-12-21",
+   "sumber": [
+    "vlr_cn",
+    "pley"
+   ],
+   "pemain": [
+    "babybay",
+    "Lysoar",
+    "Erv",
+    "Satoshi",
+    "Razziss"
+   ],
+   "cadangan": [
+    "Yoyo",
+    "heybay"
+   ]
+  },
+  {
+   "tim": "Dragon Ranger Gaming",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_drg",
+    "vlr_cn"
+   ],
+   "pemain": [
+    "Flex1n",
+    "Life",
+    "AAAAY",
+    "SpiritZ1",
+    "lucas"
+   ],
+   "cadangan": [
+    "Verse"
+   ]
+  },
+  {
+   "tim": "Nova Esports",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "pley"
+   ],
+   "pemain": [
+    "qiutiaN",
+    "cb",
+    "Ezeir",
+    "GuanG",
+    "swagzor"
+   ],
+   "cadangan": [
+    "kodeth",
+    "Green"
+   ]
+  },
+  {
+   "tim": "XLG Esports",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "pley"
+   ],
+   "pemain": [
+    "d4v41",
+    "ZmjjKK",
+    "WsLeo",
+    "happywei"
+   ],
+   "kabar": [
+    "Zeus"
+   ],
+   "catatan": "Pemain kelima belum diumumkan; Zeus baru kabar (pley.gg: likely)."
+  },
+  {
+   "tim": "Crazy Raccoon",
+   "per": "2026-11-30",
+   "sumber": [
+    "gcd",
+    "spike"
+   ],
+   "pemain": [
+    "Aace",
+    "SugarZ3ro",
+    "Meiy",
+    "Akame",
+    "CLZ"
+   ],
+   "staf": [
+    [
+     "Vorz",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "FULL SENSE",
+   "per": "2026-12-17",
+   "sumber": [
+    "gcd",
+    "spike",
+    "pley"
+   ],
+   "pemain": [
+    "JitboyS",
+    "killua",
+    "Kr1stal",
+    "ara",
+    "Leviathan"
+   ],
+   "cadangan": [
+    "seph1roth"
+   ]
+  },
+  {
+   "tim": "Any Questions Gaming",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "q_cn"
+   ],
+   "pemain": [
+    "Juicy",
+    "Scales",
+    "S1Mon",
+    "5CM",
+    "koalanoob"
+   ],
+   "cadangan": [
+    "Yanggg"
+   ],
+   "staf": [
+    [
+     "ED101",
+     "Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "A Team",
+   "per": "2026-12-22",
+   "sumber": [
+    "vlr_cn",
+    "q_cn"
+   ],
+   "pemain": [
+    "monk",
+    "Folykiki",
+    "Layla",
+    "nizhaoTZH",
+    "neveR"
+   ]
+  },
+  {
+   "tim": "Unsettled Resentment",
+   "per": "2026-12-20",
+   "sumber": [
+    "q_cn"
+   ],
+   "pemain": [
+    "Ninebody",
+    "Deryeon",
+    "qiuye",
+    "CXIX666",
+    "Knyzl"
+   ]
+  },
+  {
+   "tim": "Victory No Limits Gaming",
+   "per": "2026-12-20",
+   "sumber": [
+    "q_cn"
+   ],
+   "pemain": [
+    "Yueluo",
+    "WoodAy1",
+    "Yu1",
+    "wyx",
+    "Potter"
+   ]
+  },
+  {
+   "tim": "Mandatory",
+   "per": "2026-12-16",
+   "sumber": [
+    "q_eu",
+    "spike"
+   ],
+   "pemain": [
+    "starxo",
+    "Veqaj",
+    "MiniBoo",
+    "runneR"
+   ],
+   "catatan": "Kicks dibeli Team Liquid 16 Desember; penggantinya belum diumumkan."
+  },
+  {
+   "tim": "Barca Esports",
+   "per": "2026-12-05",
+   "sumber": [
+    "q_eu",
+    "spike"
+   ],
+   "pemain": [
+    "Fit1nho",
+    "purp0",
+    "MONSTEERR",
+    "Pa1ze",
+    "Proxh"
+   ]
+  },
+  {
+   "tim": "MIR",
+   "per": "2026-12-05",
+   "sumber": [
+    "q_eu"
+   ],
+   "pemain": [
+    "Indra",
+    "Bishepss",
+    "kospa1n",
+    "reblyik",
+    "innersavage"
+   ],
+   "cadangan": [
+    "xserten"
+   ]
+  },
+  {
+   "tim": "Natus Vincere",
+   "per": "2026-12-05",
+   "sumber": [
+    "q_eu",
+    "spike"
+   ],
+   "pemain": [
+    "avey",
+    "Darxcio",
+    "Javelin",
+    "Kolosha",
+    "sizovskyy"
+   ]
+  },
+  {
+   "tim": "Aurora Gaming",
+   "per": "2026-12-19",
+   "sumber": [
+    "spike_aur"
+   ],
+   "pemain": [
+    "Derke",
+    "trexx",
+    "Rarga",
+    "mepeezy",
+    "D3nz"
+   ],
+   "cadangan": [
+    "Boo"
+   ]
+  },
+  {
+   "tim": "Enterprise Esports",
+   "per": "2026-11-24",
+   "sumber": [
+    "spike"
+   ],
+   "pemain": []
+  },
+  {
+   "tim": "Eternal Fire",
+   "per": "2026-12-06",
+   "sumber": [
+    "q_tr",
+    "spike"
+   ],
+   "pemain": [
+    "echo",
+    "Favian",
+    "s0pp",
+    "sociablEE",
+    "KROSTALY"
+   ],
+   "cadangan": [
+    "BadreX"
+   ],
+   "tidak_aktif": [
+    "Spear"
+   ]
+  },
+  {
+   "tim": "Fire Flux Esports",
+   "per": "2026-12-06",
+   "sumber": [
+    "q_tr"
+   ],
+   "pemain": [
+    "DeadInk",
+    "Brave",
+    "reazy",
+    "xeus",
+    "Crewen"
+   ],
+   "catatan": "Crewen dipinjam dari BBL Esports."
+  },
+  {
+   "tim": "9z Team",
+   "per": "2026-12-16",
+   "sumber": [
+    "q_latam"
+   ],
+   "pemain": [
+    "Melser",
+    "Siduzord",
+    "Tacolilla",
+    "rubkkoide",
+    "Dantedeu5"
+   ]
+  },
+  {
+   "tim": "LEONES",
+   "per": "2026-12-18",
+   "sumber": [
+    "q_latam",
+    "q_am_lcq"
+   ],
+   "pemain": [
+    "Virtyy",
+    "Jow",
+    "Mephisto05",
+    "Dragon",
+    "Weegle"
+   ],
+   "region": "Americas",
+   "subregion": "Latin America"
+  },
+  {
+   "tim": "fluxo w7m",
+   "per": "2026-12-06",
+   "sumber": [
+    "q_br"
+   ],
+   "pemain": [
+    "ambitioN",
+    "tuyz",
+    "mazin",
+    "jzz",
+    "Palla"
+   ]
+  },
+  {
+   "tim": "VARREL",
+   "per": "2026-12-06",
+   "sumber": [
+    "q_kr",
+    "pley"
+   ],
+   "pemain": [
+    "Ash",
+    "XuNa",
+    "Raxcal",
+    "Jinboong",
+    "Foxy9"
+   ]
+  },
+  {
+   "tim": "DetonatioN FocusMe",
+   "per": "2026-12-12",
+   "sumber": [
+    "q_jp"
+   ],
+   "pemain": [
+    "Lakia",
+    "popogachi",
+    "Suggest",
+    "Minty",
+    "gyen"
+   ],
+   "cadangan": [
+    "SSeeS"
+   ]
+  },
+  {
+   "tim": "Xipto Esports",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "doffy",
+    "Surf",
+    "Canady",
+    "aLerT",
+    "endoistzin"
+   ],
+   "staf": [
+    [
+     "ASI",
+     "Head Coach"
+    ]
+   ]
+  },
+  {
+   "tim": "Sharper Esports",
+   "per": "2026-12-20",
+   "sumber": [
+    "q_pac_lcq"
+   ],
+   "pemain": [
+    "PTC",
+    "Laz",
+    "Kadoom",
+    "Apinya",
+    "NIZ"
+   ],
+   "cadangan": [
+    "Niffy"
+   ]
+  },
+  {
+   "tim": "Fancy United Esports",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "YESicaN",
+    "f1cio",
+    "Twilight",
+    "Nia",
+    "deviceHP"
+   ]
+  },
+  {
+   "tim": "GODX",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "Sushiboys",
+    "foxz",
+    "KRX",
+    "garnetS",
+    "Flukky"
+   ],
+   "cadangan": [
+    "thyy"
+   ]
+  },
+  {
+   "tim": "Jade Lions",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "Nexi",
+    "2GE",
+    "Georggyyy",
+    "PapiChulo",
+    "Mojer"
+   ]
+  },
+  {
+   "tim": "Oasis Gaming",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "Wild0reoo",
+    "tesseract",
+    "Markyyy",
+    "Hotsauz",
+    "13RD"
+   ]
+  },
+  {
+   "tim": "Team Secret",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea",
+    "spike"
+   ],
+   "pemain": [
+    "NcSlasher",
+    "naTz",
+    "kellyS",
+    "xan",
+    "Iceyyy"
+   ],
+   "catatan": "Gabungan dengan BOOM Esports sejak 22 November 2026."
+  },
+  {
+   "tim": "M&M",
+   "per": "2026-12-13",
+   "sumber": [
+    "q_sea"
+   ],
+   "pemain": [
+    "ValdyN",
+    "Madelyn",
+    "Lilo",
+    "k1ngkappa",
+    "artaa"
+   ],
+   "region": "Pacific",
+   "subregion": "Southeast Asia"
+  },
+  {
+   "tim": "Revenant XSpark",
+   "per": "2026-12-20",
+   "sumber": [
+    "q_pac_lcq",
+    "q_sa"
+   ],
+   "pemain": [
+    "Lightningfast",
+    "hellff",
+    "Hoax",
+    "DcRulz",
+    "venka"
+   ]
+  },
+  {
+   "tim": "Kryon Esports",
+   "per": "2026-12-20",
+   "sumber": [
+    "q_pac_lcq",
+    "q_sa"
+   ],
+   "pemain": [
+    "Kohliii",
+    "r1seN",
+    "Trinxty",
+    "Rinsat",
+    "Dpwhyyy"
+   ],
+   "region": "Pacific",
+   "subregion": "South Asia"
+  },
+  {
+   "tim": "GodLike Esports",
+   "per": "2026-11-29",
+   "sumber": [
+    "q_sa"
+   ],
+   "pemain": [
+    "sayoo",
+    "Paradox",
+    "RvK",
+    "azys",
+    "karam1l"
+   ],
+   "region": "Pacific",
+   "subregion": "South Asia"
+  },
+  {
+   "tim": "SIGN Esports",
+   "per": "2026-11-29",
+   "sumber": [
+    "q_sa"
+   ],
+   "pemain": [
+    "Russ",
+    "Deadly10",
+    "tricky",
+    "Garv",
+    "Yuvi"
+   ]
+  },
+  {
+   "tim": "GOC Esports",
+   "per": "2026-11-29",
+   "sumber": [
+    "q_sa"
+   ],
+   "pemain": [
+    "khelthuzad",
+    "Makaveli",
+    "Envy2K",
+    "xeon",
+    "SynX"
+   ],
+   "region": "Pacific",
+   "subregion": "South Asia"
+  }
+ ],
+ "halaman": {
+  "Crazy Raccoon/Akame": "Akame",
+  "LEONES/Dragon": "@LYON",
+  "GOC Esports/Makaveli": "@SIGN Esports",
+  "Victory No Limits Gaming/Potter": "@Victory No Limits Gaming",
+  "M&M/Lilo": "@La Familia",
+  "A Team/neveR": "NeveR (A Team)",
+  "GAM Esports/gin": "Gin (GAM Esports)"
+ },
+ "profil": {
+  "BABYBAY": {
+   "id": "babybay",
+   "name": "Andrej Francisty",
+   "country": "United States",
+   "birth_date": "1995-06-23",
+   "vlr": "2170",
+   "sumber": "https://www.esportsearnings.com/players/34129-babybay-andrej-francisty/results-by-age"
+  },
+  "Akame": {
+   "id": "Akame",
+   "name": "Yu Gwang-hui",
+   "country": "South Korea",
+   "vlr": "13002",
+   "sumber": "https://www.vlr.gg/team/277/crazy-raccoon"
+  },
+  "Aace": {
+   "id": "Aace",
+   "name": "Souta Itou",
+   "country": "Japan",
+   "sumber": "https://www.vlr.gg/team/277/crazy-raccoon"
+  },
+  "Suka": {
+   "id": "Suka",
+   "name": "Nguyễn Văn Tiến",
+   "country": "Vietnam",
+   "birth_date": "2001-05-13",
+   "sumber": "https://www.esportsearnings.com/players/92625-suka-nguyen-van-tien/results-by-age"
+  },
+  "Mihlog": {
+   "id": "Mihlog",
+   "name": "Tô Minh Long",
+   "country": "Vietnam",
+   "sumber": "https://www.vlr.gg/team/23700/gam-esports"
+  },
+  "Gin (GAM Esports)": {
+   "id": "gin",
+   "name": "Phan Văn Gin",
+   "country": "Vietnam",
+   "sumber": "https://www.vlr.gg/team/23700/gam-esports"
+  },
+  "K1LLERS": {
+   "id": "K1LLERS",
+   "sumber": "https://www.vlr.gg/team/23700/gam-esports"
+  },
+  "Lakia": {
+   "id": "Lakia",
+   "country": "South Korea",
+   "vlr": "773",
+   "sumber": "https://www.vlr.gg/event/3210/vct-2027-pacific-kickoff-japan-qualifier",
+   "roles": "igl"
+  },
+  "C1ndeR": {
+   "id": "C1ndeR",
+   "name": "Ko Jae-hyuk",
+   "country": "South Korea",
+   "vlr": "2149",
+   "sumber": "https://www.vlr.gg/team/11229/varrel"
+  },
+  "Klaus (Korean player)": {
+   "id": "Klaus",
+   "name": "Kim Min-hyuk",
+   "country": "South Korea",
+   "vlr": "4426",
+   "sumber": "https://www.vlr.gg/team/11229/varrel"
+  },
+  "Penny (American player)": {
+   "id": "penny",
+   "name": "Erik Penny",
+   "country": "United States",
+   "vlr": "7716",
+   "sumber": "https://www.vlr.gg/player/7716/erik-penny"
+  },
+  "AAAAY": {
+   "vlr": "19530"
+  },
+  "Haodong": {
+   "vlr": "4720"
+  },
+  "Aluba": {
+   "vlr": "14441"
+  },
+  "FKEY": {
+   "id": "FKEY",
+   "name": "Ke Chen",
+   "sumber": "https://www.vlr.gg/team/12685/trace-esports"
+  },
+  "Rossy": {
+   "roles": "igl"
+  },
+  "NAts": {
+   "roles": "igl"
+  },
+  "Chloric": {
+   "roles": "igl"
+  },
+  "Trexx": {
+   "roles": "igl"
+  },
+  "WsLeo": {
+   "roles": "igl"
+  },
+  "Ethan": {
+   "roles": "igl",
+   "sumber": "sheep_nrg"
+  },
+  "Verno": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "Nephh": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "QiutiaN": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "F0rsakeN": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "SugarZ3ro": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "Rb": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "KovaQ": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "Coconut": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  },
+  "C0M": {
+   "roles": "igl",
+   "sumber": "vlr_igl"
+  }
+ },
+ "gabung": [
+  [
+   "Sharper Esport",
+   "Sharper Esports"
+  ],
+  [
+   "Barça eSports",
+   "Barca Esports"
+  ],
+  [
+   "UCAM Esports",
+   "UCAM Esports Club"
+  ],
+  [
+   "BOOM Esports",
+   "Team Secret"
+  ],
+  [
+   "NAVI Junior",
+   "Natus Vincere"
+  ],
+  [
+   "555",
+   "Xipto Esports"
+  ],
+  [
+   "XGOD",
+   "GODX"
+  ],
+  [
+   "tec",
+   "Titan Esports Club"
+  ],
+  [
+   "fpx",
+   "FunPlus Phoenix"
+  ]
+ ],
+ "nama": {
+  "Barca Esports": "Barça eSports"
+ },
+ "bubar": [
+  {
+   "tim": "Evil Geniuses",
+   "tanggal": "2026-10-21",
+   "sumber": "spike"
+  },
+  {
+   "tim": "Evil Geniuses Academy",
+   "tanggal": "2026-10-21",
+   "sumber": "spike"
+  },
+  {
+   "tim": "Global Esports",
+   "tanggal": "2026-10-20",
+   "sumber": "spike"
+  },
+  {
+   "tim": "FURIA Esports",
+   "tanggal": "2026-11-02",
+   "sumber": "spike"
+  },
+  {
+   "tim": "T1 Academy",
+   "tanggal": "2026-10-27",
+   "sumber": "spike"
+  },
+  {
+   "tim": "Cloud9",
+   "tanggal": "2026-12-04",
+   "sumber": "spike"
+  },
+  {
+   "tim": "wol",
+   "tanggal": "2026-12",
+   "sumber": "sheep_tyl"
+  },
+  {
+   "tim": "Wolves Esports",
+   "tanggal": "2026-12",
+   "sumber": "sheep_tyl"
+  }
+ ],
+ "kontrak": {
+  "_catatan": "Akhir kontrak (tahun) yang diumumkan tapi belum masuk GCD.",
+  "BuZz": 2028,
+  "stax": 2028,
+  "SiuFatBB": 2028,
+  "Splash": 2028,
+  "slowly": 2027,
+  "whz": 2029
+ },
+ "bebas": {
+  "Haodong": "China",
+  "Aluba": "China",
+  "C1ndeR": "Pacific",
+  "Klaus (Korean player)": "Pacific",
+  "Penny (American player)": "Americas"
+ },
+ "lolos_kickoff": {
+  "sumber": "strafe48",
+  "tim": [
+   "Shopify Rebellion Black",
+   "2GAME Esports",
+   "9z Team",
+   "YFP",
+   "Barça eSports",
+   "Mandatory",
+   "Mix My Miks",
+   "Galatasaray Esports",
+   "VARREL",
+   "QT DIG",
+   "Xipto Esports",
+   "Sharper Esports",
+   "Dragon Ranger Gaming",
+   "Nova Esports",
+   "Any Questions Gaming",
+   "A Team"
+  ]
+ },
+ "staf_bebas": [
+  {
+   "id": "FrosT",
+   "nama": "Hector Rosario",
+   "jabatan": "Head Coach",
+   "tim_terakhir": "Global Esports",
+   "region": "Pacific",
+   "tanggal": "2026-10-20",
+   "sumber": "spilled_frost"
+  },
+  {
+   "id": "sushiboys",
+   "nama": "Panyawat Subsiriroj",
+   "jabatan": "Coach",
+   "tim_terakhir": "FULL SENSE",
+   "region": "Pacific",
+   "tanggal": "2026-11-19",
+   "sumber": "spike",
+   "negara": "Thailand"
+  },
+  {
+   "id": "yoman",
+   "nama": "Chae Young-mun",
+   "jabatan": "Coach",
+   "tim_terakhir": "Nongshim RedForce",
+   "region": "Pacific",
+   "tanggal": "2026-10-25",
+   "sumber": "spike",
+   "negara": "South Korea"
+  },
+  {
+   "id": "balax",
+   "nama": "Thong Chern Kwi",
+   "jabatan": "Analyst",
+   "tim_terakhir": "LOUD",
+   "region": "Americas",
+   "tanggal": "2026-10-22",
+   "sumber": "spike"
+  },
+  {
+   "id": "PAL",
+   "nama": "Gregor Morton",
+   "jabatan": "Head Coach",
+   "tim_terakhir": "Team Vitality",
+   "region": "EMEA",
+   "tanggal": "2026-10-27",
+   "sumber": "spike"
+  },
+  {
+   "id": "KUNDIKUNDI",
+   "nama": "Jiri Honkala",
+   "jabatan": "Head Coach",
+   "tim_terakhir": "Gentle Mates",
+   "region": "EMEA",
+   "tanggal": "2026-10-22",
+   "sumber": "spike"
+  },
+  {
+   "id": "Warbirds",
+   "nama": null,
+   "jabatan": "Assistant Coach",
+   "tim_terakhir": "Rex Regum Qeon",
+   "region": "Pacific",
+   "tanggal": "2026-09-18",
+   "sumber": "vlr_warbirds",
+   "negara": "United States"
+  },
+  {
+   "id": "Mini",
+   "nama": "Jacob Harris",
+   "jabatan": "Coach",
+   "tim_terakhir": "ZETA DIVISION",
+   "region": "Pacific",
+   "tanggal": "2026-11-24",
+   "sumber": "vlr_zeta"
+  },
+  {
+   "id": "thinkii",
+   "nama": "Manuel Martínez",
+   "jabatan": "Head Coach",
+   "tim_terakhir": "PCIFIC Esports",
+   "region": "EMEA",
+   "tanggal": "2026-09-21",
+   "sumber": "vlr_thinkii"
+  },
+  {
+   "id": "alexRr",
+   "nama": null,
+   "jabatan": "Head Coach",
+   "tim_terakhir": "Wolves Esports",
+   "region": "China",
+   "tanggal": "2026-12",
+   "sumber": "sheep_tyl"
+  }
+ ]
+}
