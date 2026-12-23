@@ -3,8 +3,9 @@
 // they raise familiarity on the practised map (more after a win), give scouting knowledge of the
 // partner, and nudge morale. Strong clubs may turn down a much weaker partner.
 import { LEVEL, recordMap } from "./growth";
-import { MAP_POOL } from "./data/agents";
+import { MAP_NAMES, MAP_POOL } from "./data/agents";
 import { addDays } from "./dates";
+import { clubFx } from "./infra";
 import { clamp, Rng } from "./rng";
 import { lineupFor, MapSim, simTeam } from "./sim";
 import { styleBias } from "./style";
@@ -35,14 +36,19 @@ export function weeklyScrims(g: GameState, rng: Rng, sessions: number) {
     return;
   }
   const lu = [lineupFor(g, us), lineupFor(g, partner)];
+  const fx = clubFx(g, us);
   for (let i = 0; i < Math.min(sessions, 4); i++) {
     const map = s.map !== "auto" ? s.map : us.tactics.mapPriority[i % 3] ?? rng.pick(MAP_POOL);
+    if (fx.drop && rng.chance(fx.drop)) {
+      scrimLog(g).unshift({ date: g.date, partner: partner.id, map: "-", score: [0, 0], note: `Scrim ${MAP_NAMES[map] ?? map} batal: koneksi internet kita putus.` });
+      continue;
+    }
     const sim = new MapSim(rng, simTeam(g, us, lu[0], map), simTeam(g, partner, lu[1], map), map, 0, styleBias(g, us, partner, map));
     while (sim.step(rng)) { /* play */ }
     const mp = sim.result();
     for (const id of lu[0]) { const p = g.players[id]; if (p) recordMap(p, mp.box[id], mp.rounds.length, LEVEL.scrim); }
     const won = sim.score[0] > sim.score[1];
-    us.tactics.familiarity[map] = clamp((us.tactics.familiarity[map] ?? 50) + (won ? 2 : 1.2), 0, 100);
+    us.tactics.familiarity[map] = clamp((us.tactics.familiarity[map] ?? 50) + (won ? 2 : 1.2) * fx.scrim, 0, 100);
     partner.tactics.familiarity[map] = clamp((partner.tactics.familiarity[map] ?? 50) + 1, 0, 100);
     for (const id of partner.playerIds) g.knowledge[id] = clamp((g.knowledge[id] ?? 0) + 5, 0, 95);
     for (const id of lu[0]) { const p = g.players[id]; if (p) p.morale = clamp(p.morale + (won ? 1 : -0.5), 0, 100); }

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { leagueTeams } from "../game/world";
 import { trustBaseline, trustLog } from "../game/owner";
 import { fmtDate } from "../game/dates";
@@ -21,7 +22,7 @@ export function Club() {
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Reputasi" v={team.reputation.toLocaleString("id-ID")} d={`Peringkat ${ranked.indexOf(team) + 1} dari ${ranked.length} di liga`} />
         <Stat k="Fans" v={team.fans.toLocaleString("id-ID")} d={`Mood: ${fanLabel(mood)} (${Math.round(mood)}) · merch ×${fanMerchMul(mood).toFixed(2)}`} />
-        <Stat k="Fasilitas" v={`${"■".repeat(team.facilities)}${"□".repeat(5 - team.facilities)}`} d="Gaming house, PC, bootcamp" />
+        <Stat k="Fasilitas" v={`${"■".repeat(team.facilities)}${"□".repeat(5 - team.facilities)}`} d={<Link to="/facilities">Lihat dan bangun fasilitas</Link>} />
         <Stat k="Gelar musim ini" v={titles.length} d={titles.map((c) => c.short).join(", ") || "–"} />
       </div>
       <div className="grid g2">
@@ -61,7 +62,7 @@ export function Club() {
           <div className="col" style={{ gap: 10 }}>
             {BOARD_ASKS.map((b) => {
               const cd = boardCooldown(g, b.key);
-              const maxed = (b.key === "facilities" && team.facilities >= 5) || (b.key === "downsize" && team.facilities <= 1);
+              const maxed = (b.key === "downsize" && team.facilities <= 1);
               return (
                 <div key={b.key} className="row between" style={{ gap: 12 }}>
                   <div><b>{b.label}</b><div className="muted" style={{ fontSize: 13 }}>{b.help}</div></div>

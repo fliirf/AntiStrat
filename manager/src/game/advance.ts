@@ -21,6 +21,7 @@ import { contentMonthly, contentWeekly } from "./content";
 import { previewDaily, previewSeasonEnd } from "./preview";
 import { formSeason, formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
+import { clubFx, infraDaily, infraMonthly, infraUpkeep, infraWeekly } from "./infra";
 import { academyAttention, academyDaily, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
 import { youthDaily, youthSeasonStart } from "./youth";
 import { loansDaily, staffContractsDaily } from "./loans";
@@ -198,7 +199,8 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const hours = plan ? plan.load * 1.4 : 40;
   const fBeban = (p.fatigue > 70 ? 0.7 : 1) * (hours > 50 ? 0.88 : 1) * (focus === "istirahat" ? 0.4 : 1);
   const fMorale = 0.8 + 0.3 * (p.morale / 100);
-  const fFas = t ? 0.94 + 0.03 * t.facilities : 1;
+  const fx = t ? clubFx(g, t) : null;
+  const fFas = !fx ? 1 : focusKind === "mech" ? fx.mech : focusKind === "tact" ? fx.tact : (fx.mech + fx.tact) / 2;
   const fTrain = fProf * fCoach * fBeban * fFas;
   // training ~50%, match experience ~30%, performance vs expectation ~20%
   const fDev = 0.5 * fTrain + 0.3 * fXp + 0.2 * fPerf;
@@ -209,7 +211,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const gw = {} as Record<AttrKey, number>;
   for (const k of ATTR_KEYS) {
     let x = w[k];
-    if (MECH.includes(k)) x *= (focus === "aim" ? 3 : 1) * (plan ? 0.6 + plan.mech / 6 : 1) * (a >= 26 ? 0 : 1);
+    if (MECH.includes(k)) x *= (fx?.tilt ?? 1) * (focus === "aim" ? 3 : 1) * (plan ? 0.6 + plan.mech / 6 : 1) * (a >= 26 ? 0 : 1);
     if (TACT.includes(k)) x *= (focus === "utility" ? 3 : 1) * (plan ? 0.6 + plan.tact / 8 : 1) * (a >= 31 ? 0.3 : 1);
     if (MENT.includes(k)) x *= focus === "komunikasi" ? 3 : 1;
     if (focus === "peran" && w[k] > 1.3) x *= 2.5;
@@ -238,6 +240,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
 
 function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   const plan = planSummary(t);
+  const fx = clubFx(g, t);
   const players = t.playerIds.map((id) => g.players[id]);
   // attention units: individual focus costs 2, general 1; each coach has 5 units
   const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1) + (p.skillFocus ? 1 : 0), 0);
@@ -250,7 +253,7 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   playbookMaps(t, g, plan.playbook);
   // fatigue
   const perf = staffOf(g, t, "performanceCoach")[0];
-  const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6;
+  const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6 + fx.weekly;
   for (const p of players) {
     const injured = p.injuryUntil && p.injuryUntil > g.date;
     p.fatigue = clamp(p.fatigue + (injured ? -15 : plan.load * 0.9 - recover + oblig * 0.5), 0, 100);
@@ -258,7 +261,7 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   // playbook familiarity and chemistry
   for (const m of MAP_POOL) {
     const f = t.tactics.familiarity[m] ?? 50;
-    t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 + plan.scrims * 0.4) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
+    t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 * fx.playbook + plan.scrims * 0.4 * fx.scrim) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
   }
   if (t.id === g.userTeamId && !g.unemployed) weeklyScrims(g, rng, plan.scrims);
   for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
@@ -267,13 +270,13 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
     const fBahasa = share ? (a.languages.includes("en") && b.languages.includes("en") && !a.languages.some((l) => l !== "en" && b.languages.includes(l)) ? 0.7 : 1) : 0.4;
     const both = t.starters.includes(a.id) && t.starters.includes(b.id) ? 1 : 0.5;
     const k = pairKey(a.id, b.id);
-    g.chemistry[k] = clamp((g.chemistry[k] ?? 30) + 0.8 * plan.scrims * 0.35 * fBahasa * both, 0, 100);
+    g.chemistry[k] = clamp((g.chemistry[k] ?? 30) + 0.8 * plan.scrims * 0.35 * fBahasa * both * fx.scrim, 0, 100);
   }
   // injuries (RSI)
   const prevent = perf?.attrs.cegahCedera ?? 4;
   for (const p of players) {
     if (p.injuryUntil && p.injuryUntil > g.date) continue;
-    const risk = 0.0015 + p.hidden.rawanCedera * 0.0003 + Math.max(0, p.fatigue - 50) / 100 * 0.03 - prevent * 0.00008;
+    const risk = (0.0015 + p.hidden.rawanCedera * 0.0003 + Math.max(0, p.fatigue - 50) / 100 * 0.03 - prevent * 0.00008) * fx.injury;
     if (rng.chance(Math.max(0.0005, risk))) {
       const weeks = rng.int(1, 6);
       p.injuryUntil = addDays(g.date, weeks * 7);
@@ -295,7 +298,8 @@ function weekly(g: GameState, rng: Rng) {
   for (const p of Object.values(g.players)) if (isProspect(p)) developPlayer(g, rng, p, null, null, 0.6);
   for (const p of Object.values(g.players)) if (p.loan && p.teamId && g.teams[p.teamId].starters.includes(p.id)) developPlayer(g, rng, p, g.teams[p.teamId], null, 0.35);
   const userPlan = planSummary(user);
-  for (const p of academyPlayers(g)) if (!p.loan) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
+  for (const p of academyPlayers(g)) if (!p.loan) developPlayer(g, rng, p, user, userPlan, academyAttention(g, p));
+  infraWeekly(g, rng);
   // morale drift
   for (const t of Object.values(g.teams)) for (const id of t.playerIds) {
     const p = g.players[id];
@@ -439,6 +443,7 @@ function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
 function monthly(g: GameState, rng: Rng) {
   const user = g.teams[g.userTeamId];
   if (!g.unemployed) { sponsorsMonthly(g, rng); academyMonthly(g, rng); fansMonthly(g); ownerMonthly(g); if (g.date.slice(5, 7) === "07") retirementWarnings(g); }
+  infraMonthly(g, rng);
   openCircuitMonthly(g, rng);
   if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
@@ -452,13 +457,13 @@ function monthly(g: GameState, rng: Rng) {
       // backers and local sponsors pay more for a club with a name: a dominant side about breaks even
       const cover = 0.55 + clamp((t.reputation - 800) / 1500, 0, 1) * 0.35;
       const backers = Math.round((wages * cover + t.fans * 0.15 + 2000) / 100) * 100;
-      const house = -1500 * t.facilities;
+      const house = -infraUpkeep(t);
       // jerseys and content sell too, at a smaller scale than for a VCT team
-      const merch = Math.round(t.fans * 0.25 * fanMerchMul(g.board?.fanMood ?? 60) / 12 / 100) * 100;
+      const merch = Math.round(t.fans * 0.25 * fanMerchMul(g.board?.fanMood ?? 60) * clubFx(g, t).content / 12 / 100) * 100;
       t.balance += backers + house + merch;
       ledger(g, "Backer & sponsor lokal", backers, "Investor dan sponsor lokal klub tier 2");
       if (merch) ledger(g, "Merch & konten", merch, "Jersey, merchandise dan konten");
-      ledger(g, "Fasilitas", house, "Gaming house dan peralatan");
+      ledger(g, "Fasilitas", house, "Sewa gedung, peralatan dan ruangan");
       continue;
     }
     if (t.tier) continue;
@@ -469,7 +474,7 @@ function monthly(g: GameState, rng: Rng) {
       ledger(g, "Partner Riot", m.partner, t.partner ? "Pembayaran partner dan kapsul tim" : "Milestone pay tim non-partner");
       ledger(g, "Sponsor", m.sponsor, "Kontrak sponsor dan sponsor lokal");
       ledger(g, "Merch & konten", m.merch, "Penjualan dan konten");
-      ledger(g, "Fasilitas", m.facilities, "Gaming house dan peralatan");
+      ledger(g, "Fasilitas", m.facilities, "Sewa gedung, peralatan dan ruangan");
       ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
     }
   }
@@ -1034,7 +1039,9 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   const before = g.inbox.filter((m) => m.important && !m.read).length;
   g.date = addDays(g.date, 1);
   // daily fatigue recovery
-  for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
+  infraDaily(g);
+  const mine = clubFx(g, g.teams[g.userTeamId]).daily;
+  for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (p.teamId === g.userTeamId ? mine : 1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
   // a user match left behind (two on one day, a bracket that ran late) is played today instead of never
   if (!g.unemployed) for (const f of g.fixtures) if (f.date < g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId)) f.date = g.date;
   // AI matches today

@@ -10,6 +10,7 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { useGame } from "./game/store";
 import { Club } from "./screens/Club";
+import { Facilities } from "./screens/Facilities";
 import { Competitions } from "./screens/Competitions";
 import { DataHub } from "./screens/DataHub";
 import { Dynamics } from "./screens/Dynamics";
@@ -64,6 +65,7 @@ export function App() {
           <Route path="/compare" element={<Compare />} />
           <Route path="/finances" element={<Finances />} />
           <Route path="/club" element={<Club />} />
+          <Route path="/facilities" element={<Facilities />} />
           <Route path="/match/:id" element={<MatchDay />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

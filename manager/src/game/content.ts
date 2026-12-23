@@ -4,6 +4,7 @@
 // allowed grow unhappy. The club can also run its own content team (vlogs, behind the scenes,
 // a creator house), which costs money each month, earns from the fan base and grows it.
 import { addMsg, ledger } from "./inbox";
+import { clubFx } from "./infra";
 import { clamp } from "./rng";
 import type { GameState, Player, Team } from "./types";
 
@@ -47,7 +48,7 @@ function hype(g: GameState, t: Team) {
 export function streamIncome(g: GameState, p: Player, h = hoursOf(g, p)) {
   const t = p.teamId ? g.teams[p.teamId] : null;
   const viewers = followers(p) * 0.004 * (t ? hype(g, t) : 1);
-  return Math.round(viewers * h * 4.3 * 0.06);
+  return Math.round(viewers * h * 4.3 * 0.06 * (t ? clubFx(g, t).content : 1));
 }
 
 /** Weekly fatigue and stress cost of streaming, applied to the user's players. */
@@ -83,7 +84,7 @@ export function contentMonthly(g: GameState) {
     if (p?.contract?.streaming) share += Math.round(streamIncome(g, p) * CLUB_SHARE);
   }
   const H = HOUSES[s.house];
-  const house = s.house === "none" ? 0 : Math.round(t.fans * H.perFan * hype(g, t)) - H.cost;
+  const house = s.house === "none" ? 0 : Math.round(t.fans * H.perFan * hype(g, t) * clubFx(g, t).content) - H.cost;
   if (s.house !== "none") t.fans = Math.round(t.fans * (1 + H.growth));
   t.balance += share + house;
   if (share) ledger(g, "Streaming & konten", share, `Bagi hasil streaming ${Math.round(CLUB_SHARE * 100)}%`);
