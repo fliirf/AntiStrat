@@ -14,6 +14,7 @@ import { useG } from "../game/store";
 import type { Competition, Fixture, GameState } from "../game/types";
 import { duelColors } from "../components/clubColor";
 import { monthlyNet, nextChance, seasonSteps, todos, week } from "../components/home";
+import { GuidePanel, PhasePanel } from "../components/PhasePanel";
 import { Icon } from "../components/icons";
 import { MatchPoster } from "../components/MatchPoster";
 import { Bar, Crest, Meter, Panel, Portrait, Spark, TeamLink } from "../components/ui";
@@ -30,11 +31,13 @@ export function Home() {
       <div className="home">
         <div className="col">
           <Hero g={g} />
+          <GuidePanel />
           <WeekPanel g={g} />
           <FivePanel g={g} />
         </div>
         <div className="col">
           <TodoPanel g={g} />
+          <PhasePanel />
           <CompPanel g={g} />
           <NewsPanel g={g} />
         </div>
@@ -109,7 +112,7 @@ function TodoPanel({ g }: { g: GameState }) {
           <span className="go"><Icon name="arrow" size={16} /></span>
         </Link>
       ))}
-      {list.length > shown.length && <div className="faint" style={{ padding: "8px 16px" }}>Dan {list.length - shown.length} hal lain di Inbox dan Roster.</div>}
+      {list.length > shown.length && <div className="faint" style={{ padding: "8px 16px" }}>Dan {list.length - shown.length} hal lain di Agenda, Inbox, dan Roster.</div>}
       {!list.length && <div className="empty">Tidak ada yang mendesak. Tekan Lanjut untuk memajukan waktu.</div>}
       {lock && <div className="note warn" style={{ borderRadius: 0 }}>Roster lock {lock.short} sampai {fmtDate(lock.rosterLock![1])}. Transfer belum bisa diproses.</div>}
     </Panel>

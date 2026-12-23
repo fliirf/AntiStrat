@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { missionStaff } from "../game/scoutmissions";
+import { MissionPanel } from "../components/Missions";
 import { useNavigate } from "react-router-dom";
 import { ageOn } from "../game/dates";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
@@ -12,7 +14,7 @@ export function Scouting() {
   const g = useG();
   const act = useGame((s) => s.act);
   const nav = useNavigate();
-  const [tab, setTab] = useState<"search" | "shortlist">("search");
+  const [tab, setTab] = useState<"kirim" | "search" | "shortlist">(() => (missionStaff(g).free.length && !g.daily?.missions.length ? "kirim" : "search"));
   const [tier, setTier] = useState<"all" | "tier1" | "challengers" | "free">("all");
   const [cls, setCls] = useState<AgentClass | "all">("all");
   const [maxAge, setMaxAge] = useState(30);
@@ -44,7 +46,8 @@ export function Scouting() {
   return (
     <>
       <PageHead title="Scouting" sub={scouts.length ? `${scouts.length} scout aktif: ${scouts.map((s) => `${s.name} (${s.scoutFocus === "challengers" ? "Challengers" : REGION_NAMES[s.scoutFocus as keyof typeof REGION_NAMES] ?? s.scoutFocus})`).join(", ")}` : "Belum ada scout. Rekrut di layar Staf."} />
-      <Tabs tabs={[["search", "Cari pemain"], ["shortlist", `Shortlist (${g.shortlist.length})`]]} value={tab} onChange={setTab} />
+      <Tabs tabs={[["kirim", "Kirim scout"], ["search", "Cari pemain"], ["shortlist", `Shortlist (${g.shortlist.length})`]]} value={tab} onChange={setTab} />
+      {tab === "kirim" ? <MissionPanel /> : <>
       <div className="row wrap" style={{ marginBottom: 12 }}>
         <input placeholder="Cari handle…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={tier} onChange={(e) => setTier(e.target.value as typeof tier)}><option value="all">Semua status</option><option value="tier1">Tim VCT</option><option value="challengers">Klub tier 2</option><option value="free">Free agent (tanpa klub)</option></select>
@@ -88,6 +91,7 @@ export function Scouting() {
         {rows.length === 0 && <div className="empty">{tab === "shortlist" ? "Shortlist kosong. Tandai pemain dengan ☆." : "Tidak ada pemain yang cocok."}</div>}
       </Panel>
       <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Pengetahuan naik tiap minggu dari scout (sesuai region tugasnya), shortlist, dan analyst (lawan berikutnya). Atribut tampil sebagai rentang sampai pengetahuan tinggi.</div>
+      </>}
     </>
   );
 }

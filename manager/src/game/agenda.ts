@@ -143,6 +143,34 @@ export function answerItem(g: GameState, rng: Rng, id: string, choice: number, a
   return text;
 }
 
+/** One item handed over right now: the staff member decides, as well as he can. */
+export function staffAnswer(g: GameState, rng: Rng, id: string): string | null {
+  const x = daily(g).items.find((y) => y.id === id);
+  if (!x || x.chosen !== undefined) return null;
+  const duty = KIND[x.kind].duty;
+  if (x.kind === "scrim") return answerItem(g, rng, id, x.d.keys!.indexOf("auto"), true);
+  return answerItem(g, rng, id, duty ? staffPick(x.by ? g.staff[x.by] ?? null : null, duty, rng, x.rec, x.options.length) : x.rec, true);
+}
+
+/** Pick a training programme from any screen; closes this week's meeting when it is still open. */
+export function chooseProgram(g: GameState, rng: Rng, key: ProgramKey): string {
+  const x = openItems(g).find((y) => y.kind === "rapat"), i = x?.d.keys?.indexOf(key) ?? -1;
+  if (x && i >= 0) return answerItem(g, rng, x.id, i)!;
+  applyProgram(g, key);
+  return `Program latihan sekarang: ${programOf(key)!.label}.`;
+}
+
+/** Ask a club for scrims (or "auto" to let staff search) from any screen; closes the open booking item once agreed. */
+export function chooseScrim(g: GameState, rng: Rng, key: string): string {
+  const x = openItems(g).find((y) => y.kind === "scrim"), i = x?.d.keys?.indexOf(key) ?? -1;
+  if (x && i >= 0) return answerItem(g, rng, x.id, i)!;
+  let text: string;
+  if (key === "auto") { const p = autoBook(g, rng); text = p ? `${p.name} setuju scrim minggu ini.` : "Tidak ada tim yang mau scrim minggu ini."; }
+  else { const p = g.teams[key]; text = askPartner(g, rng, key, g.manager.name) ? `${p.name} setuju. Scrim minggu ini lawan mereka.` : `${p.name} menolak.`; }
+  if (booking(g).partner) { log(g, text); if (x) { x.chosen = 0; x.outcome = text; x.closed = g.date; } }
+  return text;
+}
+
 /** End of the day: staff settle what the manager left open. */
 export function settleDue(g: GameState, rng: Rng) {
   for (const x of openItems(g)) if (x.due <= g.date) {
@@ -395,7 +423,7 @@ function autoScoutLog(g: GameState, rng: Rng) {
 /** First day at a club: hold the opening meetings at once so there is something to decide. */
 export function openAgenda(g: GameState, rng: Rng) {
   daily(g);
-  if (g.unemployed || daily(g).items.length) return;
+  if (g.unemployed || !me(g)?.tactics || daily(g).items.length) return;
   weeklyMeeting(g, rng); scrimBooking(g, rng);
 }
 

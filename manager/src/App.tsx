@@ -5,6 +5,7 @@ import { Press } from "./screens/Press";
 import { Social } from "./screens/Social";
 import { Career } from "./screens/Career";
 import { Compare } from "./screens/Compare";
+import { Agenda } from "./screens/Agenda";
 import { Academy } from "./screens/Academy";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
@@ -39,6 +40,7 @@ export function App() {
         <Route path="/new" element={<NewGame />} />
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
+          <Route path="/agenda" element={<Agenda />} />
           <Route path="/inbox" element={<Inbox />} />
           <Route path="/roster" element={<Roster />} />
           <Route path="/player/:id" element={<PlayerProfile />} />
@@ -46,6 +48,7 @@ export function App() {
           <Route path="/dynamics" element={<Dynamics />} />
           <Route path="/tactics" element={<Tactics />} />
           <Route path="/training" element={<Training />} />
+          <Route path="/training/:tab" element={<Training />} />
           <Route path="/academy" element={<Academy />} />
           <Route path="/staff" element={<StaffScreen />} />
           <Route path="/schedule" element={<Schedule />} />

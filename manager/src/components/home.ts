@@ -1,6 +1,8 @@
 // What the dashboard shows, worked out from the game state (read only).
 import { isMine } from "../game/competition";
-import { addDays, daysBetween, fmtDate, fmtShort, weekday } from "../game/dates";
+import { addDays, daysBetween, fmtDate, fmtShort } from "../game/dates";
+import { KIND, openItems } from "../game/agenda";
+import { sessionsOn } from "../game/daily";
 import { infraTodos } from "../game/infra";
 import { nextUserFixture } from "../game/competition";
 import { lineupIssues, rosterIssues } from "../game/rules";
@@ -34,6 +36,8 @@ export function todos(g: GameState): Todo[] {
   }
   if (!g.unemployed) for (const x of infraTodos(g)) out.push({ ...x, icon: "home", to: "/facilities" });
   if (!g.unemployed && g.academy?.trial) out.push({ key: "trial", icon: "team", tone: "accent", title: "Hasil seleksi akademi menunggu", sub: `Pilih pemain sebelum ${fmtShort(g.academy.trial.until)}`, to: "/academy" });
+  // oldest first: the training meeting comes before the scrims that depend on it
+  for (const x of [...openItems(g)].reverse()) out.push({ key: x.id, icon: KIND[x.kind].icon, tone: "accent", title: x.title, sub: x.due <= g.date ? `${KIND[x.kind].label}, putuskan hari ini atau staf yang jawab` : `${KIND[x.kind].label}, sampai ${fmtShort(x.due)}`, to: "/agenda" });
   if (g.press?.open) out.push({ key: "press", icon: "mic", tone: "accent", title: "Konferensi pers menunggu", sub: "Wartawan sudah siap dengan pertanyaan", to: "/press" });
   for (const m of g.inbox) {
     const a = m.action && !m.resolved ? ACTION[m.action.type] : undefined;
@@ -48,7 +52,7 @@ export function todos(g: GameState): Todo[] {
   const hurt = ps.filter((p) => p.injuryUntil && p.injuryUntil > g.date && !team.starters.includes(p.id));
   one("hurt", "medical", hurt.map((p) => p.id), `${names(g, hurt.map((p) => p.id))} cedera`, hurt.map((p) => `${p.handle} sampai ${fmtShort(p.injuryUntil!)}`).join(", "), "/roster");
   const tired = ps.filter((p) => p.fatigue > 65).map((p) => p.id);
-  one("tired", "medical", tired, `${names(g, tired)} kelelahan`, "Fatigue di atas 65, risiko cedera naik", "/training");
+  one("tired", "medical", tired, `${names(g, tired)} kelelahan`, "Fatigue di atas 65, risiko cedera naik", "/training/pemain");
   const low = ps.filter((p) => p.morale < 40).map((p) => p.id);
   one("low", "mood", low, `Morale ${names(g, low)} rendah`, "Di bawah 40, performa ikut turun", "/dynamics");
   const ending = ps.filter((p) => p.contract && !p.loan && !p.preContract && daysBetween(g.date, p.contract.end) < 120).sort((a, b) => a.contract!.end.localeCompare(b.contract!.end));
@@ -81,11 +85,10 @@ export interface Day { date: string; match?: Fixture; sessions: string[] }
 
 /** The coming seven days: training sessions, or the match that replaces them. */
 export function week(g: GameState): Day[] {
-  const plan = g.teams[g.userTeamId].tactics.training.week;
   return Array.from({ length: 7 }, (_, i) => {
     const date = addDays(g.date, i);
     const match = g.fixtures.find((f) => f.date === date && (f.home === g.userTeamId || f.away === g.userTeamId));
-    return { date, match, sessions: [...new Set(plan[weekday(date)].map((s) => SESSION_LABEL[s]))] };
+    return { date, match, sessions: [...new Set(sessionsOn(g, date).map((s) => SESSION_LABEL[s]))] };
   });
 }
 

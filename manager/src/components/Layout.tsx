@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { mustSee, openItems, nextStop } from "../game/agenda";
+import { daily } from "../game/daily";
+import { GUIDE_PAGES } from "../game/phase";
 import { isRosterLocked } from "../game/calendar";
 import { nextUserEvent } from "../game/competition";
-import { fmtLong, fmtShort } from "../game/dates";
+import { dayName, fmtLong, fmtShort, weekday } from "../game/dates";
 import { money } from "../game/format";
 import { downloadSave, useGame } from "../game/store";
 import { clubVars } from "./clubColor";
@@ -34,7 +37,12 @@ export function Layout() {
     const t = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(t);
   }, [toast, setToast]);
-  useEffect(() => { remember(pathname); main.current?.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    remember(pathname); main.current?.scrollTo(0, 0);
+    // the beginner's guide ticks off pages once they have been opened
+    const d = useGame.getState().game?.daily;
+    if (d && !d.guideOff && GUIDE_PAGES.includes(pathname) && !d.seen?.includes(pathname)) useGame.getState().act((x) => { (daily(x).seen ??= []).push(pathname); });
+  }, [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === " " && e.target === document.body) { e.preventDefault(); document.getElementById("continue-btn")?.click(); }
@@ -52,9 +60,15 @@ export function Layout() {
   const lock = isRosterLocked(g.comps, g.date);
   const section = sectionOf(pathname, g);
 
+  const open = openItems(g).length;
+  const waiting = mustSee(g).length;
+  const stop = nextStop(g);
+
   const onContinue = () => {
     if (g.gameOver || busy) return;
     if (g.pendingMatch) { nav(`/match/${g.pendingMatch}`); return; }
+    // open decisions first; pressing Lanjut on the agenda itself leaves them to the staff
+    if (waiting && pathname !== "/agenda") { nav("/agenda"); return; }
     setBusy(true);
     // let the button repaint first: simulating several weeks blocks the page for a moment
     setTimeout(() => {
@@ -63,6 +77,7 @@ export function Layout() {
         const now = useGame.getState().game!;
         if (stop === "match") nav(`/match/${now.pendingMatch}`);
         else if (stop === "prep") nav(`/match/${now.prep!.fixture}`);
+        else if (stop === "agenda") nav("/agenda");
         else if (stop === "inbox") nav("/inbox");
       } finally { setBusy(false); }
     }, 30);
@@ -92,13 +107,15 @@ export function Layout() {
             <Link to="/finances" className="hide-sm fact"><span className="k">Saldo</span><span className={`v ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</span></Link>
             {(nf || slot) && <Link to={nf ? `/match/${nf.id}` : `/competitions/${slot!.compId}`} className="hide-md fact"><span className="k">Berikutnya</span><span className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : `${fmtShort(slot!.date)} · ${slot!.label}`}</span></Link>}
             <button id="continue-btn" className="btn primary continue" onClick={onContinue} disabled={!!g.gameOver || busy} title="Spasi">
-              {busy ? "Memproses…" : g.pendingMatch ? "Ke match" : "Lanjut"} <Icon name="next" size={15} />
+              <b>{busy ? "Memproses…" : g.pendingMatch ? "Ke match" : waiting && pathname !== "/agenda" ? "Ke agenda" : "Lanjut"}</b>
+              {!busy && !g.pendingMatch && !g.unemployed && <span className="hide-sm">{waiting ? (pathname === "/agenda" ? `${waiting} keputusan jadi urusan staf` : `${waiting} keputusan`) : `${dayName(weekday(stop.date))} ${fmtShort(stop.date)}, ${stop.label}`}</span>}
+              <Icon name="next" size={15} />
             </button>
           </div>
         </header>
         <nav className="subnav" aria-label={section.label}>
           {section.pages.map(([to, label]) => (
-            <NavLink key={to} to={to}>{label}{to === "/inbox" && unread > 0 && <i className="count">{unread}</i>}</NavLink>
+            <NavLink key={to} to={to}>{label}{to === "/agenda" && open > 0 && <i className="count">{open}</i>}{to === "/inbox" && unread > 0 && <i className="count">{unread}</i>}</NavLink>
           ))}
         </nav>
         <main className="content" ref={main}><Outlet /></main>
