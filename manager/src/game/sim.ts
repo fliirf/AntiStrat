@@ -39,10 +39,10 @@ const NO_FX: RoundFx = { pre: 0, post: 0, plant: 1, entry: -1, lurker: -1, carri
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 // SKILL and AGG are fitted to real pro stat spreads by scripts/calibrate.ts (see scripts/calibrate/README.md).
 export const K = {
-  SKILL: 0.024, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.7, HOLD_PRE: 0.54, HOLD_POST: 0.32, NUMBERS: 0.25, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
-  PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 0.9, EDGE_3V2: 0.45, EDGE_2V1: 1.35, ARMOR: 0.28,
-  // saving: chance a side that is two or more down gives the round up to keep its guns
-  SAVE_ATK: 0.35, SAVE_DEF: 0.45,
+  SKILL: 0.0235, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.62, HOLD_PRE: 0.54, HOLD_POST: 0.32, NUMBERS: 0.25, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
+  PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 0.8, EDGE_3V2: 0.45, EDGE_2V1: 1.35, ARMOR: 0.28,
+  // saving: chance per fight that a side two or more down gives the round up to keep its guns
+  SAVE_ATK: 0.13, SAVE_DEF: 0.16,
   // ultimates: points needed, chance a ready player uses it in a buy round, and what it is worth (duel logits)
   ULT_COST: 7, ULT_ORB: 1.1, ULT_USE: 0.45, ULT_DUEL: 0.55, ULT_TEAM: 0.16,
 };

@@ -11,6 +11,7 @@ npx vite-node scripts/calibrate/engine.ts    # 1. engine constants (prints SKILL
 npx vite-node scripts/calibrate/players.ts   # 2. per-player fit -> calibration.json (~5 min)
 npx vite-node scripts/calibrate/verify.ts    # 3. per-player check (~3 min)
 npx vite-node scripts/calibrate/league.ts 20 # 4. team check: four leagues, 20 seasons each
+npx vite-node scripts/calibrate/rounds.ts 6000 # 5. round check: attack share, eco, clutch, saves (--fit refits the map bias)
 ```
 
 ## Targets (`targets.ts`)
@@ -121,3 +122,27 @@ the same offset times the fitted duel-points-per-rating slope (17.6).
 Average CA change of tier-2 players: Türkiye +4.4, NA +3.9, Korea +3.0 ... South Asia -1.5, Latin
 America -5.0. EMEA rests on few known places (2023-24 standings were incomplete), so its offsets are
 mostly prior.
+
+## Round economy, saves and ultimates (`roundeco.ts`, `rounds.ts`)
+
+The TS engine used one team wallet that always bought five fresh rifles. It now keeps credits, gun and
+shields per player with VALORANT's own prices and rewards: survivors keep their kit, a side two or more
+down may save, richer players drop for poorer ones. Ultimates charge from kills, deaths and orbs and are
+used on buy rounds. Each map has its own attack bias (`data/mapbias.ts`). Constants refitted afterwards.
+
+| 6000 maps, random VCT pairings | before | after | goal |
+|---|---|---|---|
+| attack rounds won | 50.6% | 49.5% | 49% ±2 |
+| round 2 after a won pistol | 88.1% | 87.0% | 90% ±3 |
+| eco beats full buy | 11.3% | 13.4% | 13% ±3 |
+| 1vX won | 15.8% | 15.3% | 15.5% ±1.5 |
+| attack wins after plant | 69.2% | 68.0% | 68% ±3 |
+| first blood wins the round | 71.1% | 71.5% | 72% ±3 |
+
+The Python engine already had this economy; it has no ultimates.
+
+## World turnover (`npm run playtest -- 9 asli-pacific`, seeds 21-23)
+
+The playtest prints the age and level of VCT starters and club money every season. The world should keep
+the age pyramid of the real database. Knobs: `REGEN` and `retireBase` (lifecycle.ts), `AGE_DECLINE`
+(advance.ts), `clubEye` (player.ts, how AI clubs price youth), `CLUBFIN` (clubfinance.ts).
