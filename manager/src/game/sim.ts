@@ -15,9 +15,12 @@ import { teamForm } from "./form";
 import { buyOf, cardLabel, counterApproach, counterSetup, iglAttack, iglDefense, masteryTable, placeDefense, planOf, roundEdge, sitesOf, thinnestSite,
   type AtkCall, type BuyRules, type Calls, type CardKey, type DefCall, type MapPlan, type Placement, type Seen, type Site } from "./gameplan";
 import { feel, moodShift, pressureAt, startVital, timeoutEffect, type TimeoutKind, type Vital } from "./mood";
+import { agentClass } from "./data/agents";
+import { MAP_BIAS } from "./data/mapbias";
+import { ECO, newKits, packKit, payRound, teamBuy, type Kit } from "./roundeco";
 import { ageOn } from "./dates";
 import { RULES } from "./rules";
-import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
+import type { AgentClass, BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
 
 export const ENGINE_ATTRS = ["aim", "reaksi", "headshot", "spray", "movement", "positioning", "trading", "teamwork", "clutch", "composure", "konsistensi"] as const;
 export type EngineAttrs = Record<(typeof ENGINE_ATTRS)[number] | "agresi", number>;
@@ -29,22 +32,29 @@ export interface SimTeam {
   brain?: number;
   /** Drill level per card (0-100) and how well the IGL reads the other side (0-1). */
   mastery?: Record<CardKey, number>; igl?: number;
+  /** Class of the agent each player is on (what his ultimate does). */
+  cls?: AgentClass[];
 }
 /** Per-round plan effects passed to the duel loop: phase edges and role indexes. */
-interface RoundFx { pre: number; post: number; plant: number; entry: number; lurker: number; carrier: number; op: number; place?: Placement; retake?: boolean }
+interface RoundFx { pre: number; post: number; plant: number; entry: number; lurker: number; carrier: number; op: number; place?: Placement; retake?: boolean; noSave?: boolean }
+const NO_ULT: Set<number> = new Set();
 const NO_FX: RoundFx = { pre: 0, post: 0, plant: 1, entry: -1, lurker: -1, carrier: -1, op: -1 };
 
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 // SKILL and AGG are fitted to real pro stat spreads by scripts/calibrate.ts (see scripts/calibrate/README.md).
 export const K = {
-  SKILL: 0.025, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.4, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
-  LOCAL: 0.2, CARDS: 0.8,
-  PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.1, BONUS_ARMOR: 0.5,
+  SKILL: 0.024, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.8, HOLD_PRE: 0.74, HOLD_POST: 0.52, NUMBERS: 0.25, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
+  LOCAL: 0.3, CARDS: 0.8,
+  PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.0, EDGE_3V2: 0.45, EDGE_2V1: 1.75, ARMOR: 0.28,
+  // saving: chance a side that is two or more down gives the round up to keep its guns
+  SAVE_ATK: 0.35, SAVE_DEF: 0.45,
+  // ultimates: points needed, chance a ready player uses it in a buy round, and what it is worth (duel logits)
+  ULT_COST: 7, ULT_ORB: 1.1, ULT_USE: 0.45, ULT_DUEL: 0.55, ULT_TEAM: 0.16,
 };
 const EDGE = (a: number, d: number) => {
   if (a === d) return 0;
   const hi = Math.max(a, d), lo = Math.min(a, d);
-  const e = hi === 3 && lo === 1 ? K.EDGE_3V1 : hi === 3 ? 0.6 : 0.7;
+  const e = hi === 3 && lo === 1 ? K.EDGE_3V1 : hi === 3 ? K.EDGE_3V2 : K.EDGE_2V1;
   return a > d ? e : -e;
 };
 
@@ -109,6 +119,7 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
   // the call comes from the best in-game leader in the five
   const igl = Math.max(...lineup.map((id) => { const p = g.players[id]; return (0.6 * p.attrs.gameSense + 0.4 * p.attrs.komunikasi) * (p.primaryRole === "igl" ? 1 : 0.8); }));
   return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team), fx,
+    cls: lineup.map((id) => (comp[id] ? agentClass(comp[id]) : g.players[id].cls)),
     plan, buy: buyOf(team), fam: team.tactics.familiarity[mapId] ?? 50, brain: lineup.reduce((s, id) => s + brainOf(g.players[id]), 0) / lineup.length,
     mastery: masteryTable(team), igl: clamp((igl - 6) / 12, 0.1, 1) };
 }
@@ -119,27 +130,9 @@ const aggW = (agresi: number) => Math.exp(K.AGG * (agresi - 10));
 
 const duelSkill = (a: EngineAttrs) => 0.35 * a.aim + 0.2 * a.reaksi + 0.15 * a.headshot + 0.1 * a.spray + 0.1 * a.movement + 0.1 * a.positioning;
 
-interface Eco { credits: number; streak: number; wonLast: boolean }
+interface TeamEco { kits: Kit[]; streak: number }
 
-function buy(e: Eco, pistol: boolean, ot: boolean, must: boolean, forceStreak = 2, r2force = false): [string, number] {
-  if (ot) return ["full", 3];
-  if (pistol) { e.credits -= 500; return ["pistol", 1]; }
-  if (e.credits >= 3900) { e.credits -= 3900; return ["full", 3]; }
-  if (e.wonLast) { e.credits -= Math.min(e.credits, 1500); return ["bonus", 2]; }
-  if (r2force && e.credits >= 1800) { e.credits -= 1800; return ["force", 2]; }
-  if (e.credits >= 2300 && (e.streak >= forceStreak || must)) { e.credits -= 2300; return ["force", 2]; }
-  e.credits -= Math.min(e.credits, 300);
-  return ["eco", 1];
-}
-
-/** A buy the manager ordered; undefined when it does not apply (nothing ordered, or not enough money to force). */
-function calledBuy(e: Eco, call?: "force" | "save"): [string, number] | undefined {
-  if (call === "save") { e.credits -= Math.min(e.credits, 300); return ["eco", 1]; }
-  if (call === "force" && e.credits >= 1500 && e.credits < 3900) { e.credits -= Math.min(e.credits, 2300); return ["force", 2]; }
-  return undefined;
-}
-
-function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: number, formA: number[], formD: number[], bias: number, ph: RoundFx = NO_FX) {
+function playRound(rng: Rng, att: SimTeam, def: SimTeam, kitA: Kit[], kitD: Kit[], formA: number[], formD: number[], bias: number, ph: RoundFx = NO_FX, ultA: Set<number> = NO_ULT, ultD: Set<number> = NO_ULT) {
   let carrierDown = false;
   const alive = { a: [0, 1, 2, 3, 4], d: [0, 1, 2, 3, 4] };
   const kills: Record<string, number> = {};
@@ -149,12 +142,27 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   let plantAfter: number | null = null;
   // the smarter side wins a share of every fight through better utility, info and calls
   const brain = K.BRAIN * ((att.brain ?? 0) - (def.brain ?? 0));
+  // ultimates in play: duelists win their own fights with it, initiators and controllers open the site
+  // for everyone (attack before the plant, defense on the retake), sentinels hold it
+  const clsOf = (t: SimTeam, i: number) => t.cls?.[i] ?? "duelist";
+  const ultZ = (t: SimTeam, set: Set<number>, side: "a" | "d", i: number, planted: boolean) => {
+    if (!set.size) return 0;
+    let z = 0;
+    for (const u of set) {
+      const c = clsOf(t, u);
+      if (c === "duelist") { if (u === i) z += K.ULT_DUEL; }
+      else if (c === "sentinel") z += side === "d" || planted ? K.ULT_TEAM : K.ULT_TEAM * 0.5;
+      else z += side === "a" ? (planted ? K.ULT_TEAM * 0.6 : K.ULT_TEAM) : planted ? K.ULT_TEAM * 1.3 : K.ULT_TEAM * 0.7;
+    }
+    return z;
+  };
+  let saved: "a" | "d" | null = null;
   const lone: Partial<Record<"a" | "d", number>> = {};
   const S = (side: "a" | "d", i: number) => {
     const t = side === "a" ? att : def, f = t.fx?.[i];
     let s = duelSkill(t.attrs[i]) + (side === "a" ? formA : formD)[i];
     if (f) {
-      if ((side === "a" ? tierA : tierD) === 1) s += f.low;
+      if ((side === "a" ? kitA : kitD)[i].tier === 1) s += f.low;
       if (!fb) s += f.open;
       if (planted && side === "d") s += f.retake;
     }
@@ -165,8 +173,16 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
   const place = ph.place;
   const REF = [3, 2, 2];
   const here = (i: number) => !place || planted || place.arr[i] <= feed.length;
-  if (ph.retake && rng.chance(0.62)) { planted = true; plantAfter = 0; }
+  if (ph.retake && rng.chance(0.5)) { planted = true; plantAfter = 0; }
   while (alive.a.length && alive.d.length) {
+    // giving the round up to keep the guns: attackers who are far down without a plant, defenders who
+    // face a hopeless retake (never on the last round of a half or at map point: ph.noSave)
+    if (fb && !ph.noSave) {
+      const down = planted ? alive.a.length - alive.d.length : alive.d.length - alive.a.length;
+      const side = planted ? "d" : "a";
+      const worth = alive[side].filter((i) => (side === "a" ? kitA : kitD)[i].tier === 3).length;
+      if (down >= 2 && worth && alive[side].length <= 2 && rng.chance(planted ? K.SAVE_DEF : K.SAVE_ATK)) { saved = side; break; }
+    }
     let present = alive.d.filter(here);
     if (!present.length) {                       // nobody home: free plant, then the retake
       planted = true; plantAfter = feed.length;
@@ -176,11 +192,12 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     // Aggressive players take more duels on both sides, most of all the opening one (vlr first-duel share
     // runs from ~12% for passive controllers to ~33% for entry duelists; scripts/calibrate.ts fits AGG).
     const ai = rng.weighted(alive.a.map((i) => [i, aggW(att.attrs[i].agresi) * (!fb && i === ph.entry ? K.ENTRY : 1) * (!planted && i === ph.lurker ? 0.3 : 1)] as [number, number]));
-    const di: number = !fb && tierD === 3 && present.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(present.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
-    let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + brain + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
+    const di: number = !fb && kitD[ph.op]?.tier === 3 && present.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(present.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
+    let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + brain + EDGE(kitA[ai].tier, kitD[di].tier) + K.ARMOR * (kitA[ai].armor - kitD[di].armor)
+      + ultZ(att, ultA, "a", ai, planted) - ultZ(def, ultD, "d", di, planted) + K.NUMBERS * (alive.a.length - alive.d.length);
     z += planted ? K.HOLD_POST + ph.post : -K.HOLD_PRE + ph.pre;
     if (place && !planted) z += K.LOCAL * (alive.d.length - present.length - Math.min(REF[feed.length] ?? 0, alive.d.length));
-    if (!fb && di === ph.op && tierD === 3) z -= 0.08;
+    if (!fb && di === ph.op && kitD[di].tier === 3) z -= 0.08;
     if (!planted && ai === ph.lurker && alive.a.length <= 3) z += 0.08;   // the lurker catches rotations
     if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20) * (att.pp?.tradeMul ?? 1);
     if (lastDeath === "d") z -= K.TRADE * (def.attrs[di].trading / 20) * (def.pp?.tradeMul ?? 1);
@@ -191,6 +208,7 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     const [kSide, kIdx, dSide, dIdx] = aWins ? (["a", ai, "d", di] as const) : (["d", di, "a", ai] as const);
     const kid = (kSide === "a" ? att : def).ids[kIdx];
     kills[kid] = (kills[kid] ?? 0) + 1;
+    (kSide === "a" ? kitA : kitD)[kIdx].credits += ECO.KILL;
     feed.push([kid, (dSide === "a" ? att : def).ids[dIdx]]);
     alive[dSide] = alive[dSide].filter((x) => x !== dIdx);
     if (dSide === "a" && dIdx === ph.carrier && !planted) carrierDown = true;
@@ -203,12 +221,14 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     }
   }
   let winner: "a" | "d", how: string;
-  if (!alive.d.length) { winner = "a"; how = planted ? "detonate" : "elim"; }
+  if (saved === "a") { winner = "d"; how = "time"; }
+  else if (saved === "d") { winner = "a"; how = "detonate"; }
+  else if (!alive.d.length) { winner = "a"; how = planted ? "detonate" : "elim"; }
   else if (planted) {
     if (rng.next() < K.DEFUSE) { winner = "d"; how = "defuse"; } else { winner = "a"; how = "detonate"; }
   } else { winner = "d"; how = "elim"; }
   const clutches = (Object.entries(lone) as ["a" | "d", number][]).filter(([, vs]) => vs >= 1).map(([s, vs]) => ({ side: s, vs, won: s === winner }));
-  return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches, feed, plantAfter };
+  return { winner, how, planted, fb, fbPair, kills, survA: alive.a, survD: alive.d, clutches, feed, plantAfter, saved };
 }
 
 /** Round-by-round map simulation. `simulateMap` runs it to the end; the interactive match screen
@@ -219,7 +239,9 @@ export class MapSim {
   readonly teams: [SimTeam, SimTeam];
   readonly mapId: string;
   private form: number[][];
-  private eco: Eco[] = [{ credits: 800, streak: 0, wonLast: false }, { credits: 800, streak: 0, wonLast: false }];
+  private eco: [TeamEco, TeamEco] = [{ kits: newKits(), streak: 0 }, { kits: newKits(), streak: 0 }];
+  /** Ultimate points of each player (kept over half time, as in the game). */
+  ult: [number[], number[]] = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];
   private aFirst: boolean;
   score: [number, number] = [0, 0];
   rounds: RoundLog[] = [];
@@ -240,6 +262,7 @@ export class MapSim {
   constructor(rng: Rng, A: SimTeam, B: SimTeam, mapId: string, private bias = 0, public teamBias: [number, number] = [0, 0], public autoTimeouts: [boolean, boolean] = [true, true]) {
     this.teams = [A, B];
     this.mapId = mapId;
+    this.bias += MAP_BIAS[mapId] ?? 0;
     this.form = this.teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
     this.aFirst = rng.chance(0.5);
     this.vitals = [A, B].map((t) => t.attrs.map((a) => startVital(rng, a.composure))) as [Vital[], Vital[]];
@@ -250,10 +273,15 @@ export class MapSim {
     const n = this.n + 1, reg = n <= 24;
     return reg ? ((n <= 12) === this.aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === this.aFirst ? 0 : 1);
   }
-  /** Team credits per player, for the buy cards. */
-  money(t: 0 | 1): { credits: number; wonLast: boolean; pistol: boolean } {
-    const n = this.n + 1, pistol = n === 1 || n === 13;
-    return { credits: pistol ? 800 : n > 24 ? 5000 : this.eco[t].credits, wonLast: this.eco[t].wonLast, pistol };
+  /** What the team could buy next round, for the buy cards: average credits and the buy it would make by itself. */
+  money(t: 0 | 1): { credits: number; auto: string; fixed: boolean } {
+    const n = this.n + 1, ot = n > 24, pistol = !ot && (n === 1 || n === 13), last = n === 12 || n === 24;
+    const kits = pistol ? newKits() : ot ? newKits(ECO.OT) : this.eco[t].kits.map((k) => ({ ...k }));
+    const credits = Math.round(kits.reduce((s, k) => s + k.credits, 0) / 50) * 10;
+    const st = this.eco[t].streak, r2 = n === 2 || n === 14, b = this.teams[t].buy;
+    const auto = teamBuy(kits, { pistol, ot, must: !ot && (last || this.score[1 - t] === 12), bonus: r2 && st === 0, streak: st,
+      forceAfter: b?.forceAfter ?? this.teams[t].pp?.forceStreak ?? 2, forceNow: r2 && b?.afterPistolLoss === "force" && st > 0 });
+    return { credits, auto, fixed: pistol || ot };
   }
   timeout(t: 0 | 1, kind: TimeoutKind = "tenang", rng?: Rng): boolean {
     if (this.done || this.timeouts[t] <= 0) return false;
@@ -319,12 +347,17 @@ export class MapSim {
     const attacker = this.nextAttacker();
     const { teams, eco, score, box } = this;
     const pistol = n === 1 || n === 13;
-    if (pistol) for (const e of eco) { e.credits = 800; e.streak = 0; e.wonLast = false; }
+    if (pistol) for (const e of eco) { e.kits = newKits(); e.streak = 0; }
+    if (!reg) for (const e of eco) e.kits = newKits(ECO.OT);
     const r2 = n === 2 || n === 14;
+    const lastOfHalf = n === 12 || n === 24;
     const calls = this.draw(rng);          // before the round counter moves on
     this.n = n;
-    const buys = [0, 1].map((t) => calledBuy(eco[t], pistol || !reg ? undefined : this.calls[t].buy) ?? buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].buy?.forceAfter ?? teams[t].pp?.forceStreak,
-      r2 && teams[t].buy?.afterPistolLoss === "force" && !eco[t].wonLast));
+    const buys = [0, 1].map((t) => teamBuy(eco[t].kits, { pistol, ot: !reg, must: reg && (lastOfHalf || score[1 - t] === 12), bonus: r2 && eco[t].streak === 0,
+      streak: eco[t].streak, forceAfter: teams[t].buy?.forceAfter ?? teams[t].pp?.forceStreak ?? 2,
+      forceNow: r2 && teams[t].buy?.afterPistolLoss === "force" && eco[t].streak > 0,
+      order: this.calls[t].buy }));
+    const kit = [...eco[0].kits, ...eco[1].kits].map(packKit);
     const def = (1 - attacker) as 0 | 1;
     // the two cards: the defenders stand where theirs puts them, the attackers go where theirs says
     const pa = teams[attacker].plan, pd = teams[def].plan;
@@ -352,20 +385,33 @@ export class MapSim {
       ph = { ...ph, pre: ph.pre + K.TACTIC * ((ba?.pistol === "armor" ? 0.05 : 0.03) - (bd?.pistol === "armor" ? 0.05 : 0)),
         post: ph.post + K.TACTIC * ((ba?.pistol === "armor" ? 0.05 : 0) - (bd?.pistol === "utility" ? 0.08 : 0) - (bd?.pistol === "armor" ? 0.05 : 0)) };
     }
-    const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
+    ph = { ...ph, noSave: !reg || lastOfHalf || Math.max(...score) >= 12 };
+    // ready ultimates: used on buy rounds, more often by a drilled team; at most two in one round
+    const ults = [0, 1].map((t) => {
+      const used = new Set<number>();
+      if (pistol || buys[t] === "eco") return used;
+      const drilled = 0.8 + (teams[t].fam ?? 50) / 250;
+      for (let i = 0; i < 5 && used.size < 2; i++) if (this.ult[t][i] >= K.ULT_COST && rng.chance(K.ULT_USE * drilled)) { used.add(i); this.ult[t][i] = 0; }
+      return used;
+    });
     const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0) + this.extra[t];
     const felt = (t: 0 | 1) => this.form[t].map((f, i) => f + moodShift(this.vitals[t][i], teams[t].attrs[i].composure));
-    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], felt(attacker), felt(def),
-      this.bias + armor + K.TACTIC * this.teamBias[attacker] + mom(attacker) - mom(def), ph);
+    const r = playRound(rng, teams[attacker], teams[def], eco[attacker].kits, eco[def].kits, felt(attacker), felt(def),
+      this.bias + K.TACTIC * this.teamBias[attacker] + mom(attacker) - mom(def), ph, ults[attacker], ults[def]);
     for (const t of [0, 1] as const) if (this.boost[t] > 0) this.boost[t]--;
     const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
     const loser = (1 - winner) as 0 | 1;
     score[winner]++;
     this.lossRun[winner] = 0; this.lossRun[loser]++;
-    eco[winner].streak = 0; eco[winner].wonLast = true; eco[winner].credits = Math.min(9000, eco[winner].credits + 3000);
-    eco[loser].wonLast = false; eco[loser].streak = Math.min(eco[loser].streak + 1, 3);
-    eco[loser].credits = Math.min(9000, eco[loser].credits + [1900, 1900, 2400, 2900][eco[loser].streak]);
-    if (r.planted) eco[attacker].credits += 300;
+    eco[winner].streak = 0; eco[loser].streak = Math.min(eco[loser].streak + 1, 3);
+    for (const t of [0, 1] as const) {
+      const surv = t === attacker ? r.survA : r.survD;
+      payRound(eco[t].kits, t === winner, eco[t].streak, surv, t === attacker ? !r.planted : r.how === "detonate", t === attacker && r.planted);
+      // ultimate points: a kill, a death, and the orbs a team picks up in a round
+      teams[t].ids.forEach((id, i) => { this.ult[t][i] = Math.min(K.ULT_COST, this.ult[t][i] + (r.kills[id] ?? 0) + (surv.includes(i) ? 0 : 1)); });
+      if (rng.chance(K.ULT_ORB / 2)) { const i = rng.int(0, 4); this.ult[t][i] = Math.min(K.ULT_COST, this.ult[t][i] + 1); }
+      if (rng.chance(K.ULT_ORB / 2)) { const i = rng.int(0, 4); this.ult[t][i] = Math.min(K.ULT_COST, this.ult[t][i] + 1); }
+    }
     if (site && calls) this.seen[attacker].push({ site, approach: calls.atk.approach, setup: calls.def.setup, won: winner === attacker });
     for (const [id, k] of Object.entries(r.kills)) { box[id].k += k; }
     const sides = { a: teams[attacker], d: teams[def] };
@@ -400,7 +446,9 @@ export class MapSim {
         lossRun: this.lossRun[t], pressure, composure: teams[t].attrs[i].composure }); });
     }
     const vit = (k: keyof Vital) => this.vitals.map((vs) => vs.map((v) => Math.round(v[k]))) as [number[], number[]];
-    const log: RoundLog = { no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills, feed: r.feed, plantAfter: r.plantAfter,
+    const log: RoundLog = { no: n, attacker, buys: [buys[0], buys[1]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills, feed: r.feed, plantAfter: r.plantAfter, kit,
+      ...(r.saved ? { saved: (r.saved === "a" ? attacker : def) as 0 | 1 } : {}),
+      ...(ults[0].size + ults[1].size ? { ults: [0, 1].flatMap((t) => [...ults[t]].map((i) => teams[t].ids[i])) } : {}),
       hr: vit("hr"), conf: vit("conf"), stress: vit("stress"),
       ...(site && calls && place ? { site, plan: [calls.atk.approach, calls.def.setup] as [string, string], read, posts: place.post, arr: place.arr,
         ...(calls.def.setup === "stack" ? { stack: calls.def.stackSite } : {}), ...(lurkId ? { lurk: lurkId } : {}) } : {}) };

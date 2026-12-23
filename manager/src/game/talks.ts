@@ -5,7 +5,7 @@ import { MAP_POOL } from "./data/agents";
 import { computeCA } from "./player";
 import { clamp } from "./rng";
 import { lineupFor, mapStrength } from "./sim";
-import { attackEdge, PLAN_GROUPS, ROUND_PLANS, withPlan } from "./style";
+import { counterApproach, counterSetup, planOf, sitesOf, type Approach, type Setup, type Site } from "./gameplan";
 import type { GameState, Player, Team } from "./types";
 
 export type Tone = "tenang" | "motivasi" | "tuntut" | "tanpaBeban" | "puji";
@@ -69,7 +69,8 @@ export interface OppReport {
   form: string;                       // e.g. "M M K M K"
   strongMaps: string[]; weakMaps: string[];
   threats: { id: string; why: string }[];
-  attackPlan: string; defensePlan: string; // recommended round plans against them
+  attackPlan: Approach; defensePlan: Setup; // cards that beat their go-to cards
+  sites: Record<string, { site: Site; pct: number }>; // their favourite attack site per map, as far as the analyst can tell
   notes: string[];
 }
 
@@ -85,16 +86,20 @@ export function oppReport(g: GameState, me: Team, opp: Team): OppReport | null {
   const lu = lineupFor(g, opp);
   const threats = lu.map((id) => g.players[id]).sort((a, b) => computeCA(b) + b.stats.k / Math.max(1, b.stats.maps) - (computeCA(a) + a.stats.k / Math.max(1, a.stats.maps)))
     .slice(0, q >= 0.55 ? 2 : 1).map((p) => ({ id: p.id, why: p.stats.maps ? `${(p.stats.k / Math.max(1, p.stats.rounds)).toFixed(2)} kill/round, ${p.stats.fk} first kill musim ini` : `kemampuan tertinggi di tim (${p.primaryRole})` }));
-  const map = me.tactics.mapPriority[0];
-  const best = (keys: string[], score: (t: Team) => number) => keys.map((k) => ({ k, v: score(withPlan(me, [k])) })).sort((a, b) => b.v - a.v)[0].k;
-  const attackPlan = best(PLAN_GROUPS[0].keys, (t) => attackEdge(g, t, opp, map).v);
-  const defensePlan = best(PLAN_GROUPS[1].keys, (t) => -attackEdge(g, opp, t, map).v);
+  const map = me.tactics.mapPriority[0], theirs = planOf(opp, map);
+  // a weak analyst names the wrong go-to card now and then
+  const slip = (n: number) => ((opp.id.charCodeAt(opp.id.length - 1) * 13 + n) % 100) / 100 > 0.45 + 0.7 * q;
+  const attackPlan = slip(1) ? "split" : counterApproach(theirs.def.setup, theirs.def.rotate);
+  const defensePlan = slip(2) ? "standar" : counterSetup(theirs.atk.approach);
+  const sites = Object.fromEntries(MAP_POOL.map((m) => {
+    const w = planOf(opp, m).atk.sites, ss = sitesOf(m), tot = ss.reduce((a, x) => a + (w[x] ?? 50), 0) || 1;
+    const seen = ss.map((x) => [x, (0.35 + 0.65 * q) * ((w[x] ?? 50) / tot) + (0.65 - 0.65 * q) / ss.length] as const).sort((a, b) => b[1] - a[1])[0];
+    return [m, { site: seen[0], pct: seen[1] }];
+  }));
   const s = opp.tactics.sliders;
   const notes: string[] = [];
   if (q >= 0.4) notes.push(s.tempo >= 65 ? "Attack mereka cepat: siapkan utility untuk menahan rush." : s.tempo <= 35 ? "Attack mereka sabar dan banyak default." : "Tempo attack mereka seimbang.");
   if (q >= 0.5) notes.push(s.agresiDefense >= 65 ? "Defense mereka sering mengambil duel awal." : s.agresiDefense <= 35 ? "Defense mereka pasif, menunggu di site." : "Defense mereka cukup disiplin.");
   if (q >= 0.6) notes.push(s.ekonomi <= 35 ? "Mereka sering force buy setelah kalah." : s.ekonomi >= 65 ? "Mereka disiplin save untuk full buy." : "Ekonomi mereka standar.");
-  return { quality: q, form, strongMaps: sorted.slice(0, 2), weakMaps: sorted.slice(-2), threats, attackPlan, defensePlan, notes };
+  return { quality: q, form, strongMaps: sorted.slice(0, 2), weakMaps: sorted.slice(-2), threats, attackPlan, defensePlan, sites, notes };
 }
-
-export const planLabel = (k: string) => ROUND_PLANS.find((p) => p.key === k)?.label ?? k;

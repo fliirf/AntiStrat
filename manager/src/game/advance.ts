@@ -8,7 +8,9 @@ import { addDays, ageOn, toDate, weekday } from "./dates";
 import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
+import { clubDividends, clubFinanceReview } from "./clubfinance";
 import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
+import { recordCards } from "./gameplan";
 import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, founderCrisis, isFounder, managerRep, sack, switchTo } from "./career";
@@ -126,6 +128,7 @@ export function applySeries(g: GameState, f: Fixture, res: SeriesResult) {
   const user = g.userTeamId;
   if (f.home === user || f.away === user) {
     g.reports[f.id] = res;
+    for (const m of res.maps) recordCards(g.teams[user], f.home === user ? 0 : 1, m.rounds);
     const keys = Object.keys(g.reports);
     if (keys.length > 14) delete g.reports[keys[0]];
     const won = winTeam.id === user;
@@ -164,9 +167,12 @@ function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" 
 }
 
 // Age curve from the real DB (rating gain per season relative to age 21: 17 3.7, 18 2.7, 19 1.9, 20 1.4,
-// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean.
+// 22 0.7, 23 0.5, 24 0.35, 25 0.25, 27 0.13), square-rooted because the raw curve includes regression to the mean
+// (less so from 23, where the root kept players improving into their late twenties).
 const AGE_REL: Record<number, number> = { 16: 4.2, 17: 3.7, 18: 2.7, 19: 1.9, 20: 1.4, 21: 1, 22: 0.7, 23: 0.5, 24: 0.35, 25: 0.25, 26: 0.18, 27: 0.13, 28: 0.09 };
-const AGE_F = (a: number) => Math.sqrt(AGE_REL[clamp(a, 16, 28)] ?? 0.06);
+/** Mechanics lost per year for every year past 25 (attribute points, before professionalism). */
+const AGE_DECLINE = 0.6;
+const AGE_F = (a: number) => Math.pow(AGE_REL[clamp(a, 16, 28)] ?? 0.06, a >= 23 ? 0.75 : 0.5);
 
 interface WeekPlan { mech: number; tact: number; ment: number; load: number; rest: number; scrims: number; playbook: number }
 
@@ -230,7 +236,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   p.devWeek = undefined;
   // ageing: mechanics fade from 26, slowed by professionalism
   if (a >= 26) {
-    const dec = (0.3 * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
+    const dec = (AGE_DECLINE * (a - 25) / 52) * (1 - p.hidden.profesionalisme / 40);
     for (const k of MECH) p.attrs[k] = clamp(p.attrs[k] - dec * rng.range(0.5, 1.5), 1, 20);
     p.attrs.reaksi = clamp(p.attrs.reaksi - dec * 0.5, 1, 20);
   }
@@ -473,6 +479,7 @@ function monthly(g: GameState, rng: Rng) {
       ledger(g, "Perjalanan", m.travel, "Perjalanan dan bootcamp");
     }
   }
+  if (["02", "05", "08", "11"].includes(g.date.slice(5, 7))) clubFinanceReview(g);
   for (const p of Object.values(g.players)) {
     const ca = computeCA(p);
     p.caHistory.push({ date: g.date, ca });
@@ -924,7 +931,7 @@ function contracts(g: GameState, rng: Rng) {
       // a club in debt only keeps its core, and on flat or lower wages
       const broke = !!own && !own.tier && own.balance < 0;
       const core = !!own && own.starters.includes(p.id);
-      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - (ageOn(p.birth, g.date) >= 30 ? 0.15 : 0) - (broke && !core ? 0.3 : 0), 0.2, 0.96);
+      const keep = clamp(0.5 + 0.45 * clamp((computeCA(p) - avg + 8) / 16, 0, 1) - clamp((ageOn(p.birth, g.date) - 26) * 0.07, 0, 0.3) - (broke && !core ? 0.3 : 0), 0.2, 0.96);
       if (p.teamId && p.teamId !== g.userTeamId && !p.preContract && !own?.academyOf && rng.chance(keep)) {
         p.contract.end = `${Number(g.date.slice(0, 4)) + rng.int(1, 2)}-11-30`;
         // a raise only where the club's budget has room for it (income minus running costs and wages)
@@ -983,6 +990,7 @@ function newSeason(g: GameState, rng: Rng) {
     t.balance += bonus;
     if (t.id === g.userTeamId) ledger(g, "Bonus performa Riot", bonus, `${t.champPoints} Championship Points`);
   }
+  clubDividends(g);
   seasonTraits(g);
   rotateMapPool(g, rng);
   const retired = seasonRetirements(g, rng);

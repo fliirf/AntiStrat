@@ -60,7 +60,7 @@ export const defCallLabel = (c: DefCall) => (c.setup === "stack" ? `Stack ${c.st
 export const CALLS: Record<Call, string> = { awal: "Cepat (detik 20-40)", tengah: "Normal (detik 40-60)", akhir: "Telat (detik 60+)" };
 
 /** What a drilled retake takes off the attackers' post-plant. */
-const RETAKE_POST = 0.12;
+const RETAKE_POST = 0.34;
 // matchup edges (attacker logit) before the plant; numbers on site come on top, from the posts
 const MATCH: Record<Approach, Record<Setup, number>> = {
   rush: { standar: 0.04, stack: 0, agresif: -0.12, retake: 0.08 },
@@ -135,7 +135,9 @@ export function readSites(habit: AtkPlan["sites"], seen: Seen[], mapId: string, 
   return w;
 }
 
-const FREQ = [0, 1, 2.6];
+const FREQ = [0, 1, 3.6];
+/** Teams go back to what just worked: the pattern a manager can read. */
+const AGAIN = 1.9;
 function draw<T>(rand: () => number, xs: [T, number][]): T {
   let r = rand() * xs.reduce((a, [, w]) => a + w, 0);
   for (const [x, w] of xs) { r -= w; if (r <= 0) return x; }
@@ -147,9 +149,9 @@ export function iglAttack(rand: () => number, plan: AtkPlan, mine: Seen[], mapId
   if (!plan.mix) return { approach: plan.approach, site: pickSite(rand, plan, mapId) };
   const last = mine.slice(-5);
   const cards = (Object.entries(atkMix(plan)) as [Approach, Freq][]).filter(([, f]) => f > 0)
-    .map(([a, f]) => [a, FREQ[f] * Math.exp(skill * last.reduce((s, r) => s + 4 * MATCH[a][r.setup], 0))] as [Approach, number]);
+    .map(([a, f]) => [a, FREQ[f] * (last.at(-1)?.won && last.at(-1)!.approach === a ? AGAIN : 1) * Math.exp(skill * last.reduce((s, r) => s + 4 * MATCH[a][r.setup], 0))] as [Approach, number]);
   const approach = cards.length ? draw(rand, cards) : plan.approach;
-  const site = draw(rand, sitesOf(mapId).map((x) => [x, ((plan.sites[x] ?? 50) + 1) * mine.slice(-4).filter((r) => r.site === x).reduce((w, r) => w * (r.won ? 1.12 : 1 - 0.3 * skill), 1)] as [Site, number]));
+  const site = draw(rand, sitesOf(mapId).map((x) => [x, ((plan.sites[x] ?? 50) + 1) * mine.slice(-3).filter((r) => r.site === x).reduce((w, r) => w * (r.won ? 1.5 : 1 - 0.35 * skill), 1)] as [Site, number]));
   return { approach, site };
 }
 
@@ -165,7 +167,8 @@ export function iglDefense(rand: () => number, plan: DefPlan, theirs: Seen[], ha
   const cards = (Object.entries(defMix(plan, mapId)) as [DefCard, Freq][]).filter(([, f]) => f > 0).map(([k, f]) => {
     const c = toDefCall(k);
     const w = c.setup === "stack" ? 0.6 * (q[c.stackSite!] * n) ** (1 + 4 * skill) : Math.exp(-skill * seen.reduce((s, r) => s + 4 * MATCH[r.approach][c.setup], 0));
-    return [k, FREQ[f] * w] as [DefCard, number];
+    const again = seen.length && !seen.at(-1)!.won && seen.at(-1)!.setup === c.setup && (c.setup !== "stack" || seen.at(-1)!.site === c.stackSite) ? AGAIN : 1;
+    return [k, FREQ[f] * again * w] as [DefCard, number];
   });
   return cards.length ? toDefCall(draw(rand, cards)) : { setup: plan.setup, stackSite: plan.stackSite };
 }
@@ -224,7 +227,7 @@ export function roundEdge(atk: AtkCall & { call: Call }, def: DefCall & { rotate
   if (atk.call === "awal") pre += def.rotate === "sabar" ? 0.02 : -0.01;
   if (atk.call === "akhir") pre += def.setup === "agresif" ? 0.03 : -0.02;
   let post = 0;
-  if (def.setup === "retake") post -= RETAKE_POST * kD;
+  if (def.setup === "retake") post += m - RETAKE_POST * (0.5 + 0.5 * kD);
   if (def.rotate === "cepat") post -= 0.02;
   return { pre: PLAN_W * pre, post: PLAN_W * post };
 }
@@ -238,6 +241,49 @@ export function counterApproach(setup: Setup, rotate: DefPlan["rotate"]): Approa
 }
 export function counterSetup(approach: Approach): Setup {
   return approach === "rush" ? "agresif" : approach === "default" ? "retake" : approach === "split" ? "stack" : "standar";
+}
+
+/** Drill cards: training and scrims raise how well the team runs them (slower near the top). */
+export function drillCards(t: Team, cards: CardKey[], points: number) {
+  t.tactics.mastery ??= {};
+  for (const k of cards) { const v = masteryOf(t, k); t.tactics.mastery[k] = Math.max(0, Math.min(100, Math.round((v + points * (points > 0 ? 1.25 - v / 100 : 1)) * 10) / 10)); }
+}
+
+/** The manager's own record per card, from an official map. */
+export function recordCards(t: Team, side: 0 | 1, rounds: RoundLog[]) {
+  const st = (t.tactics.cardStats ??= {});
+  for (const r of rounds) {
+    const k = r.plan?.[r.attacker === side ? 0 : 1] as CardKey | undefined;
+    if (!k) continue;
+    const x = (st[k] ??= [0, 0]);
+    x[1]++; if (r.winner === side) x[0]++;
+  }
+}
+
+export interface Verdict { tone: "good" | "bad" | "mid"; title: string; why: string }
+const postCount = (r: RoundLog, site?: string) => (r.posts ?? []).filter((p) => (p.startsWith("depan") ? p.slice(5) : p) === site).length;
+/** One plain sentence on what the two cards did to each other this round, from `us`'s point of view. */
+export function verdict(r: RoundLog, us: 0 | 1): Verdict | null {
+  if (!r.plan || !r.site) return null;
+  const [a, d] = r.plan as [Approach, Setup], attack = r.attacker === us, won = r.winner === us;
+  const n = postCount(r, r.site), orang = n === 0 ? "tidak ada orang" : n === 1 ? "cuma 1 orang" : `${n} orang`;
+  const m = MATCH[a][d];
+  const card = attack ? `${APPROACHES[a].label} ${r.site}` : d === "stack" ? `Stack ${r.stack ?? ""}` : SETUPS[d].label;
+  let tone: Verdict["tone"] = "mid", why: string;
+  if (d === "stack") {
+    tone = r.read === attack ? "bad" : "good";
+    why = attack ? (r.read ? `Mereka sudah numpuk di ${r.site}, ${orang} menunggu.` : `Mereka numpuk di ${r.stack}, jadi di ${r.site} ${orang}.`)
+      : r.read ? `Tebakan tepat: mereka ke ${r.site} dan ${orang} sudah menunggu.` : `Tebakan meleset: mereka ke ${r.site}, di sana ${orang}.`;
+  } else {
+    if (Math.abs(m) >= 0.05) tone = (m > 0) === attack ? "good" : "bad";
+    const opp = attack ? SETUPS[d].label : `${APPROACHES[a].label} ${r.site}`;
+    const good = attack ? `${APPROACHES[a].label} kuat lawan ${opp}.` : `${SETUPS[d].label} menahan ${opp}.`;
+    const bad = attack ? `${opp} mematikan ${APPROACHES[a].label}.` : `${opp} kuat lawan ${SETUPS[d].label}.`;
+    why = tone === "good" ? good : tone === "bad" ? bad : `Lawan main ${opp}. Seimbang, ditentukan duel.`;
+  }
+  if (tone === "good" && !won) why += " Rencananya benar, kalah di duel.";
+  if (tone === "bad" && won) why += " Tetap menang berkat duel pemain.";
+  return { tone, title: card, why };
 }
 
 /** What the attackers did over a map, for scouting reports. */

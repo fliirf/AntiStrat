@@ -5,10 +5,9 @@ export const addDays = (s: string, n: number) => iso(new Date(toDate(s).getTime(
 export const daysBetween = (a: string, b: string) => Math.round((toDate(b).getTime() - toDate(a).getTime()) / MS);
 export const weekday = (s: string) => toDate(s).getUTCDay(); // 0 = Sunday
 export const ageOn = (birth: string, on: string) => {
-  const b = toDate(birth), d = toDate(on);
-  let a = d.getUTCFullYear() - b.getUTCFullYear();
-  if (d.getUTCMonth() < b.getUTCMonth() || (d.getUTCMonth() === b.getUTCMonth() && d.getUTCDate() < b.getUTCDate())) a--;
-  return a;
+  // ISO dates compare as text, which is far cheaper than parsing them (called for every player, daily)
+  const a = Number(on.slice(0, 4)) - Number(birth.slice(0, 4));
+  return on.slice(5, 10) < birth.slice(5, 10) ? a - 1 : a;
 };
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const BULAN_PANJANG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];

@@ -18,14 +18,19 @@ export const FIN = {
   facilityMonthly: 12000,       // per facility level per month
   travelMonthly: 8000,          // base travel & bootcamp per month
   travelPerFacility: 2000,
+  backerCover: 0.5,             // share of a non-partner's wages its backers keep paying while it is in the VCT
 };
 
 /** Pass g to use the user club's signed sponsor deals instead of the reputation-based flow. */
 export function monthlyFlows(t: Team, g?: GameState) {
   const sponsorYear = g && t.id === g.userTeamId ? userSponsorYearly(g) : t.reputation * FIN.sponsorPerRep;
+  // a non-partner does not lose its tier-2 backers the day it qualifies: without them reaching the VCT
+  // was the surest way into debt (wages, travel and a house against milestone pay alone)
+  const w = g && !t.partner && !t.tier ? annualWages(g, t) : null;
+  const backers = w ? (w.players + w.staff) * FIN.backerCover : 0;
   return {
     partner: Math.round((t.partner ? FIN.partnerBase + FIN.capsuleBase + t.reputation * FIN.capsulePerRep : FIN.nonPartnerLeague) / 12),
-    sponsor: Math.round(sponsorYear / 12),
+    sponsor: Math.round((sponsorYear + backers) / 12),
     merch: Math.round((t.fans * FIN.merchPerFan * (g && t.id === g.userTeamId ? fanMerchMul(g.board?.fanMood ?? 60) : 1)) / 12),
     facilities: -t.facilities * FIN.facilityMonthly,
     travel: -(FIN.travelMonthly + t.facilities * FIN.travelPerFacility),

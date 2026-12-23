@@ -317,6 +317,9 @@ export interface RoundLog {
   hr?: [number[], number[]];      // heart rate per player after the round (mood.ts), with confidence and stress
   conf?: [number[], number[]];
   stress?: [number[], number[]];
+  kit?: number[];                 // both lineups after the buy: credits, gun tier, shields (roundeco.ts unpackKit)
+  saved?: 0 | 1;                  // this team gave the round up to keep its guns
+  ults?: string[];                // players who used their ultimate
 }
 
 export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }
