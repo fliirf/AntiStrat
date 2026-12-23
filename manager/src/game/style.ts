@@ -10,7 +10,7 @@ const c = (t: Team, k: SliderKey) => ((t.tactics.sliders[k] ?? 50) - 50) / 50; /
 
 function analysis(g: GameState, t: Team) {
   const a = t.staffIds.map((id) => g.staff[id]).filter((s) => s && s.role === "analyst");
-  return a.length ? Math.max(...a.map((s) => s.attrs.bacaLawan ?? s.attrs.analisis ?? 10)) : 6;
+  return a.length ? Math.max(6, ...a.map((s) => s.attrs.bacaLawan ?? s.attrs.analisis ?? 10)) : 6;
 }
 
 export interface StyleLine { label: string; v: number }

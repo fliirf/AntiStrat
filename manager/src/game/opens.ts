@@ -17,8 +17,9 @@ import { addMsg, ledger, newId } from "./inbox";
 import { onTier2Done } from "./tier2events";
 import { isHomeResident, laneOf, MIN_LANE_RESIDENTS, teamHome } from "./subregions";
 import { computeCA } from "./player";
-import { clamp, type Rng } from "./rng";
-import { IdGen, makeStaff, userClubId } from "./world";
+import { type Rng } from "./rng";
+import { hireForClub } from "./staffmarket";
+import { userClubId } from "./world";
 import type { ChSeries, Competition, Fixture, GameState, RegionId, Team } from "./types";
 
 export const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
@@ -48,17 +49,7 @@ function setVct(g: GameState, rng: Rng, t: Team, vct: boolean) {
 export function leagueStaff(g: GameState, rng: Rng, t: Team) {
   for (const role of ["headCoach", "gm"] as const) {
     if (t.staffIds.some((id) => g.staff[id]?.role === role)) continue;
-    const free = Object.values(g.staff).filter((s) => s.role === role && !s.teamId).sort((a, b) => b.reputation - a.reputation);
-    let s = free.find((x) => x.reputation <= t.reputation / 100 + 20);
-    if (!s) {
-      const gen = new IdGen(g.idCounter);
-      s = makeStaff(rng, gen, role, clamp(Math.round(7 + t.reputation / 1200 + rng.int(-1, 1)), 6, 15), t.region, g.date);
-      g.idCounter = gen.n;
-      g.staff[s.id] = s;
-    }
-    s.teamId = t.id; s.joined = g.date;
-    s.contractEnd = `${Number(g.date.slice(0, 4)) + 1}-11-30`;
-    t.staffIds.push(s.id);
+    hireForClub(g, rng, t, role);
   }
 }
 

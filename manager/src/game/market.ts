@@ -17,6 +17,7 @@ import { leagueStaff } from "./opens";
 import { teamChemistry } from "./sim";
 import type { GameState, Player, Team } from "./types";
 import { userClubId } from "./world";
+import { releaseStaff } from "./staffing";
 
 const isOffseason = (date: string) => { const m = date.slice(5, 7); return m === "11" || m === "12" || date.slice(5) <= "01-10"; };
 const formAvg = (p: Player) => (p.form?.length ? p.form.reduce((a, b) => a + b, 0) / p.form.length : 1);
@@ -56,7 +57,7 @@ function sackCoach(g: GameState, rng: Rng, t: Team) {
   t.staffIds = t.staffIds.filter((id) => id !== hc.id);
   t.balance -= Math.round(hc.wage / 4);
   leagueStaff(g, rng, t);   // still marked as employed here, so the club does not rehire him
-  hc.teamId = null;
+  releaseStaff(g, hc);
   const nu = t.staffIds.map((id) => g.staff[id]).find((x) => x?.role === "headCoach");
   return `${t.name} memecat pelatih kepala ${hc.name}${nu ? ` dan menunjuk ${nu.name}` : ""}.`;
 }

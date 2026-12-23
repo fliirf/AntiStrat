@@ -12,6 +12,7 @@ import { repairComps } from "./tactics";
 import type { Contract, GameState, Player, Staff, StaffRole, Team } from "./types";
 import { pairKey, STAFF_ROLE_LABEL, userClubId } from "./world";
 import { addMsg, ledger } from "./inbox";
+import { releaseStaff, staffCompensation, staffInterest } from "./staffing";
 import { fansEvent } from "./board";
 
 export interface ContractOffer {
@@ -214,22 +215,18 @@ export function releasePlayer(g: GameState, p: Player, compensate: boolean) {
 export const STAFF_LIMITS: Partial<Record<StaffRole, number>> = { headCoach: 1, gm: 1, analyst: 2, scout: 3, performanceCoach: 1, psychologist: 1 };
 const COACH_ROLES: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach"];
 
+/** Why the user cannot hire this person now (null = talks can start). */
 export function canHire(g: GameState, s: Staff): string | null {
   const t = g.teams[g.userTeamId];
   const mine = t.staffIds.map((id) => g.staff[id]);
   const lim = STAFF_LIMITS[s.role];
   if (lim && mine.filter((x) => x.role === s.role).length >= lim) return `Batas ${STAFF_ROLE_LABEL[s.role]} sudah penuh (${lim}).`;
   if (COACH_ROLES.includes(s.role) && mine.filter((x) => COACH_ROLES.includes(x.role)).length >= 3) return "Aturan liga: maksimal 3 coach resmi.";
-  if (s.reputation > t.reputation / 70 + 30) return `${s.name} merasa reputasi tim belum cukup besar (butuh reputasi klub sekitar ${Math.round((s.reputation - 30) * 70)}).`;
+  const it = staffInterest(g, s);
+  if (it.mood === "tolak") return s.teamId ? `${s.name} tidak mau meninggalkan ${g.teams[s.teamId]?.name ?? "klubnya"} untuk klub sekecil kita.` : `${s.name} merasa klub kita belum cukup besar.`;
+  const fee = staffCompensation(g, s);
+  if (fee > Math.max(0, t.balance)) return `Kompensasi ke ${g.teams[s.teamId!].name} $${Math.round(fee / 1000)}rb, saldo klub tidak cukup.`;
   return null;
-}
-
-export function hireStaff(g: GameState, s: Staff, wage: number) {
-  const t = g.teams[g.userTeamId];
-  s.teamId = t.id; s.wage = wage; s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`;
-  if (s.role === "scout") s.scoutFocus = g.region;
-  t.staffIds.push(s.id);
-  addMsg(g, { from: "Manajemen", kind: "staff", subject: `${s.name} bergabung sebagai ${STAFF_ROLE_LABEL[s.role]}`, body: `Kontrak sampai ${s.contractEnd}, gaji $${Math.round(wage / 1000)}rb per tahun.` });
 }
 
 export function fireStaff(g: GameState, s: Staff) {
@@ -238,7 +235,5 @@ export function fireStaff(g: GameState, s: Staff) {
   ledger(g, "Pesangon", -pay, `Pemutusan kontrak ${s.name}`);
   t.balance -= pay;
   t.staffIds = t.staffIds.filter((id) => id !== s.id);
-  s.teamId = null;
+  releaseStaff(g, s);
 }
-
-export const staffDemand = (s: Staff) => Math.round(s.wage * 1.1 / 1000) * 1000;

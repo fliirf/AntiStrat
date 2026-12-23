@@ -17,7 +17,9 @@ import { balancedFive } from "./lineup";
 import { defaultTactics } from "./tactics";
 import type { AgentClass, AttrKey, HiddenKey, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole } from "./types";
 import { ATTR_KEYS, HIDDEN_KEYS } from "./types";
-import { type BuildCtx, makePlayer, makeStaff, pairKey } from "./world";
+import { ageOn } from "./dates";
+import { type BuildCtx, type IdGen, makePlayer, makeStaff, pairKey, staffPotential } from "./world";
+import { staffLevel, staffWorth } from "./staffing";
 
 interface DbTeam { id: string; n: string; r: string; sr: string | null; t: number; p26: boolean; p27: boolean; tipe: string | null;
   rep: number; fans: number; fas: number; saldo: number; cc: string | null; city: string | null; fin: number[]; res: string[][]; pl: string[]; st: string[]; lg: Media }
@@ -27,7 +29,7 @@ interface DbPlayer { id: string; h: string; fn: string | null; b: string | null;
   end: string | null; w: number | null; bo: number | null; s: (number | null)[] | null; pm: Record<string, (number | null)[]>;
   pr: string[][]; tr: (string | null)[][]; ph: Media }
 type Media = [string, string | null] | null;
-interface DbStaff { id: string; n: string; fn: string | null; nat: string | null; natn: string | null; tm: string; j: string; end: string | null;
+interface DbStaff { id: string; n: string; fn: string | null; nat: string | null; natn: string | null; tm: string | null; r?: string | null; last?: string | null; j: string; end: string | null;
   a: (number | null)[] | null; rep: number | null }
 interface Db { meta: { dibuat: string; atribusi: string[]; lisensi: string; gambar?: string; snapshot: Record<string, unknown> }; teams: DbTeam[]; players: DbPlayer[]; staff: DbStaff[]; free?: Record<string, string[]> }
 
@@ -177,7 +179,10 @@ function staffRole(j: string, i: number): StaffRole {
   const s = j.toLowerCase();
   if (s.includes("head coach")) return "headCoach";
   if (s.includes("analyst")) return "analyst";
-  if (s.includes("performance")) return "performanceCoach";
+  if (s.includes("psycholog")) return "psychologist";
+  if (s.includes("scout")) return "scout";
+  if (/perfor?mance/.test(s)) return "performanceCoach";
+  if (s.includes("instructor")) return "aimCoach";
   if (s.includes("coach")) return i % 2 ? "aimCoach" : "tacticalCoach";
   return "gm";
 }
@@ -185,6 +190,36 @@ function staffRole(j: string, i: number): StaffRole {
 // ---------------------------------------------------------------- world
 
 export interface RealBuild { league: Record<RegionId, string[]>; notes: string[] }
+
+/** Real staff: names and jobs from the database, skills estimated from the club's level. Staff without a
+ * club go on the free market; with freeOnly only those are added (older saves, migrate.ts). */
+export function addRealStaff(rng: Rng, ids: IdGen, teams: Record<string, Team>, staff: Record<string, Staff>, date: string, freeOnly = false) {
+  db.staff.forEach((d, i) => {
+    const t = d.tm ? teams[d.tm] : undefined;
+    if (t && freeOnly) return;
+    // no club, or a club that folded in the offseason: on the free market
+    const old = t ? undefined : db.teams.find((x) => x.id === d.tm);
+    const region = (t?.region ?? old?.r ?? d.r) as RegionId;
+    if (!REGIONS.includes(region) || staff[d.id]) return;
+    const role = staffRole(d.j, i);
+    const lvl = clamp(6 + (t?.reputation ?? old?.rep ?? 1500) / 800, 6, 15);
+    const s: Staff = makeStaff(rng, ids, role, lvl, region, date);
+    s.id = d.id;
+    s.name = d.fn && d.fn.includes(d.n) ? d.fn : d.fn ? `${d.fn.split(" ")[0]} "${d.n}" ${d.fn.split(" ").slice(1).join(" ")}`.trim() : d.n;
+    if (d.nat && COUNTRIES[d.nat]) s.nationality = d.nat;
+    if (d.end) s.contractEnd = `${clamp(Number(d.end.slice(0, 4)), 2027, 2030)}-11-30`;
+    // database ratings (estimates from the coach's record) replace the generated ones the role uses
+    if (d.a) STAFF_KEYS.forEach((k, j) => { const v = d.a![j]; if (v != null && (k in s.attrs || role === "headCoach")) s.attrs[k] = clamp(v, 1, 20); });
+    if (d.rep != null) s.reputation = clamp(Math.round(d.rep / 100), 1, 100);
+    s.wage = staffWorth(s);
+    s.pot = staffPotential(rng, staffLevel(s), ageOn(s.birth, date));
+    staff[s.id] = s;
+    if (t) { s.teamId = t.id; t.staffIds.push(s.id); return; }
+    s.contractEnd = s.freeSince = date;
+    const last = old?.n ?? d.last;
+    if (last) s.past = [`${last} (s.d. ${date.slice(0, 4)})`];
+  });
+}
 
 /** Teams, players and staff from the database, written into the build context. */
 export function buildRealWorld(c: BuildCtx): RealBuild {
@@ -297,24 +332,7 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
     const ids = t.playerIds;
     for (let a = 0; a < ids.length; a++) for (let b = a + 1; b < ids.length; b++) chemistry[pairKey(ids[a], ids[b])] = clamp(Math.round(rng.gauss(62, 10)), 35, 92);
   }
-  // staff: real names and jobs; skills are estimates from the club's level
-  db.staff.forEach((d, i) => {
-    const t = teams[d.tm];
-    if (!t) return;
-    const role = staffRole(d.j, i);
-    const lvl = clamp(6 + t.reputation / 800, 6, 15);
-    const s: Staff = makeStaff(rng, c.ids, role, lvl, t.region, date);
-    s.id = d.id;
-    s.name = d.fn ? `${d.fn.split(" ")[0]} "${d.n}" ${d.fn.split(" ").slice(1).join(" ")}`.trim() : d.n;
-    if (d.nat && COUNTRIES[d.nat]) s.nationality = d.nat;
-    if (d.end) s.contractEnd = `${clamp(Number(d.end.slice(0, 4)), 2027, 2030)}-11-30`;
-    // database ratings (estimates from the coach's record) replace the generated ones the role uses
-    if (d.a) STAFF_KEYS.forEach((k, j) => { const v = d.a![j]; if (v != null && (k in s.attrs || role === "headCoach")) s.attrs[k] = clamp(v, 1, 20); });
-    if (d.rep != null) s.reputation = clamp(Math.round(d.rep / 100), 1, 100);
-    s.teamId = t.id;
-    staff[s.id] = s;
-    t.staffIds.push(s.id);
-  });
+  addRealStaff(rng, c.ids, teams, staff, date);
   // league teams get the backroom staff the database does not list
   const NEED: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach", "analyst", "performanceCoach", "scout", "gm"];
   for (const t of Object.values(teams)) {

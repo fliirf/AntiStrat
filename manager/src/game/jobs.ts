@@ -9,7 +9,9 @@ import { addMsg } from "./inbox";
 import { computeCA } from "./player";
 import { clamp, Rng } from "./rng";
 import { REGION_NAMES } from "./data/countries";
-import { IdGen, makeStaff, vctTeams } from "./world";
+import { hireForClub } from "./staffmarket";
+import { releaseStaff } from "./staffing";
+import { vctTeams } from "./world";
 import type { GameState, RegionId, Team } from "./types";
 
 export interface Vacancy { teamId: string; since: string; was?: string; why: string }
@@ -44,7 +46,7 @@ export function jobsWeekly(g: GameState, rng: Rng) {
     if (!hc || (hc.joined && daysBetween(hc.joined, g.date) < 120)) continue;
     if (!rng.chance(losses >= 5 ? 0.2 : 0.06)) continue;
     t.staffIds = t.staffIds.filter((id) => id !== hc.id);
-    hc.teamId = null;
+    releaseStaff(g, hc);
     s.vacancies.push({ teamId: t.id, since: g.date, was: hc.name, why: `${losses} kekalahan dari ${f.length} laga terakhir` });
     log(g, `${t.name} memecat ${hc.name}`);
     if (t.region === g.region || t.reputation >= 6000) addMsg(g, { from: "Media", kind: "news", subject: `${t.name} memecat ${hc.name}`,
@@ -57,8 +59,9 @@ export function jobsWeekly(g: GameState, rng: Rng) {
   // fill vacancies nobody (or not the user) is in line for
   for (const v of [...s.vacancies]) {
     const app = s.apps.find((a) => a.teamId === v.teamId && (a.status === "menunggu" || a.status === "wawancara" || a.status === "ditawari"));
-    const wait = app ? 21 : 12;
-    if (s.pendingMove === v.teamId || daysBetween(v.since, g.date) < wait || !rng.chance(0.5)) continue;
+    const wait = app ? 21 : 12, open = daysBetween(v.since, g.date);
+    if (headCoach(g, g.teams[v.teamId])) { s.vacancies = s.vacancies.filter((x) => x !== v); continue; }   // hired another way
+    if (s.pendingMove === v.teamId || open < wait || (open < wait + 21 && !rng.chance(0.5))) continue;
     fill(g, rng, v);
   }
 }
@@ -69,17 +72,7 @@ function fill(g: GameState, rng: Rng, v: Vacancy) {
   for (const a of s.apps) if (a.teamId === v.teamId && a.status !== "ditolak") { a.status = "ditolak"; a.note = "Klub menunjuk orang lain."; }
   for (const m of g.inbox) if (m.action?.type === "jobOffer" && m.action.fromTeamId === v.teamId && !m.resolved) m.resolved = "Tawaran ini sudah ditarik.";
   if (!t || t.id === g.userTeamId) return;
-  const free = Object.values(g.staff).filter((x) => x.role === "headCoach" && !x.teamId && x.name !== v.was).sort((a, b) => b.reputation - a.reputation);
-  let hc = free.find((x) => x.reputation <= t.reputation / 100 + 25) ?? free[free.length - 1];
-  if (!hc || rng.chance(0.3)) {
-    const gen = new IdGen(g.idCounter);
-    hc = makeStaff(rng, gen, "headCoach", clamp(Math.round(8 + t.reputation / 1200 + rng.int(-1, 2)), 7, 17), t.region, g.date);
-    g.idCounter = gen.n;
-    g.staff[hc.id] = hc;
-  }
-  hc.teamId = t.id;
-  hc.joined = g.date;
-  t.staffIds.push(hc.id);
+  const hc = hireForClub(g, rng, t, "headCoach", v.was);
   log(g, `${t.name} menunjuk ${hc.name}`);
   if (t.region === g.region) addMsg(g, { from: "Media", kind: "news", subject: `${t.name} menunjuk ${hc.name}`, body: `${hc.name} resmi jadi head coach baru ${t.name}.`, link: `/team/${t.id}` });
 }

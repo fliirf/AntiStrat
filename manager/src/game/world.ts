@@ -1,5 +1,5 @@
 // World generation: league teams, rosters, Challengers talent pool, staff and a fresh save.
-import { assignHomes } from "./subregions";
+import { assignHomes, teamHome } from "./subregions";
 import { ensureYouthTeams } from "./youth";
 import { aiLineups } from "./lineups";
 import { thirdPartyComps } from "./thirdparty";
@@ -20,6 +20,8 @@ import { addMsg } from "./inbox";
 import { ensureChallengers } from "./challengers";
 import { ensureAcademyTeam } from "./academy";
 import { foundUserOrg, startTier2 } from "./t2career";
+import { STAFF_MARKET, staffMarketTopUp } from "./staffmarket";
+import { staffWorth } from "./staffing";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
 } from "./types";
@@ -163,16 +165,21 @@ function staffName(rng: Rng, nat: string) {
   return c?.first.length && c.last.length ? `${rng.pick(c.first)} ${rng.pick(c.last)}` : `${rng.pick(STAFF_FIRST)} ${rng.pick(STAFF_LAST)}`;
 }
 
-export function makeStaff(rng: Rng, ids: IdGen, role: StaffRole, level: number, region: RegionId, date: string): Staff {
-  const nat = rng.weighted(TALENT_MAP[region]);
+/** Room to grow: young staff have the most, few past forty still improve. */
+export const staffPotential = (rng: Rng, avg: number, age: number) =>
+  Math.round(clamp(avg + Math.max(0, rng.gauss((40 - age) * 0.14, 1.2)), avg, 19) * 10) / 10;
+
+export function makeStaff(rng: Rng, ids: IdGen, role: StaffRole, level: number, region: RegionId, date: string, o: { nat?: string; age?: number } = {}): Staff {
+  const nat = o.nat ?? rng.weighted(TALENT_MAP[region]);
   const attrs: Staff["attrs"] = {};
   for (const a of staffAttrsFor(role)) attrs[a] = clamp(Math.round(rng.gauss(level, 2.2)), 1, 20);
   const avg = Object.values(attrs).reduce((s, v) => s + (v ?? 0), 0) / Object.values(attrs).length;
+  const age = o.age ?? rng.int(26, 48), reputation = Math.round(avg * 5);
   return {
     id: ids.next("s"), name: staffName(rng, nat), nationality: nat, role, attrs,
-    birth: birthFor(rng, rng.int(26, 48), date), wage: Math.round((25000 + Math.pow(avg, 2.2) * 120) / 1000) * 1000,
-    contractEnd: `${FIRST_SEASON + rng.int(0, 2)}-11-30`, teamId: null, reputation: Math.round(avg * 5),
-    scoutFocus: role === "scout" ? region : undefined,
+    birth: birthFor(rng, age, date), wage: staffWorth({ role, attrs, reputation }),
+    contractEnd: `${FIRST_SEASON + rng.int(0, 2)}-11-30`, teamId: null, reputation,
+    scoutFocus: role === "scout" ? region : undefined, pot: staffPotential(rng, avg, age),
   };
 }
 
@@ -300,12 +307,6 @@ export function newGame(o: NewGameOpts): GameState {
     p.club = "Agen bebas";
     players[p.id] = p;
   }
-  // staff market
-  const marketRoles: StaffRole[] = ["headCoach", "aimCoach", "tacticalCoach", "analyst", "performanceCoach", "psychologist", "scout", "scout", "gm"];
-  for (let i = 0; i < 27; i++) {
-    const s = makeStaff(rng, ids, marketRoles[i % marketRoles.length], rng.range(7, 16), o.region, date);
-    staff[s.id] = s;
-  }
   const teamIds = leagueIds;
   const userTeamId = teamIds[clamp(o.teamIndex, 0, teamIds.length - 1)];
   const seedOrder = [...teamIds].sort((a, b) => teams[b].reputation - teams[a].reputation);
@@ -325,7 +326,7 @@ export function newGame(o: NewGameOpts): GameState {
     date, season: FIRST_SEASON, region: o.region, userTeamId, players, teams, staff, fixtures, comps,
     inbox: [], ledger: [], knowledge, shortlist: [], chemistry, reports: {},
     owner: { trust: 60, targets: ownerTargets(rank), personality: rng.pick(["Sabar", "Ingin hasil instan", "Mengejar untung", "Mengejar gelar"]) },
-    rngSeed: rng.seed, idCounter: ids.n, world, ruleset, mapPool: [...DEFAULT_MAP_POOL],
+    staffMarket: STAFF_MARKET, rngSeed: rng.seed, idCounter: ids.n, world, ruleset, mapPool: [...DEFAULT_MAP_POOL],
   };
   if (world === "asli") addMsg(g, { from: "Data", kind: "news", subject: "Database 2027 dimuat",
     body: `Tim, pemain, staf, kontrak, reputasi, dan keuangan diambil dari database 2027 (Liquipedia CC-BY-SA 3.0, vlr.gg, Riot GCD). Roster offseason yang belum lengkap diisi otomatis dari tim Challengers di regionnya. ${notes.join(" ")}`.trim() });
@@ -333,6 +334,9 @@ export function newGame(o: NewGameOpts): GameState {
   applyHosts(g);
   gprWeekly(g);
   assignHomes(g);
+  // staff market, with extra names from the home scene of the club the user takes
+  const start = o.tier2Team ? teams[o.tier2Team] : undefined;
+  staffMarketTopUp(g, rng, true, o.newOrg?.homePool ?? teamHome(start ?? teams[userTeamId]));
   if (world === "asli" && (o.newOrg || (o.tier2Team && teams[o.tier2Team]?.tier === 2))) {
     const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
     startTier2(g, rng, t);

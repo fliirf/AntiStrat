@@ -5,9 +5,11 @@ import { HOME_POOLS, isHomeResident , wageMarket } from "./subregions";
 import { addMsg } from "./inbox";
 import { ageOn } from "./dates";
 import { computeCA, marketValue, wageDemand } from "./player";
-import { clamp, type Rng } from "./rng";
+import { type Rng } from "./rng";
 import { defaultTactics } from "./tactics";
 import { signPlayer } from "./transfers";
+import { starterCoach } from "./staffmarket";
+import { staffAsk } from "./staffing";
 import { IdGen, makeStaff } from "./world";
 import type { GameState, OwnerTarget, RegionId, Team } from "./types";
 
@@ -59,15 +61,15 @@ export function fillUserSquad(g: GameState, rng: Rng, t: Team, target = 6) {
 /** A head coach (the club's first) if the club has none. */
 export function ensureCoach(g: GameState, rng: Rng, t: Team) {
   if (t.staffIds.some((id) => g.staff[id]?.role === "headCoach")) return;
-  const free = Object.values(g.staff).filter((s) => s.role === "headCoach" && !s.teamId).sort((a, b) => a.reputation - b.reputation);
-  let s = free[Math.floor(free.length / 3)];
+  let s = starterCoach(g, rng, t);
   if (!s) {
     const gen = new IdGen(g.idCounter);
-    s = makeStaff(rng, gen, "headCoach", clamp(rng.range(7, 10), 6, 12), t.region, g.date);
+    s = makeStaff(rng, gen, "headCoach", rng.range(5, 8), t.region, g.date);
     g.idCounter = gen.n;
     g.staff[s.id] = s;
   }
-  s.teamId = t.id; s.joined = g.date; s.contractEnd = `${Number(g.date.slice(0, 4)) + 1}-11-30`;
+  s.wage = staffAsk(g, s, t);
+  s.teamId = t.id; s.joined = g.date; s.freeSince = undefined; s.contractEnd = `${Number(g.date.slice(0, 4)) + 1}-11-30`;
   t.staffIds.push(s.id);
 }
 

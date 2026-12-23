@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loanBlock, loansDaily, loanIn, loanOut, loanTargets, preContractOpen, staffRespond } from "./loans";
-import { clubResponse, signPlayer, staffDemand } from "./transfers";
+import { clubResponse, signPlayer } from "./transfers";
+import { staffAsk } from "./staffing";
 import { Rng } from "./rng";
 import { computeCA } from "./player";
 import { newGame } from "./world";
@@ -85,7 +86,7 @@ describe("loans, pre-contracts, sell-on and staff talks", () => {
   it("staff accept a fair offer, counter a low one and walk from an insult", () => {
     const g = fresh();
     const s = Object.values(g.staff).filter((x) => !x.teamId).sort((a, b) => a.reputation - b.reputation)[0];
-    const d = staffDemand(s);
+    const d = staffAsk(g, s);
     expect(staffRespond(g, s, d, 2, 3).accept).toBe(true);
     const low = staffRespond(g, s, Math.round(d * 0.85), 2, 3);
     expect(low.accept || !!low.counter).toBe(true);

@@ -14,6 +14,7 @@ import { caFromDesign, computeCA, designCA } from "./player";
 import { clamp, type Rng } from "./rng";
 import { releasePlayer } from "./transfers";
 import type { GameState, Player, RegionId, StaffRole } from "./types";
+import { staffWorth } from "./staffing";
 import { IdGen, makePlayer, makeStaff } from "./world";
 
 const REGIONS: RegionId[] = ["americas", "emea", "pacific", "china"];
@@ -103,6 +104,9 @@ export function seasonRetirements(g: GameState, rng: Rng): Record<RegionId, numb
         s.nationality = p.nationality;
         s.birth = p.birth;
         s.reputation = Math.max(s.reputation, Math.round(p.reputation * 0.8));
+        s.wage = staffWorth(s);
+        s.freeSince = g.date;
+        s.bio = `Mantan pemain pro${team ? `, terakhir di ${team.name}` : ""}`;
         g.staff[s.id] = s;
         after = `Ia beralih jadi ${role === "analyst" ? "analis" : "coach"} dan masuk pasar staf.`;
       } else if (p.reputation >= 55) after = "Ia jadi streamer penuh waktu.";

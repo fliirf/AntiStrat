@@ -8,8 +8,10 @@ import { computeCA, marketValue } from "./player";
 import { clamp, type Rng } from "./rng";
 import { lineupFor } from "./sim";
 import { aiStarters } from "./lineup";
-import { MAX_ROSTER, refillStarters, signPlayer, staffDemand, transferWindowOpen, type ContractOffer } from "./transfers";
+import { MAX_ROSTER, refillStarters, signPlayer, transferWindowOpen, type ContractOffer } from "./transfers";
 import type { GameState, Player, Staff, Team } from "./types";
+import { aiStaffExpiry, replacePoached } from "./staffmarket";
+import { contractEndIn, releaseStaff, staffAsk, staffCompensation } from "./staffing";
 import { leagueTeams, pairKey, userClubId } from "./world";
 
 const loanEnd = (g: GameState) => `${g.season}-10-30`;
@@ -156,44 +158,54 @@ export function preContractOpen(g: GameState, p: Player): boolean {
 
 export interface StaffReply { accept: boolean; walked: boolean; text: string; counter?: number }
 
-/** Staff weigh money, contract length and how big the club is compared to their own name. */
+/** Staff weigh money and contract length; how big the club is to them is already in what they ask. */
 export function staffRespond(g: GameState, s: Staff, wage: number, years: number, patienceLeft: number): StaffReply {
-  const t = g.teams[g.userTeamId];
-  const demand = staffDemand(s);
-  const prestige = clamp((t.reputation / 100 - s.reputation) / 40, -0.1, 0.1);   // big clubs get a discount
-  const age = Number(g.date.slice(0, 4)) - Number(s.birth.slice(0, 4));
+  const demand = staffAsk(g, s);
+  const age = ageOn(s.birth, g.date);
   const security = years >= 3 ? (age >= 40 ? 0.06 : 0.02) : years === 1 ? -0.04 : 0;
-  const ratio = wage / demand + prestige + security;
-  if (ratio >= 0.97) return { accept: true, walked: false, text: `${s.name} setuju: ${years} musim, $${Math.round(wage / 1000)}rb per tahun.` };
-  const counter = Math.round(demand * (1 - prestige - security) / 1000) * 1000;
-  if (ratio < 0.75 || patienceLeft <= 1) return { accept: false, walked: true, text: `${s.name} merasa tidak dihargai dan menghentikan pembicaraan.` };
-  return { accept: false, walked: false, counter, text: `${s.name} meminta sekitar $${Math.round(counter / 1000)}rb per tahun${years === 1 ? " (kontrak 1 musim kurang menarik baginya)" : ""}.` };
+  const ratio = wage / demand + security;
+  const k = (n: number) => `$${(n / 1000).toLocaleString("id-ID", { maximumFractionDigits: 1 })}rb`;
+  if (ratio >= 0.95) return { accept: true, walked: false, text: `${s.name} setuju: ${years} musim, ${k(wage)} per tahun.` };
+  const counter = Math.round(demand * (1 - security) / 500) * 500;
+  if (ratio < 0.7 || patienceLeft <= 1) return { accept: false, walked: true, text: `${s.name} merasa tidak dihargai dan menghentikan pembicaraan.` };
+  return { accept: false, walked: false, counter, text: `${s.name} meminta sekitar ${k(counter)} per tahun${years === 1 ? " (kontrak 1 musim kurang menarik baginya)" : ""}.` };
 }
 
-export function hireStaffFor(g: GameState, s: Staff, wage: number, years: number) {
+/** Sign or renew. Someone under contract elsewhere costs compensation, and his club replaces him. */
+export function hireStaffFor(g: GameState, rng: Rng, s: Staff, wage: number, years: number) {
   const t = g.teams[g.userTeamId];
   const renewing = s.teamId === t.id;
-  s.teamId = t.id; s.wage = wage; s.contractEnd = `${Number(g.date.slice(0, 4)) + years}-11-30`;
+  const from = !renewing && s.teamId ? g.teams[s.teamId] : null;
+  if (from) {
+    const fee = staffCompensation(g, s);
+    t.balance -= fee; from.balance += fee;
+    ledger(g, "Kompensasi staf", -fee, `${s.name} dari ${from.name}`);
+    from.staffIds = from.staffIds.filter((id) => id !== s.id);
+    releaseStaff(g, s);
+    replacePoached(g, rng, from, s);
+  }
+  s.teamId = t.id; s.wage = wage; s.contractEnd = contractEndIn(g.date, years); s.freeSince = undefined;
   if (!renewing) {
+    s.joined = g.date;
     if (s.role === "scout") s.scoutFocus = g.region;
     t.staffIds.push(s.id);
   }
   addMsg(g, { from: "Manajemen", kind: "staff", subject: renewing ? `${s.name} memperpanjang kontrak` : `${s.name} bergabung`,
-    body: `Kontrak sampai ${s.contractEnd}, gaji $${Math.round(wage / 1000)}rb per tahun.` });
+    body: `${from ? `Direkrut dari ${from.name}. ` : ""}Kontrak sampai ${s.contractEnd}, gaji $${(wage / 1000).toLocaleString("id-ID")}rb per tahun.` });
 }
 
-/** Daily: staff contracts. AI clubs renew; the user is warned and loses staff who are not renewed. */
-export function staffContractsDaily(g: GameState) {
+/** Daily: staff contracts. Most AI clubs renew; the user is warned and loses staff who are not renewed. */
+export function staffContractsDaily(g: GameState, rng: Rng) {
+  const mine = userClubId(g);
   for (const s of Object.values(g.staff)) {
     if (!s.teamId) continue;
     if (s.teamId === g.userTeamId && s.contractEnd === addDays(g.date, 60))
       addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `Kontrak ${s.name} habis dalam 2 bulan`, body: "Perpanjang dari layar Staf, atau ia pergi.", link: "/staff" });
-    if (s.contractEnd <= g.date) {
-      if (s.teamId !== userClubId(g)) { s.contractEnd = `${Number(g.date.slice(0, 4)) + 2}-11-30`; continue; }
-      const t = g.teams[s.teamId];
-      t.staffIds = t.staffIds.filter((id) => id !== s.id);
-      s.teamId = null;
-      addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `${s.name} meninggalkan klub`, body: "Kontraknya habis dan tidak diperpanjang.", link: "/staff" });
-    }
+    if (s.contractEnd > g.date) continue;
+    if (s.teamId !== mine) { aiStaffExpiry(g, rng, s); continue; }
+    const t = g.teams[s.teamId];
+    t.staffIds = t.staffIds.filter((id) => id !== s.id);
+    releaseStaff(g, s);
+    addMsg(g, { from: "Manajemen", kind: "staff", important: true, subject: `${s.name} meninggalkan klub`, body: "Kontraknya habis dan tidak diperpanjang.", link: "/staff" });
   }
 }

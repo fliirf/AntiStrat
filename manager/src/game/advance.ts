@@ -12,7 +12,7 @@ import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
 import { weeklyScrims } from "./scrims";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, founderCrisis, isFounder, managerRep, sack, switchTo } from "./career";
-import { staffMarketTopUp } from "./staffmarket";
+import { staffMonthly } from "./staffmarket";
 import { userClubId } from "./world";
 import { jobsDaily, jobsWeekly, takePendingMove } from "./jobs";
 import { leadershipWeekly } from "./leadership";
@@ -156,10 +156,10 @@ function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" 
   const aim = staffOf(g, t, "aimCoach")[0], tac = staffOf(g, t, "tacticalCoach")[0], hc = staffOf(g, t, "headCoach")[0];
   const young = ageOn(p.birth, g.date) <= 21;
   let attr = 6;
-  if (focusKind === "mech") attr = aim?.attrs.latihMekanik ?? 6;
-  else if (focusKind === "tact") attr = tac?.attrs.latihTaktik ?? 6;
-  else attr = ((aim?.attrs.latihMekanik ?? 6) + (tac?.attrs.latihTaktik ?? 6) + (hc?.attrs.taktik ?? 6)) / 3;
-  if (young && aim?.attrs.latihMuda) attr = (attr * 2 + aim.attrs.latihMuda) / 3;
+  if (focusKind === "mech") attr = Math.max(6, aim?.attrs.latihMekanik ?? 6);   // a beginner is never worse than nobody
+  else if (focusKind === "tact") attr = Math.max(6, tac?.attrs.latihTaktik ?? 6);
+  else attr = (Math.max(6, aim?.attrs.latihMekanik ?? 6) + Math.max(6, tac?.attrs.latihTaktik ?? 6) + Math.max(6, hc?.attrs.taktik ?? 6)) / 3;
+  if (young && aim?.attrs.latihMuda) attr = Math.max(attr * 0.9, (attr * 2 + aim.attrs.latihMuda) / 3);
   return 0.8 + 0.02 * attr * attention;
 }
 
@@ -297,13 +297,18 @@ function weekly(g: GameState, rng: Rng) {
   const userPlan = planSummary(user);
   for (const p of academyPlayers(g)) if (!p.loan) developPlayer(g, rng, p, user, userPlan, academyAttention(g));
   // morale drift
-  for (const t of Object.values(g.teams)) for (const id of t.playerIds) {
-    const p = g.players[id];
-    const starter = t.starters.includes(id);
-    p.morale = clamp(p.morale + (60 - p.morale) * 0.08 + (starter ? 0.5 : p.promisedStarter ? -3 : -1), 0, 100);
-    if (t.id === g.userTeamId && !starter && p.morale < 40 && rng.chance(0.25)) {
-      addMsg(g, { from: p.handle, kind: "player", important: true, subject: `${p.handle} ingin bicara soal menit bermain`,
-        body: `"Aku datang ke sini untuk main, bukan duduk di bangku. Kalau situasinya tidak berubah, aku mau mempertimbangkan opsi lain."`, link: `/player/${p.id}` });
+  for (const t of Object.values(g.teams)) {
+    // a head coach who handles people well keeps the squad's resting morale higher
+    const hc = staffOf(g, t, "headCoach")[0];
+    const rest = 60 + (hc ? (((hc.attrs.manManagement ?? 10) + (hc.attrs.motivasi ?? 10)) / 2 - 10) * 0.6 : 0);
+    for (const id of t.playerIds) {
+      const p = g.players[id];
+      const starter = t.starters.includes(id);
+      p.morale = clamp(p.morale + (rest - p.morale) * 0.08 + (starter ? 0.5 : p.promisedStarter ? -3 : -1), 0, 100);
+      if (t.id === g.userTeamId && !starter && p.morale < 40 && rng.chance(0.25)) {
+        addMsg(g, { from: p.handle, kind: "player", important: true, subject: `${p.handle} ingin bicara soal menit bermain`,
+          body: `"Aku datang ke sini untuk main, bukan duduk di bangku. Kalau situasinya tidak berubah, aku mau mempertimbangkan opsi lain."`, link: `/player/${p.id}` });
+      }
     }
   }
   // wages
@@ -319,7 +324,8 @@ function weekly(g: GameState, rng: Rng) {
   // scouting knowledge
   for (const s of staffOf(g, user, "scout")) {
     const pool = Object.values(g.players).filter((p) => p.teamId !== user.id && (s.scoutFocus === "all" || p.residency === s.scoutFocus || (s.scoutFocus === "challengers" && p.tier === "challengers")));
-    for (let i = 0; i < 8 && pool.length; i++) {
+    const reach = 5 + Math.round((s.attrs.jaringan ?? 8) * 0.35);   // a wider network finds more players
+    for (let i = 0; i < reach && pool.length; i++) {
       const p = rng.pick(pool);
       g.knowledge[p.id] = clamp((g.knowledge[p.id] ?? 0) + 4 + (s.attrs.nilaiKemampuan ?? 8) * 0.6, 0, 95);
     }
@@ -443,7 +449,7 @@ function monthly(g: GameState, rng: Rng) {
   if (g.world === "asli") tier2Monthly(g, rng);
   patchMonthly(g, rng);
   skillsMonthly(g, rng);
-  staffMarketTopUp(g, rng);
+  staffMonthly(g, rng);
   contentMonthly(g);
   for (const t of Object.values(g.teams)) {
     if (t.tier && t.id === user.id) {
@@ -1067,7 +1073,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   // Any time of year, a VCT club without a legal five (a club that just came through the Opens with
   // an under-18 or too few residents) signs at once
   { const win = transferWindowOpen(g); for (const t of Object.values(g.teams)) if (!t.tier && t.id !== userClubId(g) && !eligibleFive(g, t)) aiRoster(g, rng, t, win.open); }
-  staffContractsDaily(g);
+  staffContractsDaily(g, rng);
   if (weekday(g.date) === 1) { weekly(g, rng); gprWeekly(g); formWeekly(g, rng); }
   if (g.date.endsWith("-01")) monthly(g, rng);
   opensDaily(g, rng);

@@ -159,6 +159,9 @@ img.crest.logo { object-fit: contain; background: transparent; clip-path: none; 
 .t.staff td:nth-child(3) { width: 80px; }
 .t.staff td:nth-child(4) { width: 120px; }
 .t.staff td:last-child { width: 110px; }
+.t.staff-market { min-width: 1080px; }
+.t.staff-market td.attrs { white-space: normal; min-width: 260px; }
+.link-plain { background: none; border: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .portrait { display: inline-grid; place-items: center; flex: none; border-radius: var(--radius); object-fit: cover; object-position: 50% 20%; background: var(--panel-2); color: var(--muted); font-family: var(--poster); font-weight: 800; }
 .attr { display: inline-block; min-width: 28px; text-align: center; font-family: var(--semi); font-variant-numeric: tabular-nums; font-weight: 750; border-radius: 3px; padding: 0 4px; }
 .attr.range { min-width: 46px; }

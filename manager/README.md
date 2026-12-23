@@ -77,7 +77,7 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 | Strategi | Komposisi agent per map, prioritas pick-ban, slider identitas tim, playbook per map/side, instruksi pemain |
 | Training | Jadwal mingguan 7×2 sesi, intensitas, unit perhatian coach, fatigue, cedera |
 | Dynamics | Heatmap chemistry per pasangan, hierarki & lingkaran inti, bahasa, konflik peran |
-| Staf | Staf per peran dengan atribut, pasar staf, batas aturan liga, tugas scout |
+| Staf | Staf per peran dengan atribut; bursa ratusan staf (tier 1-3) dengan filter, minat, gaji lokal; rekrut staf klub lain dengan kompensasi; tugas scout |
 | Scouting | Database pemain dengan pengetahuan scout, rentang kemampuan & potensi, shortlist |
 | Transfer | Jendela & roster lock, tawaran masuk, pemain dijual, agen bebas, berita bursa |
 | Jadwal | Kalender bulanan VCT dengan match, event, dan roster lock |

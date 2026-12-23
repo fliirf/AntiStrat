@@ -127,6 +127,10 @@ export interface Staff {
   reputation: number;
   scoutFocus?: string;          // scouting pool key for scouts
   negoBlockUntil?: string;      // walked out of talks with the user club
+  freeSince?: string;           // without a club since
+  pot?: number;                 // average role attribute he can still grow to
+  bio?: string;                 // one line on where he comes from (generated staff)
+  past?: string[];              // former clubs, oldest first
 }
 
 export type SliderKey =
@@ -367,6 +371,7 @@ export interface GameState {
   players: Record<string, Player>;
   teams: Record<string, Team>;
   staff: Record<string, Staff>;
+  staffMarket?: number;         // staff market version this save was filled with
   fixtures: Fixture[];
   comps: Competition[];
   inbox: InboxMsg[];

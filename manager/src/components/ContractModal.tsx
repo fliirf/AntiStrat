@@ -21,7 +21,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const value = marketValue(p, g.date);
   const demand = wageDemand(p, g.date, team.reputation, wageMarket(team));
   const gm = team.staffIds.map((id) => g.staff[id]).find((s) => s.role === "gm");
-  const neg = gm?.attrs.negosiasi ?? 6;
+  const neg = Math.max(6, gm?.attrs.negosiasi ?? 6);
   // a good GM reads the demand precisely; a weak one gives a wide guess
   const spread = Math.round((20 - neg) * 0.025 * demand / 1000) * 1000;
   const [fee, setFee] = useState(otherClub ? Math.round(value / 5000) * 5000 : p.tier === "challengers" ? Math.round(value * 0.3 / 5000) * 5000 : 0);
