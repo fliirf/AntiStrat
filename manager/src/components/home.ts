@@ -1,7 +1,6 @@
 // What the dashboard shows, worked out from the game state (read only).
 import { isMine } from "../game/competition";
 import { addDays, daysBetween, fmtDate, fmtShort, weekday } from "../game/dates";
-import { opensDates } from "../game/opens";
 import { nextUserFixture } from "../game/competition";
 import { lineupIssues, rosterIssues } from "../game/rules";
 import { SESSION_LABEL } from "../game/tactics";
@@ -73,13 +72,7 @@ export function seasonSteps(g: GameState): SeasonStep[] {
     });
 }
 
-/** With no match on the calendar: what the club can aim for next. */
-export function nextChance(g: GameState): { name: string; date: string } | null {
-  const me = g.userTeamId;
-  const list = g.comps.filter((c) => c.start > g.date && isMine(g, c) && (g.ruleset !== "2027" ? c.kind === "league" : (c.field ?? c.seeds ?? c.qualified)?.includes(me))).map((c) => ({ name: c.name, date: c.start }));
-  if (g.ruleset === "2027" && g.region !== "china") for (const o of opensDates(g.season)) if (o.oq > g.date) list.push({ name: `Opens ${o.cycle === "cup1" ? "Cup 1" : o.cycle === "cup2" ? "Cup 2" : "Kickoff"}`, date: o.oq });
-  return list.sort((a, b) => a.date.localeCompare(b.date))[0] ?? null;
-}
+export { nextChance } from "../game/phase";
 
 export interface Day { date: string; match?: Fixture; sessions: string[] }
 

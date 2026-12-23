@@ -77,6 +77,7 @@ export interface Player {
   peakCA?: number;              // highest monthly CA (kept when the history is trimmed)
   transferListed?: boolean;
   focus?: TrainingFocus;
+  load?: "ringan" | "normal" | "berat";   // individual training load (daily.ts)
   promisedStarter?: boolean;
   personalSponsor?: string;
   negoBlockUntil?: string;      // agent walked out of talks with the user club
@@ -270,7 +271,7 @@ export interface SponsorDeal {
   status: "aktif" | "selesai" | "diputus";
 }
 
-export interface ScrimLog { date: string; partner: string; map: string; score: [number, number]; note: string }
+export interface ScrimLog { date: string; partner: string; map: string; score: [number, number]; note: string; goal?: string; top?: string; low?: string }
 export interface ScrimSettings { partner: string; map: string }   // team id / map id, or "auto"
 
 export interface InboxAction {
@@ -385,6 +386,7 @@ export interface GameState {
   board?: { asked: Record<string, string | undefined>; fanMood: number };
   patch?: { name: string; strength: Record<string, number> };            // fixture id of the last pre-match talk
   scrimLog?: ScrimLog[];
+  daily?: import("./daily").DailyState;   // the manager's daily work: agenda, delegation, training week
   media?: { pending?: string; stance?: { fixtureId: string; bold: boolean } };
   owner: { trust: number; targets: OwnerTarget[]; personality: string };
   rngSeed: number;

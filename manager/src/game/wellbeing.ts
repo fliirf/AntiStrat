@@ -35,11 +35,11 @@ export function wellbeingWeekly(g: GameState, rng: Rng) {
     if (t.tier) continue;
     const mine = t.id === g.userTeamId && !g.unemployed;
     const { dense, losses, wins } = teamLoad(g, t);
-    const hours = mine ? trainingHours(t) : 44;
+    const hours = mine ? g.daily?.last?.hours ?? trainingHours(t) : 44;
     const oblig = mine ? sponsorHours(g) : 0;
     const lag = jetlagHours(g, t) > 0 ? 2 : 0;
     const ps = psych(g, t);
-    const rest = t.tactics.training.week.flat().filter((s) => s === "istirahat").length;
+    const rest = (mine ? g.daily?.last?.rest : undefined) ?? t.tactics.training.week.flat().filter((s) => s === "istirahat").length;
     for (const id of t.playerIds) {
       const p = g.players[id];
       if (!p) continue;

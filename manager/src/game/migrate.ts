@@ -1,5 +1,6 @@
 // Save migrations. Saves are plain JSON, so new fields are filled in on load instead of breaking
 // older files. Each step is idempotent and safe to run on a save that already has the field.
+import { openAgenda } from "./agenda";
 import { ownerMigrate } from "./owner";
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
@@ -121,6 +122,8 @@ export function migrate(g: GameState): GameState {
         "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
   }
   ownerMigrate(g);
+  // daily work (agenda.ts): an older save gets this week's meetings straight away
+  if (!g.daily && !g.unemployed && !g.gameOver && g.teams[g.userTeamId]) { const rng = new Rng(g.rngSeed ^ 0xda11); openAgenda(g, rng); }
   return g;
 }
 

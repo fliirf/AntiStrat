@@ -9,7 +9,9 @@ import { MAP_POOL } from "./data/agents";
 import { COUNTRIES } from "./data/countries";
 import { addMsg, ledger, newId } from "./inbox";
 import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
-import { weeklyScrims } from "./scrims";
+import { agendaDaily, openAgenda, settleDue } from "./agenda";
+import { closeWeek, daily, trainFactor, trainingDay } from "./daily";
+import { planOf, type WeekPlan } from "./programs";
 import { patchMonthly } from "./meta";
 import { acceptJob, careerDaily, careerSeasonEnd, founderCrisis, isFounder, managerRep, sack, switchTo } from "./career";
 import { staffMarketTopUp } from "./staffmarket";
@@ -55,7 +57,6 @@ import { resolveSponsor, sponsorAfterMatch, sponsorHours, sponsorsMonthly, spons
 import { ATTR_LABEL, computeCA, marketValue, roleWeights } from "./player";
 import { Rng, clamp } from "./rng";
 import { autoVeto, lineupFor, simulateSeriesLocal } from "./sim";
-import { SESSION_LOAD } from "./tactics";
 import { clubResponse, playerDecision, refillStarters, releasePlayer, signPlayer, transferWindowOpen } from "./transfers";
 import type { AttrKey, ChSeries, Competition, Fixture, GameState, Player, RegionId, SeriesResult, Staff, Team } from "./types";
 import { ATTR_KEYS } from "./types";
@@ -65,7 +66,7 @@ const MECH: AttrKey[] = ["aim", "reaksi", "spray", "headshot", "movement", "oper
 const TACT: AttrKey[] = ["gameSense", "positioning", "utility", "trading", "timing", "mapAwareness"];
 const MENT: AttrKey[] = ["composure", "clutch", "teamwork", "komunikasi", "leadership"];
 
-export interface DayResult { stop: null | "match" | "inbox" | "prep" | "gameover" }
+export interface DayResult { stop: null | "match" | "inbox" | "prep" | "agenda" | "gameover" }
 
 const teamStaff = (g: GameState, t: Team) => t.staffIds.map((id) => g.staff[id]).filter(Boolean) as Staff[];
 const staffOf = (g: GameState, t: Team, role: Staff["role"]) => teamStaff(g, t).filter((s) => s.role === role);
@@ -168,20 +169,11 @@ function coachFactor(g: GameState, t: Team | null, p: Player, focusKind: "mech" 
 const AGE_REL: Record<number, number> = { 16: 4.2, 17: 3.7, 18: 2.7, 19: 1.9, 20: 1.4, 21: 1, 22: 0.7, 23: 0.5, 24: 0.35, 25: 0.25, 26: 0.18, 27: 0.13, 28: 0.09 };
 const AGE_F = (a: number) => Math.sqrt(AGE_REL[clamp(a, 16, 28)] ?? 0.06);
 
-interface WeekPlan { mech: number; tact: number; ment: number; load: number; rest: number; scrims: number; playbook: number }
-
-export function planSummary(t: Team): WeekPlan {
-  const c = { scrim: 0, vod: 0, aim: 0, utility: 0, playbook: 0, istirahat: 0 };
-  for (const d of t.tactics.training.week) for (const s of d) c[s]++;
-  const k = t.tactics.training.intensity / 60;
-  const load = Object.entries(c).reduce((s, [kind, n]) => s + SESSION_LOAD[kind as keyof typeof SESSION_LOAD] * n, 0) * k;
-  return { mech: c.aim * 1.0 + c.scrim * 0.3, tact: c.utility + c.playbook * 0.6 + c.vod * 0.8 + c.scrim * 0.3, ment: c.vod * 0.4 + c.scrim * 0.4,
-    load, rest: c.istirahat, scrims: c.scrim, playbook: c.playbook };
-}
+export const planSummary = (t: Team): WeekPlan => planOf(t.tactics.training.week.flat(), t.tactics.training.intensity);
 
 export const trainingHours = (t: Team) => Math.round(planSummary(t).load * 1.4);
 
-function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: WeekPlan | null, attention: number) {
+function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: (WeekPlan & { vol?: number }) | null, attention: number) {
   const a = ageOn(p.birth, g.date);
   const ca = computeCA(p);
   const focus = p.focus ?? "umum";
@@ -199,7 +191,10 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
   const fBeban = (p.fatigue > 70 ? 0.7 : 1) * (hours > 50 ? 0.88 : 1) * (focus === "istirahat" ? 0.4 : 1);
   const fMorale = 0.8 + 0.3 * (p.morale / 100);
   const fFas = t ? 0.94 + 0.03 * t.facilities : 1;
-  const fTrain = fProf * fCoach * fBeban * fFas;
+  // the user's own squad: how much was really trained this week, how well, and how hard he was pushed
+  const own = t?.id === g.userTeamId && !g.unemployed && !!g.daily && !p.academyOf;
+  const fTrain = fProf * fCoach * fBeban * fFas * (plan?.vol ?? 1) * (own ? trainFactor(g, p) : 1);
+  const fix = own && g.daily!.fix && g.daily!.fix.until >= g.date ? g.daily!.fix.attrs : null;
   // training ~50%, match experience ~30%, performance vs expectation ~20%
   const fDev = 0.5 * fTrain + 0.3 * fXp + 0.2 * fPerf;
   let dCA = 0.25 * AGE_F(a) * gap * fDev * fLawan * fResult * fMorale;
@@ -213,6 +208,7 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
     if (TACT.includes(k)) x *= (focus === "utility" ? 3 : 1) * (plan ? 0.6 + plan.tact / 8 : 1) * (a >= 31 ? 0.3 : 1);
     if (MENT.includes(k)) x *= focus === "komunikasi" ? 3 : 1;
     if (focus === "peran" && w[k] > 1.3) x *= 2.5;
+    if (fix?.includes(k)) x *= 1.8;
     x *= bias[k] ?? 1;
     gw[k] = x;
   }
@@ -237,7 +233,9 @@ function developPlayer(g: GameState, rng: Rng, p: Player, t: Team | null, plan: 
 }
 
 function weeklyTraining(g: GameState, rng: Rng, t: Team) {
-  const plan = planSummary(t);
+  // the user's team trained day by day (daily.ts); only growth and injuries are settled weekly
+  const mine = t.id === g.userTeamId && !g.unemployed;
+  const plan: WeekPlan & { vol?: number } = mine ? closeWeek(g) : planSummary(t);
   const players = t.playerIds.map((id) => g.players[id]);
   // attention units: individual focus costs 2, general 1; each coach has 5 units
   const units = players.reduce((s, p) => s + (p.focus && p.focus !== "umum" ? 2 : 1) + (p.skillFocus ? 1 : 0), 0);
@@ -248,20 +246,18 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   for (const p of players) developPlayer(g, rng, p, t, plan, attention);
   for (const p of players) skillWeekly(g, rng, p, coachFactor(g, t, p, "tact", attention), t.id === g.userTeamId);
   playbookMaps(t, g, plan.playbook);
-  // fatigue
+  // AI clubs settle around 20-30 fatigue, like a user team on a balanced programme (daily.ts fatigueDay)
   const perf = staffOf(g, t, "performanceCoach")[0];
-  const recover = plan.rest * 5 + 15 + (perf?.attrs.kebugaran ?? 4) * 0.6;
-  for (const p of players) {
+  if (!mine) for (const p of players) {
     const injured = p.injuryUntil && p.injuryUntil > g.date;
-    p.fatigue = clamp(p.fatigue + (injured ? -15 : plan.load * 0.9 - recover + oblig * 0.5), 0, 100);
+    p.fatigue = clamp(p.fatigue + (injured ? -15 : (30 - p.fatigue) * 0.6), 0, 100);
   }
   // playbook familiarity and chemistry
-  for (const m of MAP_POOL) {
+  if (!mine) for (const m of MAP_POOL) {
     const f = t.tactics.familiarity[m] ?? 50;
     t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 + plan.scrims * 0.4) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
   }
-  if (t.id === g.userTeamId && !g.unemployed) weeklyScrims(g, rng, plan.scrims);
-  for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
+  if (!mine) for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
     const a = players[i], b = players[j];
     const share = a.languages.some((l) => b.languages.includes(l));
     const fBahasa = share ? (a.languages.includes("en") && b.languages.includes("en") && !a.languages.some((l) => l !== "en" && b.languages.includes(l)) ? 0.7 : 1) : 0.4;
@@ -318,6 +314,7 @@ function weekly(g: GameState, rng: Rng) {
   }
   // scouting knowledge
   for (const s of staffOf(g, user, "scout")) {
+    if (g.daily?.missions.some((m) => m.scout === s.id)) continue;   // away on a mission (scoutmissions.ts)
     const pool = Object.values(g.players).filter((p) => p.teamId !== user.id && (s.scoutFocus === "all" || p.residency === s.scoutFocus || (s.scoutFocus === "challengers" && p.tier === "challengers")));
     for (let i = 0; i < 8 && pool.length; i++) {
       const p = rng.pick(pool);
@@ -1032,6 +1029,8 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (g.gameOver) return { stop: "gameover" };
   if (g.pendingMatch) return { stop: "match" };
   const before = g.inbox.filter((m) => m.important && !m.read).length;
+  // the day that is ending: staff settle what was left open, then the team trains
+  if (!g.unemployed) { daily(g); settleDue(g, rng); trainingDay(g, rng); }
   g.date = addDays(g.date, 1);
   // daily fatigue recovery
   for (const p of Object.values(g.players)) p.fatigue = clamp(p.fatigue - (1 + 0.08 * (p.teamId ? g.teams[p.teamId]?.facilities ?? 2 : 2)), 0, 100);
@@ -1085,6 +1084,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   if (g.date === seasonEnd(g.season)) newSeason(g, rng);
   if (g.gameOver) return { stop: "gameover" };
   analystReport(g);
+  const work = agendaDaily(g, rng);
   const uf = g.unemployed ? undefined : g.fixtures.find((f) => f.date === g.date && !f.result && (f.home === g.userTeamId || f.away === g.userTeamId));
   if (uf) {
     const opp = g.teams[uf.home === g.userTeamId ? uf.away : uf.home];
@@ -1121,8 +1121,11 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
   }
   // the day before a match: stop for preparation (report, lineup, plan, last session)
   if (prepDaily(g) === "prep") return { stop: "prep" };
+  const pace = g.daily?.pace ?? "kerja";
+  if (work && pace !== "penting") return { stop: "agenda" };
   const after = g.inbox.filter((m) => m.important && !m.read).length;
-  return { stop: after > before ? "inbox" : null };
+  if (after > before) return { stop: "inbox" };
+  return { stop: pace === "harian" && !g.unemployed ? "agenda" : null };
 }
 
 // A tier-2 career: the user's series in the Opens and on the circuit are played on the spot with the
@@ -1154,10 +1157,11 @@ export function welcome(g: GameState) {
       `\n\nAnggaran awal: $${Math.round(t.balance).toLocaleString("id-ID")}. Jendela transfer terbuka sampai roster lock.`, link: "/club" });
   addMsg(g, { from: "Riot Games", kind: "riot", subject: "Aturan musim (Ruleset A)",
     body: "• Minimal 3 pemain lokal (residensi region liga) di starting lineup, jadi maksimal 2 impor\n• Umur minimal 18 untuk roster aktif (17 tahun boleh di cadangan)\n• Kontrak 1–4 musim, gaji minimum ~$50rb/tahun\n• Pemain impor butuh 2–8 minggu proses visa\n• Roster lock menjelang playoff dan Champions" });
-  addMsg(g, { from: "Asisten manajer", kind: "staff", subject: "Langkah pertama yang disarankan",
-    body: "1. Cek Roster dan tentukan 5 starter.\n2. Atur Strategi: komposisi agent per map dan prioritas pick-ban.\n3. Lihat Training untuk jadwal mingguan.\n4. Tekan Lanjut untuk memajukan waktu." });
+  addMsg(g, { from: "Asisten manajer", kind: "staff", subject: "Cara kerja minggu pertamamu", link: "/agenda",
+    body: "Semua kerjaanmu ada di Agenda. Tiap Senin kamu pilih program latihan dan partner scrim, setelah match kita evaluasi, dan tiap awal bulan kita bahas anggaran.\n\nKalau ragu, pilih kartu bertanda Saran staf. Kalau kebanyakan, serahkan sebagian ke staf di Latihan, tab Dibantu staf." });
   const rng = new Rng(g.rngSeed);
   sponsorsWelcome(g, rng);
+  openAgenda(g, rng);
   g.rngSeed = rng.seed;
   void ledger;
 }
