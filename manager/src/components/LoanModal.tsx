@@ -27,7 +27,7 @@ export function LoanModal({ p, onClose }: { p: Player; onClose: () => void }) {
             {targets.slice(0, 6).map(({ t, starts, weakest }) => (
               <tr key={t.id}>
                 <td><Crest team={t} size="sm" /> {t.name}</td>
-                <td className="faint" style={{ fontSize: 12 }}>Starter terlemah CA {Math.round(weakest)} vs {Math.round(computeCA(p))}</td>
+                <td className="faint" style={{ fontSize: 13 }}>Starter terlemah CA {Math.round(weakest)} vs {Math.round(computeCA(p))}</td>
                 <td>{starts ? <span className="badge accent">jadi starter</span> : <span className="badge">cadangan</span>}</td>
                 <td className="right"><button className="btn sm primary" onClick={() => { act((d) => loanOut(d, d.players[p.id], d.teams[t.id]), { save: true }); onClose(); }}>Pinjamkan</button></td>
               </tr>

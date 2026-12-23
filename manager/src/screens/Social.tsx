@@ -31,11 +31,11 @@ export function Social() {
           {list.length === 0 && <div className="empty">Belum ada postingan. Timeline ramai setelah laga, transfer, dan konferensi pers.</div>}
           {list.map((p) => (
             <div key={p.id} className="row" style={{ gap: 10, alignItems: "flex-start", padding: "10px 12px", borderTop: "1px solid var(--line)" }}>
-              <span className="crest sm" style={{ background: "var(--panel-2)", color: KIND[p.kind].color, flexShrink: 0, border: `1px solid ${KIND[p.kind].color}` }}>{p.author.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}</span>
+              <span className="avatar" style={{ color: KIND[p.kind].color }}>{p.author.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}</span>
               <div className="grow">
-                <div style={{ fontSize: 12 }}><b>{p.author}</b> <span className="faint">@{p.handle} · {fmtShort(p.date)}</span> <span style={{ color: KIND[p.kind].color, fontSize: 11, marginLeft: 4 }}>{KIND[p.kind].label}</span></div>
+                <div style={{ fontSize: 13 }}><b>{p.author}</b> <span className="faint">@{p.handle} · {fmtShort(p.date)}</span> <span style={{ color: KIND[p.kind].color, fontSize: 13, marginLeft: 4 }}>{KIND[p.kind].label}</span></div>
                 <div style={{ marginTop: 3, lineHeight: 1.45 }}>{p.text}</div>
-                <div className="faint row" style={{ gap: 14, fontSize: 11, marginTop: 4 }}>
+                <div className="faint row" style={{ gap: 14, fontSize: 13, marginTop: 4 }}>
                   <span>♥ {short(p.likes)}</span>
                   {p.tags?.map((t) => <span key={t} className="accent">{t}</span>)}
                   {p.link && <Link to={p.link}>lihat</Link>}
@@ -53,7 +53,7 @@ export function Social() {
             </div>
             <div className="sp" />
             <Meter v={sent} width={240} />
-            <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Sentimen dihitung dari postingan tentang tim, ditimbang dari jumlah like. Mood fans menggerakkan pendapatan merch dan kepercayaan owner.</div>
+            <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>Sentimen dihitung dari postingan tentang tim, ditimbang dari jumlah like. Mood fans menggerakkan pendapatan merch dan kepercayaan owner.</div>
           </Panel>
           <Panel title="Trending">
             {tr.length === 0 && <div className="faint">Belum ada.</div>}
@@ -64,10 +64,10 @@ export function Social() {
               {(Object.keys(CLUB_POSTS) as ClubPost[]).map((k) => (
                 <button key={k} className="btn sm ghost" disabled={!canClubPost(g)} style={{ justifyContent: "flex-start", textAlign: "left", whiteSpace: "normal", height: "auto", padding: "6px 10px" }}
                   onClick={() => act((d) => clubPost(d, k), { save: true })}>
-                  <span><b>{CLUB_POSTS[k].label}</b><br /><span className="faint" style={{ fontSize: 11 }}>{CLUB_POSTS[k].help}</span></span>
+                  <span><b>{CLUB_POSTS[k].label}</b><br /><span className="faint" style={{ fontSize: 13 }}>{CLUB_POSTS[k].help}</span></span>
                 </button>
               ))}
-              {!canClubPost(g) && <div className="faint" style={{ fontSize: 12 }}>Admin sosmed baru bisa unggah lagi minggu depan.</div>}
+              {!canClubPost(g) && <div className="faint" style={{ fontSize: 13 }}>Admin sosmed baru bisa unggah lagi minggu depan.</div>}
             </div>
           </Panel>
         </div>

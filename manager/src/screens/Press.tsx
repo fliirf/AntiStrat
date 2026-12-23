@@ -13,16 +13,16 @@ function QA({ q, live, onPick }: { q: PressQ; live?: boolean; onPick?: (i: numbe
   return (
     <div className="col" style={{ gap: 8, padding: 12, borderTop: "1px solid var(--line)" }}>
       <div className="row" style={{ gap: 10, alignItems: "flex-start" }}>
-        <span className="crest sm" style={{ background: "var(--panel-2)", color: "var(--text)", flexShrink: 0 }}>{initials(q.journalist)}</span>
+        <span className="avatar">{initials(q.journalist)}</span>
         <div className="grow">
-          <div className="faint" style={{ fontSize: 12 }}>{q.journalist} · {q.outlet}{p ? <> · tentang <Link to={`/player/${p.id}`}>{p.handle}</Link></> : null}</div>
+          <div className="faint" style={{ fontSize: 13 }}>{q.journalist} · {q.outlet}{p ? <> · tentang <Link to={`/player/${p.id}`}>{p.handle}</Link></> : null}</div>
           <div style={{ fontWeight: 600, marginTop: 2 }}>"{q.text}"</div>
         </div>
       </div>
       {q.picked !== undefined ? (
         <div style={{ marginLeft: 38 }}>
           <div><span className="badge">{PRESS_TONES[q.answers[q.picked].tone].label}</span> "{q.answers[q.picked].text}"</div>
-          {q.reaction && <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{q.reaction}</div>}
+          {q.reaction && <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>{q.reaction}</div>}
         </div>
       ) : live ? (
         <div className="col" style={{ gap: 6, marginLeft: 38 }}>
@@ -32,7 +32,7 @@ function QA({ q, live, onPick }: { q: PressQ; live?: boolean; onPick?: (i: numbe
             </button>
           ))}
         </div>
-      ) : <div className="faint" style={{ marginLeft: 38, fontSize: 12 }}>Dijawab asisten.</div>}
+      ) : <div className="faint" style={{ marginLeft: 38, fontSize: 13 }}>Dijawab asisten.</div>}
     </div>
   );
 }
@@ -42,14 +42,14 @@ function ConfPanel({ c, live }: { c: PressConf; live?: boolean }) {
   const cur = c.questions.findIndex((q) => q.picked === undefined);
   const shown = live ? c.questions.slice(0, cur + 1) : c.questions;
   return (
-    <Panel title={c.title} tight right={<span className="faint" style={{ fontSize: 12 }}>
+    <Panel title={c.title} tight right={<span className="faint" style={{ fontSize: 13 }}>
       {live ? `Pertanyaan ${cur + 1} dari ${c.questions.length} · batas ${fmtShort(c.deadline)}` : c.status === "skipped" ? "Diwakili asisten" : fmtShort(c.date)}
     </span>}>
       {c.headline && !live && <div className="note" style={{ margin: 10 }}>📰 {c.headline}</div>}
       {shown.map((q, i) => <QA key={i} q={q} live={live && i === cur} onPick={(ai) => act((g) => answerPress(g, i, ai), { save: true })} />)}
       {live && (
         <div className="row" style={{ padding: 12, gap: 8, borderTop: "1px solid var(--line)" }}>
-          <span className="faint grow" style={{ fontSize: 12 }}>Nada jawaban memengaruhi moral tim, pemain yang ditanyakan, fans, owner, dan bisa memanaskan lawan.</span>
+          <span className="faint grow" style={{ fontSize: 13 }}>Nada jawaban memengaruhi moral tim, pemain yang ditanyakan, fans, owner, dan bisa memanaskan lawan.</span>
           <button className="btn sm ghost" onClick={() => act((g) => skip(g, "user"), { save: true })}>{cur > 0 ? "Akhiri konferensi" : "Kirim asisten"}</button>
         </div>
       )}
@@ -77,9 +77,9 @@ export function Press() {
         <div className="col" style={{ gap: 14 }}>
           <Panel title="Gaya media">
             <div style={{ fontSize: 18, fontWeight: 700 }}>{style.label}</div>
-            <div className="faint" style={{ fontSize: 12, marginBottom: 8 }}>Dari {style.total} jawaban. Terbentuk setelah enam jawaban.</div>
+            <div className="faint" style={{ fontSize: 13, marginBottom: 8 }}>Dari {style.total} jawaban. Terbentuk setelah enam jawaban.</div>
             {tones.map(([k, n]) => (
-              <div key={k} className="row" style={{ gap: 8, fontSize: 12, marginTop: 4 }}>
+              <div key={k} className="row" style={{ gap: 8, fontSize: 13, marginTop: 4 }}>
                 <span style={{ width: 70 }}>{PRESS_TONES[k].label}</span>
                 <div className="grow" style={{ background: "var(--line)", height: 6, borderRadius: 3 }}><div style={{ width: `${total ? (100 * n) / total : 0}%`, background: "var(--accent)", height: 6, borderRadius: 3 }} /></div>
                 <span className="mono" style={{ width: 20, textAlign: "right" }}>{n}</span>

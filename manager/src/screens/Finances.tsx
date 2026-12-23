@@ -48,14 +48,14 @@ export function Finances() {
       {tab === "content" && <ContentPanel />}
       {tab === "sponsor" && (
         <div className="grid g-side">
-          <Panel title={`Sponsor aktif (${deals(g).filter((d) => d.status === "aktif").length}/${MAX_DEALS})`} right={<span className="faint" style={{ fontSize: 12 }}>Total {money(userSponsorYearly(g))}/thn termasuk sponsor lokal</span>} tight>
+          <Panel title={`Sponsor aktif (${deals(g).filter((d) => d.status === "aktif").length}/${MAX_DEALS})`} right={<span className="faint" style={{ fontSize: 13 }}>Total {money(userSponsorYearly(g))}/thn termasuk sponsor lokal</span>} tight>
             <table className="t">
               <thead><tr><th>Brand</th><th className="num">Nilai/thn</th><th>Target</th><th className="num">Jam/mgg</th><th>Kepuasan</th><th>Status</th><th>Sampai</th></tr></thead>
               <tbody>{[...deals(g)].reverse().map((d) => (
                 <tr key={d.id} className={d.status === "aktif" ? "" : "muted"}>
-                  <td><b>{d.brand}</b><div className="faint" style={{ fontSize: 11.5 }}>{d.category}</div></td>
+                  <td><b>{d.brand}</b><div className="faint" style={{ fontSize: 13 }}>{d.category}</div></td>
                   <td className="num mono">{money(d.yearly)}</td>
-                  <td style={{ fontSize: 12 }}>{d.target.label}{d.target.bonus ? <div className="faint">bonus {money(d.target.bonus)}</div> : null}</td>
+                  <td style={{ fontSize: 13 }}>{d.target.label}{d.target.bonus ? <div className="faint">bonus {money(d.target.bonus)}</div> : null}</td>
                   <td className="num mono">{d.hours}</td>
                   <td style={{ width: 110 }}><Meter v={d.satisfaction} /></td>
                   <td>{d.status}</td><td className="faint">{fmtShort(d.end)}</td>
@@ -69,7 +69,7 @@ export function Finances() {
               {pendingOffers(g).map((m) => { const d = m.action!.sponsor!; return (
                 <div key={m.id} className="list-item" style={{ flexDirection: "column", alignItems: "stretch", gap: 6 }}>
                   <div className="row between"><b>{d.brand}</b><span className="mono good">{money(d.yearly)}/thn</span></div>
-                  <div className="faint" style={{ fontSize: 12 }}>{d.target.label} · {d.hours} jam/mgg · sampai {fmtShort(d.end)}</div>
+                  <div className="faint" style={{ fontSize: 13 }}>{d.target.label} · {d.hours} jam/mgg · sampai {fmtShort(d.end)}</div>
                   <div className="row"><button className="btn sm primary" onClick={() => answer(m.id, 0)}>Tanda tangani</button><button className="btn sm" onClick={() => answer(m.id, 1)}>Tolak</button></div>
                 </div>); })}
               {!pendingOffers(g).length && <div className="empty">Tidak ada tawaran terbuka.</div>}
@@ -78,7 +78,7 @@ export function Finances() {
               <div className="kv"><span>Jam per minggu</span><span className="mono">{sponsorHours(g)}</span>
                 <span>Fokus latihan</span><span className="mono bad">−{Math.round(sponsorHours(g) * 1.2)}%</span>
                 <span>Kelelahan tambahan</span><span className="mono bad">+{(sponsorHours(g) * 0.5).toFixed(1)}/mgg</span></div>
-              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Kepuasan naik saat menang dan saat target tercapai di akhir musim. Di bawah 25 sponsor memutus kontrak; di atas 55 mereka menawarkan perpanjangan.</div>
+              <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>Kepuasan naik saat menang dan saat target tercapai di akhir musim. Di bawah 25 sponsor memutus kontrak; di atas 55 mereka menawarkan perpanjangan.</div>
             </Panel>
           </div>
         </div>
@@ -100,7 +100,7 @@ export function Finances() {
                 })}
               </svg>
             )}
-            <div className="row" style={{ gap: 14, fontSize: 12 }}><span className="row"><i style={{ width: 10, height: 10, background: "var(--good)", borderRadius: 2, display: "inline-block" }} /> Pemasukan</span><span className="row"><i style={{ width: 10, height: 10, background: "var(--bad)", borderRadius: 2, display: "inline-block" }} /> Pengeluaran</span></div>
+            <div className="row" style={{ gap: 14, fontSize: 13 }}><span className="row"><i style={{ width: 10, height: 10, background: "var(--good)", borderRadius: 2, display: "inline-block" }} /> Pemasukan</span><span className="row"><i style={{ width: 10, height: 10, background: "var(--bad)", borderRadius: 2, display: "inline-block" }} /> Pengeluaran</span></div>
           </Panel>
           <div className="col" style={{ gap: 14 }}>
             <Panel title="Proyeksi setahun" tight>
@@ -108,15 +108,15 @@ export function Finances() {
                 <div className="list-item"><span className="grow">Pemasukan tetap (partner, sponsor, merch)</span><span className="mono good">{money(p.income)}</span></div>
                 <div className="list-item"><span className="grow">Gaji, fasilitas, perjalanan</span><span className="mono bad">{money(-p.costs)}</span></div>
                 <div className="list-item"><span className="grow"><b>Sebelum hadiah & bonus</b></span><span className={`mono ${p.net >= 0 ? "good" : "bad"}`}><b>{money(p.net)}</b></span></div>
-                <div className="faint" style={{ fontSize: 12, padding: "6px 12px" }}>Selisihnya ditutup hadiah turnamen dan bonus performa Riot ({money(FIN.bonusPerCP)} per Championship Point di akhir musim).</div>
+                <div className="faint" style={{ fontSize: 13, padding: "6px 12px" }}>Selisihnya ditutup hadiah turnamen dan bonus performa Riot ({money(FIN.bonusPerCP)} per Championship Point di akhir musim).</div>
               </>); })()}
             </Panel>
             <Panel title="Pemasukan" tight>
-              {income.map(([k, v]) => <div key={k} className="list-item"><span className="grow">{k}</span><span className="faint" style={{ fontSize: 12 }}>{Math.round((v / totalIn) * 100)}%</span><span className="mono good">{money(v)}</span></div>)}
+              {income.map(([k, v]) => <div key={k} className="list-item"><span className="grow">{k}</span><span className="faint" style={{ fontSize: 13 }}>{Math.round((v / totalIn) * 100)}%</span><span className="mono good">{money(v)}</span></div>)}
               {!income.length && <div className="empty">–</div>}
             </Panel>
             <Panel title="Pengeluaran" tight>
-              {spend.map(([k, v]) => <div key={k} className="list-item"><span className="grow">{k}</span><span className="faint" style={{ fontSize: 12 }}>{Math.round((-v / totalOut) * 100)}%</span><span className="mono bad">{money(v)}</span></div>)}
+              {spend.map(([k, v]) => <div key={k} className="list-item"><span className="grow">{k}</span><span className="faint" style={{ fontSize: 13 }}>{Math.round((-v / totalOut) * 100)}%</span><span className="mono bad">{money(v)}</span></div>)}
               {!spend.length && <div className="empty">–</div>}
             </Panel>
           </div>

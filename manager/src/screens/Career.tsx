@@ -61,14 +61,14 @@ export function Career() {
             return (
               <div key={v.teamId} className="list-item" style={{ padding: "10px 12px" }}>
                 <div className="grow">
-                  <Link to={`/team/${t.id}`}><b>{t.name}</b></Link> <span className="faint" style={{ fontSize: 12 }}>· {REGION_NAMES[t.region]} · reputasi {t.reputation}</span>
-                  <div className="faint" style={{ fontSize: 12 }}>Lowong sejak {fmtShort(v.since)}{v.was ? ` · ${v.was} dipecat` : ""} · {v.why}</div>
+                  <Link to={`/team/${t.id}`}><b>{t.name}</b></Link> <span className="faint" style={{ fontSize: 13 }}>· {REGION_NAMES[t.region]} · reputasi {t.reputation}</span>
+                  <div className="faint" style={{ fontSize: 13 }}>Lowong sejak {fmtShort(v.since)}{v.was ? ` · ${v.was} dipecat` : ""} · {v.why}</div>
                 </div>
                 <button className="btn sm" disabled={!!block} title={block ?? ""} onClick={() => act((d) => apply(d, v.teamId), { save: true })}>{block === "Lamaran sudah dikirim." ? "Terkirim" : "Lamar"}</button>
               </div>
             );
           })}
-          <div className="faint" style={{ fontSize: 12, padding: "8px 12px" }}>Pindah ke region lain berlaku saat musim baru dimulai. Klub dengan reputasi di atas batasmu tidak akan membalas.</div>
+          <div className="faint" style={{ fontSize: 13, padding: "8px 12px" }}>Pindah ke region lain berlaku saat musim baru dimulai. Klub dengan reputasi di atas batasmu tidak akan membalas.</div>
         </Panel>
         <div className="col" style={{ gap: 14 }}>
           <Panel title="Lamaran & wawancara">
@@ -78,9 +78,9 @@ export function Career() {
               return (
                 <div key={i} style={{ borderTop: i ? "1px solid var(--line)" : undefined, padding: "8px 0" }}>
                   <div className="row between"><b>{t?.name}</b><span className={STATUS[a.status]}>{a.status}</span></div>
-                  {a.status === "menunggu" && <div className="faint" style={{ fontSize: 12 }}>Board akan membalas sekitar {fmtShort(a.interviewOn)}.</div>}
-                  {a.note && <div className="faint" style={{ fontSize: 12 }}>{a.note}</div>}
-                  {a.status === "ditawari" && <Link to="/inbox" style={{ fontSize: 12 }}>Lihat tawaran di inbox</Link>}
+                  {a.status === "menunggu" && <div className="faint" style={{ fontSize: 13 }}>Board akan membalas sekitar {fmtShort(a.interviewOn)}.</div>}
+                  {a.note && <div className="faint" style={{ fontSize: 13 }}>{a.note}</div>}
+                  {a.status === "ditawari" && <Link to="/inbox" style={{ fontSize: 13 }}>Lihat tawaran di inbox</Link>}
                   {a.status === "wawancara" && <Interview teamId={a.teamId} />}
                 </div>
               );

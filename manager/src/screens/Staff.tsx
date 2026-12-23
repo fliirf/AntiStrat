@@ -29,8 +29,8 @@ function StaffRow({ s, own, onHire }: { s: Staff; own: boolean; onHire: () => vo
   const act = useGame((st) => st.act);
   return (
     <tr>
-      <td><b>{s.name}</b><div className="faint" style={{ fontSize: 12 }}>{STAFF_ROLE_LABEL[s.role]} · {ageOn(s.birth, g.date)} th · <Flag code={s.nationality} /></div></td>
-      <td>{Object.entries(s.attrs).map(([k, v]) => <span key={k} className="row" style={{ display: "inline-flex", marginRight: 10, gap: 4 }}><span className="muted" style={{ fontSize: 12 }}>{STAFF_ATTR_LABEL[k as StaffAttr]}</span><Attr v={v ?? 0} /></span>)}</td>
+      <td><b>{s.name}</b><div className="faint" style={{ fontSize: 13 }}>{STAFF_ROLE_LABEL[s.role]} · {ageOn(s.birth, g.date)} th · <Flag code={s.nationality} /></div></td>
+      <td className="attrs">{Object.entries(s.attrs).map(([k, v]) => <span key={k} className="row" style={{ display: "inline-flex", marginRight: 12, gap: 4 }}><span className="muted" style={{ fontSize: 13 }}>{STAFF_ATTR_LABEL[k as StaffAttr]}</span><Attr v={v ?? 0} /></span>)}</td>
       <td className="num mono">{money(s.wage)}</td>
       <td>{own ? fmtDate(s.contractEnd) : `Rep ${s.reputation}`}</td>
       <td className="right">
@@ -74,9 +74,9 @@ export function StaffScreen() {
           {roles.map((r) => {
             const list = mine.filter((s) => s.role === r);
             return (
-              <Panel key={r} title={STAFF_ROLE_LABEL[r]} right={<span className="muted" style={{ fontSize: 12 }}>{ROLE_HELP[r]}</span>} tight>
+              <Panel key={r} title={STAFF_ROLE_LABEL[r]} right={<span className="muted" style={{ fontSize: 13 }}>{ROLE_HELP[r]}</span>} tight>
                 {list.length === 0 ? <div className="empty" style={{ padding: 14 }}>Belum ada. <button className="btn sm" onClick={() => { setRoleF(r); setTab("market"); }}>Cari di pasar</button></div> : (
-                  <table className="t"><tbody>{list.map((s) => <StaffRow key={s.id} s={s} own onHire={() => openTalk(s)} />)}</tbody></table>
+                  <table className="t staff"><tbody>{list.map((s) => <StaffRow key={s.id} s={s} own onHire={() => openTalk(s)} />)}</tbody></table>
                 )}
               </Panel>
             );
@@ -85,7 +85,7 @@ export function StaffScreen() {
       )}
       {tab === "market" && (
         <Panel title="Pasar staf" right={<select value={roleF} onChange={(e) => setRoleF(e.target.value as StaffRole | "all")}><option value="all">Semua peran</option>{roles.map((r) => <option key={r} value={r}>{STAFF_ROLE_LABEL[r]}</option>)}</select>} tight>
-          <div className="table-wrap"><table className="t">
+          <div className="table-wrap"><table className="t staff">
             <thead><tr><th>Nama</th><th>Atribut</th><th className="num">Gaji</th><th>Reputasi</th><th></th></tr></thead>
             <tbody>{market.map((s) => <StaffRow key={s.id} s={s} own={false} onHire={() => openTalk(s)} />)}</tbody>
           </table></div>
@@ -100,7 +100,7 @@ export function StaffScreen() {
               <label className="f">Gaji per tahun<input type="number" step={1000} value={wage} onChange={(e) => setWage(Number(e.target.value))} /></label>
               <label className="f">Durasi<select value={years} onChange={(e) => setYears(Number(e.target.value))} title="Staf senior menghargai kontrak panjang; kontrak 1 musim kurang menarik">{[1, 2, 3].map((y) => <option key={y} value={y}>{y} musim</option>)}</select></label>
             </div>
-            <div className="faint" style={{ fontSize: 12 }}>Klub dengan reputasi lebih besar dari nama staf ini dapat diskon. Tawaran terlalu rendah bisa membuatnya pergi.</div>
+            <div className="faint" style={{ fontSize: 13 }}>Klub dengan reputasi lebih besar dari nama staf ini dapat diskon. Tawaran terlalu rendah bisa membuatnya pergi.</div>
             <button className="btn primary" disabled={!!err} onClick={() => {
               const r = staffRespond(g, hire, wage, years, patience);
               setLog((l) => [...l, r.text]);

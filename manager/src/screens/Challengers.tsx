@@ -20,8 +20,8 @@ function SeriesRow({ s }: { s: ChSeries }) {
   if (!a || !b) return null;
   return (
     <tr>
-      <td className="faint" style={{ fontSize: 12 }}>{fmtShort(s.date)}</td>
-      <td className="faint" style={{ fontSize: 12 }}>{s.round.replace(/^Split \d · /, "")}</td>
+      <td className="faint" style={{ fontSize: 13 }}>{fmtShort(s.date)}</td>
+      <td className="faint" style={{ fontSize: 13 }}>{s.round.replace(/^Split \d · /, "")}</td>
       <td className="right"><span className={s.winner && s.winner !== a.id ? "muted" : ""}><TeamLink team={a} short /></span></td>
       <td className="center mono" style={{ width: 56 }}>{s.score ? s.score.join(" - ") : "vs"}</td>
       <td><span className={s.winner && s.winner !== b.id ? "muted" : ""}><TeamLink team={b} short /></span></td>
@@ -73,7 +73,7 @@ export function Challengers() {
       </div>
       {lg && (
         <div className="grid g-side">
-          <Panel title={`${lg.name} · Split ${split + 1}`} tight right={lg.champions.length ? <span className="muted" style={{ fontSize: 12 }}>Juara: {lg.champions.map((c, i) => c ? `S${i + 1} ${g.teams[c]?.short}` : null).filter(Boolean).join(" · ")}</span> : undefined}>
+          <Panel title={`${lg.name} · Split ${split + 1}`} tight right={lg.champions.length ? <span className="muted" style={{ fontSize: 13 }}>Juara: {lg.champions.map((c, i) => c ? `S${i + 1} ${g.teams[c]?.short}` : null).filter(Boolean).join(" · ")}</span> : undefined}>
             <table className="t">
               <thead><tr><th>#</th><th>Tim</th><th className="num">M-K</th><th className="num">Map</th><th className="num">Poin Asc.</th><th className="num">Rata CA</th></tr></thead>
               <tbody>
@@ -90,17 +90,17 @@ export function Challengers() {
                 })}
               </tbody>
             </table>
-            <div className="muted" style={{ fontSize: 12, padding: "8px 12px" }}>Empat besar tiap split main playoff (semifinal Bo3, final Bo5). Poin Ascension: juara 4, runner-up 3, semifinalis 2.</div>
+            <div className="muted" style={{ fontSize: 13, padding: "8px 12px" }}>Empat besar tiap split main playoff (semifinal Bo3, final Bo5). Poin Ascension: juara 4, runner-up 3, semifinalis 2.</div>
           </Panel>
           <div className="col" style={{ gap: 14 }}>
             {g.ruleset === "2027" ? (
-              <Panel title={`Opens ${REGION_NAMES[region]}`} tight right={<Link to="/challengers/opens" style={{ fontSize: 12 }}>Detail →</Link>}>
-                <div className="muted" style={{ fontSize: 12, padding: 10 }}>
+              <Panel title={`Opens ${REGION_NAMES[region]}`} tight right={<Link to="/challengers/opens" style={{ fontSize: 13 }}>Detail →</Link>}>
+                <div className="muted" style={{ fontSize: 13, padding: 10 }}>
                   {nextOpens(g, region) ?? "Semua Open musim ini sudah selesai."}
                 </div>
               </Panel>
             ) : (
-            <Panel title={`Ascension ${REGION_NAMES[region]}`} tight right={<Link to="/challengers/ascension" style={{ fontSize: 12 }}>Detail →</Link>}>
+            <Panel title={`Ascension ${REGION_NAMES[region]}`} tight right={<Link to="/challengers/ascension" style={{ fontSize: 13 }}>Detail →</Link>}>
               {!asc ? <div className="empty">Mulai {fmtShort(chDates(g.season).ascQf)}. Satu tiket promosi ke liga VCT.</div> : (
                 <table className="t"><tbody>{asc.series.map((s, i) => <SeriesRow key={i} s={s} />)}</tbody></table>
               )}
@@ -114,7 +114,7 @@ export function Challengers() {
             </Panel>
             {ch.history && ch.history.length > 0 && (
               <Panel title="Riwayat promosi">
-                <div className="col" style={{ gap: 4 }}>{ch.history.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}</div>
+                <div className="col" style={{ gap: 4 }}>{ch.history.map((h, i) => <div key={i} className="muted" style={{ fontSize: 13 }}>{h}</div>)}</div>
               </Panel>
             )}
           </div>
@@ -147,13 +147,13 @@ function AscensionView({ region }: { region: RegionId }) {
   const academies = lgs.flatMap((l) => l.teams).filter((id) => isAcademyTeam(g.teams[id]));
   return (
     <div className="grid g-side">
-      <Panel title={`Ascension ${REGION_NAMES[region]} ${g.season}`} tight right={<span className="faint" style={{ fontSize: 12 }}>Gugur · Bo3, final Bo5 · 1 tiket promosi</span>}>
+      <Panel title={`Ascension ${REGION_NAMES[region]} ${g.season}`} tight right={<span className="faint" style={{ fontSize: 13 }}>Gugur · Bo3, final Bo5 · 1 tiket promosi</span>}>
         <div className="bracket" style={{ padding: 10 }}>
           {rounds.map(([r, date]) => {
             const ss = asc?.series.filter((s) => s.round === r) ?? [];
             return (
               <div key={r} className="col" style={{ gap: 10, justifyContent: "space-around", minWidth: 170 }}>
-                <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{r} · {fmtShort(date)}</div>
+                <div className="faint" style={{ fontSize: 13, fontWeight: 600 }}>{r} · {fmtShort(date)}</div>
                 {ss.map((s, i) => (
                   <div key={i} className="bm">
                     {[s.a, s.b].map((id, k) => (
@@ -163,7 +163,7 @@ function AscensionView({ region }: { region: RegionId }) {
                     ))}
                   </div>
                 ))}
-                {ss.length === 0 && <div className="faint" style={{ fontSize: 12 }}>{asc ? "Menunggu babak sebelumnya" : "Belum dimulai"}</div>}
+                {ss.length === 0 && <div className="faint" style={{ fontSize: 13 }}>{asc ? "Menunggu babak sebelumnya" : "Belum dimulai"}</div>}
               </div>
             );
           })}
@@ -173,12 +173,12 @@ function AscensionView({ region }: { region: RegionId }) {
       <div className="col" style={{ gap: 14 }}>
         <Panel title={asc ? "Peserta" : "Proyeksi peserta (kalau dimulai hari ini)"} tight>
           <table className="t dense"><tbody>
-            {proj.teams.map((id, i) => <tr key={id}><td className="faint">{i + 1}</td><td>{g.teams[id] ? <TeamLink team={g.teams[id]} /> : id}</td><td className="faint" style={{ fontSize: 12 }}>{proj.via[id] ?? ""}</td></tr>)}
+            {proj.teams.map((id, i) => <tr key={id}><td className="faint">{i + 1}</td><td>{g.teams[id] ? <TeamLink team={g.teams[id]} /> : id}</td><td className="faint" style={{ fontSize: 13 }}>{proj.via[id] ?? ""}</td></tr>)}
             {proj.teams.length === 0 && <tr><td className="empty">Belum ada tim yang mengumpulkan poin.</td></tr>}
           </tbody></table>
         </Panel>
         <Panel title="Aturan">
-          <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
+          <div className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
             Dimulai {fmtShort(d.ascQf)}. Tim terbaik tiap liga Challengers di region ini masuk lebih dulu, sisanya diisi poin Ascension terbanyak sampai delapan tim. Poin per split: juara 4, runner-up 3, semifinalis 2.
             Juara Ascension menggantikan tim non-partner terlemah di liga VCT. Tim akademi ({academies.length} di region ini) tidak boleh ikut Ascension.
           </div>
@@ -199,11 +199,11 @@ function BracketBox({ b }: { b: OpenBracket }) {
   const g = useG();
   const rounds = [...new Set(b.series.map((s) => s.round))];
   return (
-    <Panel title={b.name} tight right={<span className="faint" style={{ fontSize: 12 }}>{fmtShort(b.date)} · {b.entrants.length} tim · {b.qualified.length} tiket</span>}>
+    <Panel title={b.name} tight right={<span className="faint" style={{ fontSize: 13 }}>{fmtShort(b.date)} · {b.entrants.length} tim · {b.qualified.length} tiket</span>}>
       <div className="bracket" style={{ padding: 10 }}>
         {rounds.map((r) => (
           <div key={r} className="col" style={{ gap: 8, justifyContent: "space-around", minWidth: 170 }}>
-            <div className="faint" style={{ fontSize: 12, fontWeight: 600 }}>{r}</div>
+            <div className="faint" style={{ fontSize: 13, fontWeight: 600 }}>{r}</div>
             {b.series.filter((s) => s.round === r).map((s, i) => (
               <div key={i} className="bm">
                 {[s.a, s.b].map((id, k) => (
@@ -234,7 +234,7 @@ function HomePoolPanel({ region }: { region: RegionId }) {
   const res = t.playerIds.filter((id) => g.players[id] && isHomeResident(g.players[id], t)).length;
   return (
     <Panel title="Subregion kandang">
-      <div className="col" style={{ gap: 8, fontSize: 12 }}>
+      <div className="col" style={{ gap: 8, fontSize: 13 }}>
         {can ? (
           <select value={home} onChange={(e) => { const v = e.target.value; act((d) => { const x = d.teams[d.userTeamId]; x.homePool = v; x.homePoolSeason = d.season; }, { save: true }); }}>
             {HOME_POOLS[region].map((p) => <option key={p} value={p}>{p}{region === "pacific" && (p === "South Asia" || p === "Oceania") ? " (lewat LCQ)" : ""}</option>)}
@@ -264,7 +264,7 @@ function OpensView({ region }: { region: RegionId }) {
           const q = g.opensState?.season === g.season ? g.opensState.qualified?.[`${cy}:${region}`] : undefined;
           if (!cs.length && !oq.length) return null;
           return (
-            <Panel key={cy} title={`Opens ${label} ${REGION_NAMES[region]}`} tight right={q ? <span className="faint" style={{ fontSize: 12 }}>Lolos: {q.map((id) => g.teams[id]?.short).join(", ")}</span> : undefined}>
+            <Panel key={cy} title={`Opens ${label} ${REGION_NAMES[region]}`} tight right={q ? <span className="faint" style={{ fontSize: 13 }}>Lolos: {q.map((id) => g.teams[id]?.short).join(", ")}</span> : undefined}>
               <table className="tbl"><tbody>
                 {cs.map((c) => (
                   <tr key={c.id} className={c.seeds?.includes(g.userTeamId) ? "me" : ""}>
@@ -276,16 +276,16 @@ function OpensView({ region }: { region: RegionId }) {
                 ))}
                 {oq.map((b) => (
                   <tr key={b.id}>
-                    <td className="muted">{fmtShort(b.date)}</td>
+                    <td className="muted nowrap">{fmtShort(b.date)}</td>
                     <td>{b.name.replace(/^VCT \d+ \S+ Opens · /, "")}</td>
                     <td className="num">{b.entrants.length} tim</td>
-                    <td className="faint" style={{ fontSize: 12 }}>Lolos: {b.qualified.map((id) => g.teams[id]?.short).join(", ")}</td>
+                    <td className="faint" style={{ fontSize: 13 }}>Lolos: {b.qualified.map((id) => g.teams[id]?.short).join(", ")}</td>
                   </tr>
                 ))}
               </tbody></table>
               {oq.length > 0 && (
                 <details style={{ margin: 10 }}>
-                  <summary className="faint" style={{ cursor: "pointer", fontSize: 12 }}>Lihat bagan Open Qualifier subregion lain</summary>
+                  <summary className="faint" style={{ cursor: "pointer", fontSize: 13 }}>Lihat bagan Open Qualifier subregion lain</summary>
                   <div className="col" style={{ gap: 10, marginTop: 8, overflowX: "auto" }}>{oq.map((b) => <BracketBox key={b.id} b={b} />)}</div>
                 </details>
               )}
@@ -295,10 +295,10 @@ function OpensView({ region }: { region: RegionId }) {
         {!comps.length && <div className="empty">Belum ada Opens musim ini. {nxt}</div>}
       </div>
       <div className="col" style={{ gap: 14 }}>
-        {nxt && <Panel title="Berikutnya"><div className="muted" style={{ fontSize: 12 }}>{nxt}</div></Panel>}
+        {nxt && <Panel title="Berikutnya"><div className="muted" style={{ fontSize: 13 }}>{nxt}</div></Panel>}
         <HomePoolPanel region={region} />
         <Panel title="Format VCT 2027 (Opens)">
-          <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
+          <div className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
             {region === "china" ? <>Partner Riot langsung masuk Kickoff; dua kursi Kickoff dan empat kursi tiap Cup direbut lewat Opens China. Delapan besar event sebelumnya tetap di Cup.</> : <>
             <b>Kickoff:</b> partner langsung masuk; {region === "emea" ? "Europe 2, Türkiye 1, MENA 1" : region === "pacific" ? "Korea, Japan, SEA masing-masing 1, ditambah 1 dari LCQ (South Asia, Oceania, runner-up SEA)" : "North America, Brazil, LATAM masing-masing 1, ditambah 1 dari LCQ"}.
             <br /><b>Cup:</b> tidak ada tempat otomatis, partner juga harus lolos lewat Opens subregion: {region === "emea" ? "Europe 7, Türkiye 3, MENA 1, plus 1 slot performa untuk subregion juara event sebelumnya" : region === "pacific" ? "Korea 3, Japan 3, Thailand 1, Indonesia 1, Vietnam 1, SEA 2, plus 1 dari LCQ" : "North America 5, Brazil 4, LATAM 3"}.
@@ -335,7 +335,7 @@ function ArchiveView({ region }: { region: RegionId }) {
       </div>
       <Panel title="Riwayat promosi">
         {(g.challengers?.history ?? []).length === 0 ? <div className="empty">Belum ada.</div> :
-          <div className="col" style={{ gap: 4 }}>{g.challengers!.history!.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}</div>}
+          <div className="col" style={{ gap: 4 }}>{g.challengers!.history!.map((h, i) => <div key={i} className="muted" style={{ fontSize: 13 }}>{h}</div>)}</div>}
       </Panel>
     </div>
   );
@@ -367,7 +367,7 @@ function CircuitView({ region }: { region: RegionId }) {
     <div className="grid g-side">
       <div className="col" style={{ gap: 14 }}>
         <Panel title={`Kalender tier 1 vs tier 2 · musim ${y}`} tight>
-          <table className="tbl" style={{ fontSize: 12 }}>
+          <table className="tbl" style={{ fontSize: 13 }}>
             <thead><tr><th></th>{months.map((mo) => <th key={`${mo.y}-${mo.m}`} style={{ textAlign: "center" }}>{MON[mo.m - 1]}</th>)}</tr></thead>
             <tbody>
               <tr><td className="muted">Tier 1 (VCT)</td>{months.map((mo) => bar(tier1.some((e) => inMonth(e.from, e.to, mo)), "var(--accent, #ff4655)"))}</tr>
@@ -384,7 +384,7 @@ function CircuitView({ region }: { region: RegionId }) {
           <Panel title="Sedang berjalan / akan datang" tight>
             <table className="tbl"><tbody>{live.map((c) => (
               <tr key={c.id} className={c.seeds?.includes(g.userTeamId) ? "me" : ""}>
-                <td className="muted">{fmtShort(c.start)}</td>
+                <td className="muted nowrap">{fmtShort(c.start)}</td>
                 <td><Link to={`/competitions/${c.id}`}>{c.name}</Link>{c.tier2?.lan ? <span className="faint"> · LAN</span> : null}</td>
                 <td className="num">{c.seeds?.length} tim</td>
                 <td>{c.seeds?.includes(g.userTeamId) ? <span className="badge accent">tim kamu ikut</span> : null}</td>
@@ -397,7 +397,7 @@ function CircuitView({ region }: { region: RegionId }) {
               <thead><tr><th>Tanggal</th><th>Turnamen</th><th className="num">Tim</th><th className="num">Hadiah</th><th>Juara</th><th>Runner-up</th></tr></thead>
               <tbody>{cups.map((c: CircuitCup) => (
                 <tr key={c.id}>
-                  <td className="muted">{fmtShort(c.date)}</td>
+                  <td className="muted nowrap">{fmtShort(c.date)}</td>
                   <td>{g.comps.some((x) => x.id === `t2-${c.id}`) ? <Link to={`/competitions/t2-${c.id}`}>{c.name}</Link> : c.name}{c.lan ? <span className="faint"> · LAN</span> : null}</td>
                   <td className="num">{c.entrants}</td>
                   <td className="num">${Math.round(c.prize / 1000)}k</td>
@@ -411,26 +411,26 @@ function CircuitView({ region }: { region: RegionId }) {
         {!g.teams[g.userTeamId]?.tier && !g.teams[g.userTeamId]?.partner && (
           <Panel title="Ikut sirkuit">
             <div className="col" style={{ gap: 8 }}>
-              <div className="muted" style={{ fontSize: 12 }}>Tim non-partner VCT boleh ikut cup terbuka di minggu tanpa jadwal VCT (LAN Finals tetap lewat undangan). Hadiahnya kecil, tapi menambal kas dan memberi jam terbang. Match-nya kamu mainkan sendiri seperti match biasa.</div>
+              <div className="muted" style={{ fontSize: 13 }}>Tim non-partner VCT boleh ikut cup terbuka di minggu tanpa jadwal VCT (LAN Finals tetap lewat undangan). Hadiahnya kecil, tapi menambal kas dan memberi jam terbang. Match-nya kamu mainkan sendiri seperti match biasa.</div>
               <button className={`btn sm ${g.circuitOptIn ? "" : "primary"}`} onClick={() => act((d) => { d.circuitOptIn = !d.circuitOptIn; }, { save: true })}>{g.circuitOptIn ? "Berhenti ikut sirkuit" : "Daftar ke sirkuit"}</button>
             </div>
           </Panel>
         )}
         <Panel title="Kenapa ini penting">
-          <div className="muted" style={{ fontSize: 12, lineHeight: 1.6 }}>
+          <div className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
             Sponsor klub tier 2 hanya menutup sebagian gaji. Sisanya dari hadiah: Opens dan cup pihak ketiga.
             Format cup: 8 tim double elimination (16 tim: babak 16 besar Bo3 dulu), Bo3, grand final Bo5. Klub yang terus rugi bisa bubar di offseason.
             Cup online terbuka hampir tiap dua minggu: daftar dan langsung main. Lima LAN per musim ($50k-$100k) mengundang tim dengan reputasi dan kekuatan tertinggi, plus dua slot untuk pendaftar terkuat. Juara cup menaikkan reputasi, jadi peluang diundang ikut naik.
           </div>
         </Panel>
         {region === g.region && (g.circuit?.next ?? []).length > 0 && (
-          <Panel title="Pendaftaran & undangan" right={userCircuitEligible(g) ? <label className="row" style={{ fontSize: 12 }}><input type="checkbox" checked={autoSignUp(g)} onChange={(e) => act((d) => { d.circuit = { ...(d.circuit ?? { season: d.season, cups: [] }), auto: e.target.checked }; }, { save: true })} /> Daftar otomatis cup terbuka</label> : null} tight>
-            <table className="tbl" style={{ fontSize: 12 }}><tbody>{[...(g.circuit?.next ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((n) => {
+          <Panel title="Pendaftaran & undangan" right={userCircuitEligible(g) ? <label className="row" style={{ fontSize: 13 }}><input type="checkbox" checked={autoSignUp(g)} onChange={(e) => act((d) => { d.circuit = { ...(d.circuit ?? { season: d.season, cups: [] }), auto: e.target.checked }; }, { save: true })} /> Daftar otomatis cup terbuka</label> : null} tight>
+            <table className="tbl" style={{ fontSize: 13 }}><tbody>{[...(g.circuit?.next ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((n) => {
               const st = userEntry(g, n);
               const run = (f: (d: typeof g) => string) => { let m = ""; act((d) => { m = f(d); }, { save: true }); if (m) toast(m); };
               return (
                 <tr key={n.id}>
-                  <td className="muted">{fmtShort(n.date)}</td>
+                  <td className="muted nowrap">{fmtShort(n.date)}</td>
                   <td>{n.name}{n.lan ? <span className="badge accent" style={{ marginLeft: 6 }}>LAN</span> : null}<div className="faint">{n.size} tim · ${Math.round(n.prize / 1000)}k{n.lan ? ` · ${n.size - 2} undangan + 2 slot pendaftar` : " · terbuka"}</div></td>
                   <td className="right">{!userCircuitEligible(g) ? null
                     : st === "invited" ? <span className="row" style={{ justifyContent: "flex-end" }}><button className="btn sm primary" onClick={() => run((d) => answerInvite(d, n.id, true))}>Terima undangan</button><button className="btn sm" onClick={() => run((d) => answerInvite(d, n.id, false))}>Tolak</button></span>
@@ -441,7 +441,7 @@ function CircuitView({ region }: { region: RegionId }) {
             })}</tbody></table>
           </Panel>
         )}
-        {upcoming.length > 0 && <Panel title="Jadwal cup berikutnya"><div className="muted" style={{ fontSize: 12 }}>{upcoming.slice(0, 8).map(fmtShort).join(" · ")}</div></Panel>}
+        {upcoming.length > 0 && <Panel title="Jadwal cup berikutnya"><div className="muted" style={{ fontSize: 13 }}>{upcoming.slice(0, 8).map(fmtShort).join(" · ")}</div></Panel>}
       </div>
     </div>
   );

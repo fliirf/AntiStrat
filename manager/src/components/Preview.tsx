@@ -26,7 +26,7 @@ export function PreviewPanel() {
           );
         })}</tbody>
       </table>
-      <div style={{ padding: "8px 12px", fontSize: 12 }} className="col">
+      <div style={{ padding: "8px 12px", fontSize: 13 }} className="col">
         {p.pundits.map((x) => <div key={x.name} className="muted" style={{ marginBottom: 4 }}><b>{x.name}</b> <span className="faint">({x.outlet})</span>: "{x.quote}"</div>)}
         <div style={{ marginTop: 4 }}><span className="faint">Favorit Champions:</span> {p.favourites.map((id) => g.teams[id]?.short).filter(Boolean).join(", ")}</div>
         <div><span className="faint">Pemain muda yang patut ditonton:</span> {p.watch.map((id, i) => <span key={id}>{i ? ", " : ""}<Link to={`/player/${id}`}>{g.players[id]?.handle}</Link></span>)}</div>

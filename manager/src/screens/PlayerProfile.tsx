@@ -60,7 +60,7 @@ export function PlayerProfile() {
   return (
     <>
       <PageHead
-        title={<span className="row" style={{ gap: 12 }}><Portrait p={p} size={56} />{team && <Crest team={team} size="lg" />}<span>{p.handle}</span><span className="muted" style={{ fontSize: 15, fontWeight: 500 }}>{fullName(p)}</span></span>}
+        title={<span className="row" style={{ gap: 12 }}><Portrait p={p} size={56} />{team && <Crest team={team} size="lg" />}<span>{p.handle}</span><span className="muted" style={{ font: "500 16px var(--font)" }}>{fullName(p)}</span></span>}
         sub={<span className="row wrap" style={{ gap: 10 }}>
           <Flag code={p.nationality} name /> <span>· {age} tahun</span> <span>· {CLASS_LABEL[p.cls]}</span> <span>· {ROLE_LABEL[p.primaryRole]}</span>
           <span>· {team ? <Link to={`/team/${team.id}`}>{team.name}</Link> : p.club}</span>
@@ -91,7 +91,7 @@ export function PlayerProfile() {
       />
       <div className="grid g-side">
         <div className="col" style={{ gap: 14 }}>
-          <Panel title="Atribut" right={!own && k < 95 ? <span className="muted" style={{ fontSize: 12 }}>Rentang menyempit seiring laporan scout</span> : null}>
+          <Panel title="Atribut" right={!own && k < 95 ? <span className="muted" style={{ fontSize: 13 }}>Rentang menyempit seiring laporan scout</span> : null}>
             <div className="grid g4">
               {Object.entries(ATTR_GROUPS).map(([gname, keys]) => (
                 <div key={gname} className="col" style={{ gap: 5 }}>
@@ -119,18 +119,18 @@ export function PlayerProfile() {
                 {Object.entries(p.agents).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([ag, v]) => (
                   <div key={ag} className="row">
                     <span style={{ width: 90 }}>{ag}</span>
-                    <span className="faint" style={{ width: 70, fontSize: 11 }}>{(AGENTS[p.cls] as string[]).includes(ag) ? CLASS_LABEL[p.cls] : "lintas kelas"}</span>
+                    <span className="faint" style={{ width: 70, fontSize: 13 }}>{(AGENTS[p.cls] as string[]).includes(ag) ? CLASS_LABEL[p.cls] : "lintas kelas"}</span>
                     <div className="grow"><Bar v={k >= 40 || own ? v : 10} max={20} color={v < 12 ? "var(--warn)" : undefined} /></div>
-                    <span className="mono faint" style={{ width: 34, textAlign: "right", fontSize: 12 }}>{own || k >= 40 ? Math.round(v) : "?"}{(PATCH.strength[ag] ?? 1) >= 1.03 ? "↑" : (PATCH.strength[ag] ?? 1) <= 0.96 ? "↓" : ""}</span>
+                    <span className="mono faint" style={{ width: 34, textAlign: "right", fontSize: 13 }}>{own || k >= 40 ? Math.round(v) : "?"}{(PATCH.strength[ag] ?? 1) >= 1.03 ? "↑" : (PATCH.strength[ag] ?? 1) <= 0.96 ? "↓" : ""}</span>
                   </div>
                 ))}
               </div>
-              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Di bawah 12 = penalti kinerja. ↑/↓ = kuat/lemah di {PATCH.name}.</div>
+              <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>Di bawah 12 = penalti kinerja. ↑/↓ = kuat/lemah di {PATCH.name}.</div>
             </Panel>
             <Panel title="Kemahiran map">
               <div className="col" style={{ gap: 6 }}>
                 {MAP_POOL.map((m) => (
-                  <div key={m} className="row"><span style={{ width: 80 }}>{MAP_NAMES[m]}</span><div className="grow"><Bar v={own || k >= 40 ? p.maps[m] : 10} max={20} /></div><span className="mono faint" style={{ width: 26, textAlign: "right", fontSize: 12 }}>{own || k >= 40 ? Math.round(p.maps[m]) : "?"}</span></div>
+                  <div key={m} className="row"><span style={{ width: 80 }}>{MAP_NAMES[m]}</span><div className="grow"><Bar v={own || k >= 40 ? p.maps[m] : 10} max={20} /></div><span className="mono faint" style={{ width: 26, textAlign: "right", fontSize: 13 }}>{own || k >= 40 ? Math.round(p.maps[m]) : "?"}</span></div>
                 ))}
               </div>
             </Panel>
@@ -154,7 +154,7 @@ export function PlayerProfile() {
           </Panel>
         </div>
         <div className="col" style={{ gap: 14 }}>
-          <Panel title="Profil" right={teamAvg && <span className="faint" style={{ fontSize: 11 }}>garis putus: rata-rata starter lain di timnya</span>}>
+          <Panel title="Profil" right={teamAvg && <span className="faint" style={{ fontSize: 13 }}>garis putus: rata-rata starter lain di timnya</span>}>
             <div className="row" style={{ justifyContent: "center" }}><Radar axes={radarAxes(shown)} cmp={teamAvg} /></div>
           </Panel>
           <Panel title="Ringkasan">
@@ -181,11 +181,11 @@ export function PlayerProfile() {
                     {FOCUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
                 </label>
-                <div className="faint" style={{ fontSize: 12 }}>Fokus atribut memakai 2 unit perhatian coach (umum 1), fokus skill di bawah menambah 1. Kapasitas tiap coach 5 unit.</div>
+                <div className="faint" style={{ fontSize: 13 }}>Fokus atribut memakai 2 unit perhatian coach (umum 1), fokus skill di bawah menambah 1. Kapasitas tiap coach 5 unit.</div>
                 <div className="row between"><span className="muted">Tren CA (bulanan)</span><Spark values={p.caHistory.map((h) => h.ca)} /></div>
                 {p.form && p.form.length > 0 && <div className="row between"><span className="muted tip" title="Rating per map resmi, 1.00 = rata-rata tier 1">Form (map terakhir)</span><span className="row" style={{ gap: 8 }}><Spark values={p.form} /><span className="mono">{formAvg(p)?.toFixed(2)}</span></span></div>}
                 {p.devNote && (
-                  <div className="col" style={{ gap: 3, fontSize: 12 }}>
+                  <div className="col" style={{ gap: 3, fontSize: 13 }}>
                     <span className="muted tip" title="Perkembangan mingguan = 50% latihan + 30% pengalaman match (Champions 2.0, Masters 1.6, liga 1.0, Challengers 0.35, scrim 0.2) + 20% performa dibanding ekspektasi dari kemampuannya">Perkembangan minggu lalu ({fmtDate(p.devNote.date)})</span>
                     <span>Latihan ×{p.devNote.train.toFixed(2)} · Pengalaman match ×{p.devNote.xp.toFixed(2)} · Performa ×{p.devNote.perf.toFixed(2)}{p.devNote.result > 1 ? ` · Hasil ×${p.devNote.result.toFixed(2)}` : ""}</span>
                     {p.devNote.perfAvg !== null && <span className={p.devNote.perfAvg >= 0.05 ? "good" : p.devNote.perfAvg <= -0.05 ? "bad" : "faint"}>{p.devNote.perfAvg >= 0.05 ? "Main di atas ekspektasi" : p.devNote.perfAvg <= -0.05 ? "Main di bawah ekspektasi" : "Main sesuai ekspektasi"} ({p.devNote.perfAvg > 0 ? "+" : ""}{p.devNote.perfAvg.toFixed(2)} rating)</span>}
@@ -226,10 +226,10 @@ export function PlayerProfile() {
                   </div>
                 )}
                 {p.mapStats && Object.keys(p.mapStats).length > 0 && (
-                  <div className="muted" style={{ fontSize: 12 }}>Per map: {Object.entries(p.mapStats).sort((a, b) => b[1][0] - a[1][0]).map(([m, [rnd, r]]) => `${m} ${r?.toFixed(2) ?? "-"} (${rnd} ronde)`).join(" · ")}</div>
+                  <div className="muted" style={{ fontSize: 13 }}>Per map: {Object.entries(p.mapStats).sort((a, b) => b[1][0] - a[1][0]).map(([m, [rnd, r]]) => `${m} ${r?.toFixed(2) ?? "-"} (${rnd} ronde)`).join(" · ")}</div>
                 )}
-                {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 12 }}>{h}</div>)}
-                <div className="muted" style={{ fontSize: 11 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
+                {p.honours?.map((h, i) => <div key={i} className="muted" style={{ fontSize: 13 }}>{h}</div>)}
+                <div className="muted" style={{ fontSize: 13 }}>Sumber: Liquipedia (CC-BY-SA 3.0), vlr.gg.</div>
                 <Credit keys={playerKeys(p.id)} page={p.photo?.[1]} what="Foto" />
               </div>
             </Panel>

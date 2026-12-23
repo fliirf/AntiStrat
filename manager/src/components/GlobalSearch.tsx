@@ -30,7 +30,7 @@ export function GlobalSearch() {
           {res.map((r) => (
             <button key={r.key} className="gsearch-item" onMouseDown={(e) => { e.preventDefault(); go(r.to); }}>
               {r.team ? <Crest team={r.team} size="sm" /> : <span style={{ width: 18 }} />}
-              <b>{r.label}</b><span className="faint ellipsis" style={{ fontSize: 12 }}>{r.sub}</span>
+              <b>{r.label}</b><span className="faint ellipsis" style={{ fontSize: 13 }}>{r.sub}</span>
             </button>
           ))}
         </div>

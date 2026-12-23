@@ -58,7 +58,7 @@ export function Tactics() {
                         </select>
                         {dupes.includes(ag) && <span className="badge bad" style={{ marginLeft: 6 }}>Ganda</span>}
                       </td>
-                      <td className="num"><Attr v={prof} />{prof < 12 && <span className="warn" style={{ marginLeft: 6, fontSize: 12 }}>penalti</span>}</td>
+                      <td className="num"><Attr v={prof} />{prof < 12 && <span className="warn" style={{ marginLeft: 6, fontSize: 13 }}>penalti</span>}</td>
                       <td className="num"><Attr v={p.maps[map] ?? 8} /></td>
                     </tr>
                   );
@@ -104,7 +104,7 @@ export function Tactics() {
               ))}
             </tbody>
           </table>
-          <div className="panel-b faint" style={{ fontSize: 12 }}>Dipakai sebagai saran di layar veto hari pertandingan. Familiaritas naik dari sesi playbook dan scrim di Training.</div>
+          <div className="panel-b faint" style={{ fontSize: 13 }}>Dipakai sebagai saran di layar veto hari pertandingan. Familiaritas naik dari sesi playbook dan scrim di Training.</div>
         </Panel>
       )}
       {tab === "playbook" && (() => {
@@ -113,7 +113,7 @@ export function Tactics() {
         const planOpts = (gi: number) => PLAN_GROUPS[gi].keys.map((k) => <option key={k} value={k === "identitas" ? "" : k}>{ROUND_PLANS.find((x) => x.key === k)!.label}</option>);
         return (
           <div className="grid g-side">
-            <Panel title="Playbook per map" right={<span className="faint" style={{ fontSize: 12 }}>Rencana default tiap side, ditimpa kalau kamu memanggil rencana saat match</span>} tight>
+            <Panel title="Playbook per map" right={<span className="faint" style={{ fontSize: 13 }}>Rencana default tiap side, ditimpa kalau kamu memanggil rencana saat match</span>} tight>
               <table className="t">
                 <thead><tr><th>Map</th><th>Attack</th><th>Defense</th><th className="num">Familiaritas</th></tr></thead>
                 <tbody>
@@ -131,14 +131,14 @@ export function Tactics() {
                   })}
                 </tbody>
               </table>
-              <div className="panel-b faint" style={{ fontSize: 12 }}>Rencana yang tajam (eksekusi cepat, lurk, defense agresif) lebih mudah berantakan di map dengan familiaritas rendah dan lebih mudah dibaca analis lawan.</div>
+              <div className="panel-b faint" style={{ fontSize: 13 }}>Rencana yang tajam (eksekusi cepat, lurk, defense agresif) lebih mudah berantakan di map dengan familiaritas rendah dan lebih mudah dibaca analis lawan.</div>
             </Panel>
             <div className="col" style={{ gap: 14 }}>
               <Panel title="Instruksi pemain" tight>
                 <table className="t"><tbody>
                   {starters.map((p) => (
                     <tr key={p.id}>
-                      <td><b>{p.handle}</b><div className="faint" style={{ fontSize: 11 }}>Agresi {Math.round(p.attrs.agresi)} · Teamwork {Math.round(p.attrs.teamwork)} · Composure {Math.round(p.attrs.composure)}</div></td>
+                      <td><b>{p.handle}</b><div className="faint" style={{ fontSize: 13 }}>Agresi {Math.round(p.attrs.agresi)} · Teamwork {Math.round(p.attrs.teamwork)} · Composure {Math.round(p.attrs.composure)}</div></td>
                       <td className="right">
                         <select style={{ maxWidth: 170 }} value={t.instructions?.[p.id] ?? "bebas"} title={INSTRUCTIONS.find((x) => x.key === (t.instructions?.[p.id] ?? "bebas"))?.help}
                           onChange={(e) => act((d) => { const tt = d.teams[d.userTeamId].tactics; tt.instructions ??= {}; tt.instructions[p.id] = e.target.value as Instruction; }, { save: true })}>
@@ -148,7 +148,7 @@ export function Tactics() {
                     </tr>
                   ))}
                 </tbody></table>
-                <div className="panel-b col" style={{ gap: 3, fontSize: 12 }}>
+                <div className="panel-b col" style={{ gap: 3, fontSize: 13 }}>
                   {INSTRUCTIONS.slice(1).map((x) => <div key={x.key} className="faint"><b>{x.label}:</b> {x.help}</div>)}
                 </div>
               </Panel>
@@ -157,7 +157,7 @@ export function Tactics() {
                   <div className="col" style={{ gap: 4, fontSize: 13 }}>
                     <div>Attack: <b>{planLabel(rep.attackPlan)}</b></div>
                     <div>Defense: <b>{planLabel(rep.defensePlan)}</b></div>
-                    <div className="faint" style={{ fontSize: 12 }}>Untuk map {MAP_NAMES[t.mapPriority[0]]}. Akurasi {Math.round(rep.quality * 100)}%.</div>
+                    <div className="faint" style={{ fontSize: 13 }}>Untuk map {MAP_NAMES[t.mapPriority[0]]}. Akurasi {Math.round(rep.quality * 100)}%.</div>
                   </div>
                 )}
               </Panel>
@@ -167,14 +167,14 @@ export function Tactics() {
       })()}
       {tab === "identity" && (
         <div className="grid g-side">
-        <Panel title="Identitas tim" right={<span className="faint" style={{ fontSize: 12 }}>Dipakai engine: gaya saling melawan, tidak ada setelan terbaik</span>}>
+        <Panel title="Identitas tim" right={<span className="faint" style={{ fontSize: 13 }}>Dipakai engine: gaya saling melawan, tidak ada setelan terbaik</span>}>
           <div className="grid g2" style={{ gap: 18 }}>
             {SLIDERS.map((s) => (
               <div key={s.key} className="col" style={{ gap: 4 }}>
                 <div className="row between"><b>{s.label}</b><span className="mono faint">{t.sliders[s.key]}</span></div>
                 <input type="range" min={0} max={100} value={t.sliders[s.key]} onChange={(e) => act((d) => { d.teams[d.userTeamId].tactics.sliders[s.key] = Number(e.target.value); })} onMouseUp={() => useGame.getState().save()} />
-                <div className="row between faint" style={{ fontSize: 11.5 }}><span>{s.lo}</span><span>{s.hi}</span></div>
-                <div className="muted" style={{ fontSize: 12 }}>{s.help}</div>
+                <div className="row between faint" style={{ fontSize: 13 }}><span>{s.lo}</span><span>{s.hi}</span></div>
+                <div className="muted" style={{ fontSize: 13 }}>{s.help}</div>
               </div>
             ))}
           </div>
@@ -186,7 +186,7 @@ export function Tactics() {
             const opp = g.teams[f.home === team.id ? f.away : f.home];
             return <StyleMatchup g={g} me={team} opp={opp} mapId={map} />;
           })()}
-          <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Ekonomi mengatur kapan tim force buy, jarak trade mengatur trade vs duel pembuka, operator memperkuat hold defense. Gaya ekstrem lebih mudah dibaca analis lawan dan butuh familiaritas playbook ≥ 60.</div>
+          <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Ekonomi mengatur kapan tim force buy, jarak trade mengatur trade vs duel pembuka, operator memperkuat hold defense. Gaya ekstrem lebih mudah dibaca analis lawan dan butuh familiaritas playbook ≥ 60.</div>
         </Panel>
         </div>
       )}

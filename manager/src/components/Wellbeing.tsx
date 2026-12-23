@@ -21,7 +21,7 @@ export function WellbeingPanel() {
             <tr key={p.id}>
               <td><Link to={`/player/${p.id}`}>{p.handle}</Link></td>
               <td style={{ width: 90 }}><Meter v={100 - s} width={70} /></td>
-              <td className={s >= 70 ? "bad" : s >= 50 ? "warn" : "faint"} style={{ fontSize: 12 }}>{out ? "Burnout, rehat" : stressLabel(s)} <span className="mono">{Math.round(s)}</span></td>
+              <td className={s >= 70 ? "bad" : s >= 50 ? "warn" : "faint"} style={{ fontSize: 13 }}>{out ? "Burnout, rehat" : stressLabel(s)} <span className="mono">{Math.round(s)}</span></td>
               <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                 <button className="btn sm ghost" disabled={!canBreak(g, p)} title="Beban mental -25, fatigue -15. Sedikit karat di map. Sekali tiap 3 minggu." onClick={() => act((d) => giveBreak(d, p.id), { save: true })}>Libur</button>{" "}
                 <button className="btn sm ghost" disabled={!canPsych(g, p)} title={hasPsych ? "Sesi dengan psikolog tim. Sekali seminggu." : `Tidak ada psikolog di staf: sesi luar $${PSYCH_COST / 1000}k.`} onClick={() => act((d) => psychSession(d, p.id), { save: true })}>Psikolog</button>
@@ -30,7 +30,7 @@ export function WellbeingPanel() {
           );
         })}
       </tbody></table>
-      <div className="faint" style={{ fontSize: 12, padding: "8px 12px" }}>Beban mental naik dari jam latihan di atas 50, jadwal padat, rentetan kalah, morale rendah, jet lag, dan kewajiban sponsor. Di atas 55 performa turun; bertahan di atas 85 bisa berujung burnout beberapa minggu.{hasPsych ? "" : " Psikolog di staf mempercepat pemulihan."}</div>
+      <div className="faint" style={{ fontSize: 13, padding: "8px 12px" }}>Beban mental naik dari jam latihan di atas 50, jadwal padat, rentetan kalah, morale rendah, jet lag, dan kewajiban sponsor. Di atas 55 performa turun; bertahan di atas 85 bisa berujung burnout beberapa minggu.{hasPsych ? "" : " Psikolog di staf mempercepat pemulihan."}</div>
     </Panel>
   );
 }

@@ -14,23 +14,23 @@ export function PromisePanel({ p }: { p: Player }) {
   const mine = (g.promises ?? []).filter((x) => x.playerId === p.id).slice(-4).reverse();
   const opts = promiseOptions(g, p);
   return (
-    <Panel title="Janji" right={<span className="faint" style={{ fontSize: 12 }}>Kredibilitasmu {credibility(g)}/100</span>}>
+    <Panel title="Janji" right={<span className="faint" style={{ fontSize: 13 }}>Kredibilitasmu {credibility(g)}/100</span>}>
       <div className="col" style={{ gap: 6 }}>
         {mine.map((x) => (
           <div key={x.id} className="row between" style={{ fontSize: 13 }}>
-            <span>{PROMISE_INFO[x.kind].label}<span className="faint" style={{ fontSize: 11 }}> · tenggat {fmtDate(x.due)}</span></span>
+            <span>{PROMISE_INFO[x.kind].label}<span className="faint" style={{ fontSize: 13 }}> · tenggat {fmtDate(x.due)}</span></span>
             <span className={STATUS[x.status]}>{x.status}</span>
           </div>
         ))}
-        {opts.length > 0 && <div className="faint" style={{ fontSize: 12, marginTop: 4 }}>Janji menaikkan morale sekarang. Kalau dilanggar, morale anjlok dan ia bisa minta pergi.</div>}
+        {opts.length > 0 && <div className="faint" style={{ fontSize: 13, marginTop: 4 }}>Janji menaikkan morale sekarang. Kalau dilanggar, morale anjlok dan ia bisa minta pergi.</div>}
         {opts.map((k) => (
           <button key={k} className="btn sm ghost" style={{ justifyContent: "flex-start", textAlign: "left", whiteSpace: "normal", height: "auto", padding: "6px 10px" }}
             onClick={() => act((d) => makePromise(d, p.id, k), { save: true })} title={PROMISE_INFO[k].help}>
-            Janjikan: {PROMISE_INFO[k].label} <span className="faint" style={{ fontSize: 11 }}>({PROMISE_INFO[k].help})</span>
+            Janjikan: {PROMISE_INFO[k].label} <span className="faint" style={{ fontSize: 13 }}>({PROMISE_INFO[k].help})</span>
           </button>
         ))}
         {!opts.length && !mine.length && <div className="empty">Belum ada janji.</div>}
-        {activePromises(g, p.id).length > 0 && !opts.length && <div className="faint" style={{ fontSize: 12 }}>Satu janji aktif per pemain.</div>}
+        {activePromises(g, p.id).length > 0 && !opts.length && <div className="faint" style={{ fontSize: 13 }}>Satu janji aktif per pemain.</div>}
       </div>
     </Panel>
   );
@@ -41,7 +41,7 @@ export function PromiseList() {
   const g = useG();
   const list = [...(g.promises ?? [])].reverse().slice(0, 12);
   return (
-    <Panel title="Janji ke pemain" right={<span className="faint" style={{ fontSize: 12 }}>Kredibilitas {credibility(g)}/100</span>} tight>
+    <Panel title="Janji ke pemain" right={<span className="faint" style={{ fontSize: 13 }}>Kredibilitas {credibility(g)}/100</span>} tight>
       {list.length === 0 ? <div className="empty">Belum ada janji. Buat janji dari profil pemain.</div> : (
         <table className="t dense"><tbody>
           {list.map((x) => (

@@ -72,11 +72,11 @@ export function Scouting() {
                 <tr key={p.id} className="click" onClick={() => nav(`/player/${p.id}`)}>
                   <td onClick={(e) => e.stopPropagation()}><button className="btn sm ghost" title="Shortlist" onClick={() => act((d) => { d.shortlist = sl ? d.shortlist.filter((x) => x !== p.id) : [...d.shortlist, p.id]; }, { save: true })}>{sl ? "★" : "☆"}</button></td>
                   <td><b>{p.handle}</b></td>
-                  <td><Flag code={p.nationality} /> <span className="faint" style={{ fontSize: 12 }}>{COUNTRIES[p.nationality]?.code}</span></td>
+                  <td><Flag code={p.nationality} /> <span className="faint" style={{ fontSize: 13 }}>{COUNTRIES[p.nationality]?.code}</span></td>
                   <td className="num">{ageOn(p.birth, g.date)}</td>
                   <td className="muted">{CLASS_LABEL[p.cls]} · {ROLE_LABEL[p.primaryRole]}</td>
                   <td className="ellipsis" style={{ maxWidth: 200 }}>{p.teamId ? g.teams[p.teamId].name : p.club}</td>
-                  <td style={{ width: 110 }}><div className="row"><div className="grow"><Bar v={k} /></div><span className="mono faint" style={{ fontSize: 11 }}>{Math.round(k)}</span></div></td>
+                  <td style={{ width: 110 }}><div className="row"><div className="grow"><Bar v={k} /></div><span className="mono faint" style={{ fontSize: 13 }}>{Math.round(k)}</span></div></td>
                   <td>{k < 15 ? <span className="faint">?</span> : <Stars n={est(p)} />}</td>
                   <td>{k < 25 ? <span className="faint">?</span> : <Stars n={0} range={paEstimate(p, k * 0.8)} />}</td>
                   <td className="num mono">{k < 15 ? "?" : money(marketValue(p, g.date))}</td>
@@ -87,7 +87,7 @@ export function Scouting() {
         </table></div>
         {rows.length === 0 && <div className="empty">{tab === "shortlist" ? "Shortlist kosong. Tandai pemain dengan ☆." : "Tidak ada pemain yang cocok."}</div>}
       </Panel>
-      <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Pengetahuan naik tiap minggu dari scout (sesuai region tugasnya), shortlist, dan analyst (lawan berikutnya). Atribut tampil sebagai rentang sampai pengetahuan tinggi.</div>
+      <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Pengetahuan naik tiap minggu dari scout (sesuai region tugasnya), shortlist, dan analyst (lawan berikutnya). Atribut tampil sebagai rentang sampai pengetahuan tinggi.</div>
     </>
   );
 }

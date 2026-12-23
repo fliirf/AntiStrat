@@ -74,5 +74,5 @@ export function Credit({ keys, page, what }: { keys: string[]; page?: string | n
   const hit = show ? resolve(idx, keys) : null;
   const href = hit?.entry.halaman_file || (hit ? page : null);
   if (!href) return null;
-  return <a className="faint" style={{ fontSize: 11 }} href={href} target="_blank" rel="noreferrer">{what}: Liquipedia Commons (CC-BY-SA)</a>;
+  return <a className="faint" style={{ fontSize: 13 }} href={href} target="_blank" rel="noreferrer">{what}: Liquipedia Commons (CC-BY-SA)</a>;
 }

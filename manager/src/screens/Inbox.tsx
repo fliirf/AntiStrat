@@ -41,7 +41,7 @@ export function Inbox() {
               <span className={`dot ${m.read ? "off" : ""}`} />
               <div className="grow" style={{ minWidth: 0 }}>
                 <div className="subj ellipsis">{m.subject}</div>
-                <div className="row from"><span className={`badge ${KIND[m.kind][1]}`} style={{ height: 17, fontSize: 10.5 }}>{KIND[m.kind][0]}</span><span className="ellipsis">{m.from}</span><span style={{ marginLeft: "auto" }}>{fmtShort(m.date)}</span></div>
+                <div className="row from"><span className={`badge ${KIND[m.kind][1]}`} style={{ fontSize: 13 }}>{KIND[m.kind][0]}</span><span className="ellipsis">{m.from}</span><span style={{ marginLeft: "auto" }}>{fmtShort(m.date)}</span></div>
               </div>
             </div>
           ))}

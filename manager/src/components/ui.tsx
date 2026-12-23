@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { COUNTRIES } from "../game/data/countries";
 import type { Player, Team } from "../game/types";
+import { crestColors } from "./clubColor";
 import { MediaImg, playerKeys, teamKeys } from "./media";
 
 export function attrColor(v: number): string {
@@ -38,11 +39,15 @@ export function Flag({ code, name = false }: { code: string; name?: boolean }) {
   return <span title={c?.name ?? code}>{c?.flag ?? "🏳️"}{name ? ` ${c?.name ?? code}` : ""}</span>;
 }
 
+/** Generated crest: a two-tone shield with the club's initials. */
+export function CrestMark({ short, colors, size }: { short: string; colors: [string, string]; size?: "sm" | "lg" }) {
+  const c = crestColors(colors);
+  return <span className={`crest ${size ?? ""}`} style={{ background: `linear-gradient(90deg, ${c.bg} 50%, ${c.shade} 50%)`, color: c.ink }}>{short}</span>;
+}
+
 export function Crest({ team, size }: { team: Team; size?: "sm" | "lg" }) {
   const plain = (
-    <span className={`crest ${size ?? ""}`} style={{ background: team.colors[0], color: team.colors[1] }}>
-      {team.short}
-    </span>
+    <CrestMark short={team.short} colors={team.colors} size={size} />
   );
   return <MediaImg keys={teamKeys(team.id)} alt={team.short} className={`crest logo ${size ?? ""}`} fallback={plain} />;
 }
@@ -141,7 +146,7 @@ export function Spark({ values, w = 120, h = 30 }: { values: number[]; w?: numbe
   if (values.length < 2) return <span className="faint">–</span>;
   const lo = Math.min(...values) - 1, hi = Math.max(...values) + 1;
   const pts = values.map((v, i) => `${(i / (values.length - 1)) * w},${h - ((v - lo) / (hi - lo)) * h}`).join(" ");
-  return <svg className="spark" width={w} height={h}><polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth={1.6} /></svg>;
+  return <svg className="spark" width={w} height={h}><polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth={1.8} strokeLinejoin="round" /></svg>;
 }
 
 /** Hexagon-style attribute profile (values 1-20). `cmp` draws a second outline (e.g. the squad average). */

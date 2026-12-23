@@ -11,6 +11,9 @@
     "playtest": "vite-node scripts/playtest.ts"
   },
   "dependencies": {
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource-variable/sofia-sans-semi-condensed": "^5.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.0",

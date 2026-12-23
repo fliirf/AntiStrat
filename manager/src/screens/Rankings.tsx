@@ -48,7 +48,7 @@ export function Rankings() {
           {REGIONS.map((r) => <option key={r} value={r}>{REGION_NAMES[r]}</option>)}
         </select>} />
       <div className="grid g-side">
-        <Panel title={`Peringkat ${fmtShort(g.date)}`} tight right={<span className="faint" style={{ fontSize: 12 }}>Perubahan dibanding 4 pekan lalu</span>}>
+        <Panel title={`Peringkat ${fmtShort(g.date)}`} tight right={<span className="faint" style={{ fontSize: 13 }}>Perubahan dibanding 4 pekan lalu</span>}>
           <table className="t">
             <thead><tr><th>#</th><th></th><th>Tim</th><th>Region</th><th className="num">Poin</th><th className="num">Hasil terakhir</th><th className="num">M-K musim ini</th></tr></thead>
             <tbody>
@@ -59,11 +59,11 @@ export function Rankings() {
                 return (
                   <tr key={team.id} className={team.id === g.userTeamId ? "me" : ""}>
                     <td className="mono">{rank}</td>
-                    <td className="mono" style={{ fontSize: 12, color: mv > 0 ? "var(--good)" : mv < 0 ? "var(--bad)" : undefined }}>{mv > 0 ? `▲${mv}` : mv < 0 ? `▼${-mv}` : "–"}</td>
+                    <td className="mono" style={{ fontSize: 13, color: mv > 0 ? "var(--good)" : mv < 0 ? "var(--bad)" : undefined }}>{mv > 0 ? `▲${mv}` : mv < 0 ? `▼${-mv}` : "–"}</td>
                     <td><TeamLink team={team} /></td>
                     <td className="faint">{REGION_NAMES[team.region]}</td>
                     <td className="num mono">{pts.toFixed(1)}</td>
-                    <td className="num mono faint" style={{ fontSize: 12 }}>{last ? `${last.delta > 0 ? "+" : ""}${last.delta.toFixed(1)} vs ${g.teams[last.vs]?.short ?? "?"}` : "-"}</td>
+                    <td className="num mono faint" style={{ fontSize: 13 }}>{last ? `${last.delta > 0 ? "+" : ""}${last.delta.toFixed(1)} vs ${g.teams[last.vs]?.short ?? "?"}` : "-"}</td>
                     <td className="num mono">{record(g, team.id)}</td>
                   </tr>
                 );
@@ -77,12 +77,12 @@ export function Rankings() {
             <table className="t"><tbody>
               {regions.map((r, i) => <tr key={r}><td className="faint">{i + 1}</td><td>{REGION_NAMES[r]}</td><td className="num mono">{s.region[r].toFixed(1)}</td></tr>)}
             </tbody></table>
-            <div className="muted" style={{ fontSize: 12, padding: "8px 12px" }}>Elo region hanya bergerak lewat pertandingan internasional antar-region, lalu menyumbang 20% poin setiap tim di region itu.</div>
+            <div className="muted" style={{ fontSize: 13, padding: "8px 12px" }}>Elo region hanya bergerak lewat pertandingan internasional antar-region, lalu menyumbang 20% poin setiap tim di region itu.</div>
           </Panel>
           {mine && !mine.tier && (
             <Panel title={`Riwayat ${mine.short}`}>
               {myHist.filter(Boolean).length > 1 ? <RankLine ranks={myHist} n={all.length} /> : <div className="empty">Riwayat mingguan mulai tercatat.</div>}
-              <div className="faint" style={{ fontSize: 12 }}>Sekarang #{all.findIndex((r) => r.team.id === g.userTeamId) + 1} dari {all.length}. Terbaik: #{Math.min(...myHist.filter((x): x is number => !!x), 99)}.</div>
+              <div className="faint" style={{ fontSize: 13 }}>Sekarang #{all.findIndex((r) => r.team.id === g.userTeamId) + 1} dari {all.length}. Terbaik: #{Math.min(...myHist.filter((x): x is number => !!x), 99)}.</div>
             </Panel>
           )}
         </div>

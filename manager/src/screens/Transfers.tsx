@@ -1,6 +1,6 @@
 import { wageMarket } from "../game/subregions";
 import { Link } from "react-router-dom";
-import { ageOn, fmtShort } from "../game/dates";
+import { ageOn, fmtDate, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { CLASS_LABEL, computeCA, knowledgeOf, marketValue, stars, wageDemand } from "../game/player";
 import { useG, useGame } from "../game/store";
@@ -22,7 +22,7 @@ export function Transfers() {
     <>
       <PageHead title="Transfer" sub="Tawaran masuk, pemain dijual, agen bebas, dan berita bursa" />
       <div className="grid g4" style={{ marginBottom: 14 }}>
-        <Stat k="Jendela transfer" v={win.open ? "Terbuka" : "Terkunci"} d={win.reason ?? "Transfer bisa diproses"} />
+        <Stat k="Jendela transfer" v={win.open ? "Terbuka" : "Terkunci"} d={win.reason?.replace(/\d{4}-\d\d-\d\d/, fmtDate) ?? "Transfer bisa diproses"} />
         <Stat k="Ukuran roster" v={`${team.playerIds.length}/${MAX_ROSTER}`} d="Minimal 6 termasuk cadangan" />
         <Stat k="Saldo" v={money(team.balance)} />
         <Stat k="Total gaji pemain" v={money(wageBill)} d="per tahun" />
@@ -35,7 +35,7 @@ export function Transfers() {
             const b = g.teams[m.action!.fromTeamId!];
             return (
               <div key={m.id} className="list-item">
-                <div className="grow"><b>{b.short}</b> menawar <Link to={`/player/${p.id}`}><b>{p.handle}</b></Link><div className="faint" style={{ fontSize: 12 }}>{money(m.action!.fee!)} · nilai {money(marketValue(p, g.date))} · {fmtShort(m.date)}</div></div>
+                <div className="grow"><b>{b.short}</b> menawar <Link to={`/player/${p.id}`}><b>{p.handle}</b></Link><div className="faint" style={{ fontSize: 13 }}>{money(m.action!.fee!)} · nilai {money(marketValue(p, g.date))} · {fmtShort(m.date)}</div></div>
                 <button className="btn sm primary" onClick={() => answerBid(m.id, true)}>Terima</button>
                 <button className="btn sm" onClick={() => answerBid(m.id, false)}>Tolak</button>
               </div>
@@ -61,7 +61,7 @@ export function Transfers() {
         </Panel>
         <Panel title="Berita bursa" tight>
           {news.length === 0 && <div className="empty">Belum ada.</div>}
-          {news.map((m) => <div key={m.id} className="list-item"><span className="grow">{m.subject}</span><span className="faint" style={{ fontSize: 12 }}>{fmtShort(m.date)}</span></div>)}
+          {news.map((m) => <div key={m.id} className="list-item"><span className="grow">{m.subject}</span><span className="faint" style={{ fontSize: 13 }}>{fmtShort(m.date)}</span></div>)}
         </Panel>
       </div>
     </>

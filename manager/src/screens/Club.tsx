@@ -30,14 +30,14 @@ export function Club() {
             <div className="row"><span className="muted" style={{ width: 150 }}>Kepercayaan owner</span><div className="grow"><Bar v={g.owner.trust} color={g.owner.trust < 30 ? "var(--bad)" : g.owner.trust < 50 ? "var(--warn)" : "var(--good)"} /></div><span className="mono">{Math.round(g.owner.trust)}</span></div>
             {(() => {
               const base = Math.round(trustBaseline(g)), now = Math.round(g.owner.trust);
-              return <div className="faint" style={{ fontSize: 12 }}>Penilaian owner saat ini: <b>{base}</b>. {base > now + 1 ? "Kepercayaan akan naik pelan tiap bulan ke arah sana." : base < now - 1 ? "Kepercayaan akan turun pelan tiap bulan ke arah sana." : "Kepercayaan stabil."} Dihitung dari target, hasil dibanding kekuatan lawan, mood fans, saldo dan gelar.</div>;
+              return <div className="faint" style={{ fontSize: 13 }}>Penilaian owner saat ini: <b>{base}</b>. {base > now + 1 ? "Kepercayaan akan naik pelan tiap bulan ke arah sana." : base < now - 1 ? "Kepercayaan akan turun pelan tiap bulan ke arah sana." : "Kepercayaan stabil."} Dihitung dari target, hasil dibanding kekuatan lawan, mood fans, saldo dan gelar.</div>;
             })()}
             {trustLog(g).length > 0 && (
               <details>
                 <summary className="muted" style={{ cursor: "pointer", fontSize: 13 }}>Kenapa kepercayaan berubah</summary>
                 <div className="col" style={{ gap: 2, marginTop: 6 }}>
                   {trustLog(g).slice(0, 15).map((e, i) => (
-                    <div key={i} className="row" style={{ fontSize: 12 }}>
+                    <div key={i} className="row" style={{ fontSize: 13 }}>
                       <span className="faint mono" style={{ width: 86 }}>{e.date}</span>
                       <span className="grow">{e.why}</span>
                       <span className={`mono ${e.d > 0 ? "good" : "bad"}`}>{e.d > 0 ? "+" : ""}{e.d.toFixed(1)}</span>
@@ -54,17 +54,17 @@ export function Club() {
                 <span className={`badge ${t.status === "tercapai" ? "good" : t.status === "gagal" ? "bad" : ""}`}>{t.status}</span>
               </div>
             ))}
-            <div className="faint" style={{ fontSize: 12 }}>Sukses menaikkan ekspektasi: setelah musim bagus, target musim depan naik.</div>
+            <div className="faint" style={{ fontSize: 13 }}>Sukses menaikkan ekspektasi: setelah musim bagus, target musim depan naik.</div>
           </div>
         </Panel>
-        <Panel title="Permintaan ke owner" right={<span className="faint" style={{ fontSize: 12 }}>Peluang tergantung kepercayaan, hasil terakhir, mood fans dan watak owner</span>}>
+        <Panel title="Permintaan ke owner" right={<span className="faint" style={{ fontSize: 13 }}>Peluang tergantung kepercayaan, hasil terakhir, mood fans dan watak owner</span>}>
           <div className="col" style={{ gap: 10 }}>
             {BOARD_ASKS.map((b) => {
               const cd = boardCooldown(g, b.key);
               const maxed = (b.key === "facilities" && team.facilities >= 5) || (b.key === "downsize" && team.facilities <= 1);
               return (
                 <div key={b.key} className="row between" style={{ gap: 12 }}>
-                  <div><b>{b.label}</b><div className="muted" style={{ fontSize: 12 }}>{b.help}</div></div>
+                  <div><b>{b.label}</b><div className="muted" style={{ fontSize: 13 }}>{b.help}</div></div>
                   <button className="btn sm" disabled={!!cd || maxed || !!g.unemployed} title={cd ? `Bisa diminta lagi ${fmtDate(cd)}` : undefined}
                     onClick={() => { let msg = ""; act((d, rng) => { msg = askBoard(d, rng, b.key).text; }, { save: true }); toast(msg); }}>
                     {cd ? `Lagi ${fmtDate(cd)}` : maxed ? (b.key === "downsize" ? "Minimal" : "Maksimal") : b.key === "downsize" || b.key === "wagecut" ? "Lakukan" : "Minta"}
@@ -72,14 +72,14 @@ export function Club() {
                 </div>
               );
             })}
-            <div className="faint" style={{ fontSize: 12 }}>Setiap permintaan yang ditolak menurunkan kepercayaan owner sedikit. Mood fans sekarang {fanLabel(fanMood(g))}.</div>
+            <div className="faint" style={{ fontSize: 13 }}>Setiap permintaan yang ditolak menurunkan kepercayaan owner sedikit. Mood fans sekarang {fanLabel(fanMood(g))}.</div>
           </div>
         </Panel>
         <Panel title="Reputasi liga" tight>
           {ranked.map((t, i) => (
             <div key={t.id} className="list-item" style={t.id === team.id ? { background: "var(--accent-soft)" } : undefined}>
               <span className="faint mono" style={{ width: 20 }}>{i + 1}</span><Crest team={t} size="sm" /><span className="grow">{t.name}</span>
-              <span className="mono faint" style={{ fontSize: 12 }}>{money(t.balance)}</span>
+              <span className="mono faint" style={{ fontSize: 13 }}>{money(t.balance)}</span>
               <span className="mono" style={{ width: 54, textAlign: "right" }}>{t.reputation}</span>
             </div>
           ))}

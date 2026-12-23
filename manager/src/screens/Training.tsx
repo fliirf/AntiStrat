@@ -75,8 +75,8 @@ export function Training() {
         <Panel title="Log scrim" tight>
           <table className="t"><tbody>
             {scrimLog(g).slice(0, 10).map((s, i) => { const t = g.teams[s.partner]; return (
-              <tr key={i}><td className="faint" style={{ fontSize: 12 }}>{fmtShort(s.date)}</td><td>vs {t?.name ?? "?"}</td><td>{MAP_NAMES[s.map] ?? "-"}</td>
-                <td className={`mono ${s.score[0] > s.score[1] ? "good" : s.map === "-" ? "" : "bad"}`}>{s.map === "-" ? "" : s.score.join(" - ")}</td><td className="faint" style={{ fontSize: 12 }}>{s.note}</td></tr>); })}
+              <tr key={i}><td className="faint" style={{ fontSize: 13 }}>{fmtShort(s.date)}</td><td>vs {t?.name ?? "?"}</td><td>{MAP_NAMES[s.map] ?? "-"}</td>
+                <td className={`mono ${s.score[0] > s.score[1] ? "good" : s.map === "-" ? "" : "bad"}`}>{s.map === "-" ? "" : s.score.join(" - ")}</td><td className="faint" style={{ fontSize: 13 }}>{s.note}</td></tr>); })}
           </tbody></table>
           {!scrimLog(g).length && <div className="empty">Belum ada scrim. Setiap sesi Scrim di jadwal dimainkan sebagai satu map latihan tiap Senin.</div>}
         </Panel>
@@ -94,7 +94,7 @@ export function Training() {
               {MAP_POOL.map((m) => <option key={m} value={m}>{MAP_NAMES[m]}</option>)}
             </select>
           </label>
-          <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>Menang scrim menaikkan familiaritas map lebih banyak. Partner ikut mendapat familiaritas di map itu, jadi scrim melawan lawan resmi ada untung-ruginya. Tim yang jauh lebih kuat bisa menolak.</div>
+          <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>Menang scrim menaikkan familiaritas map lebih banyak. Partner ikut mendapat familiaritas di map itu, jadi scrim melawan lawan resmi ada untung-ruginya. Tim yang jauh lebih kuat bisa menolak.</div>
         </Panel>
         <TravelPanel />
         <WellbeingPanel />
@@ -116,7 +116,7 @@ export function Training() {
                       {Object.entries(FOCUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                     </select>
                   </td>
-                  <td style={{ fontSize: 12 }}>{p.skillFocus ? <Link to={`/player/${p.id}`}>{focusLabel(p.skillFocus)}{p.skillFocus.kind === "trait" ? ` · ${Math.round(p.skillFocus.prog)}%` : ` · ${p.skillFocus.prog.toFixed(1)}`}</Link> : <Link className="faint" to={`/player/${p.id}`}>Atur →</Link>}</td>
+                  <td style={{ fontSize: 13 }}>{p.skillFocus ? <Link to={`/player/${p.id}`}>{focusLabel(p.skillFocus)}{p.skillFocus.kind === "trait" ? ` · ${Math.round(p.skillFocus.prog)}%` : ` · ${p.skillFocus.prog.toFixed(1)}`}</Link> : <Link className="faint" to={`/player/${p.id}`}>Atur →</Link>}</td>
                   <td><Meter v={p.morale} /></td>
                   <td><Meter v={100 - p.fatigue} /></td>
                   <td>{p.injuryUntil && p.injuryUntil > g.date ? <span className="badge bad">{p.injuryNote} · {fmtShort(p.injuryUntil)}</span> : p.fatigue > 65 ? <span className="badge warn">Lelah</span> : <span className="badge good">Fit</span>}</td>

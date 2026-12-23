@@ -25,13 +25,13 @@ export function TravelPanel() {
           <div key={x.comp.id} style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
             <div className="row between">
               <Link to={`/competitions/${x.comp.id}`}><b>{x.comp.short}</b> · {x.comp.host!.city}</Link>
-              <span className="faint" style={{ fontSize: 12 }}>laga pertama {fmtDate(x.first!)} · beda waktu {x.gap} jam</span>
+              <span className="faint" style={{ fontSize: 13 }}>laga pertama {fmtDate(x.first!)} · beda waktu {x.gap} jam</span>
             </div>
             <select style={{ marginTop: 6, width: "100%" }} value={x.plan} disabled={x.locked}
               onChange={(e) => { let msg: string | null = null; act((d) => { msg = bookTrip(d, x.comp.id, e.target.value as TripKind); }, { save: true }); setErr(msg); }}>
               {(Object.keys(TRIPS) as TripKind[]).map((k) => <option key={k} value={k}>{TRIPS[k].label}{TRIPS[k].cost ? ` (${money(TRIPS[k].cost)})` : ""}</option>)}
             </select>
-            <div className="faint" style={{ fontSize: 12, marginTop: 3 }}>{x.locked ? "Tim sudah berangkat." : TRIPS[x.plan].help}</div>
+            <div className="faint" style={{ fontSize: 13, marginTop: 3 }}>{x.locked ? "Tim sudah berangkat." : TRIPS[x.plan].help}</div>
           </div>
         ))}
         <div style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
@@ -39,7 +39,7 @@ export function TravelPanel() {
             <b>Bootcamp tim di rumah</b>
             <button className="btn sm" disabled={!!campBlock} title={campBlock ?? ""} onClick={() => act((d) => startHomeCamp(d), { save: true })}>Mulai ({money(HOME_CAMP.cost)}, {HOME_CAMP.days} hari)</button>
           </div>
-          <div className="faint" style={{ fontSize: 12, marginTop: 3 }}>
+          <div className="faint" style={{ fontSize: 13, marginTop: 3 }}>
             {camp ? `Berjalan sampai ${fmtDate(camp.end)}.` : campBlock ?? "Latihan intensif bersama: chemistry starter dan familiaritas playbook naik, kelelahan sedikit naik. Cocok sebelum stage dimulai."}
           </div>
         </div>

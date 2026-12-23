@@ -47,9 +47,9 @@ export function Schedule() {
             const won = f.result && f.result.winner === team.id;
             return (
               <Link key={f.id} to={`/match/${f.id}`} className="list-item">
-                <span className="faint" style={{ width: 70, fontSize: 12 }}>{fmtDate(f.date)}</span>
+                <span className="faint" style={{ width: 70, fontSize: 13 }}>{fmtDate(f.date)}</span>
                 <Crest team={opp} size="sm" />
-                <span className="grow ellipsis">{opp.name}<div className="faint" style={{ fontSize: 11 }}>{compById(g, f.compId)?.short} · {f.round}</div></span>
+                <span className="grow ellipsis">{opp.name}<div className="faint" style={{ fontSize: 13 }}>{compById(g, f.compId)?.short} · {f.round}</div></span>
                 {f.result ? <span className={`badge ${won ? "good" : "bad"}`}>{f.home === team.id ? f.result.score.join("-") : [...f.result.score].reverse().join("-")}</span> : <span className="badge">Bo{f.bestOf}</span>}
               </Link>
             );

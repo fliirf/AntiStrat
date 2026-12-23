@@ -4,6 +4,8 @@ import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { useGame } from "../game/store";
 import type { RegionId } from "../game/types";
 import { listTeams } from "../game/world";
+import { CrestMark } from "../components/ui";
+import { clubVars } from "../components/clubColor";
 import { REAL_META, realLeagueTeams, realTier2Teams } from "../game/realworld";
 import { countryHome, HOME_POOLS } from "../game/subregions";
 
@@ -33,12 +35,21 @@ export function NewGame() {
       ...(mode === "baru" ? { newOrg: { name: org.name.trim(), short: org.short.trim(), colors: [org.c1, org.c2] as [string, string], homePool } } : {}) });
     nav("/home");
   };
+  const picked = teams.find((t) => t.index === team) ?? teams[0];
+  const sel = mode === "baru" ? { name: org.name.trim() || "Organisasi barumu", short: org.short || "NEW", colors: [org.c1, org.c2] as [string, string] }
+    : mode === "t2" ? t2teams.find((t) => t.id === t2Pick) ?? picked : picked;
+  const why = !name.trim() ? "Isi nama manajer dulu." : !ready ? "Isi nama dan singkatan organisasi dulu." : null;
   return (
-    <div className="start">
+    <div className="start" style={clubVars(sel)}>
       <div className="start-card col" style={{ gap: 16 }}>
-        <div className="row between">
-          <h1>Karier baru</h1>
-          <button className="btn ghost" onClick={() => nav("/")}>← Kembali</button>
+        <button className="btn ghost" style={{ alignSelf: "flex-start", marginLeft: -13 }} onClick={() => nav("/")}>← Kembali</button>
+        <div className="poster solo">
+          <div className="ghost-name" aria-hidden="true">{sel.short}</div>
+          <div className="poster-side" style={{ minHeight: 210 }}>
+            <h2>{sel.name}</h2>
+            <div>Mulai 1 Desember 2026, pramusim musim 2027. {world === "asli" ? "Format VCT 2027." : "Format 2026."}</div>
+            <div className="row wrap"><button className="btn primary lg" disabled={!ready} onClick={go}>Mulai karier</button>{why && <span>{why}</span>}</div>
+          </div>
         </div>
         <section className="panel"><div className="panel-b grid g3">
           <label className="f">Nama manajer<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama kamu" maxLength={40} /></label>
@@ -56,7 +67,7 @@ export function NewGame() {
               <button className={`btn sm ${world === "fiksi" ? "primary" : "ghost"}`} onClick={() => { setWorld("fiksi"); setTeam(0); }}>Dunia fiktif</button>
             </div>
           </div>
-          <div className="muted" style={{ fontSize: 12, padding: "0 16px" }}>{world === "asli"
+          <div className="muted" style={{ fontSize: 13, padding: "0 16px" }}>{world === "asli"
             ? `Tim, pemain, staf, kontrak, dan keuangan dari database ${REAL_META.dibuat}. Sumber: ${REAL_META.atribusi.join("; ")}.`
             : "Organisasi fiktif. Kekuatan tim diacak tiap save."}</div>
           {world === "asli" && (
@@ -68,12 +79,12 @@ export function NewGame() {
           )}
           {mode === "t2" && (
             <>
-              <div className="muted" style={{ fontSize: 12, padding: "8px 16px 0" }}>Mulai dari bawah: liga Challengers, cup pihak ketiga, dan Opens untuk merebut tempat di VCT. Uang tipis, backer cuma menutup sekitar separuh gaji. Skuad yang kurang dari enam diisi agen bebas.</div>
+              <div className="muted" style={{ fontSize: 13, padding: "8px 16px 0" }}>Mulai dari bawah: liga Challengers, cup pihak ketiga, dan Opens untuk merebut tempat di VCT. Uang tipis, backer cuma menutup sekitar separuh gaji. Skuad yang kurang dari enam diisi agen bebas.</div>
               <div className="panel-b team-pick">
                 {t2teams.map((t) => (
                   <button key={t.id} className={`team-opt ${t.id === t2Pick ? "on" : ""}`} onClick={() => setT2(t.id)}>
-                    <span className="crest" style={{ background: t.colors[0], color: t.colors[1] }}>{t.short}</span>
-                    <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 12 }}>Tier 2{t.sub ? ` · ${t.sub}` : ""} · reputasi {Math.round(t.rep / 100)}</span></span>
+                    <CrestMark short={t.short} colors={t.colors} />
+                    <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 13 }}>Tier 2{t.sub ? ` · ${t.sub}` : ""} · reputasi {Math.round(t.rep / 100)}</span></span>
                   </button>
                 ))}
               </div>
@@ -81,14 +92,14 @@ export function NewGame() {
           )}
           {mode === "baru" && (
             <div className="panel-b col" style={{ gap: 12 }}>
-              <div className="muted" style={{ fontSize: 12 }}>Organisasi baru tanpa sejarah: modal $250rb, fasilitas seadanya, skuad dari agen bebas dan talenta Premier di region ini. Mulai di tier 2.</div>
+              <div className="muted" style={{ fontSize: 13 }}>Organisasi baru tanpa sejarah: modal $250rb, fasilitas seadanya, skuad dari agen bebas dan talenta Premier di region ini. Mulai di tier 2.</div>
               <div className="grid g3">
                 <label className="f">Nama organisasi<input value={org.name} maxLength={32} onChange={(e) => setOrg({ ...org, name: e.target.value })} placeholder="mis. Garuda Esports" /></label>
                 <label className="f">Singkatan (2-4 huruf)<input value={org.short} maxLength={4} onChange={(e) => setOrg({ ...org, short: e.target.value.toUpperCase() })} placeholder="GRD" /></label>
                 <label className="f">Warna<span className="row" style={{ gap: 8 }}>
                   <input type="color" value={org.c1} onChange={(e) => setOrg({ ...org, c1: e.target.value })} />
                   <input type="color" value={org.c2} onChange={(e) => setOrg({ ...org, c2: e.target.value })} />
-                  <span className="crest" style={{ background: org.c1, color: org.c2 }}>{org.short || "NEW"}</span>
+                  <CrestMark short={org.short || "NEW"} colors={[org.c1, org.c2]} size="lg" />
                 </span></label>
               </div>
               {region !== "china" && (
@@ -96,7 +107,7 @@ export function NewGame() {
                   <select value={homePool} onChange={(e) => setHome(e.target.value)}>
                     {HOME_POOLS[region].map((p) => <option key={p} value={p}>{p}{region === "pacific" && (p === "South Asia" || p === "Oceania") ? " (lewat LCQ)" : ""}</option>)}
                   </select>
-                  <span className="faint" style={{ fontSize: 12 }}>Kamu main Opens di subregion ini. Minimal 3 dari 5 starter harus residen subregion ini (maksimal 2 import). Hanya bisa diganti di offseason.</span>
+                  <span className="faint" style={{ fontSize: 13 }}>Kamu main Opens di subregion ini. Minimal 3 dari 5 starter harus residen subregion ini (maksimal 2 import). Hanya bisa diganti di offseason.</span>
                 </label>
               )}
             </div>
@@ -104,18 +115,12 @@ export function NewGame() {
           {mode === "vct" && <div className="panel-b team-pick">
             {teams.map((t) => (
               <button key={t.index} className={`team-opt ${t.index === team ? "on" : ""}`} onClick={() => setTeam(t.index)}>
-                <span className="crest" style={{ background: t.colors[0], color: t.colors[1] }}>{t.short}</span>
-                <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 12 }}>{t.partner ? `Tim partner VCT ${REGION_NAMES[region]}` : "Mengisi slot liga 2027"} · reputasi {Math.round(t.rep / 100)}</span></span>
+                <CrestMark short={t.short} colors={t.colors} />
+                <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 13 }}>{t.partner ? `Tim partner VCT ${REGION_NAMES[region]}` : "Mengisi slot liga 2027"} · reputasi {Math.round(t.rep / 100)}</span></span>
               </button>
             ))}
           </div>}
         </section>
-        <div className="row between">
-          <span className="muted">Mulai 1 Desember 2026, pramusim musim 2027. {world === "asli" ? "Format VCT 2027." : "Format 2026."}</span>
-          <button className="btn primary lg" disabled={!ready} onClick={go}>
-            Mulai karier ▶
-          </button>
-        </div>
       </div>
     </div>
   );

@@ -29,12 +29,12 @@ export function GamePlanEditor({ map }: { map: string }) {
   const row = (label: string, el: React.ReactNode, help?: string) => (
     <div className="row" style={{ gap: 10, alignItems: "flex-start", padding: "6px 0", borderTop: "1px solid var(--line)" }}>
       <div style={{ width: 130, flexShrink: 0 }} className="muted">{label}</div>
-      <div className="grow">{el}{help && <div className="faint" style={{ fontSize: 12, marginTop: 3 }}>{help}</div>}</div>
+      <div className="grow">{el}{help && <div className="faint" style={{ fontSize: 13, marginTop: 3 }}>{help}</div>}</div>
     </div>
   );
   return (
     <div className="grid g2">
-      <Panel title={`Attack · ${MAP_NAMES[map]}`} right={<span className="faint" style={{ fontSize: 12 }}>Familiaritas playbook {Math.round(fam)}</span>}>
+      <Panel title={`Attack · ${MAP_NAMES[map]}`} right={<span className="faint" style={{ fontSize: 13 }}>Familiaritas playbook {Math.round(fam)}</span>}>
         {row("Pendekatan", <select value={plan.atk.approach} onChange={(e) => set((p) => { p.atk.approach = e.target.value as Approach; })}>
           {(Object.keys(APPROACHES) as Approach[]).map((k) => <option key={k} value={k}>{APPROACHES[k].label}</option>)}
         </select>, APPROACHES[plan.atk.approach].help)}
@@ -79,7 +79,7 @@ export function GamePlanEditor({ map }: { map: string }) {
         </select>, "Force sering menjaga tekanan, tapi menunda full buy.")}
       </Panel>
       <Panel title="Lingkaran counter">
-        <div className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>
+        <div className="muted" style={{ fontSize: 13, lineHeight: 1.7 }}>
           Eksekusi cepat › Standar dan Retake · kalah oleh Agresif<br />
           Default › Agresif · lambat lawan Retake<br />
           Split › Standar · berat lawan Stack<br />

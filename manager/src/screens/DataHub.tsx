@@ -105,7 +105,7 @@ export function DataHub() {
             </tbody>
           </table></div>
           {!sorted.length && <div className="empty">Belum ada match dimainkan.</div>}
-          <div className="panel-b faint" style={{ fontSize: 12 }}>KAST = kill, assist, selamat, atau di-trade. Assist, damage, dan ACS diturunkan dari kill feed tiap round (match lama sebelum update ini memakai perkiraan).</div>
+          <div className="panel-b faint" style={{ fontSize: 13 }}>KAST = kill, assist, selamat, atau di-trade. Assist, damage, dan ACS diturunkan dari kill feed tiap round (match lama sebelum update ini memakai perkiraan).</div>
         </Panel>
       )}
       {tab === "teams" && (

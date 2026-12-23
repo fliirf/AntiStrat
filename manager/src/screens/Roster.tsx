@@ -55,14 +55,14 @@ export function Roster() {
                 return (
                   <tr key={p.id} className="click" onClick={() => nav(`/player/${p.id}`)}>
                     <td onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={st} onChange={() => toggleStarter(p.id)} disabled={!st && team.starters.length >= 5} /></td>
-                    <td><span className="row" style={{ gap: 8 }}><Portrait p={p} size={26} /><span title={`${p.firstName} ${p.lastName}`}><b>{p.handle}</b>{p.skillFocus && <div className="faint" style={{ fontSize: 11 }}>Latihan: {focusLabel(p.skillFocus)}</div>}</span></span></td>
-                    <td><Flag code={p.nationality} />{isImport(g, p, team) && <span className="badge warn" style={{ marginLeft: 4, height: 17, fontSize: 10 }}>IMPOR</span>}</td>
+                    <td><span className="row" style={{ gap: 8 }}><Portrait p={p} size={26} /><span title={`${p.firstName} ${p.lastName}`}><b>{p.handle}</b>{p.skillFocus && <div className="faint" style={{ fontSize: 13 }}>Latihan: {focusLabel(p.skillFocus)}</div>}</span></span></td>
+                    <td><Flag code={p.nationality} />{isImport(g, p, team) && <span className="badge warn" style={{ marginLeft: 4, fontSize: 13 }}>IMPOR</span>}</td>
                     <td className="num">{ageOn(p.birth, g.date)}</td>
                     <td>{CLASS_LABEL[p.cls]} <span className="faint">· {ROLE_LABEL[p.primaryRole]}</span></td>
                     <td><Stars n={stars(computeCA(p))} /></td>
                     <td><Stars n={0} range={paEstimate(p, pk)} /></td>
                     <td className={`num mono ${(() => { const f = formAvg(p); return f === null ? "faint" : f >= 1.05 ? "good" : f <= 0.95 ? "bad" : ""; })()}`}>{formAvg(p)?.toFixed(2) ?? "–"}</td>
-                    <td><span className="row" style={{ gap: 3, flexWrap: "nowrap" }}>{(p.traits ?? []).slice(0, 1).map((t) => { const d = traitDef(t.id); return <span key={t.id} className={`badge ${d?.negative ? "bad" : ""}`} title={d?.desc} style={{ maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", display: "inline-block", lineHeight: "18px" }}>{d?.name ?? t.name}</span>; })}{(p.traits?.length ?? 0) > 1 && <span className="faint" style={{ fontSize: 11 }} title={p.traits!.slice(1).map((t) => traitDef(t.id)?.name ?? t.name).join(", ")}>+{p.traits!.length - 1}</span>}</span></td>
+                    <td><span className="row" style={{ gap: 3, flexWrap: "nowrap" }}>{(p.traits ?? []).slice(0, 1).map((t) => { const d = traitDef(t.id); return <span key={t.id} className={`badge ${d?.negative ? "bad" : ""}`} title={d?.desc} style={{ maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", display: "inline-block", lineHeight: "18px" }}>{d?.name ?? t.name}</span>; })}{(p.traits?.length ?? 0) > 1 && <span className="faint" style={{ fontSize: 13 }} title={p.traits!.slice(1).map((t) => traitDef(t.id)?.name ?? t.name).join(", ")}>+{p.traits!.length - 1}</span>}</span></td>
                     <td><Meter v={p.morale} width={40} /></td>
                     <td><Meter v={100 - p.fatigue} width={40} /></td>
                     <td>{inj ? <span className="badge bad">Cedera</span> : visa ? <span className="badge warn">Visa</span> : p.transferListed ? <span className="badge info">Dijual</span> : <span className="badge good">Fit</span>}</td>

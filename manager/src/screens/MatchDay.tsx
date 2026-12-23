@@ -16,6 +16,7 @@ import { useG, useGame } from "../game/store";
 import { repairComps } from "../game/tactics";
 import type { Fixture, GameState, MapPlay, SeriesResult, Team, VetoStep } from "../game/types";
 import { Crest, PageHead, Panel } from "../components/ui";
+import { MatchPoster } from "../components/MatchPoster";
 import { StyleMatchup } from "../components/StyleMatchup";
 import { RoundReplay } from "../components/RoundReplay";
 import { applyPrep, PREP_FOCUS } from "../game/prep";
@@ -35,23 +36,14 @@ export function MatchDay() {
   return <Preview g={g} f={f} />;
 }
 
-function Header({ g, f, score }: { g: GameState; f: Fixture; score?: [number, number] }) {
-  const h = g.teams[f.home], a = g.teams[f.away];
+function Header({ g, f, score, full }: { g: GameState; f: Fixture; score?: [number, number]; full?: boolean }) {
   return (
-    <section className="panel" style={{ marginBottom: 14 }}>
-      <div className="panel-b row between wrap" style={{ gap: 20 }}>
-        <div className="row" style={{ gap: 14 }}><Crest team={h} size="lg" /><div><div style={{ fontSize: 18, fontWeight: 700 }}>{h.name}</div><div className="muted">CA starter {avgCA(g, h)}</div></div></div>
-        <div className="center">
-          {score ? <div className="scorebig">{score[0]} : {score[1]}</div> : <div className="scorebig faint">vs</div>}
-          <div className="muted">{compById(g, f.compId)?.name} · {f.round} · Bo{f.bestOf}</div>
-        </div>
-        <div className="row" style={{ gap: 14 }}><div className="right"><div style={{ fontSize: 18, fontWeight: 700 }}>{a.name}</div><div className="muted">CA starter {avgCA(g, a)}</div></div><Crest team={a} size="lg" /></div>
-      </div>
-    </section>
+    <div style={{ marginBottom: 14 }}>
+      <MatchPoster g={g} f={f} score={score} compact={!full} />
+      <div className="muted" style={{ marginTop: 8 }}>{compById(g, f.compId)?.name} · {f.round} · Bo{f.bestOf}</div>
+    </div>
   );
 }
-
-const avgCA = (g: GameState, t: Team) => Math.round(t.starters.reduce((s, id) => s + computeCA(g.players[id]), 0) / Math.max(1, t.starters.length));
 
 function Preview({ g, f }: { g: GameState; f: Fixture }) {
   const act = useGame((s) => s.act);
@@ -78,20 +70,21 @@ function Preview({ g, f }: { g: GameState; f: Fixture }) {
             <thead><tr><th>Pemain</th><th className="num">CA</th><th className="num">Morale</th><th className="num">Fatigue</th></tr></thead>
             <tbody>
               {me.starters.map((id) => { const p = g.players[id]; return (
-                <tr key={id}><td><Link to={`/player/${id}`}>{p.handle}</Link> <span className="faint" style={{ fontSize: 11 }}>{p.cls}{p.primaryRole === "igl" ? " · IGL" : ""}</span></td>
+                <tr key={id}><td><Link to={`/player/${id}`}>{p.handle}</Link> <span className="faint" style={{ fontSize: 13 }}>{p.cls}{p.primaryRole === "igl" ? " · IGL" : ""}</span></td>
                   <td className="num">{computeCA(p)}</td><td className="num">{Math.round(p.morale)}</td><td className={`num ${p.fatigue > 65 ? "bad" : ""}`}>{Math.round(p.fatigue)}</td></tr>
               ); })}
             </tbody>
           </table>
-          {issues.length > 0 && <div className="panel-b">{issues.map((x, i) => <div key={i} className="bad" style={{ fontSize: 12 }}>• {x}</div>)}</div>}
+          {issues.length > 0 && <div className="panel-b">{issues.map((x, i) => <div key={i} className="bad" style={{ fontSize: 13 }}>• {x}</div>)}</div>}
         </Panel>
       </div>
-      <Panel title="Sesi terakhir sebelum match" right={<span className="faint" style={{ fontSize: 12 }}>Pilih satu</span>}>
+      <div className="sp" />
+      <Panel title="Sesi terakhir sebelum match" right={<span className="faint" style={{ fontSize: 13 }}>Pilih satu</span>}>
         <div className="col" style={{ gap: 6, alignItems: "stretch" }}>
           {PREP_FOCUS.map((x) => (
             <button key={x.key} className={`btn ${chosen === x.key ? "primary" : ""}`} disabled={!!chosen} style={{ justifyContent: "space-between" }}
               onClick={() => act((d) => applyPrep(d, d.fixtures.find((y) => y.id === f.id)!, x.key), { save: true })}>
-              <b>{x.label}</b><span className="faint" style={{ fontSize: 11.5 }}>{x.help}</span>
+              <b>{x.label}</b><span className="faint" style={{ fontSize: 13 }}>{x.help}</span>
             </button>
           ))}
         </div>
@@ -99,7 +92,7 @@ function Preview({ g, f }: { g: GameState; f: Fixture }) {
       <div className="row" style={{ gap: 8, marginTop: 12 }}>
         <Link className="btn" to="/tactics">Taktik & game plan</Link>
         <Link className="btn" to="/training">Jadwal latihan</Link>
-        <span className="faint" style={{ fontSize: 12 }}>Tekan Lanjut kalau sudah siap.</span>
+        <span className="faint" style={{ fontSize: 13 }}>Tekan Lanjut kalau sudah siap.</span>
       </div>
     </>
   );
@@ -228,10 +221,10 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
                 return (
                   <div key={m} className={`mapcard ${cls}`} onClick={() => pick(m)}>
                     <b>{MAP_NAMES[m]}</b>
-                    <span className="faint" style={{ fontSize: 11 }}>kita {mapStrength(g, me, m).toFixed(1)} · lawan {mapStrength(g, opp, m).toFixed(1)}</span>
+                    <span className="faint" style={{ fontSize: 13 }}>kita {mapStrength(g, me, m).toFixed(1)} · lawan {mapStrength(g, opp, m).toFixed(1)}</span>
                     {v && <span className="badge" style={{ alignSelf: "flex-start" }}>{v.action === "decider" ? "Decider" : `${v.action === "ban" ? "Ban" : "Pick"} ${v.team === null ? "" : teams[v.team].short}`}</span>}
-                    {!v && me.tactics.mapPriority.indexOf(m) <= 1 && <span className="accent" style={{ fontSize: 11 }}>prioritas pick</span>}
-                    {!v && me.tactics.mapPriority.indexOf(m) >= MAP_POOL.length - 2 && <span className="warn" style={{ fontSize: 11 }}>kandidat ban</span>}
+                    {!v && me.tactics.mapPriority.indexOf(m) <= 1 && <span className="accent" style={{ fontSize: 13 }}>prioritas pick</span>}
+                    {!v && me.tactics.mapPriority.indexOf(m) >= MAP_POOL.length - 2 && <span className="warn" style={{ fontSize: 13 }}>kandidat ban</span>}
                   </div>
                 );
               })}
@@ -267,7 +260,7 @@ function PreMatch({ g, f }: { g: GameState; f: Fixture }) {
               <button className="btn primary lg" onClick={() => setManager(true)}>Pimpin dari bangku ▶</button>
               <button className="btn lg" disabled={busy} onClick={play}>{busy ? "Menyimulasikan…" : "Tonton saja"}</button>
             </div>
-            <div className="faint" style={{ fontSize: 12 }}>
+            <div className="faint" style={{ fontSize: 13 }}>
               "Pimpin dari bangku": main round per round, ganti rencana attack/defense/ekonomi, dan panggil timeout (2 per map). Memakai simulator TS supaya bisa dihentikan di tiap round.{" "}
               "Tonton saja": {online ? "round dimainkan oleh engine Python mode Cepat dengan atribut efektif dari layar manajemen." : "Engine Python tidak terdeteksi di /api, jadi match dimainkan simulator TypeScript (logika sama, koefisien terkalibrasi). Jalankan `uvicorn antistrat.quick.service:app` untuk memakai engine Python."}
             </div>
@@ -327,7 +320,7 @@ function Live({ g, f, res, onDone }: { g: GameState; f: Fixture; res: SeriesResu
               <span className="grow">
                 <b style={{ color: teams[r.winner].colors[0] === "#ffffff" ? undefined : undefined }}>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
                 {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
-                <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.firstBlood !== null ? ` · first blood ${teams[r.firstBlood].short}` : ""}</div>
+                <div className="faint" style={{ fontSize: 13 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.firstBlood !== null ? ` · first blood ${teams[r.firstBlood].short}` : ""}</div>
               </span>
             </div>
           ))}
@@ -357,7 +350,7 @@ function Timeline({ m, teams, onPick, picked }: { m: MapPlay; teams: Team[]; onP
           </div>
         </div>
       ))}
-      <div className="faint" style={{ fontSize: 11.5 }}>Merah = menang di attack, biru = menang di defense. ✕ eliminasi, ✸ spike meledak, D defuse. Huruf di kotak kalah: P pistol, E eco, F force, B bonus.</div>
+      <div className="faint" style={{ fontSize: 13 }}>Merah = menang di attack, biru = menang di defense. ✕ eliminasi, ✸ spike meledak, D defuse. Huruf di kotak kalah: P pistol, E eco, F force, B bonus.</div>
     </div>
   );
 }
@@ -385,14 +378,14 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   }, [m, res]);
   return (
     <>
-      <PageHead title="Hasil match" sub={`${fmtLong(f.date)}${res ? ` · engine: ${res.engine === "python-quick" ? "Python mode Cepat" : "simulator TS"}` : ""}`} right={<Link className="btn" to="/home">Kembali ke Home</Link>} />
-      <Header g={g} f={f} score={f.result!.score} />
+      <PageHead title="Hasil match" sub={`${fmtLong(f.date)}${res ? ` · engine: ${res.engine === "python-quick" ? "Python mode Cepat" : "simulator TS"}` : ""}`} right={<Link className="btn" to="/home">Kembali ke Beranda</Link>} />
+      <Header full g={g} f={f} score={f.result!.score} />
       {!res || !m ? (
         <Panel title="Ringkasan">{f.result!.maps.map((x) => <div key={x.map} className="row between"><span>{MAP_NAMES[x.map]}</span><span className="mono">{x.score.join(" - ")}</span></div>)}</Panel>
       ) : (
         <>
           <div className="tabs">{res.maps.map((x, i) => <button key={i} className={i === mi ? "on" : ""} onClick={() => { setMi(i); setPick(null); }}>{MAP_NAMES[x.map]} <span className="mono">{x.score.join("-")}</span></button>)}</div>
-          <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 12 }}>Klik round untuk replay 2D</span>}>
+          <Panel title="Round demi round" right={<span className="faint" style={{ fontSize: 13 }}>Klik round untuk replay 2D</span>}>
             <Timeline m={m} teams={teams} onPick={setPick} picked={pick ?? undefined} />
             {pick !== null && m.rounds[pick - 1] && <div style={{ marginTop: 12 }}><RoundReplay key={`${mi}-${pick}`} mapId={m.map} round={m.rounds[pick - 1]} rounds={m.rounds} lineups={res.lineups} teams={teams} names={nameMap(g, res.lineups)} photos={photoMap(g, res.lineups)} agents={agentMap(teams, res.lineups, m.map, m.agents)} /></div>}
           </Panel>
@@ -508,7 +501,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
         <div className="grid g-side">
           <div className="col" style={{ gap: 14 }}>
             <Panel title={<span>{MAP_NAMES[cur.map]} <span className="mono" style={{ marginLeft: 10 }}>{cur.score[0]} : {cur.score[1]}</span></span>}
-              right={att !== null ? <span className="faint" style={{ fontSize: 12 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
+              right={att !== null ? <span className="faint" style={{ fontSize: 13 }}>Round {cur.rounds.length + 1}: kita {att === us ? "attack" : "defense"}</span> : null}>
               {cur.rounds.length > 0 && <div style={{ marginBottom: 12 }}><RoundReplay mapId={cur.map} round={cur.rounds[cur.rounds.length - 1]} rounds={cur.rounds} follow lineups={lineups} teams={teams} names={nameMap(g, lineups)} photos={photoMap(g, lineups)} agents={agentMap(teams, lineups, cur.map)} duration={2200} /></div>}
               <Timeline m={cur} teams={teams} />
               <div className="sp" />
@@ -539,7 +532,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                   </label>
                 ))}
               </div>
-              <div className="faint" style={{ fontSize: 12, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
+              <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>{plans.map((k) => ROUND_PLANS.find((p) => p.key === k)!).filter((p) => p.key !== "identitas").map((p) => p.help).join(" ") || "Mengikuti slider identitas tim."}</div>
               {sim.teams[us].plan && (() => {
                 const mine = sim.teams[us].plan!, theirs = tendencies(sim.rounds, opp);
                 return (
@@ -554,7 +547,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                         {(Object.keys(SETUPS) as Setup[]).map((k) => <option key={k} value={k}>{SETUPS[k].label}</option>)}
                       </select>
                     </label>
-                    <div className="faint" style={{ fontSize: 12, gridColumn: "1 / -1" }}>
+                    <div className="faint" style={{ fontSize: 13, gridColumn: "1 / -1" }}>
                       {theirs.n >= 3 ? `Kebiasaan attack ${teams[opp].short}: ${theirs.sites.map(([s, n]) => `site ${s} ${Math.round(100 * n / theirs.n)}%`).join(", ")} · ${theirs.approaches.map(([a, n]) => `${APPROACHES[a as Approach]?.label ?? a} ${n}x`).join(", ")}.` : "Kebiasaan lawan terbaca setelah beberapa ronde attack mereka."}
                       {sim.planLog.filter((x) => x.team === opp).slice(-1).map((x, i) => <span key={i} className="warn"> {teams[opp].short} ganti rencana di R{x.round}.</span>)}
                     </div>
@@ -576,7 +569,7 @@ function ManagerLive({ g, f, veto, onDone }: { g: GameState; f: Fixture; veto: V
                   <b>{teams[r.winner].short}</b> menang ({HOW[r.how] ?? r.how}){r.attacker === r.winner ? " di attack" : " di defense"}
                   {r.clutches.filter((c) => c.won && c.vs >= 2).map((c, i) => <span key={i} className="accent"> · clutch 1v{c.vs}!</span>)}
                   {sim.timeoutLog.filter((t) => t.round === r.no).map((t, i) => <span key={i} className="faint"> · timeout {teams[t.team].short}</span>)}
-                  <div className="faint" style={{ fontSize: 11.5 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.site ? ` · ${teams[r.attacker].short} ke site ${r.site} (${APPROACHES[r.plan![0] as Approach]?.label ?? r.plan![0]} vs ${SETUPS[r.plan![1] as Setup]?.label ?? r.plan![1]})${r.read ? " · defense sudah stack di sana" : ""}` : ""}</div>
+                  <div className="faint" style={{ fontSize: 13 }}>Buy: {teams[0].short} {r.buys[0]} · {teams[1].short} {r.buys[1]}{r.site ? ` · ${teams[r.attacker].short} ke site ${r.site} (${APPROACHES[r.plan![0] as Approach]?.label ?? r.plan![0]} vs ${SETUPS[r.plan![1] as Setup]?.label ?? r.plan![1]})${r.read ? " · defense sudah stack di sana" : ""}` : ""}</div>
                 </span>
               </div>
             ))}
@@ -595,7 +588,7 @@ function OppReportPanel({ g, me, opp }: { g: GameState; me: Team; opp: Team }) {
   const r = useMemo(() => oppReport(g, me, opp), [g, me, opp]);
   if (!r) return <Panel title="Laporan analis"><div className="muted">Tidak ada analis di staf. Rekrut analis untuk laporan lawan.</div></Panel>;
   return (
-    <Panel title="Laporan analis" right={<span className="faint" style={{ fontSize: 12 }}>Akurasi {Math.round(r.quality * 100)}%</span>}>
+    <Panel title="Laporan analis" right={<span className="faint" style={{ fontSize: 13 }}>Akurasi {Math.round(r.quality * 100)}%</span>}>
       <div className="kv">
         <span>Form 5 match</span><span className="mono">{r.form}</span>
         <span>Map kuat</span><span>{r.strongMaps.map((m) => MAP_NAMES[m]).join(", ")}</span>
@@ -603,7 +596,7 @@ function OppReportPanel({ g, me, opp }: { g: GameState; me: Team; opp: Team }) {
         {r.threats.map((t) => <Fragment key={t.id}><span>Waspadai</span><span><b>{g.players[t.id].handle}</b> <span className="faint">({t.why})</span></span></Fragment>)}
         <span>Saran rencana</span><span>Attack: {planLabel(r.attackPlan)} · Defense: {planLabel(r.defensePlan)}</span>
       </div>
-      {r.notes.map((n, i) => <div key={i} className="faint" style={{ fontSize: 12, marginTop: 4 }}>• {n}</div>)}
+      {r.notes.map((n, i) => <div key={i} className="faint" style={{ fontSize: 13, marginTop: 4 }}>• {n}</div>)}
     </Panel>
   );
 }
@@ -614,7 +607,7 @@ function TalkPanel({ g, f, me, opp }: { g: GameState; f: Fixture; me: Team; opp:
   const done = g.talkDone === f.id;
   const ctx = talkContext(g, me, opp);
   return (
-    <Panel title="Team talk sebelum match" right={<span className="faint" style={{ fontSize: 12 }}>{ctx.favourite ? "Kita favorit" : ctx.underdog ? "Kita underdog" : "Seimbang"}</span>}>
+    <Panel title="Team talk sebelum match" right={<span className="faint" style={{ fontSize: 13 }}>{ctx.favourite ? "Kita favorit" : ctx.underdog ? "Kita underdog" : "Seimbang"}</span>}>
       {!done ? (
         <div className="col" style={{ gap: 6, alignItems: "stretch" }}>
           {TONES.map((t) => (
@@ -622,7 +615,7 @@ function TalkPanel({ g, f, me, opp }: { g: GameState; f: Fixture; me: Team; opp:
               let out: Record<string, number> = {};
               act((dg) => { out = giveTalk(dg, dg.teams[me.id], dg.teams[opp.id], t.key); dg.talkDone = f.id; }, { save: true });
               setRes(out);
-            }}><b>{t.label}</b><span className="faint" style={{ fontSize: 11.5 }}>{t.help}</span></button>
+            }}><b>{t.label}</b><span className="faint" style={{ fontSize: 13 }}>{t.help}</span></button>
           ))}
         </div>
       ) : res ? (
@@ -640,7 +633,7 @@ function HalftimeTalk({ g, lineup, ctx, onPick }: { g: GameState; lineup: string
       <div className="row wrap">
         {TONES.map((t) => <button key={t.key} className="btn" onClick={() => { const r = halftimeEdge(g, lineup, t.key, ctx); onPick(t.key, r.edge, r.per); }}>{t.label}</button>)}
       </div>
-      <div className="faint" style={{ fontSize: 12, marginTop: 6 }}>Reaksi pemain menentukan performa di half kedua. {ctx.losing ? "Kita tertinggal." : "Kita unggul atau imbang."}</div>
+      <div className="faint" style={{ fontSize: 13, marginTop: 6 }}>Reaksi pemain menentukan performa di half kedua. {ctx.losing ? "Kita tertinggal." : "Kita unggul atau imbang."}</div>
     </Panel>
   );
 }

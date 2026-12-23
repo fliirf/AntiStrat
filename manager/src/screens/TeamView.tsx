@@ -25,7 +25,7 @@ export function TeamView() {
   return (
     <>
       <PageHead title={<span className="row" style={{ gap: 12 }}><Crest team={t} size="lg" />{t.name}</span>} sub={`${t.tier ? `Challengers${t.subregion ? ` ${t.subregion}` : ""}` : t.partner ? "Partner VCT" : "Liga VCT"}${t.city ? ` · ${t.city}` : ""} · Reputasi ${t.reputation} · ${t.aiStyle === "agresif" ? "Agresif di bursa" : t.aiStyle === "hemat" ? "Hemat" : "Pengembang talenta"} · saldo ${money(t.balance)}`} />
-      {t.history && t.history.length > 0 && <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>Hasil terakhir: {t.history.join(" · ")}</div>}
+      {t.history && t.history.length > 0 && <div className="muted" style={{ fontSize: 13, marginBottom: 10 }}>Hasil terakhir: {t.history.join(" · ")}</div>}
       <div style={{ marginTop: -6, marginBottom: 10 }}><Credit keys={teamKeys(t.id)} page={t.logo?.[1]} what="Logo" /></div>
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <Stat k="Rekor musim ini" v={`${w}-${res.length - w}`} />
@@ -40,7 +40,7 @@ export function TeamView() {
             <tbody>
               {ps.map((p) => (
                 <tr key={p.id}>
-                  <td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link> {t.starters.includes(p.id) ? "" : <span className="faint" style={{ fontSize: 11 }}>cadangan</span>}</td>
+                  <td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link> {t.starters.includes(p.id) ? "" : <span className="faint" style={{ fontSize: 13 }}>cadangan</span>}</td>
                   <td><Flag code={p.nationality} /></td><td className="num">{ageOn(p.birth, g.date)}</td>
                   <td className="muted">{CLASS_LABEL[p.cls]} · {ROLE_LABEL[p.primaryRole]}</td>
                   <td>{knowledgeOf(g, p) >= 15 ? <Stars n={stars(computeCA(p))} /> : "?"}</td>
@@ -55,13 +55,13 @@ export function TeamView() {
             {known < 30 && !own ? <div className="muted">Pengetahuan terlalu rendah. Analyst memantau lawan berikutnya tiap minggu.</div> : (
               <div className="col" style={{ gap: 6 }}>
                 {bestMaps.map((m) => <div key={m} className="row"><span style={{ width: 70 }}>{MAP_NAMES[m]}</span><div className="grow"><Bar v={mapStrength(g, t, m)} max={20} /></div></div>)}
-                <div className="faint" style={{ fontSize: 12 }}>Kemungkinan pick: {MAP_NAMES[bestMaps[0]]}. Kemungkinan ban: {MAP_NAMES[bestMaps[bestMaps.length - 1]]}.</div>
+                <div className="faint" style={{ fontSize: 13 }}>Kemungkinan pick: {MAP_NAMES[bestMaps[0]]}. Kemungkinan ban: {MAP_NAMES[bestMaps[bestMaps.length - 1]]}.</div>
               </div>
             )}
           </Panel>
           {clubLegends(g, t).length > 0 && (
             <Panel title="Legenda klub" tight>
-              {clubLegends(g, t).map((e) => <div key={e.id} className="list-item"><Link to="/history/hall" className="grow"><b>{e.handle}</b></Link><span className="faint" style={{ fontSize: 12 }}>{e.titles} gelar · Hall of Fame {e.inducted}</span></div>)}
+              {clubLegends(g, t).map((e) => <div key={e.id} className="list-item"><Link to="/history/hall" className="grow"><b>{e.handle}</b></Link><span className="faint" style={{ fontSize: 13 }}>{e.titles} gelar · Hall of Fame {e.inducted}</span></div>)}
             </Panel>
           )}
           <Panel title="Staf" tight>

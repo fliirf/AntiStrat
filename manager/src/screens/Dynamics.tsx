@@ -43,7 +43,7 @@ export function Dynamics() {
           <div className="table-wrap">
             <div className="heat" style={{ gridTemplateColumns: `90px repeat(${ps.length}, minmax(40px, 1fr))` }}>
               <div />
-              {ps.map((p) => <div key={p.id} className="center faint ellipsis" style={{ fontSize: 11 }}>{p.handle}</div>)}
+              {ps.map((p) => <div key={p.id} className="center faint ellipsis" style={{ fontSize: 13 }}>{p.handle}</div>)}
               {ps.map((a) => (
                 <Fragment key={a.id}>
                   <div className="ellipsis" style={{ alignSelf: "center", fontWeight: 600 }}>{a.handle}</div>
@@ -56,7 +56,7 @@ export function Dynamics() {
               ))}
             </div>
           </div>
-          <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Naik dari scrim dan match bersama; lebih lambat bila tidak berbagi bahasa. Chemistry 80 vs 30 kira-kira setara +3 CA per pemain.</div>
+          <div className="faint" style={{ fontSize: 13, marginTop: 10 }}>Naik dari scrim dan match bersama; lebih lambat bila tidak berbagi bahasa. Chemistry 80 vs 30 kira-kira setara +3 CA per pemain.</div>
         </Panel>
         <div className="col" style={{ gap: 14 }}>
           <LeadershipPanel />
@@ -65,7 +65,7 @@ export function Dynamics() {
             {hier.map((p, i) => (
               <div key={p.id} className="list-item">
                 <span className="faint mono">{i + 1}</span>
-                <Link to={`/player/${p.id}`} className="grow"><b>{p.handle}</b> <span className="faint" style={{ fontSize: 12 }}>{ROLE_LABEL[p.primaryRole]} · {personality(p)}</span></Link>
+                <Link to={`/player/${p.id}`} className="grow"><b>{p.handle}</b> <span className="faint" style={{ fontSize: 13 }}>{ROLE_LABEL[p.primaryRole]} · {personality(p)}</span></Link>
                 {capP?.id === p.id && <span className="badge good" title="Kapten">C</span>}
                 {iglP?.id === p.id && <span className="badge" title="In-game leader">IGL</span>}
                 {core.includes(p) && <span className="badge accent">Lingkaran inti</span>}

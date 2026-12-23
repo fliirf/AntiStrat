@@ -54,7 +54,7 @@ export function History() {
                 <tbody>
                   {arc.filter((e) => e.season === s).map((e) => (
                     <tr key={e.compId} className={e.champion === g.userTeamId ? "me" : ""}>
-                      <td>{e.name}{e.region && e.kind !== "event" ? <span className="faint" style={{ fontSize: 11 }}> · {REGION_NAMES[e.region]}</span> : null}</td>
+                      <td>{e.name}{e.region && e.kind !== "event" ? <span className="faint" style={{ fontSize: 13 }}> · {REGION_NAMES[e.region]}</span> : null}</td>
                       <td className="faint">{e.host ?? "-"}</td>
                       <td style={{ fontWeight: 600 }}>🏆 <TeamName e={e} id={e.champion} /></td>
                       <td><TeamName e={e} id={e.runnerUp} /></td>
@@ -104,7 +104,7 @@ function Who({ a }: { a?: AwardPick }) {
   if (!a) return <span className="faint">-</span>;
   return (
     <span className={a.team === g.userTeamId ? "accent" : ""}>
-      {g.players[a.id] ? <Link to={`/player/${a.id}`}><b>{a.name}</b></Link> : <b>{a.name}</b>} <span className="faint" style={{ fontSize: 12 }}>{a.teamName} · {a.rating.toFixed(2)}{a.note ? ` · ${a.note}` : ""}</span>
+      {g.players[a.id] ? <Link to={`/player/${a.id}`}><b>{a.name}</b></Link> : <b>{a.name}</b>} <span className="faint" style={{ fontSize: 13 }}>{a.teamName} · {a.rating.toFixed(2)}{a.note ? ` · ${a.note}` : ""}</span>
     </span>
   );
 }
@@ -136,9 +136,9 @@ function AwardsView({ region }: { region: RegionId | "all" }) {
           return (
             <Panel key={s} title={`Penghargaan musim ${s}`}>
               <div className="col" style={{ gap: 8, fontSize: 13 }}>
-                <div><div className="faint" style={{ fontSize: 11 }}>MVP MUSIM</div><Who a={a.mvp} /></div>
-                <div><div className="faint" style={{ fontSize: 11 }}>ALL-PRO</div>{a.allPro.map((x) => <div key={x.id}><Who a={x} /></div>)}</div>
-                <div><div className="faint" style={{ fontSize: 11 }}>ROOKIE OF THE YEAR</div><Who a={a.rookie} /></div>
+                <div><div className="faint" style={{ fontSize: 13 }}>MVP MUSIM</div><Who a={a.mvp} /></div>
+                <div><div className="faint" style={{ fontSize: 13 }}>ALL-PRO</div>{a.allPro.map((x) => <div key={x.id}><Who a={x} /></div>)}</div>
+                <div><div className="faint" style={{ fontSize: 13 }}>ROOKIE OF THE YEAR</div><Who a={a.rookie} /></div>
               </div>
             </Panel>
           );
@@ -156,7 +156,7 @@ function HallView() {
     <div className="grid g2">
       {hall.map((e) => (
         <Panel key={e.id + e.inducted} title={`${e.handle} · dilantik ${e.inducted}`} right={<span className="badge accent">Skor {e.score}</span>}>
-          <div className="faint" style={{ fontSize: 12 }}>{e.name} {COUNTRIES[e.nationality]?.flag ?? ""} · {e.role} · {e.titles} gelar · {e.maps} map · CA puncak {e.peakCA}</div>
+          <div className="faint" style={{ fontSize: 13 }}>{e.name} {COUNTRIES[e.nationality]?.flag ?? ""} · {e.role} · {e.titles} gelar · {e.maps} map · CA puncak {e.peakCA}</div>
           {e.teams.length > 0 && <div style={{ fontSize: 13, marginTop: 6 }}><span className="faint">Klub:</span> {e.teams.join(", ")}</div>}
           <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 13 }}>{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
         </Panel>

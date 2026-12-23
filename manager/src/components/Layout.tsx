@@ -1,32 +1,29 @@
-import { setMediaOn, useMediaOn } from "./media";
-import { downloadSave } from "../game/store";
-import { GlobalSearch } from "./GlobalSearch";
-import { useEffect } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { isRosterLocked } from "../game/calendar";
 import { nextUserEvent } from "../game/competition";
 import { fmtLong, fmtShort } from "../game/dates";
 import { money } from "../game/format";
-import { useGame } from "../game/store";
+import { downloadSave, useGame } from "../game/store";
+import { clubVars } from "./clubColor";
+import { GlobalSearch } from "./GlobalSearch";
+import { Icon } from "./icons";
+import { setMediaOn, useMediaOn } from "./media";
+import { entryOf, remember, SECTIONS, sectionOf } from "./nav";
 import { Crest } from "./ui";
 import { prefetchMaps } from "./useMapGeo";
 
-const NAV: [string, [string, string, string][]][] = [
-  ["", [["/home", "⌂", "Home"], ["/inbox", "✉", "Inbox"], ["/press", "🎙", "Pers"], ["/social", "#", "Linimasa"]]],
-  ["Tim", [["/roster", "☰", "Roster"], ["/dynamics", "◎", "Dynamics"], ["/tactics", "◆", "Strategi"], ["/training", "⚑", "Training"], ["/academy", "✦", "Akademi"], ["/staff", "♟", "Staf"]]],
-  ["Kompetisi", [["/schedule", "▦", "Jadwal"], ["/competitions", "🏆", "Kompetisi"], ["/challengers", "◇", "Challengers"], ["/rankings", "≡", "Power Ranking"], ["/history", "⌛", "Sejarah"], ["/datahub", "▤", "Data Hub"]]],
-  ["Organisasi", [["/scouting", "⌕", "Scouting"], ["/compare", "⇔", "Bandingkan"], ["/transfers", "⇄", "Transfer"], ["/finances", "$", "Keuangan"], ["/club", "★", "Organisasi & Owner"], ["/career", "☆", "Karier"]]],
-];
+const typing = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest("input, select, textarea, [contenteditable]");
 
 export function Layout() {
   const g = useGame((s) => s.game);
   const advance = useGame((s) => s.advance);
-  const save = useGame((s) => s.save);
-  const exit = useGame((s) => s.exit);
   const toast = useGame((s) => s.toast);
   const setToast = useGame((s) => s.setToast);
-  const media = useMediaOn();
   const nav = useNavigate();
+  const { pathname } = useLocation();
+  const [busy, setBusy] = useState(false);
+  const main = useRef<HTMLElement>(null);
 
   useEffect(() => { if (!g) nav("/"); }, [g, nav]);
   // real minimaps for the current map pool are downloaded and rendered in the background once
@@ -37,78 +34,107 @@ export function Layout() {
     const t = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(t);
   }, [toast, setToast]);
+  useEffect(() => { remember(pathname); main.current?.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === " " && e.target === document.body) { e.preventDefault(); document.getElementById("continue-btn")?.click(); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("global-search")?.focus(); }
+      const s = SECTIONS[Number(e.key) - 1];
+      if (s && !e.ctrlKey && !e.metaKey && !e.altKey && !typing(e.target) && !document.querySelector(".modal")) nav(entryOf(s));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [nav]);
   if (!g) return null;
   const team = g.teams[g.userTeamId];
   const unread = g.inbox.filter((m) => !m.read).length;
-  const ne = nextUserEvent(g);
-  const nf = ne.fixture;
+  const { fixture: nf, slot } = nextUserEvent(g);
   const lock = isRosterLocked(g.comps, g.date);
+  const section = sectionOf(pathname, g);
 
   const onContinue = () => {
-    if (g.gameOver) return;
+    if (g.gameOver || busy) return;
     if (g.pendingMatch) { nav(`/match/${g.pendingMatch}`); return; }
-    const stop = advance();
-    if (stop === "match") nav(`/match/${useGame.getState().game!.pendingMatch}`);
-    else if (stop === "prep") nav(`/match/${useGame.getState().game!.prep!.fixture}`);
-    else if (stop === "inbox") nav("/inbox");
+    setBusy(true);
+    // let the button repaint first: simulating several weeks blocks the page for a moment
+    setTimeout(() => {
+      try {
+        const stop = advance();
+        const now = useGame.getState().game!;
+        if (stop === "match") nav(`/match/${now.pendingMatch}`);
+        else if (stop === "prep") nav(`/match/${now.prep!.fixture}`);
+        else if (stop === "inbox") nav("/inbox");
+      } finally { setBusy(false); }
+    }, 30);
   };
 
   return (
-    <div className="shell">
-      <aside className="sidebar">
-        <div className="brand"><div className="brand-mark">VM</div><div><b>VM26 Manager</b><small>Musim {g.season} · {g.manager.name}</small></div></div>
-        <nav className="nav">
-          {NAV.map(([sec, items]) => (
-            <div key={sec || "main"} className="col" style={{ gap: 1 }}>
-              {sec && <div className="nav-sec">{sec}</div>}
-              {items.map(([to, ico, label]) => (
-                <NavLink key={to} to={to}>
-                  <span className="ico">{ico}</span>{label}
-                  {to === "/inbox" && unread > 0 && <span className="count">{unread}</span>}
-                </NavLink>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <label className="faint row" style={{ gap: 6, fontSize: 11, padding: "6px 14px" }} title="Foto pemain dan logo tim (thumbnail lokal dari Liquipedia Commons, CC-BY-SA). Kalau berkasnya tidak ada, diganti lambang dan inisial.">
-          <input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto & logo
-        </label>
-        <div className="sidebar-foot">
-          <button className="btn sm grow" onClick={save}>Simpan</button>
-          <button className="btn sm ghost grow" title="Unduh save sebagai file (backup / pindah perangkat)" onClick={() => { save(); const cur = useGame.getState().game; if (cur) downloadSave(cur); }}>Ekspor</button>
-          <button className="btn sm ghost grow" onClick={() => { save(); exit(); nav("/"); }}>Menu utama</button>
-        </div>
-      </aside>
+    <div className="shell" style={clubVars(team)}>
+      <nav className="rail" aria-label="Bagian utama">
+        <Link to="/home" className="rail-crest" title={team.name}><Crest team={team} size="lg" /></Link>
+        {SECTIONS.map((s, i) => (
+          <Link key={s.key} to={entryOf(s)} className={`rail-item ${s === section ? "on" : ""}`} aria-current={s === section ? "true" : undefined} title={`${s.label} (${i + 1})`}>
+            <Icon name={s.icon} size={22} /><span>{s.label}</span>
+            {s.key === "home" && unread > 0 && <i className="count">{unread > 99 ? "99+" : unread}</i>}
+          </Link>
+        ))}
+        <GameMenu />
+      </nav>
       <div className="main">
         <header className="topbar">
           <div className="club">
-            <Crest team={team} />
-            <div className="col" style={{ gap: 0 }}>
-              <b className="ellipsis">{team.name}</b>
-              <span className="muted" style={{ fontSize: 12 }}>{fmtLong(g.date)}</span>
-            </div>
+            <b className="ellipsis">{team.name}</b>
+            <span className="muted">{fmtLong(g.date)}</span>
           </div>
           <GlobalSearch />
           <div className="meta">
-            {lock && <span className="badge warn hide-sm">Roster lock</span>}
-            <div className="hide-sm"><div className="k">Saldo</div><div className={`v mono ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</div></div>
-            <div className="hide-sm"><div className="k">Match berikutnya</div><div className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : ne.slot ? `${fmtShort(ne.slot.date)} · ${ne.slot.label}` : "–"}</div></div>
-            <button id="continue-btn" className={`btn primary continue`} onClick={onContinue} disabled={!!g.gameOver} title="Spasi">
-              {g.pendingMatch ? "Ke hari pertandingan ▶" : "Lanjut ▶"}
+            {lock && <span className="badge warn hide-sm" title={`${lock.short}, sampai ${fmtShort(lock.rosterLock![1])}`}><Icon name="lock" size={12} /> Roster lock</span>}
+            <Link to="/finances" className="hide-sm fact"><span className="k">Saldo</span><span className={`v ${team.balance < 0 ? "bad" : ""}`}>{money(team.balance)}</span></Link>
+            {(nf || slot) && <Link to={nf ? `/match/${nf.id}` : `/competitions/${slot!.compId}`} className="hide-md fact"><span className="k">Berikutnya</span><span className="v">{nf ? `${fmtShort(nf.date)} vs ${g.teams[nf.home === team.id ? nf.away : nf.home].short}` : `${fmtShort(slot!.date)} · ${slot!.label}`}</span></Link>}
+            <button id="continue-btn" className="btn primary continue" onClick={onContinue} disabled={!!g.gameOver || busy} title="Spasi">
+              {busy ? "Memproses…" : g.pendingMatch ? "Ke match" : "Lanjut"} <Icon name="next" size={15} />
             </button>
           </div>
         </header>
-        <main className="content"><Outlet /></main>
+        <nav className="subnav" aria-label={section.label}>
+          {section.pages.map(([to, label]) => (
+            <NavLink key={to} to={to}>{label}{to === "/inbox" && unread > 0 && <i className="count">{unread}</i>}</NavLink>
+          ))}
+        </nav>
+        <main className="content" ref={main}><Outlet /></main>
       </div>
-      {toast && <div className="toast">{toast}<button className="btn ghost sm" onClick={() => setToast(null)}>✕</button></div>}
+      {toast && <div className="toast" role="status">{toast}<button className="btn ghost sm" aria-label="Tutup" onClick={() => setToast(null)}>✕</button></div>}
+    </div>
+  );
+}
+
+/** Save, export, media switch and exit. */
+function GameMenu() {
+  const save = useGame((s) => s.save);
+  const exit = useGame((s) => s.exit);
+  const media = useMediaOn();
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("mousedown", away); window.addEventListener("keydown", esc);
+    return () => { window.removeEventListener("mousedown", away); window.removeEventListener("keydown", esc); };
+  }, [open]);
+  const run = (fn: () => void) => () => { setOpen(false); fn(); };
+  return (
+    <div className="rail-menu" ref={box}>
+      <button className={`rail-item ${open ? "on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}><Icon name="menu" size={22} /><span>Menu</span></button>
+      {open && (
+        <div className="menu-pop">
+          <button onClick={run(save)}>Simpan game</button>
+          <button title="Backup atau pindah perangkat" onClick={run(() => { save(); const cur = useGame.getState().game; if (cur) downloadSave(cur); })}>Ekspor save ke file</button>
+          <label title="Thumbnail lokal dari Liquipedia Commons, CC-BY-SA. Kalau berkasnya tidak ada, diganti lambang dan inisial."><input type="checkbox" checked={media} onChange={(e) => setMediaOn(e.target.checked)} /> Foto pemain & logo</label>
+          <button onClick={run(() => { save(); exit(); nav("/"); })}>Simpan & ke menu utama</button>
+        </div>
+      )}
     </div>
   );
 }

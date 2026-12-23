@@ -42,7 +42,7 @@ export function Academy() {
         <td>{CLASS_LABEL[p.cls]}</td>
         <td><Stars n={stars(computeCA(p))} /></td>
         <td><Stars n={0} range={paEstimate(p, k * 0.8)} /></td>
-        <td className="faint" style={{ fontSize: 12 }}>{p.club ?? ""}</td>
+        <td className="faint" style={{ fontSize: 13 }}>{p.club ?? ""}</td>
         <td className="right">{actions}</td>
       </tr>
     );
@@ -70,7 +70,7 @@ export function Academy() {
         <Stat k="Biaya bulanan" v={money(monthlyCost(g))} />
         <Stat k={banned ? "Turnamen musim ini" : "Challengers musim ini"} v={`${a.season.w}-${a.season.l}`} d={a.lastMonth} />
       </div>
-      <Panel title="Skuad akademi" right={<span className="faint" style={{ fontSize: 12 }}>Lokal {home}: {squad.length - academyImports(g, squad)} · impor {academyImports(g, squad)} (wajib mayoritas lokal, impor maks 2)</span>} tight>
+      <Panel title="Skuad akademi" right={<span className="faint" style={{ fontSize: 13 }}>Lokal {home}: {squad.length - academyImports(g, squad)} · impor {academyImports(g, squad)} (wajib mayoritas lokal, impor maks 2)</span>} tight>
         <table className="t">
           <thead><tr><th>Pemain</th><th className="num">Umur</th><th>Kelas</th><th>Kemampuan</th><th>Potensi</th><th></th><th></th></tr></thead>
           <tbody>{squad.map((p) => row(p, <span className="row" style={{ justifyContent: "flex-end" }}>
@@ -82,7 +82,7 @@ export function Academy() {
         {!squad.length && <div className="empty">Akademi kosong. Rekrut remaja di bawah, dan tiap musim baru ada intake otomatis.</div>}
       </Panel>
       <div className="sp" />
-      <Panel title="Kandidat (tanpa tim, umur ≤ 20)" right={<label className="row" style={{ fontSize: 12 }}><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Tampilkan yang belum dipantau scout</label>} tight>
+      <Panel title="Kandidat (tanpa tim, umur ≤ 20)" right={<label className="row" style={{ fontSize: 13 }}><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Tampilkan yang belum dipantau scout</label>} tight>
         <table className="t">
           <thead><tr><th>Pemain</th><th className="num">Umur</th><th>Kelas</th><th>Kemampuan</th><th>Potensi</th><th>Asal</th><th></th></tr></thead>
           <tbody>{cands.map((p) => row(p, <button className="btn sm" onClick={() => say((dg) => joinAcademy(dg, dg.players[p.id]))}>Rekrut ke akademi</button>))}</tbody>
