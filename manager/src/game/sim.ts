@@ -1,7 +1,7 @@
-// Match simulation. User matches go to the Python quick-mode engine through /api when it is
-// running; AI-vs-AI matches (and user matches when the engine is offline) use this TypeScript
-// version of the same idea: rounds as chains of logistic duels with economy, trades, plant,
-// post-plant and clutches. Both return the same MapPlay shape.
+// Match simulation: rounds as chains of logistic duels with economy, trades, plant, post-plant and
+// clutches. Every match, the user's included, runs here, because the round cards (gameplan.ts), the
+// defenders' posts and the players' nerves (mood.ts) have to be the ones the replay shows. The Python
+// quick engine (engine/antistrat/quick) stays as the calibration reference.
 import { isImport } from "./subregions";
 import { MAP_POOL, PATCH } from "./data/agents";
 import { Rng, clamp, sigmoid } from "./rng";
@@ -12,7 +12,9 @@ import { jetlagMod } from "./travel";
 import { iglMod } from "./leadership";
 import { stressMod } from "./wellbeing";
 import { teamForm } from "./form";
-import { buyOf, counterApproach, expectedEdge, counterSetup, pickSite, planOf, roundEdge, type BuyRules, type MapPlan, type Site } from "./gameplan";
+import { buyOf, cardLabel, counterApproach, counterSetup, iglAttack, iglDefense, masteryTable, placeDefense, planOf, roundEdge, sitesOf, thinnestSite,
+  type AtkCall, type BuyRules, type Calls, type CardKey, type DefCall, type MapPlan, type Placement, type Seen, type Site } from "./gameplan";
+import { feel, moodShift, pressureAt, startVital, timeoutEffect, type TimeoutKind, type Vital } from "./mood";
 import { ageOn } from "./dates";
 import { RULES } from "./rules";
 import type { BoxLine, GameState, MapPlay, Player, RoundLog, SeriesResult, Team, VetoStep } from "./types";
@@ -25,15 +27,18 @@ export interface SimTeam {
   plan?: MapPlan; buy?: BuyRules; fam?: number;
   /** Team game IQ: lineup mean of brainOf (game sense, utility, map awareness, timing, comms). */
   brain?: number;
+  /** Drill level per card (0-100) and how well the IGL reads the other side (0-1). */
+  mastery?: Record<CardKey, number>; igl?: number;
 }
 /** Per-round plan effects passed to the duel loop: phase edges and role indexes. */
-interface RoundFx { pre: number; post: number; plant: number; entry: number; lurker: number; carrier: number; op: number }
+interface RoundFx { pre: number; post: number; plant: number; entry: number; lurker: number; carrier: number; op: number; place?: Placement; retake?: boolean }
 const NO_FX: RoundFx = { pre: 0, post: 0, plant: 1, entry: -1, lurker: -1, carrier: -1, op: -1 };
 
 // Coefficients (TS fallback, tuned with sim.test.ts toward the GDD calibration targets)
 // SKILL and AGG are fitted to real pro stat spreads by scripts/calibrate.ts (see scripts/calibrate/README.md).
 export const K = {
   SKILL: 0.025, SKILL_MULT: 1.8, AGG: 0.12, AGG_DEF: 0.8, ENTRY: 2.5, CLUTCH_BASE: 0.4, HOLD_PRE: 0.62, HOLD_POST: 0.3, NUMBERS: 0.2, TRADE: 0.6, CLUTCH: 0.04, FORM: 0.1, TACTIC: 0.7, BRAIN: 0.025,
+  LOCAL: 0.2, CARDS: 0.8,
   PLANT_ADV: 0.35, PLANT_DIS: 0.1, DEFUSE: 0.79, EDGE_3V1: 1.1, BONUS_ARMOR: 0.5,
 };
 const EDGE = (a: number, d: number) => {
@@ -101,8 +106,11 @@ export function simTeam(g: GameState, team: Team, lineup: string[], mapId: strin
     };
   });
   const plan = structuredClone(planOf(team, mapId));
+  // the call comes from the best in-game leader in the five
+  const igl = Math.max(...lineup.map((id) => { const p = g.players[id]; return (0.6 * p.attrs.gameSense + 0.4 * p.attrs.komunikasi) * (p.primaryRole === "igl" ? 1 : 0.8); }));
   return { id: team.id, name: team.name, ids: lineup, names: lineup.map((id) => g.players[id].handle), attrs, pp: playParams(team), fx,
-    plan, buy: buyOf(team), fam: team.tactics.familiarity[mapId] ?? 50, brain: lineup.reduce((s, id) => s + brainOf(g.players[id]), 0) / lineup.length };
+    plan, buy: buyOf(team), fam: team.tactics.familiarity[mapId] ?? 50, brain: lineup.reduce((s, id) => s + brainOf(g.players[id]), 0) / lineup.length,
+    mastery: masteryTable(team), igl: clamp((igl - 6) / 12, 0.1, 1) };
 }
 
 // ---------- TS quick engine ----------
@@ -122,6 +130,13 @@ function buy(e: Eco, pistol: boolean, ot: boolean, must: boolean, forceStreak = 
   if (e.credits >= 2300 && (e.streak >= forceStreak || must)) { e.credits -= 2300; return ["force", 2]; }
   e.credits -= Math.min(e.credits, 300);
   return ["eco", 1];
+}
+
+/** A buy the manager ordered; undefined when it does not apply (nothing ordered, or not enough money to force). */
+function calledBuy(e: Eco, call?: "force" | "save"): [string, number] | undefined {
+  if (call === "save") { e.credits -= Math.min(e.credits, 300); return ["eco", 1]; }
+  if (call === "force" && e.credits >= 1500 && e.credits < 3900) { e.credits -= Math.min(e.credits, 2300); return ["force", 2]; }
+  return undefined;
 }
 
 function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: number, formA: number[], formD: number[], bias: number, ph: RoundFx = NO_FX) {
@@ -145,14 +160,26 @@ function playRound(rng: Rng, att: SimTeam, def: SimTeam, tierA: number, tierD: n
     }
     return s;
   };
+  // Who is at the site: only defenders already there can fight. The rest rotate in after some duels,
+  // and everyone converges once the spike is down. `REF` is how many are away under a standard setup.
+  const place = ph.place;
+  const REF = [3, 2, 2];
+  const here = (i: number) => !place || planted || place.arr[i] <= feed.length;
+  if (ph.retake && rng.chance(0.62)) { planted = true; plantAfter = 0; }
   while (alive.a.length && alive.d.length) {
+    let present = alive.d.filter(here);
+    if (!present.length) {                       // nobody home: free plant, then the retake
+      planted = true; plantAfter = feed.length;
+      present = alive.d;
+    }
     // the entry takes the first duel more often; an Operator holds the first angle on a full buy
     // Aggressive players take more duels on both sides, most of all the opening one (vlr first-duel share
     // runs from ~12% for passive controllers to ~33% for entry duelists; scripts/calibrate.ts fits AGG).
-    const ai = rng.weighted(alive.a.map((i) => [i, aggW(att.attrs[i].agresi) * (!fb && i === ph.entry ? K.ENTRY : 1)] as [number, number]));
-    const di: number = !fb && tierD === 3 && alive.d.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(alive.d.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
+    const ai = rng.weighted(alive.a.map((i) => [i, aggW(att.attrs[i].agresi) * (!fb && i === ph.entry ? K.ENTRY : 1) * (!planted && i === ph.lurker ? 0.3 : 1)] as [number, number]));
+    const di: number = !fb && tierD === 3 && present.includes(ph.op) && rng.chance(0.4) ? ph.op : rng.weighted(present.map((i) => [i, aggW(def.attrs[i].agresi) ** K.AGG_DEF] as [number, number]));
     let z: number = K.SKILL * K.SKILL_MULT * (S("a", ai) - S("d", di)) + bias + brain + EDGE(tierA, tierD) + K.NUMBERS * (alive.a.length - alive.d.length);
     z += planted ? K.HOLD_POST + ph.post : -K.HOLD_PRE + ph.pre;
+    if (place && !planted) z += K.LOCAL * (alive.d.length - present.length - Math.min(REF[feed.length] ?? 0, alive.d.length));
     if (!fb && di === ph.op && tierD === 3) z -= 0.08;
     if (!planted && ai === ph.lurker && alive.a.length <= 3) z += 0.08;   // the lurker catches rotations
     if (lastDeath === "a") z += K.TRADE * (att.attrs[ai].trading / 20) * (att.pp?.tradeMul ?? 1);
@@ -202,7 +229,11 @@ export class MapSim {
   boost: [number, number] = [0, 0];          // rounds of timeout boost left
   extra: [number, number] = [0, 0];          // half-time talk edge for the rest of the map
   timeoutLog: { round: number; team: 0 | 1 }[] = [];
-  siteHist: [Site[], Site[]] = [[], []];     // sites each team attacked, for adaptive defenses
+  seen: [Seen[], Seen[]] = [[], []];         // each team's attack rounds, as the other side saw them
+  calls: [Calls, Calls] = [{}, {}];          // cards the manager called; anything empty is the IGL's
+  vitals: [Vital[], Vital[]];
+  intel: { round: number; team: 0 | 1; text: string; site?: Site } | null = null;   // "Baca lawan" timeout
+  private next: { round: number; atk: AtkCall; def: DefCall } | null = null;        // IGL calls drawn early for intel
   planLog: { round: number; team: 0 | 1; text: string }[] = [];
   done = false;
   private n = 0;
@@ -211,6 +242,7 @@ export class MapSim {
     this.mapId = mapId;
     this.form = this.teams.map((t) => t.attrs.map((a) => rng.gauss(0, K.FORM * (21 - a.konsistensi))));
     this.aFirst = rng.chance(0.5);
+    this.vitals = [A, B].map((t) => t.attrs.map((a) => startVital(rng, a.composure))) as [Vital[], Vital[]];
     for (const t of this.teams) for (const id of t.ids) this.box[id] = { k: 0, d: 0, fk: 0, fd: 0, kast: 0, clutchWon: 0 };
   }
   /** Which team attacks next round (0/1). */
@@ -218,13 +250,46 @@ export class MapSim {
     const n = this.n + 1, reg = n <= 24;
     return reg ? ((n <= 12) === this.aFirst ? 0 : 1) : (((n - 24) % 2 === 1) === this.aFirst ? 0 : 1);
   }
-  timeout(t: 0 | 1): boolean {
+  /** Team credits per player, for the buy cards. */
+  money(t: 0 | 1): { credits: number; wonLast: boolean; pistol: boolean } {
+    const n = this.n + 1, pistol = n === 1 || n === 13;
+    return { credits: pistol ? 800 : n > 24 ? 5000 : this.eco[t].credits, wonLast: this.eco[t].wonLast, pistol };
+  }
+  timeout(t: 0 | 1, kind: TimeoutKind = "tenang", rng?: Rng): boolean {
     if (this.done || this.timeouts[t] <= 0) return false;
     this.timeouts[t]--;
     this.lossRun[t] = 0;
     this.boost[t] = 3;
     this.timeoutLog.push({ round: this.n + 1, team: t });
+    this.vitals[t] = this.vitals[t].map((v) => timeoutEffect(v, kind));
+    if (kind === "baca" && rng) this.scout(t, rng);
     return true;
+  }
+  /** The IGL calls for the next round (manager calls win). Drawn once, so intel stays true. */
+  private draw(rng: Rng): { atk: AtkCall; def: DefCall } | null {
+    const round = this.n + 1, a = this.nextAttacker(), d = (1 - a) as 0 | 1;
+    const pa = this.teams[a].plan, pd = this.teams[d].plan;
+    if (!pa || !pd) return null;
+    if (this.next?.round !== round) {
+      const rand = () => rng.next();
+      this.next = { round, atk: iglAttack(rand, pa.atk, this.seen[a], this.mapId, this.teams[a].igl ?? 0.5),
+        def: iglDefense(rand, pd.def, this.seen[a], pa.atk.sites, this.mapId, this.teams[d].igl ?? 0.5) };
+    }
+    return { atk: this.calls[a].atk ?? this.next.atk, def: this.calls[d].def ?? this.next.def };
+  }
+  private scout(t: 0 | 1, rng: Rng) {
+    const c = this.draw(rng);
+    if (!c) return;
+    const attack = this.nextAttacker() !== t;                  // they attack: guess the site, else the setup
+    const right = rng.chance(0.85);
+    if (attack) {
+      const ss = sitesOf(this.mapId), real = c.atk.site ?? ss[0];
+      const site = right ? real : rng.pick(ss.filter((x) => x !== real));
+      this.intel = { round: this.n + 1, team: t, site, text: `Mereka kemungkinan besar ke ${site} (${cardLabel(c.atk.approach)}).` };
+    } else {
+      const label = c.def.setup === "stack" ? `stack di ${c.def.stackSite}` : cardLabel(c.def.setup);
+      this.intel = { round: this.n + 1, team: t, text: right ? `Mereka kemungkinan besar main ${label}.` : "Mereka kemungkinan besar main Standar." };
+    }
   }
   /** AI after a timeout: counter what the other team keeps doing on the side it plays next. */
   adapt(t: 0 | 1) {
@@ -232,10 +297,10 @@ export class MapSim {
     if (!me || !opp) return;
     if (this.nextAttacker() === t) {
       const a = counterApproach(opp.def.setup, opp.def.rotate);
-      if (a !== me.atk.approach) { me.atk.approach = a; this.planLog.push({ round: this.n + 1, team: t, text: `attack: ${a}` }); }
+      if (a !== me.atk.approach) { me.atk.approach = a; if (me.atk.mix) me.atk.mix = { ...me.atk.mix, [a]: 2 }; this.planLog.push({ round: this.n + 1, team: t, text: `attack: ${a}` }); }
     } else {
       const d = counterSetup(opp.atk.approach);
-      if (d !== me.def.setup) { me.def.setup = d; this.planLog.push({ round: this.n + 1, team: t, text: `defense: ${d}` }); }
+      if (d !== me.def.setup) { me.def.setup = d; if (me.def.mix && d !== "stack") me.def.mix = { ...me.def.mix, [d]: 2 }; this.planLog.push({ round: this.n + 1, team: t, text: `defense: ${d}` }); }
     }
   }
   /** Tilt penalty (logit) for team t from its current losing run. */
@@ -250,29 +315,37 @@ export class MapSim {
     const n = this.n + 1;
     const reg = n <= 24;
     if ((reg && Math.max(...this.score) >= 13) || (!reg && Math.abs(this.score[0] - this.score[1]) >= 2) || n > 64) { this.done = true; return null; }
-    for (const t of [0, 1] as const) if (this.autoTimeouts[t] && this.lossRun[t] >= 3 && rng.chance(0.6) && this.timeout(t)) this.adapt(t);
+    for (const t of [0, 1] as const) if (this.autoTimeouts[t] && this.lossRun[t] >= 3 && rng.chance(0.6) && this.timeout(t)) { this.adapt(t); this.next = null; }
     const attacker = this.nextAttacker();
-    this.n = n;
     const { teams, eco, score, box } = this;
     const pistol = n === 1 || n === 13;
     if (pistol) for (const e of eco) { e.credits = 800; e.streak = 0; e.wonLast = false; }
     const r2 = n === 2 || n === 14;
-    const buys = [0, 1].map((t) => buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].buy?.forceAfter ?? teams[t].pp?.forceStreak,
+    const calls = this.draw(rng);          // before the round counter moves on
+    this.n = n;
+    const buys = [0, 1].map((t) => calledBuy(eco[t], pistol || !reg ? undefined : this.calls[t].buy) ?? buy(eco[t], pistol, !reg, reg && (n === 12 || n === 24 || score[1 - t] === 12), teams[t].buy?.forceAfter ?? teams[t].pp?.forceStreak,
       r2 && teams[t].buy?.afterPistolLoss === "force" && !eco[t].wonLast));
     const def = (1 - attacker) as 0 | 1;
-    // game plans: the attackers pick a site, the defense stands where its setup puts it
+    // the two cards: the defenders stand where theirs puts them, the attackers go where theirs says
     const pa = teams[attacker].plan, pd = teams[def].plan;
-    let ph: RoundFx = NO_FX, site: Site | undefined, read = false;
-    if (pa && pd) {
-      site = pickSite(() => rng.next(), pa.atk, this.mapId);
-      const fx0 = roundEdge(pa.atk, pd.def, site, this.siteHist[attacker], this.mapId, teams[attacker].fam ?? 50, teams[def].fam ?? 50);
-      // plan edges are duel logits: scaled with K.TACTIC so tactics stay in proportion to talent
-      const fx = { ...fx0, pre: K.TACTIC * fx0.pre, post: K.TACTIC * fx0.post };
-      read = fx.read;
+    let ph: RoundFx = NO_FX, site: Site | undefined, read = false, place: Placement | undefined, lurkId: string | undefined;
+    if (pa && pd && calls) {
+      const A = teams[attacker], D = teams[def], { atk, def: dc } = calls;
+      site = atk.site && sitesOf(this.mapId).includes(atk.site) ? atk.site : rng.pick(sitesOf(this.mapId));
+      place = placeDefense(dc, pd.def.rotate, atk.approach, site, this.mapId);
+      // a default without a fixed target reads the setup and often finds the thin site
+      if (atk.approach === "default" && !this.calls[attacker].atk?.site && rng.chance(0.2 + 0.3 * (A.igl ?? 0.5))) {
+        site = thinnestSite(place.post, this.mapId);
+        place = placeDefense(dc, pd.def.rotate, atk.approach, site, this.mapId);
+      }
+      const drill = (t: SimTeam, k: CardKey) => 0.4 * (t.fam ?? 50) + 0.6 * (t.mastery?.[k] ?? 50);
+      const fx = roundEdge({ ...atk, call: pa.atk.call }, { ...dc, rotate: pd.def.rotate }, drill(A, atk.approach), drill(D, dc.setup));
+      read = dc.setup === "stack" && dc.stackSite === site;
       const ix = (t: SimTeam, id?: string) => (id ? t.ids.indexOf(id) : -1);
-      ph = { pre: fx.pre, post: fx.post, plant: clamp(1 + 1.2 * fx.pre, 0.5, 1.6), entry: ix(teams[attacker], pa.atk.entry), lurker: pa.atk.approach === "lurk" || pa.atk.lurker ? ix(teams[attacker], pa.atk.lurker) : -1,
-        carrier: ix(teams[attacker], pa.atk.carrier), op: ix(teams[def], pd.def.op) };
-      this.siteHist[attacker].push(site);
+      let lurker = pa.atk.lurker ? ix(A, pa.atk.lurker) : -1;
+      if (lurker < 0 && atk.approach === "lurk") lurker = A.attrs.map((x, i) => [x.clutch + x.positioning, i]).sort((x, y) => y[0] - x[0])[0][1];
+      if (lurker >= 0) lurkId = A.ids[lurker];
+      ph = { pre: K.CARDS * fx.pre, post: K.CARDS * fx.post, plant: clamp(1 + 1.2 * fx.pre, 0.5, 1.6), entry: ix(A, pa.atk.entry), lurker, carrier: ix(A, pa.atk.carrier), op: ix(D, pd.def.op), place, retake: dc.setup === "retake" };
     }
     if (pistol) {
       const ba = teams[attacker].buy, bd = teams[def].buy;
@@ -281,7 +354,8 @@ export class MapSim {
     }
     const armor = (buys[attacker][0] === "bonus" && buys[def][0] === "eco" ? K.BONUS_ARMOR : 0) - (buys[def][0] === "bonus" && buys[attacker][0] === "eco" ? K.BONUS_ARMOR : 0);
     const mom = (t: 0 | 1) => this.tilt(t) + (this.boost[t] > 0 ? 0.06 : 0) + this.extra[t];
-    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], this.form[attacker], this.form[def],
+    const felt = (t: 0 | 1) => this.form[t].map((f, i) => f + moodShift(this.vitals[t][i], teams[t].attrs[i].composure));
+    const r = playRound(rng, teams[attacker], teams[def], buys[attacker][1], buys[def][1], felt(attacker), felt(def),
       this.bias + armor + K.TACTIC * this.teamBias[attacker] + mom(attacker) - mom(def), ph);
     for (const t of [0, 1] as const) if (this.boost[t] > 0) this.boost[t]--;
     const winner = (r.winner === "a" ? attacker : def) as 0 | 1;
@@ -292,6 +366,7 @@ export class MapSim {
     eco[loser].wonLast = false; eco[loser].streak = Math.min(eco[loser].streak + 1, 3);
     eco[loser].credits = Math.min(9000, eco[loser].credits + [1900, 1900, 2400, 2900][eco[loser].streak]);
     if (r.planted) eco[attacker].credits += 300;
+    if (site && calls) this.seen[attacker].push({ site, approach: calls.atk.approach, setup: calls.def.setup, won: winner === attacker });
     for (const [id, k] of Object.entries(r.kills)) { box[id].k += k; }
     const sides = { a: teams[attacker], d: teams[def] };
     for (const sd of ["a", "d"] as const) {
@@ -315,8 +390,20 @@ export class MapSim {
       const id = t.ids[surv[0]];
       if (id) box[id].clutchWon++;
     }
+    const pressure = pressureAt(score);
+    for (const t of [0, 1] as const) {
+      const surv = t === attacker ? r.survA : r.survD, cl = clutches.find((c) => c.team === t);
+      // the clutcher: the last one standing, or the last to fall
+      const last = surv.length ? surv[0] : teams[t].ids.indexOf([...r.feed].reverse().find(([, v]) => teams[t].ids.includes(v))?.[1] ?? "");
+      this.vitals[t] = this.vitals[t].map((v, i) => { const id = teams[t].ids[i]; return feel(rng, v, {
+        kills: r.kills[id] ?? 0, died: !surv.includes(i), firstDeath: r.fbPair?.[1] === id, won: winner === t, clutch: cl && i === last ? (cl.won ? "menang" : "kalah") : undefined,
+        lossRun: this.lossRun[t], pressure, composure: teams[t].attrs[i].composure }); });
+    }
+    const vit = (k: keyof Vital) => this.vitals.map((vs) => vs.map((v) => Math.round(v[k]))) as [number[], number[]];
     const log: RoundLog = { no: n, attacker, buys: [buys[0][0], buys[1][0]], winner, how: r.how, planted: r.planted, firstBlood: fbTeam, clutches, kills: r.kills, feed: r.feed, plantAfter: r.plantAfter,
-      ...(site && pa && pd ? { site, plan: [pa.atk.approach, pd.def.setup] as [string, string], read } : {}) };
+      hr: vit("hr"), conf: vit("conf"), stress: vit("stress"),
+      ...(site && calls && place ? { site, plan: [calls.atk.approach, calls.def.setup] as [string, string], read, posts: place.post, arr: place.arr,
+        ...(calls.def.setup === "stack" ? { stack: calls.def.stackSite } : {}), ...(lurkId ? { lurk: lurkId } : {}) } : {}) };
     this.rounds.push(log);
     if ((n <= 24 && Math.max(...score) >= 13) || (n > 24 && Math.abs(score[0] - score[1]) >= 2) || n >= 64) this.done = true;
     return log;
@@ -415,51 +502,4 @@ export function pickAgents(team: Team, mapId: string, lineup: string[]): Record<
   const out: Record<string, string> = {};
   for (const id of lineup) out[id] = comp[id] ?? "?";
   return out;
-}
-
-/** Ask the Python quick engine to play the series. Returns null if it is not reachable. */
-export async function simulateSeriesRemote(g: GameState, home: Team, away: Team, bestOf: number, veto: VetoStep[], lineups: [string[], string[]], seed: number): Promise<SeriesResult | null> {
-  const maps = vetoMaps(veto);
-  const toTeam = (t: Team, lineup: string[], m: string) => {
-    const st = simTeam(g, t, lineup, m);
-    return { id: t.id, name: t.name, players: st.ids.map((id, i) => ({ id, name: st.names[i], attrs: st.attrs[i] })) };
-  };
-  // Effective attributes depend on the map, so the engine is called once per map.
-  try {
-    const need = Math.floor(bestOf / 2) + 1;
-    const score: [number, number] = [0, 0];
-    const played: MapPlay[] = [];
-    for (const [i, m] of maps.entries()) {
-      if (Math.max(...score) >= need) break;
-      const res = await fetch("/api/quick/series", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ team_a: toTeam(home, lineups[0], m), team_b: toTeam(away, lineups[1], m), maps: [m], best_of: 1, seed: seed + i, team_bias: ((b, iq) => [K.TACTIC * (b[0] + expectedEdge(home, away, m)) + iq, K.TACTIC * (b[1] + expectedEdge(away, home, m)) - iq])(styleBias(g, home, away, m),
-          K.BRAIN * (lineups[0].reduce((s, id) => s + brainOf(g.players[id]), 0) / 5 - lineups[1].reduce((s, id) => s + brainOf(g.players[id]), 0) / 5)) }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) return null;
-      const body = await res.json();
-      const mp = body.maps[0];
-      const rounds: RoundLog[] = mp.rounds.map((r: { no: number; attacker: 0 | 1; buys: [string, string]; winner: 0 | 1; how: string; planted: boolean; first_blood: 0 | 1 | null; clutches: { team: 0 | 1; vs: number; won: boolean }[]; kills: Record<string, number>; feed?: [string, string][]; plant_after?: number | null }) => ({
-        no: r.no, attacker: r.attacker, buys: r.buys, winner: r.winner, how: r.how, planted: r.planted, firstBlood: r.first_blood, clutches: r.clutches, kills: r.kills,
-        feed: r.feed, plantAfter: r.plant_after,
-      }));
-      const box: Record<string, BoxLine> = {};
-      for (const [id, b] of Object.entries(mp.box as Record<string, { k: number; d: number; fk: number; fd: number; kast: number; clutch_won: number }>)) {
-        box[id] = { k: b.k, d: b.d, fk: b.fk, fd: b.fd, kast: b.kast, clutchWon: b.clutch_won };
-      }
-      played.push({ map: m, score: mp.score, overtime: mp.overtime, rounds, box, agents: { ...pickAgents(home, m, lineups[0]), ...pickAgents(away, m, lineups[1]) } });
-      score[mp.score[0] > mp.score[1] ? 0 : 1]++;
-    }
-    return { engine: "python-quick", teams: [home.id, away.id], lineups, maps: played, score, winner: score[0] > score[1] ? 0 : 1, veto };
-  } catch {
-    return null;
-  }
-}
-
-export async function engineOnline(): Promise<boolean> {
-  try {
-    const r = await fetch("/api/health", { signal: AbortSignal.timeout(1500) });
-    return r.ok;
-  } catch { return false; }
 }

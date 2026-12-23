@@ -149,11 +149,11 @@ export interface Tactics {
   mapPriority: string[];                           // best map first
   training: TrainingPlan;
   familiarity: Record<string, number>;             // mapId -> 0-100 playbook familiarity
-  playbook?: Record<string, { atk?: string; def?: string }>; // mapId -> default round plan per side
   instructions?: Record<string, Instruction>;      // playerId -> individual instruction
-  liveOver?: Partial<Record<SliderKey, number>>;   // transient: plans called during a live match
   plans?: Record<string, import("./gameplan").MapPlan>; // mapId -> attack and defense game plan (gameplan.ts)
   buy?: import("./gameplan").BuyRules;
+  mastery?: Partial<Record<import("./gameplan").CardKey, number>>;            // how well each card is drilled (0-100)
+  cardStats?: Partial<Record<import("./gameplan").CardKey, [number, number]>>; // official rounds won / played with it
 }
 
 export type Instruction = "bebas" | "agresif" | "aman" | "lurk" | "operator";
@@ -310,6 +310,13 @@ export interface RoundLog {
   site?: string;                  // site the attackers went for (gameplan.ts)
   plan?: [string, string];        // [attack approach, defense setup]
   read?: boolean;                 // the defense was stacked on that site
+  stack?: string;                 // site the defense stacked, hit or not
+  posts?: string[];               // defenders' posts in lineup order (gameplan.ts Post)
+  arr?: number[];                 // duels before each defender reached the attacked site (0 = there already)
+  lurk?: string;                  // attacker who went the other way
+  hr?: [number[], number[]];      // heart rate per player after the round (mood.ts), with confidence and stress
+  conf?: [number[], number[]];
+  stress?: [number[], number[]];
 }
 
 export interface BoxLine { k: number; d: number; fk: number; fd: number; kast: number; clutchWon: number; a?: number; dmg?: number; acs?: number }
