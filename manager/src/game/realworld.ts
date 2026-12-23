@@ -187,7 +187,7 @@ function staffRole(j: string, i: number): StaffRole {
 export interface RealBuild { league: Record<RegionId, string[]>; notes: string[] }
 
 /** Teams, players and staff from the database, written into the build context. */
-export function buildRealWorld(c: BuildCtx): RealBuild {
+export function buildRealWorld(c: BuildCtx, user?: { region: RegionId; index: number }): RealBuild {
   const { rng, players, teams, staff, chemistry, date } = c;
   const dbPlayers = new Map(db.players.map((p) => [p.id, p]));
   const notes: string[] = [];
@@ -253,7 +253,10 @@ export function buildRealWorld(c: BuildCtx): RealBuild {
   };
   // league rosters below six (five starters and a sub): sign the best tier-2 players of the region
   const t1Teams = Object.values(teams).filter((t) => !t.tier).sort((a, b) => b.reputation - a.reputation);
+  // the user's own open seats are not filled with known players: world.ts adds tier-3 players (freeagents.ts)
+  const userId = user ? league[user.region][clamp(user.index, 0, league[user.region].length - 1)] : null;
   for (const t of t1Teams) {
+    if (t.id === userId) continue;
     while (t.playerIds.length < 6) {
       let best: Player | null = null;
       // free agents cost no fee, so a club takes one unless a tier-2 player is clearly better
@@ -345,6 +348,6 @@ export function realLeagueTeams(region: RegionId) {
   const rest = pool.filter((t) => !t.p27 && t.pl.length >= 4).sort((a, b) => Number(b.p26) - Number(a.p26) || b.rep - a.rep);
   return [...partners, ...rest].slice(0, LEAGUE_SIZE).map((t, i) => {
     const [short, c1, c2] = LOOK[t.n] ?? [shortOf(t.n), PALETTE[hash(t.n) % PALETTE.length], "#f0f0f0"];
-    return { name: t.n, short, colors: [c1, c2] as [string, string], index: i, rep: t.rep, partner: t.p27, id: t.id };
+    return { name: t.n, short, colors: [c1, c2] as [string, string], index: i, rep: t.rep, partner: t.p27, id: t.id, players: t.pl.length };
   });
 }

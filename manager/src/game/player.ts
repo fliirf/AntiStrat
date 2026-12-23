@@ -145,6 +145,9 @@ export function attrRange(value: number, k: number, seed: string): [number, numb
   return [lo, clamp(lo + width, 1, 20)];
 }
 
+/** Ability in stars as the user sees it: underrated until scouts know the player well. */
+export const caSeen = (p: Player, k: number) => (k >= 60 ? stars(computeCA(p)) : Math.round(stars(computeCA(p)) * 2 * (0.6 + k / 150)) / 2);
+
 /** Scout estimate of potential, in stars, as a range. Never shows the true PA. */
 export function paEstimate(p: Player, k: number): [number, number] {
   const err = (1 - k / 100) * 1.5;

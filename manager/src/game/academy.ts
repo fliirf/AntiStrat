@@ -3,6 +3,7 @@
 // attention and can be promoted to the main roster from age 18. Each new season brings an intake of
 // regens, mostly from the club's home sub-region. In VCT 2027 the academy side plays the Youth & Campus
 // circuit (youth.ts), not the Opens, unless Riot grants an exception to enter it as a separate team.
+import { onYouthSide } from "./freeagents";
 import { addXp, LEVEL } from "./growth";
 import { ageOn } from "./dates";
 import { COUNTRIES, TALENT_MAP } from "./data/countries";
@@ -10,7 +11,7 @@ import { countryHome, isImport, teamHome } from "./subregions";
 import { addMsg, ledger } from "./inbox";
 import { caFromDesign, computeCA, designCA } from "./player";
 import { clamp, Rng, sigmoid } from "./rng";
-import { MAX_ROSTER, MIN_WAGE, signPlayer, transferWindowOpen } from "./transfers";
+import { MAX_ROSTER, minWage, refillStarters, signPlayer, transferWindowOpen } from "./transfers";
 import type { GameState, Player, Team } from "./types";
 import { defaultTactics } from "./tactics";
 import { IdGen, makePlayer } from "./world";
@@ -174,12 +175,12 @@ export function syncAcademyTeam(g: GameState) {
   t.tactics = defaultTactics(t.starters.map((id) => g.players[id]));
 }
 
-/** Unsigned teenagers the user could bring into the academy. */
-export const academyCandidates = (g: GameState) => Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) <= 20);
+/** Unsigned teenagers and youth-side players the user could bring into the academy. */
+export const academyCandidates = (g: GameState) => Object.values(g.players).filter((p) => (!p.teamId || onYouthSide(g, p)) && !p.academyOf && !p.inactiveUntil && ageOn(p.birth, g.date) <= 20);
 
 export function joinAcademy(g: GameState, p: Player): string {
   if (!academyOpen(g)) return "Klub belum punya akademi.";
-  if (p.teamId || p.academyOf) return "Pemain ini tidak tersedia.";
+  if ((p.teamId && !onYouthSide(g, p)) || p.academyOf) return "Pemain ini tidak tersedia.";
   if (academyPlayers(g).length >= capacity(g)) return `Akademi penuh (${capacity(g)} pemain). Tingkatkan level untuk menambah kapasitas.`;
   if (designCA(computeCA(p)) >= 140) return `${p.handle} merasa sudah siap untuk kontrak tim utama, bukan akademi.`;
   const parent = g.teams[g.userTeamId];
@@ -187,6 +188,13 @@ export function joinAcademy(g: GameState, p: Player): string {
     const list = academyPlayers(g), imp = academyImports(g, list) + 1, home = list.length + 1 - imp;
     if (imp > 2 || imp >= home + (list.length ? 0 : 1))
       return `Akademi harus mayoritas pemain lokal (${teamHome(parent)}). Sekarang ${home} lokal, ${imp - 1} impor: rekrut pemain lokal dulu.`;
+  }
+  const from = p.teamId ? g.teams[p.teamId] : null;
+  if (from) {
+    from.playerIds = from.playerIds.filter((id) => id !== p.id);
+    from.starters = from.starters.filter((id) => id !== p.id);
+    p.teamId = null;
+    refillStarters(g, from);
   }
   p.academyOf = g.userTeamId;
   p.club = `${g.teams[g.userTeamId].short} Academy`;
@@ -212,8 +220,8 @@ export function promote(g: GameState, rng: Rng, p: Player): string {
   p.academyOf = undefined;
   syncAcademyTeam(g);
   if (p.teamId === academyTeamId(g)) p.teamId = null;
-  signPlayer(g, rng, p, t, 0, { wage: MIN_WAGE, years: 3, signingBonus: 0, buyout: 500000, starter: false, streaming: false });
-  addMsg(g, { from: "Akademi", kind: "player", subject: `${p.handle} naik ke tim utama`, body: `Kontrak 3 musim dengan gaji minimum liga. Dari akademi ke panggung VCT.`, link: `/player/${p.id}` });
+  signPlayer(g, rng, p, t, 0, { wage: minWage(t), years: 3, signingBonus: 0, buyout: 500000, starter: false, streaming: false });
+  addMsg(g, { from: "Akademi", kind: "player", subject: `${p.handle} naik ke tim utama`, body: `Kontrak 3 musim dengan gaji minimum. Dari akademi ke tim utama.`, link: `/player/${p.id}` });
   return `${p.handle} dipromosikan.`;
 }
 

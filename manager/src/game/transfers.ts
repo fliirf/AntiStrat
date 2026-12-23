@@ -36,10 +36,19 @@ export function agentOf(p: Player): { name: string; style: AgentStyle; patience:
 
 export interface AgentReply { accept: boolean; walked: boolean; text: string; counter?: Partial<ContractOffer>; patienceCost: number }
 
-/** One round of talks: the agent accepts, counters with a wage and a clause, or walks away. */
-/** What the player asks from this club: a partner team pays at least the league minimum. */
-const demandFor = (g: GameState, p: Player, team: Team) => Math.max(wageDemand(p, g.date, team.reputation, wageMarket(team)), team.tier ? 0 : MIN_WAGE);
+/** How far a player is above a tier-2 club's five (0 for VCT clubs and own players). */
+function levelGap(g: GameState, p: Player, team: Team): number {
+  if (!team.tier || p.teamId === team.id) return 0;
+  const five = team.playerIds.map((id) => computeCA(g.players[id])).sort((a, b) => b - a).slice(0, 5);
+  return five.length ? Math.max(0, computeCA(p) - five.reduce((a, b) => a + b, 0) / five.length) : 0;
+}
+const GAP_FREE = 8, GAP_MAX = 24;
+/** What the player asks from this club: a partner team pays at least the league minimum; a player well
+ * above a tier-2 squad's level wants more money to join it, so a small club climbs step by step. */
+export const demandFor = (g: GameState, p: Player, team: Team) => Math.max(minWage(team),
+  Math.round(wageDemand(p, g.date, team.reputation, wageMarket(team)) * (1 + Math.max(0, levelGap(g, p, team) - GAP_FREE) * 0.05) / 1000) * 1000);
 
+/** One round of talks: the agent accepts, counters with a wage and a clause, or walks away. */
 export function agentRespond(g: GameState, p: Player, team: Team, o: ContractOffer, patienceLeft: number): AgentReply {
   const ag = agentOf(p);
   const d = playerDecision(g, p, team, o);
@@ -64,6 +73,8 @@ export interface Decision { ok: boolean; score: number; reasons: string[]; count
 
 export const MAX_ROSTER = 10;
 export const MIN_WAGE = 50000;
+/** Lowest wage a club may offer: the league minimum in the VCT, the local tier-2 floor below it. */
+export const minWage = (t: Team) => (t.tier ? Math.round(12000 * wageMarket(t) / 1000) * 1000 : MIN_WAGE);
 
 export function transferWindowOpen(g: GameState): { open: boolean; reason?: string } {
   const lock = isRosterLocked(g.comps, g.date);
@@ -98,14 +109,16 @@ export function playerDecision(g: GameState, p: Player, team: Team, o: ContractO
   const yearsFit = ageNow <= 22 && years >= 3 && p.hidden.ambisi >= 14 ? -0.05 : 0;
   const mv = marketValue(p, g.date);
   const buyoutFit = o.buyout < mv * 1.2 ? 0.03 : p.hidden.ambisi >= 14 && o.buyout > mv * 3 ? -0.04 : 0;
-  const score = 0.35 * uang + 0.25 * ambisi + 0.15 * menit + 0.15 * lokasi + 0.1 * loyal + yearsFit + buyoutFit + (o.streaming ? 0.02 : 0);
+  const tooGood = levelGap(g, p, team) > GAP_MAX;
+  const score = 0.35 * uang + 0.25 * ambisi + 0.15 * menit + 0.15 * lokasi + 0.1 * loyal + yearsFit + buyoutFit + (o.streaming ? 0.02 : 0) - (tooGood ? 0.3 : 0);
+  if (tooGood) reasons.push("Levelnya jauh di atas skuad ini. Perkuat tim dulu");
   if (uang < 0.6) reasons.push(`Gaji di bawah harapan (minta sekitar $${Math.round(demand / 1000)}rb/tahun)`);
   if (ambisi < 0.6) reasons.push("Ingin bergabung dengan organisasi yang lebih besar");
   if (menit < 0.5) reasons.push("Khawatir jarang jadi starter");
   if (lokasi < 0.8) reasons.push(`Ragu pindah ke region ${REGION_NAMES[team.region]}`);
   if (yearsFit < 0) reasons.push("Tidak mau terikat kontrak panjang");
-  const ok = score >= 0.68 && o.wage >= MIN_WAGE;
-  if (o.wage < MIN_WAGE) reasons.push("Di bawah gaji minimum liga partner ($50rb)");
+  const ok = score >= 0.68 && o.wage >= minWage(team);
+  if (o.wage < minWage(team)) reasons.push(`Di bawah gaji minimum ${team.tier ? "tier 2" : "liga partner"} ($${Math.round(minWage(team) / 1000)}rb)`);
   return { ok, score, reasons, counterWage: ok ? undefined : Math.round((demand * (uang < 0.6 ? 1.05 : 1.15)) / 1000) * 1000 };
 }
 
@@ -115,6 +128,7 @@ export type ClubAnswer = { ok: true } | { ok: false; counter?: number; reason: s
 export function clubResponse(g: GameState, p: Player, fee0: number, sellOnPct = 0): ClubAnswer {
   if (!p.teamId) return { ok: true };
   const t = g.teams[p.teamId];
+  if (t.youth) return { ok: true };   // youth and campus players have no professional contract
   const value = marketValue(p, g.date);
   if (p.loan) return { ok: false, reason: `${p.handle} sedang dipinjam. Hubungi klub induknya setelah masa pinjaman.` };
   if (p.contract && fee0 >= p.contract.buyout) return { ok: true };

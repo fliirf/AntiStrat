@@ -22,7 +22,7 @@ import { previewDaily, previewSeasonEnd } from "./preview";
 import { formSeason, formWeekly } from "./form";
 import { foldCareerMaps } from "./legends";
 import { academyAttention, academyDaily, academyIntake, academyMonthly, academyPlayers, ensureAcademyTeam } from "./academy";
-import { youthDaily, youthSeasonStart } from "./youth";
+import { fill as fillYouthSide, youthDaily, youthSeasonStart } from "./youth";
 import { loansDaily, staffContractsDaily } from "./loans";
 import { bracketOrder, CUP12, CUP12_LABELS, DOUBLE8, GSL_DAYS, GSL_GROUPS, gslNodes, gslPlacing, gslSeeds, KICKOFF, KICKOFF_WINNERS, nodeWinner, progressBracket } from "./brackets";
 import { applyHosts, recordComp } from "./history";
@@ -43,7 +43,8 @@ import { travelDaily } from "./travel";
 import { socialAfterMatch, socialDaily, socialFinal } from "./social";
 import { seasonChurn, tier2Monthly } from "./orgs";
 import { enrichSeries } from "./boxscore";
-import { fillUserSquad, ownerTargetsTier2 } from "./t2career";
+import { fillTier3 } from "./freeagents";
+import { ownerTargetsTier2 } from "./t2career";
 import { challengersDaily, ensureChallengers, promoteRelegate, setUserSeriesHook } from "./challengers";
 import { isProspect, openCircuitMonthly, openCircuitWeekly, retirementWarnings, seasonRegens, seasonRetirements } from "./lifecycle";
 import { bigStageAftermath, devFactors, LEVEL, paDrift, perfMorale, recordMap, recordSeries, statBias } from "./growth";
@@ -395,6 +396,8 @@ function eligibleFive(g: GameState, t: Team) {
 function emergencyFill(g: GameState, rng: Rng) {
   for (const t of Object.values(g.teams)) {
     if (t.tier === 3 || t.academyOf === g.userTeamId) continue;
+    // youth and campus sides replace a player who left with a new teenager or student, not a pro
+    if (t.youth) { if (t.playerIds.length < 5) fillYouthSide(g, rng, t); continue; }
     while (t.playerIds.length < 5) {
       const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && ageOn(p.birth, g.date) >= 17);
       const local = pool.filter((p) => !isImport(g, p, t));
@@ -408,7 +411,7 @@ function emergencyFill(g: GameState, rng: Rng) {
 }
 
 function aiRoster(g: GameState, rng: Rng, t: Team, windowOpen: boolean) {
-  if (!windowOpen || t.tier === 3 || t.academyOf === g.userTeamId) return;
+  if (!windowOpen || t.tier === 3 || t.youth || t.academyOf === g.userTeamId) return;
   const age = (p: Player) => ageOn(p.birth, g.date);
   // a VCT club needs a legal five for the active roster, not just six names
   if (t.playerIds.length >= 10 || (t.playerIds.length >= 6 && (t.tier || eligibleFive(g, t)))) return;
@@ -1106,16 +1109,16 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
     }
     const short = 5 - lineupFor(g, me).length;
     if (short > 0) {
-      // match day without five fit players: the club signs emergency stand-ins from the free agents
+      // match day without five fit players: the club signs emergency stand-ins (tier-3 level)
       const before = new Set(me.playerIds);
-      fillUserSquad(g, rng, me, me.playerIds.length + short);
+      fillTier3(g, rng, me, me.playerIds.length + short);
       const added = me.playerIds.filter((id) => !before.has(id)).map((id) => g.players[id]?.handle);
       if (lineupFor(g, me).length < 5) {
         forfeit(g, uf, uf.home !== g.userTeamId);
         addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: `Kalah WO lawan ${opp.name}`, body: `Kita tidak punya lima pemain yang bisa main, jadi pertandingan ini kalah walkover. Segera rekrut pemain di Transfer.` });
         return { stop: "inbox" };
       }
-      addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: "Pemain darurat dikontrak", body: `Hari ini ada pertandingan tapi kita kurang pemain, jadi manajemen mengontrak pemain bebas: ${added.join(", ")}. Cek kontraknya di Skuad.` });
+      addMsg(g, { from: "Manajemen", kind: "match", important: true, subject: "Pemain darurat dikontrak", body: `Hari ini ada pertandingan tapi kita kurang pemain, jadi manajemen mengontrak pemain tier 3: ${added.join(", ")}. Cari yang lebih kuat di layar Agen bebas.` });
     }
     g.pendingMatch = uf.id; return { stop: "match" };
   }
@@ -1130,7 +1133,7 @@ export function advanceDay(g: GameState, rng: Rng): DayResult {
 setUserSeriesHook((g, rng, s, bestOf, label) => {
   const h = g.teams[s.a], a = g.teams[s.b];
   const user = h.id === g.userTeamId ? h : a;
-  if (user.playerIds.length < 5) fillUserSquad(g, rng, user, 5);
+  if (user.playerIds.length < 5) fillTier3(g, rng, user, 5);
   const lus: [string[], string[]] = [lineupFor(g, h), lineupFor(g, a)];
   if (lus[0].length < 5 || lus[1].length < 5) {
     // a side that cannot field five forfeits

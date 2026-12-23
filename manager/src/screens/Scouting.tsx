@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ageOn } from "../game/dates";
 import { COUNTRIES, REGION_NAMES } from "../game/data/countries";
 import { money } from "../game/format";
-import { CLASS_LABEL, computeCA, knowledgeOf, marketValue, paEstimate, ROLE_LABEL, stars } from "../game/player";
+import { caSeen, CLASS_LABEL, knowledgeOf, marketValue, paEstimate, ROLE_LABEL } from "../game/player";
 import { useG, useGame } from "../game/store";
 import type { AgentClass, Player } from "../game/types";
 import { Bar, Flag, PageHead, Panel, Stars, Tabs, useSort } from "../components/ui";
@@ -36,7 +36,7 @@ export function Scouting() {
     (special === "none" || (special === "expiring" ? !!p.contract && p.contract.end <= `${g.season}-11-30` && !!p.teamId :
       special === "bench" ? !!p.teamId && !g.teams[p.teamId].starters.includes(p.id) && !p.loan : !!p.transferListed)),
   );
-  const est = (p: Player) => { const k = knowledgeOf(g, p); return k >= 60 ? stars(computeCA(p)) : Math.round(stars(computeCA(p)) * 2 * (0.6 + k / 150)) / 2; };
+  const est = (p: Player) => caSeen(p, knowledgeOf(g, p));
   const { sorted, th } = useSort<Player>(rows, "know", {
     name: (p) => p.handle.toLowerCase(), age: (p) => ageOn(p.birth, g.date), know: (p) => knowledgeOf(g, p), ca: est,
     pa: (p) => paEstimate(p, knowledgeOf(g, p) * 0.8)[1], value: (p) => marketValue(p, g.date),

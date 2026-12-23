@@ -398,6 +398,7 @@ export interface GameState {
   circuitOptIn?: boolean;               // a non-partner VCT user also plays the circuit cups
   hosts?: Record<number, import("./hosts").SeasonHosts>; // host cities per season, fixed once drawn
   archive?: ArchiveEntry[];     // finished competitions, newest first (history.ts)
+  freePool?: boolean;           // freeagents.ts seedFreeAgents ran
   homesAssigned?: boolean;      // subregions.ts assignHomes ran
   ruleset?: "2026" | "2027";    // competition format (calendar.ts); real world plays VCT 2027
   opens?: Record<number, import("./opens").OpenBracket[]>;

@@ -8,6 +8,7 @@
 import { considerHall } from "./legends";
 import { ageOn } from "./dates";
 import { COUNTRIES } from "./data/countries";
+import { publicKnowledge } from "./freeagents";
 import { addXp, LEVEL } from "./growth";
 import { addMsg } from "./inbox";
 import { caFromDesign, computeCA, designCA } from "./player";
@@ -270,7 +271,7 @@ export function seasonRegens(g: GameState, rng: Rng, retired: Record<RegionId, n
       }
       p.regenSeason = g.season;
       g.players[p.id] = p;
-      g.knowledge[p.id] = 0;
+      g.knowledge[p.id] = publicKnowledge(g, p);
       made++;
     }
   }

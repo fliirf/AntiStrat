@@ -1,10 +1,10 @@
-import { wageMarket } from "../game/subregions";
 import { Link } from "react-router-dom";
 import { ageOn, fmtDate, fmtShort } from "../game/dates";
+import { freeAgents } from "../game/freeagents";
 import { money } from "../game/format";
-import { CLASS_LABEL, computeCA, knowledgeOf, marketValue, stars, wageDemand } from "../game/player";
+import { caSeen, CLASS_LABEL, computeCA, knowledgeOf, marketValue } from "../game/player";
 import { useG, useGame } from "../game/store";
-import { MAX_ROSTER, transferWindowOpen } from "../game/transfers";
+import { demandFor, MAX_ROSTER, transferWindowOpen } from "../game/transfers";
 import { Flag, PageHead, Panel, Stars, Stat } from "../components/ui";
 
 export function Transfers() {
@@ -14,8 +14,8 @@ export function Transfers() {
   const win = transferWindowOpen(g);
   const bids = g.inbox.filter((m) => m.action?.type === "transferBid" && !m.resolved);
   const listed = team.playerIds.map((id) => g.players[id]).filter((p) => p.transferListed);
-  const free = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && ageOn(p.birth, g.date) >= 18 && knowledgeOf(g, p) >= 25)
-    .sort((a, b) => computeCA(b) - computeCA(a)).slice(0, 12);
+  const free = freeAgents(g).filter((p) => p.residency === g.region && ageOn(p.birth, g.date) >= 18 && knowledgeOf(g, p) >= 15)
+    .sort((a, b) => computeCA(b) - computeCA(a)).slice(0, 8);
   const news = g.inbox.filter((m) => m.kind === "news" || (m.kind === "transfer" && !m.action)).slice(0, 10);
   const wageBill = team.playerIds.reduce((s, id) => s + (g.players[id].contract?.wage ?? 0), 0);
   return (
@@ -48,12 +48,12 @@ export function Transfers() {
             <div key={p.id} className="list-item"><Link to={`/player/${p.id}`} className="grow"><b>{p.handle}</b></Link><span className="mono">{money(marketValue(p, g.date))}</span></div>
           ))}
         </Panel>
-        <Panel title="Agen bebas & talenta tanpa kontrak (yang sudah dipantau)" tight>
+        <Panel title="Agen bebas terbaik di region ini" right={<Link to="/freeagents">Lihat semua</Link>} tight>
           <table className="t">
             <thead><tr><th>Pemain</th><th>Neg.</th><th className="num">Umur</th><th>Kelas</th><th>Kemampuan</th><th className="num">Minta gaji</th></tr></thead>
             <tbody>
               {free.map((p) => (
-                <tr key={p.id}><td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link></td><td><Flag code={p.nationality} /></td><td className="num">{ageOn(p.birth, g.date)}</td><td className="muted">{CLASS_LABEL[p.cls]}</td><td><Stars n={stars(computeCA(p))} /></td><td className="num mono">{money(wageDemand(p, g.date, team.reputation, wageMarket(team)))}</td></tr>
+                <tr key={p.id}><td><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link></td><td><Flag code={p.nationality} /></td><td className="num">{ageOn(p.birth, g.date)}</td><td className="muted">{CLASS_LABEL[p.cls]}</td><td><Stars n={caSeen(p, knowledgeOf(g, p))} /></td><td className="num mono">{money(demandFor(g, p, team))}</td></tr>
               ))}
             </tbody>
           </table>

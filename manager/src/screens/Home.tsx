@@ -89,7 +89,7 @@ function Hero({ g }: { g: GameState }) {
         <div className="row wrap">
           {slot && <Link className="btn primary" to={`/competitions/${slot.compId}`}>Lihat bracket</Link>}
           <Link className={`btn ${slot ? "" : "primary"}`} to="/training">Atur latihan</Link>
-          <Link className="btn" to="/scouting">Cari pemain</Link>
+          <Link className="btn" to="/freeagents">Cari pemain</Link>
         </div>
       </div>
     </div>

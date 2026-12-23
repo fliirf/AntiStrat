@@ -1,13 +1,11 @@
-import { HOME_POOLS, isHomeResident , wageMarket } from "./subregions";
+import { HOME_POOLS } from "./subregions";
 // Starting a career below the VCT: take over a tier-2 club of the real database, or found a new
 // organisation. The club plays its Challengers league (real fixtures), the third-party circuit and
 // the Opens (circuit.ts, opens.ts); a place in the VCT has to be won through the Opens.
 import { addMsg } from "./inbox";
-import { ageOn } from "./dates";
-import { computeCA, marketValue, wageDemand } from "./player";
+import { fillTier3 } from "./freeagents";
 import { clamp, type Rng } from "./rng";
 import { defaultTactics } from "./tactics";
-import { signPlayer } from "./transfers";
 import { IdGen, makeStaff } from "./world";
 import type { GameState, OwnerTarget, RegionId, Team } from "./types";
 
@@ -36,26 +34,6 @@ export function foundUserOrg(g: GameState, rng: Rng, region: RegionId, o: NewOrg
   return t;
 }
 
-/** Top a tier-2 squad up to six with the best players who would come (free agents, Premier talent). */
-export function fillUserSquad(g: GameState, rng: Rng, t: Team, target = 6) {
-  const taken = new Set(t.playerIds);
-  const pool = Object.values(g.players).filter((p) => !p.teamId && !p.academyOf && !p.inactiveUntil && !p.loan && !taken.has(p.id)
-    && ageOn(p.birth, g.date) >= 18 && p.residency === t.region)
-    .sort((a, b) => computeCA(b) - computeCA(a));
-  // a small club cannot afford the very best: it gets a mix of the top of the pool and younger talent;
-  // the core comes from its home sub-region (the Opens allow two imports at most)
-  const local = pool.filter((p) => isHomeResident(p, t)), away = pool.filter((p) => !isHomeResident(p, t));
-  const have = t.playerIds.filter((id) => g.players[id] && isHomeResident(g.players[id], t)).length;
-  const needLocal = Math.max(0, 4 - have);
-  const picks = [...local.slice(2, 2 + needLocal), ...local.slice(0, 2), ...[...local.slice(2 + needLocal, 10), ...away.slice(4, 10)].sort((a, b) => computeCA(b) - computeCA(a))];
-  for (const p of picks) {
-    if (t.playerIds.length >= target) break;
-    const mk = wageMarket(t);
-    const wage = Math.max(Math.round(18000 * mk / 1000) * 1000, Math.round(Math.min(wageDemand(p, g.date, t.reputation, mk), 60000 * mk) / 1000) * 1000);
-    signPlayer(g, rng, p, t, 0, { wage, years: rng.int(1, 2), signingBonus: 0, buyout: marketValue(p, g.date) * 2, starter: true, streaming: false });
-  }
-}
-
 /** A head coach (the club's first) if the club has none. */
 export function ensureCoach(g: GameState, rng: Rng, t: Team) {
   if (t.staffIds.some((id) => g.staff[id]?.role === "headCoach")) return;
@@ -75,9 +53,9 @@ export function ensureCoach(g: GameState, rng: Rng, t: Team) {
 export function startTier2(g: GameState, rng: Rng, t: Team) {
   g.userTeamId = t.id;
   g.saveName = `${g.manager.name} · ${t.name}`;
-  fillUserSquad(g, rng, t);
+  fillTier3(g, rng, t, 6, true);
+  if (!t.starters.length) t.starters = t.playerIds.slice(0, 5);
   ensureCoach(g, rng, t);
-  t.tactics = defaultTactics(t.playerIds.map((id) => g.players[id]));
   g.owner.targets = ownerTargetsTier2();
   g.owner.trust = 65;
   addMsg(g, { from: "Owner", kind: "board", important: true, subject: "Jalan panjang ke VCT",

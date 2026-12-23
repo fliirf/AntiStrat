@@ -24,7 +24,7 @@ export function NewGame() {
   const [org, setOrg] = useState({ name: "", short: "", c1: "#e63946", c2: "#f1faee" });
   const [home, setHome] = useState<string | null>(null);
   const homePool = home && HOME_POOLS[region].includes(home) ? home : (HOME_POOLS[region].includes(countryHome(nat, region)) ? countryHome(nat, region) : HOME_POOLS[region][0]);
-  const teams = world === "asli" ? realLeagueTeams(region) : listTeams(region).map((t) => ({ ...t, partner: true }));
+  const teams = world === "asli" ? realLeagueTeams(region) : listTeams(region).map((t) => ({ ...t, partner: true, players: 6 }));
   const t2teams = world === "asli" ? realTier2Teams(region) : [];
   const mode = world === "asli" ? path : "vct";
   const t2Pick = t2 && t2teams.some((t) => t.id === t2) ? t2 : t2teams[0]?.id ?? null;
@@ -79,7 +79,7 @@ export function NewGame() {
           )}
           {mode === "t2" && (
             <>
-              <div className="muted" style={{ fontSize: 13, padding: "8px 16px 0" }}>Mulai dari bawah: liga Challengers, cup pihak ketiga, dan Opens untuk merebut tempat di VCT. Uang tipis, backer cuma menutup sekitar separuh gaji. Skuad yang kurang dari enam diisi agen bebas.</div>
+              <div className="muted" style={{ fontSize: 13, padding: "8px 16px 0" }}>Mulai dari bawah: liga Challengers, cup pihak ketiga, dan Opens untuk merebut tempat di VCT. Uang tipis, backer cuma menutup sekitar separuh gaji. Skuad yang kurang dari enam diisi pemain tier 3.</div>
               <div className="panel-b team-pick">
                 {t2teams.map((t) => (
                   <button key={t.id} className={`team-opt ${t.id === t2Pick ? "on" : ""}`} onClick={() => setT2(t.id)}>
@@ -92,7 +92,7 @@ export function NewGame() {
           )}
           {mode === "baru" && (
             <div className="panel-b col" style={{ gap: 12 }}>
-              <div className="muted" style={{ fontSize: 13 }}>Organisasi baru tanpa sejarah: modal $250rb, fasilitas seadanya, skuad dari agen bebas dan talenta Premier di region ini. Mulai di tier 2.</div>
+              <div className="muted" style={{ fontSize: 13 }}>Organisasi baru tanpa sejarah: modal $250rb, fasilitas seadanya, enam pemain acak level tier 3 dari subregion kandangmu. Pemain yang lebih bagus bisa kamu rekrut sendiri dari agen bebas dan akademi. Mulai di tier 2.</div>
               <div className="grid g3">
                 <label className="f">Nama organisasi<input value={org.name} maxLength={32} onChange={(e) => setOrg({ ...org, name: e.target.value })} placeholder="mis. Garuda Esports" /></label>
                 <label className="f">Singkatan (2-4 huruf)<input value={org.short} maxLength={4} onChange={(e) => setOrg({ ...org, short: e.target.value.toUpperCase() })} placeholder="GRD" /></label>
@@ -116,7 +116,7 @@ export function NewGame() {
             {teams.map((t) => (
               <button key={t.index} className={`team-opt ${t.index === team ? "on" : ""}`} onClick={() => setTeam(t.index)}>
                 <CrestMark short={t.short} colors={t.colors} />
-                <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 13 }}>{t.partner ? `Tim partner VCT ${REGION_NAMES[region]}` : "Mengisi slot liga 2027"} · reputasi {Math.round(t.rep / 100)}</span></span>
+                <span className="col" style={{ gap: 0 }}><b>{t.name}</b><span className="muted" style={{ fontSize: 13 }}>{t.partner ? `Tim partner VCT ${REGION_NAMES[region]}` : "Mengisi slot liga 2027"} · reputasi {Math.round(t.rep / 100)}{t.players < 6 ? ` · ${6 - t.players} kursi roster diisi pemain tier 3` : ""}</span></span>
               </button>
             ))}
           </div>}

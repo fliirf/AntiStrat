@@ -13,6 +13,7 @@ import { Club } from "./screens/Club";
 import { Competitions } from "./screens/Competitions";
 import { DataHub } from "./screens/DataHub";
 import { Dynamics } from "./screens/Dynamics";
+import { FreeAgents } from "./screens/FreeAgents";
 import { Finances } from "./screens/Finances";
 import { Home } from "./screens/Home";
 import { Inbox } from "./screens/Inbox";
@@ -60,6 +61,7 @@ export function App() {
           <Route path="/social" element={<Social />} />
           <Route path="/career" element={<Career />} />
           <Route path="/scouting" element={<Scouting />} />
+          <Route path="/freeagents" element={<FreeAgents />} />
           <Route path="/transfers" element={<Transfers />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/finances" element={<Finances />} />

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { skip } from "./press";
 import { expectedWin, ownerAfterMatch, ownerMigrate, ownerMonthly, setTarget, trustBaseline } from "./owner";
+import { realLeagueTeams } from "./realworld";
 import { newGame } from "./world";
 
-const game = () => newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: 6, seed: 7, world: "asli" });
+// a club with a full real five: one with open seats starts so weak that every loss is expected
+const full = realLeagueTeams("pacific").find((t) => t.name === "T1")!;
+const game = () => newGame({ managerName: "T", nationality: "ID", region: "pacific", teamIndex: full.index, seed: 7, world: "asli" });
 
 describe("owner trust", () => {
   it("results count against expectation: a loss to a far stronger side costs little, an upset win a lot", () => {

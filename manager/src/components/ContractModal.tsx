@@ -1,10 +1,10 @@
-import { wageMarket } from "../game/subregions";
 import { useMemo, useState } from "react";
 import { money } from "../game/format";
-import { marketValue, wageDemand } from "../game/player";
+import { marketValue } from "../game/player";
 import { useG, useGame } from "../game/store";
-import { agentOf, agentRespond, clubResponse, MAX_ROSTER, MIN_WAGE, playerDecision, signPlayer, transferWindowOpen, type ContractOffer } from "../game/transfers";
-import { addDays } from "../game/dates";
+import { agentOf, agentRespond, clubResponse, demandFor, MAX_ROSTER, minWage, playerDecision, signPlayer, transferWindowOpen, type ContractOffer } from "../game/transfers";
+import { onYouthSide } from "../game/freeagents";
+import { addDays, ageOn } from "../game/dates";
 import { ledger } from "../game/inbox";
 import type { Player } from "../game/types";
 import { addMsg } from "../game/inbox";
@@ -17,16 +17,17 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const act = useGame((s) => s.act);
   const team = g.teams[g.userTeamId];
   const own = p.teamId === team.id;
-  const otherClub = p.teamId && !own ? g.teams[p.teamId] : null;
+  // youth and campus players have no professional contract: nobody to pay a fee to
+  const otherClub = p.teamId && !own && !onYouthSide(g, p) ? g.teams[p.teamId] : null;
   const value = marketValue(p, g.date);
-  const demand = wageDemand(p, g.date, team.reputation, wageMarket(team));
+  const demand = demandFor(g, p, team);
   const gm = team.staffIds.map((id) => g.staff[id]).find((s) => s.role === "gm");
   const neg = gm?.attrs.negosiasi ?? 6;
   // a good GM reads the demand precisely; a weak one gives a wide guess
   const spread = Math.round((20 - neg) * 0.025 * demand / 1000) * 1000;
-  const [fee, setFee] = useState(otherClub ? Math.round(value / 5000) * 5000 : p.tier === "challengers" ? Math.round(value * 0.3 / 5000) * 5000 : 0);
+  const [fee, setFee] = useState(otherClub ? Math.round(value / 5000) * 5000 : 0);
   const [o, setO] = useState<ContractOffer>({
-    wage: Math.max(MIN_WAGE, Math.round(demand * 0.95 / 1000) * 1000), years: 2, signingBonus: 0,
+    wage: Math.max(minWage(team), Math.round(demand * 0.95 / 1000) * 1000), years: 2, signingBonus: 0,
     buyout: Math.round(value * 2 / 5000) * 5000, starter: false, streaming: false, winBonus: 0,
   });
   const agent = agentOf(p);
@@ -39,7 +40,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
   const canPre = preContractOpen(g, p);
   const [log, setLog] = useState<string[]>([]);
   const win = transferWindowOpen(g);
-  const blocked = walkedOut ? `Agen ${p.handle} menolak bicara sampai ${p.negoBlockUntil}.` : patience <= 0 ? "Negosiasi sudah putus." :
+  const blocked = !own && ageOn(p.birth, g.date) < 18 ? `${p.handle} belum 18 tahun. Rekrut lewat akademi.` : walkedOut ? `Agen ${p.handle} menolak bicara sampai ${p.negoBlockUntil}.` : patience <= 0 ? "Negosiasi sudah putus." :
     p.loan ? `${p.handle} sedang berstatus pinjaman sampai ${p.loan.until}.` :
     !own && !pre && (!win.open ? win.reason : team.playerIds.length >= MAX_ROSTER ? "Roster sudah 10 pemain." : null);
   const cost = fee + o.signingBonus + agentFee;
@@ -126,7 +127,7 @@ export function ContractModal({ p, onClose }: { p: Player; onClose: () => void }
             <label className="row"><input type="checkbox" checked={o.starter} onChange={(e) => setO({ ...o, starter: e.target.checked })} /> Janjikan posisi starter (morale turun kalau dilanggar)</label>
             <label className="row"><input type="checkbox" checked={o.streaming} onChange={(e) => setO({ ...o, streaming: e.target.checked })} /> Klausul streaming (bagi hasil konten)</label>
             <div className={`note ${preview.ok ? "good" : ""}`}>Firasat GM: {preview.ok ? "pemain kemungkinan setuju." : preview.reasons[0] ?? "masih kurang menarik."}</div>
-            <button className="btn primary" disabled={!!blocked || o.wage < MIN_WAGE} onClick={tryContract}>{own ? "Tawarkan kontrak" : pre ? "Ajukan pra-kontrak" : "Ajukan kontrak"}</button>
+            <button className="btn primary" disabled={!!blocked || o.wage < minWage(team)} onClick={tryContract}>{own ? "Tawarkan kontrak" : pre ? "Ajukan pra-kontrak" : "Ajukan kontrak"}</button>
           </div>
         )}
         {log.length > 0 && <div className="col" style={{ gap: 4 }}>{log.map((l, i) => <div key={i} className="note">{l}</div>)}</div>}

@@ -19,6 +19,7 @@ import { buildRealWorld } from "./realworld";
 import { addMsg } from "./inbox";
 import { ensureChallengers } from "./challengers";
 import { ensureAcademyTeam } from "./academy";
+import { fillTier3, seedFreeAgents } from "./freeagents";
 import { foundUserOrg, startTier2 } from "./t2career";
 import type {
   AgentClass, AttrKey, GameState, HiddenKey, OwnerTarget, Player, RegionId, Staff, StaffAttr, StaffRole, Team, TeamRole, Tier,
@@ -263,7 +264,7 @@ export function newGame(o: NewGameOpts): GameState {
   let leagueIds: string[];
   let notes: string[] = [];
   if (world === "asli") {
-    const rb = buildRealWorld(ctx);
+    const rb = buildRealWorld(ctx, o.newOrg || o.tier2Team ? undefined : { region: o.region, index: o.teamIndex });
     leagueIds = rb.league[o.region];
     notes = rb.notes;
   } else {
@@ -279,7 +280,7 @@ export function newGame(o: NewGameOpts): GameState {
     const pa = age <= 20 ? Math.round(clamp(rng.gauss(128, 20), ca, 195)) : undefined;
     const p = makePlayer(rng, ids, used, { region: o.region, ca: caFromDesign(ca), age, tier: "challengers", pa: pa && caFromDesign(pa), date });
     p.story = originStory(rng, p, age);
-    p.club = rng.chance(0.75) ? `Tim Challengers ${COUNTRIES[p.nationality].name}` : "Tanpa tim (Premier)";
+    p.club = rng.chance(0.75) ? `Agen bebas (eks Challengers ${COUNTRIES[p.nationality].name})` : "Tanpa tim (Premier)";
     players[p.id] = p;
   }
   // smaller prospect pools in the other regions, so every region has its own open qualifier scene
@@ -337,7 +338,14 @@ export function newGame(o: NewGameOpts): GameState {
     const t = o.newOrg ? foundUserOrg(g, rng, o.region, o.newOrg, o.nationality) : teams[o.tier2Team!];
     startTier2(g, rng, t);
   }
+  else if (world === "asli") {
+    const t = teams[userTeamId];
+    const names = fillTier3(g, rng, t, 6, true).map((p) => p.handle);
+    if (names.length) addMsg(g, { from: "Asisten manajer", kind: "player", important: true, subject: `${names.length} kursi roster diisi pemain tier 3`,
+      body: `Roster ${t.name} belum lengkap, jadi sementara diisi ${names.join(", ")} dengan kontrak satu musim. Levelnya di bawah VCT. Cari pengganti di layar Agen bebas sebelum Kickoff.`, link: "/freeagents" });
+  }
   if (world === "asli") { ensureAcademyTeam(g); ensureChallengers(g); ensureYouthTeams(g, rng); }
+  seedFreeAgents(g, rng);
   // opening lineups: the best five as a team (an inactive-listed IGL is not left on the bench)
   aiLineups(g, true);
   g.rngSeed = rng.seed;

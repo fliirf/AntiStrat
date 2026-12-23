@@ -8,6 +8,7 @@
 // An academy can still play the Opens as a separate team only with Riot's case-by-case exception
 // (Art. 17): its own name with none of the parent's brand (Art. 40, 43), its own coach (Art. 116), and
 // the parent club gives up operational control (Art. 19-20). See requestOpensException in academy.ts.
+import { publicKnowledge } from "./freeagents";
 import { onTier2Done } from "./tier2events";
 import { COUNTRIES, REGION_NAMES, TALENT_MAP } from "./data/countries";
 import { ageOn } from "./dates";
@@ -67,13 +68,15 @@ function newPlayer(g: GameState, rng: Rng, gen: IdGen, used: Set<string>, t: Tea
   return p;
 }
 
-function fill(g: GameState, rng: Rng, t: Team) {
+/** Fill a youth or campus side back up to its roster size. */
+export function fill(g: GameState, rng: Rng, t: Team) {
   const gen = new IdGen(g.idCounter);
   const used = new Set(Object.values(g.players).map((p) => p.handle));
   while (t.playerIds.length < ROSTER) {
     const p = newPlayer(g, rng, gen, used, t);
     p.teamId = t.id;
     g.players[p.id] = p;
+    g.knowledge[p.id] = publicKnowledge(g, p);
     t.playerIds.push(p.id);
   }
   g.idCounter = gen.n;

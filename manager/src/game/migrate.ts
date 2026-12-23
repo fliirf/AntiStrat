@@ -4,6 +4,7 @@ import { ownerMigrate } from "./owner";
 import { addMsg } from "./inbox";
 import { assignHomes, isImport, teamHome, wageMarket } from "./subregions";
 import { academyPlayers, ensureAcademyTeam } from "./academy";
+import { seedFreeAgents } from "./freeagents";
 import { ensureYouthTeams } from "./youth";
 import { Rng } from "./rng";
 import { chDates, ensureChallengers, isAcademyTeam } from "./challengers";
@@ -120,6 +121,8 @@ export function migrate(g: GameState): GameState {
       body: "Riot cuma mengizinkan satu tim VCT per pemilik (Art. 15, kecuali tim Game Changers), jadi tim akademi tidak bisa ikut Opens. Akademi, tim youth dan tim kampus sekarang main di Youth & Campus Cup regional (Februari, Mei, Agustus, dan LAN Oktober). " +
         "Akademi sekarang opsional: buka atau tutup dari layar Akademi. Kalau mau akademi ikut Opens, ajukan pengecualian ke Riot (Art. 17) dengan nama dan brand terpisah; kalau disetujui, tim itu jalan sendiri tanpa diatur klub.", link: "/academy" });
   }
+  // generated free agents around the user's club, and rough knowledge of everyone looking for one
+  if (!g.unemployed) seedFreeAgents(g, new Rng(g.rngSeed ^ 0xf4ee));
   ownerMigrate(g);
   return g;
 }
