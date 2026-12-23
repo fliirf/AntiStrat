@@ -351,6 +351,7 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 14px; colo
 .poster.solo { grid-template-columns: minmax(0, 1fr); background: var(--club); color: var(--club-ink); }
 .poster.solo .poster-side { min-height: 236px; }
 .poster.solo .ghost-name { position: absolute; right: -10px; bottom: -0.13em; font: 850 clamp(110px, 25cqw, 280px)/0.8 var(--poster); color: var(--club-deep); letter-spacing: -0.02em; pointer-events: none; }
+.poster.solo .ghost-mark { position: absolute; right: -7%; bottom: -6%; color: var(--club-deep); pointer-events: none; }
 .poster.solo .poster-side > * { position: relative; max-width: 56ch; }
 .poster.solo h2 { font: 850 clamp(38px, 7cqw, 68px)/0.92 var(--poster); max-width: 14em; }
 .poster-foot { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; gap: 12px 28px; align-items: center; background: var(--panel); padding: 14px 20px; border-radius: 0 0 var(--radius) var(--radius); }
@@ -409,6 +410,7 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 14px; colo
   .poster-side .who .crest { display: none; }
   .poster-side .who b { font-size: 16px; }
   .poster-side .big { font-size: 72px; }
+  .poster.solo .ghost-mark { display: none; }
   .poster-foot { grid-template-columns: minmax(0, 1fr); }
   .five td > div { width: 40px !important; }
   .five .name span.sub { max-width: 90px; }

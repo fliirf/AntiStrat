@@ -19,7 +19,7 @@
   "build": {
     "appId": "dev.vm26.manager",
     "productName": "VM26 Manager",
-    "files": ["main.cjs"],
+    "files": ["main.cjs", "build/icon.png"],
     "extraResources": [{ "from": "../dist", "to": "dist" }],
     "win": { "target": "nsis" },
     "mac": { "target": "dmg", "category": "public.app-category.games" },

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { clubVars } from "../components/clubColor";
+import { Logo, LogoMark } from "../components/Logo";
 import { fmtDate } from "../game/dates";
 import { deleteSave, downloadSave, importSaveText, listSaves, readSaveRaw, useGame } from "../game/store";
 
@@ -16,9 +17,9 @@ export function Start() {
     <div className="start" style={HOUSE}>
       <div className="start-card col" style={{ gap: 14 }}>
         <div className="poster solo">
-          <div className="ghost-name" aria-hidden="true">VM26</div>
+          <LogoMark className="ghost-mark" height="118%" />
           <div className="poster-side" style={{ minHeight: "min(52vh, 440px)" }}>
-            <b style={{ fontSize: 18 }}>VM26 Manager</b>
+            <Logo height={56} />
             <h2 style={{ fontSize: "clamp(46px, 8.4cqw, 90px)", maxWidth: "7.5em" }}>Pimpin tim VALORANT dari Opens sampai Champions</h2>
             <div>Kelola roster, staf, kontrak, dan strategi di bawah aturan VCT 2027. Pemain berkembang pelan dan dibatasi potensi.</div>
             <div className="row wrap">

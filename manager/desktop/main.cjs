@@ -51,7 +51,7 @@ let engineProc = null;
 app.whenReady().then(async () => {
   engineProc = startEngine();
   try { await startServer(); } catch (e) { console.error(`Port ${PORT} busy:`, e.message); }
-  const win = new BrowserWindow({ width: 1440, height: 900, minWidth: 1024, minHeight: 680, backgroundColor: "#17171a", title: "VM26 Manager", autoHideMenuBar: true });
+  const win = new BrowserWindow({ width: 1440, height: 900, minWidth: 1024, minHeight: 680, backgroundColor: "#17171a", title: "VM26 Manager", icon: path.join(__dirname, "build", "icon.png"), autoHideMenuBar: true });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: "deny" }; });
   win.loadURL(`http://127.0.0.1:${PORT}/`);
   if (process.env.VM26_SMOKE) setTimeout(async () => {
