@@ -1,4 +1,4 @@
-import { answerPress } from "./press";
+import { finishPress } from "./press";
 import { describe, expect, it } from "vitest";
 import { advanceDay, answerMsg, applySeries, welcome } from "./advance";
 import { deals } from "./sponsors";
@@ -27,7 +27,7 @@ describe("a full season", () => {
       if (g.date === "2027-10-30") lastComps = structuredClone(g.comps);
       // a manager who signs every sponsor and answers every press question with the first option
       for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
-      if (g.press?.open) g.press.open.questions.forEach((_q, i) => answerPress(g, i, 0));
+      finishPress(g, () => 0);
       if (r.stop === "match") {
         const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
         const h = g.teams[f.home], a = g.teams[f.away];

@@ -32,7 +32,7 @@ export function todos(g: GameState): Todo[] {
     if (nf && daysBetween(g.date, nf.date) === 1 && !(g.prep?.fixture === nf.id && g.prep.focus))
       out.push({ key: "prep", icon: "flag", tone: "accent", title: "Pilih sesi terakhir sebelum match", sub: "Bedah lawan, latihan map pick, atau istirahat", to: `/match/${nf.id}` });
   }
-  if (g.press?.open) out.push({ key: "press", icon: "mic", tone: "accent", title: "Konferensi pers menunggu", sub: "Wartawan sudah siap dengan pertanyaan", to: "/press" });
+  if (g.press?.open) out.push({ key: "press", icon: "mic", tone: "accent", title: g.press.open.title, sub: g.press.open.jid ? `Undangan wawancara, jawab sebelum ${fmtShort(g.press.open.deadline)}` : `${g.press.open.questions.length} pertanyaan dari wartawan, jawab sendiri atau kirim asisten`, to: "/press" });
   for (const m of g.inbox) {
     const a = m.action && !m.resolved ? ACTION[m.action.type] : undefined;
     if (a) out.push({ key: m.id, icon: a[0], tone: "accent", title: m.subject, sub: a[1], to: "/inbox", state: { id: m.id } });

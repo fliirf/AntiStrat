@@ -378,7 +378,7 @@ function Result({ g, f, res }: { g: GameState; f: Fixture; res?: SeriesResult })
   }, [m, res]);
   return (
     <>
-      <PageHead title="Hasil match" sub={`${fmtLong(f.date)}${res ? ` · engine: ${res.engine === "python-quick" ? "Python mode Cepat" : "simulator TS"}` : ""}`} right={<Link className="btn" to="/home">Kembali ke Beranda</Link>} />
+      <PageHead title="Hasil match" sub={`${fmtLong(f.date)}${res ? ` · engine: ${res.engine === "python-quick" ? "Python mode Cepat" : "simulator TS"}` : ""}`} right={<>{g.press?.open?.kind === "post" && g.press.open.fixtureId === f.id && <Link className="btn primary" to="/press">Ke ruang pers</Link>}<Link className="btn" to="/home">Kembali ke Beranda</Link></>} />
       <Header full g={g} f={f} score={f.result!.score} />
       {!res || !m ? (
         <Panel title="Ringkasan">{f.result!.maps.map((x) => <div key={x.map} className="row between"><span>{MAP_NAMES[x.map]}</span><span className="mono">{x.score.join(" - ")}</span></div>)}</Panel>

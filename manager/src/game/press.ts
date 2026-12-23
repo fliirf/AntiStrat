@@ -1,302 +1,258 @@
-// Press conferences, FM-style. Before a match and after it the manager faces a short conference:
-// three questions from named journalists, picked from what is actually going on (opponent and
-// their star, the team's form, a player in a slump or on fire, a rumour, job pressure, a bold claim
-// made last time). Every answer carries a tone; the tone and the words move the squad's morale, a
-// player's morale, the fans, the owner and the manager's reputation, and remarks about the opponent
-// can rattle or fire up their players. Big lines become headlines. Bold claims are remembered and
-// thrown back after a loss. Skipping sends the assistant instead, which the media and owner notice.
-// The mix of tones a manager uses becomes their media style.
-import { trust } from "./owner";
-import { socialQuote } from "./social";
-import { addDays } from "./dates";
-import { gprPoints } from "./gpr";
+// Press conferences. A fixed cast of journalists (journalists.ts) meets the manager before and after
+// matches, at signings and departures, at the start and end of a season, when the job is in danger,
+// and for one-on-one interviews in quiet weeks. Questions come from what is really going on
+// (pressbank.ts for the match, pressclub.ts for everything else): the lead that was thrown away, the
+// player on the bench, the contract running out. An answer has a tone and an effect on the squad,
+// the player asked about, the fans, the owner and the opponent; each player reacts by character.
+// Journalists follow up, remember who dodged them, and write the articles according to how they get
+// on with the manager. Statements go on record ("he is not for sale") and come back when events
+// prove them right or wrong. The head coach can take a conference instead: safe, but half as useful.
+import { addDays, daysBetween } from "./dates";
+import { saltOf } from "./hosts";
 import { addMsg, newId } from "./inbox";
-import { clamp, type Rng } from "./rng";
-import type { Fixture, GameState, Player, Team } from "./types";
+import { isFounder } from "./career";
+import { J_STYLES, journalistById, pressRoom, relOf, toneTaste, type Journalist } from "./journalists";
+import { trust } from "./owner";
+import { computeCA } from "./player";
+import { POST, PRE } from "./pressbank";
+import { CLUB, factQ, FOLLOW, openerQ } from "./pressclub";
+import { pressCtx, type PressCtx } from "./pressctx";
+import { PRESS_TONES, type PressAnswer, type PressArticle, type PressConf, type PressFact, type PressKind, type PressMove, type PressQ, type PressState, type PressSum, type PressTone, type RawQ, type Stance } from "./presstypes";
+import { makePromise, promiseOptions } from "./promises";
+import { clamp, Rng } from "./rng";
+import { socialQuote } from "./social";
+import type { Fixture, GameState, Player } from "./types";
 
-export type PressTone = "tenang" | "tegas" | "agresif" | "santai" | "emosional" | "tertutup";
-export const PRESS_TONES: Record<PressTone, { label: string; style: string }> = {
-  tenang: { label: "Tenang", style: "Diplomatis" },
-  tegas: { label: "Tegas", style: "Percaya diri" },
-  agresif: { label: "Agresif", style: "Meledak-ledak" },
-  santai: { label: "Santai", style: "Santai dan jenaka" },
-  emosional: { label: "Emosional", style: "Penuh gairah" },
-  tertutup: { label: "Tertutup", style: "Irit bicara" },
-};
-
-interface Fx {
-  team?: number;             // squad morale
-  player?: number;           // the player the question is about
-  pro?: number;              // extra for professional players, minus for fragile ones (demanding answers)
-  fans?: number; trust?: number; rep?: number;
-  mind?: number;             // mind games on the opponent (their temperament decides rattled or fired up)
-  claim?: boolean;           // a bold claim judged by the result
-  headline?: string;
-}
-export interface PressAnswer { text: string; tone: PressTone; fx: Fx }
-export interface PressQ {
-  journalist: string; outlet: string; topic: string; text: string;
-  playerId?: string; oppId?: string; answers: PressAnswer[];
-  picked?: number; reaction?: string;
-}
-export interface PressConf {
-  id: string; kind: "pre" | "post"; fixtureId?: string; date: string; deadline: string; title: string;
-  questions: PressQ[]; status: "open" | "done" | "skipped"; headline?: string;
-}
-export interface PressState {
-  open?: PressConf;
-  log: PressConf[];
-  tones: Partial<Record<PressTone, number>>;
-  claim?: { fixtureId: string; oppId: string; text: string };
-  broken?: { oppId: string; text: string };   // a claim that the result made look bad
-}
-
-const OUTLETS = ["Spike Line", "Round Report", "Plant Point", "Eco Round", "Clutch Weekly", "Ult Orb", "Site Retake", "Defuse Daily"];
-const FIRST = ["Rina", "Dimas", "Sarah", "Kevin", "Laura", "Bima", "Mei", "Tomás", "Hana", "Jonas", "Aiko", "Farid", "Nadia", "Leo"];
-const LAST = ["Putri", "Santoso", "Kim", "Moreau", "Silva", "Novak", "Tanaka", "Hakim", "Larsen", "Wijaya", "Chen", "Costa"];
+export { PRESS_TONES };
+export type { PressConf, PressKind, PressQ, PressState, PressTone };
 
 export const ps = (g: GameState): PressState => (g.press ??= { log: [], tones: {} });
 const squad = (g: GameState) => g.teams[g.userTeamId].playerIds.map((id) => g.players[id]).filter(Boolean);
-const recentForm = (p: Player) => { const f = (p.form ?? []).slice(-5); return f.length >= 3 ? f.reduce((s, x) => s + x, 0) / f.length : 1; };
 
-function journalist(rng: Rng) { return { journalist: `${rng.pick(FIRST)} ${rng.pick(LAST)}`, outlet: rng.pick(OUTLETS) }; }
-
-interface Ctx { g: GameState; f: Fixture; me: Team; opp: Team; fav: boolean; dog: boolean; big: boolean; won?: boolean; upset?: boolean }
-
-function ctxOf(g: GameState, f: Fixture): Ctx {
-  const me = g.teams[g.userTeamId], opp = g.teams[f.home === me.id ? f.away : f.home];
-  const diff = gprPoints(g, me.id) - gprPoints(g, opp.id);
-  const big = !f.group || /^(masters|champions)/.test(f.compId);
-  const won = f.result ? f.result.winner === me.id : undefined;
-  return { g, f, me, opp, fav: diff > 25, dog: diff < -25, big, won, upset: won !== undefined && ((won && diff < -25) || (!won && diff > 25)) };
+/** Whoever can stand in for the manager. */
+export function pressDeputy(g: GameState) {
+  const hc = g.teams[g.userTeamId].staffIds.map((id) => g.staff[id]).find((s) => s?.role === "headCoach");
+  return hc ? { name: hc.name, skill: hc.attrs.manManagement ?? hc.attrs.motivasi ?? 10 } : { name: "Humas klub", skill: 6 };
 }
 
-const stage = (c: Ctx) => (/^champions/.test(c.f.compId) ? "Champions" : /^masters/.test(c.f.compId) ? "Masters" : c.f.round.replace(/ \d$/, ""));
+// ---------------------------------------------------------------- building a conference
 
-// ---------------------------------------------------------------- question bank
+/** Newsworthiness after what was asked lately: a topic rests for a few weeks. */
+function freshness(s: PressState, g: GameState, q: RawQ) {
+  const last = [s.asked?.[q.topic], q.playerId ? s.asked?.[`${q.topic}:${q.playerId}`] : undefined].filter((x): x is string => !!x).sort().pop();
+  if (!last) return 1;
+  const d = daysBetween(last, g.date);
+  // match topics (form, opponent, map) are new with every opponent; club and character topics are not
+  if (q.cat === "laga" || q.cat === "taktik") return d < 6 ? 0.05 : d < 14 ? 0.25 : d < 30 ? 0.6 : 1;
+  return d < 14 ? 0.01 : d < 30 ? 0.15 : d < 60 ? 0.6 : 1;
+}
 
-type Gen = (c: Ctx) => Omit<PressQ, "journalist" | "outlet"> | null;
+/** A wording that was not used lately. */
+function wording(s: PressState, rng: Rng, q: RawQ) {
+  const key = (i: number) => `${q.topic}#${i}`;
+  const fresh = q.text.map((_, i) => i).filter((i) => !s.used?.includes(key(i)));
+  const i = rng.pick(fresh.length ? fresh : q.text.map((_, k) => k));
+  s.used = [key(i), ...(s.used ?? []).filter((x) => x !== key(i))].slice(0, 90);
+  return q.text[i];
+}
 
-const PRE: Gen[] = [
-  (c) => ({ topic: "target", oppId: c.opp.id,
-    text: c.fav ? `${c.me.name} diunggulkan melawan ${c.opp.name}. Apa target kalian?` : c.dog ? `Banyak yang menganggap ${c.me.name} underdog melawan ${c.opp.name}. Setuju?` : `Laga ${stage(c)} melawan ${c.opp.name} diprediksi ketat. Apa ekspektasimu?`,
-    answers: [
-      { tone: "tenang", text: `Kami hormati ${c.opp.short} dan fokus ke permainan kami sendiri.`, fx: { team: 1 } },
-      { tone: "tegas", text: "Kami datang untuk menang. Tidak ada target lain.", fx: { team: 3, fans: 1500, claim: true, headline: `${c.me.short} pasang target menang lawan ${c.opp.short}` } },
-      { tone: "agresif", text: `${c.opp.short} belum pernah menghadapi tim seperti kami.`, fx: { team: 2, fans: 2500, mind: 1, claim: true, headline: `Manajer ${c.me.short} sindir ${c.opp.short} jelang ${stage(c)}` } },
-      { tone: "tertutup", text: "Kita lihat saja di server.", fx: {} },
-    ] }),
-  (c) => {
-    const star = c.opp.starters.map((id) => c.g.players[id]).filter(Boolean).sort((a, b) => recentForm(b) - recentForm(a))[0];
-    if (!star) return null;
-    return { topic: "oppStar", oppId: c.opp.id, playerId: star.id,
-      text: `${star.handle} sedang bagus untuk ${c.opp.short}. Bagaimana cara menghentikannya?`,
-      answers: [
-        { tone: "tenang", text: "Pemain hebat, tapi VALORANT lima lawan lima.", fx: { team: 1 } },
-        { tone: "agresif", text: `${star.handle} belum pernah dihadapi duelist kami. Dia akan merasakannya.`, fx: { team: 2, fans: 1500, mind: 2, headline: `"${star.handle} akan merasakannya": manajer ${c.me.short} panaskan laga` } },
-        { tone: "santai", text: "Kami sudah siapkan kejutan kecil untuknya.", fx: { team: 1, fans: 800 } },
-        { tone: "tertutup", text: "Saya tidak bicara soal pemain lawan.", fx: {} },
-      ] };
-  },
-  (c) => (c.big ? { topic: "pressure",
-    text: c.f.compId.startsWith("champions") || c.f.compId.startsWith("masters") ? `Ini panggung internasional. Pemainmu siap menghadapi tekanan ${stage(c)}?` : `Satu kekalahan dan kalian tersingkir. Bagaimana menghadapi tekanan ${c.f.round}?`,
-    answers: [
-      { tone: "tenang", text: "Tekanan itu privilese. Kami sudah latihan untuk momen seperti ini.", fx: { team: 2, pro: 1 } },
-      { tone: "emosional", text: "Ini mimpi kami sejak awal. Kami akan main dengan hati.", fx: { team: 3, fans: 2000, pro: -1 } },
-      { tone: "santai", text: "Tekanan? Kami cuma main game yang kami cintai.", fx: { team: 1, pro: -1, fans: 500 } },
-      { tone: "tegas", text: "Tim besar menang di laga besar. Kami tim besar.", fx: { team: 2, fans: 1000, claim: true } },
-    ] } : null),
-  (c) => {
-    const p = c.me.starters.map((id) => c.g.players[id]).filter(Boolean).sort((a, b) => recentForm(a) - recentForm(b))[0];
-    if (!p || recentForm(p) > 0.92) return null;
-    return { topic: "slump", playerId: p.id, text: `${p.handle} sedang menurun. Apakah dia tetap starter?`,
-      answers: [
-        { tone: "tenang", text: `${p.handle} punya kepercayaan penuh dari saya.`, fx: { player: 7, trust: -1 } },
-        { tone: "tegas", text: "Semua pemain harus membuktikan diri, termasuk dia.", fx: { player: -3, pro: 2, trust: 1 } },
-        { tone: "agresif", text: "Standarnya lebih tinggi dari itu, dan dia tahu.", fx: { player: -8, pro: 1, trust: 1, headline: `Manajer ${c.me.short} kritik keras ${p.handle}` } },
-        { tone: "tertutup", text: "Susunan pemain akan kalian lihat besok.", fx: {} },
-      ] };
-  },
-  (c) => {
-    const p = c.me.starters.map((id) => c.g.players[id]).filter(Boolean).sort((a, b) => recentForm(b) - recentForm(a))[0];
-    if (!p || recentForm(p) < 1.1) return null;
-    return { topic: "star", playerId: p.id, text: `${p.handle} sedang luar biasa. Apa rahasianya?`,
-      answers: [
-        { tone: "emosional", text: `${p.handle} salah satu pemain terbaik di dunia saat ini.`, fx: { player: 7, team: -1, headline: `"Salah satu yang terbaik di dunia": pujian untuk ${p.handle}` } },
-        { tone: "tenang", text: "Kerja keras dan tim yang membuat ruang untuknya.", fx: { team: 2, player: 2 } },
-        { tone: "santai", text: "Mungkin dia akhirnya tidur cukup.", fx: { team: 1, player: 1, fans: 500 } },
-      ] };
-  },
-  (c) => {
-    const last = c.g.fixtures.filter((x) => x.result && x.id !== c.f.id && ((x.home === c.me.id && x.away === c.opp.id) || (x.away === c.me.id && x.home === c.opp.id))).sort((a, b) => b.date.localeCompare(a.date))[0];
-    if (!last || last.result!.winner === c.me.id) return null;
-    return { topic: "revenge", oppId: c.opp.id, text: `Terakhir kali kalian kalah dari ${c.opp.name}. Ada yang ingin dibalas?`,
-      answers: [
-        { tone: "tenang", text: "Itu masa lalu. Kami sudah belajar dari laga itu.", fx: { team: 1, pro: 1 } },
-        { tone: "emosional", text: "Kekalahan itu masih terasa. Pemain lapar.", fx: { team: 3, fans: 1000 } },
-        { tone: "agresif", text: "Mereka beruntung waktu itu. Tidak akan terulang.", fx: { team: 2, mind: 1, claim: true, fans: 1500, headline: `${c.me.short}: "${c.opp.short} cuma beruntung"` } },
-      ] };
-  },
-  (c) => (c.g.owner.trust < 35 ? { topic: "job", text: "Ada kabar owner mulai kehilangan kesabaran. Apakah posisimu aman?",
-    answers: [
-      { tone: "tenang", text: "Saya fokus ke pekerjaan. Hasil akan bicara.", fx: { trust: 1 } },
-      { tone: "tegas", text: "Saya yakin dengan proyek ini dan owner tahu itu.", fx: { trust: 2, rep: -1 } },
-      { tone: "agresif", text: "Pertanyaan seperti itu tidak membantu siapa pun.", fx: { rep: -1, fans: -1000, headline: `Manajer ${c.me.short} emosi ditanya soal masa depannya` } },
-      { tone: "tertutup", text: "Tidak ada komentar.", fx: { trust: -1 } },
-    ] } : null),
-  (c) => {
-    const p = c.me.playerIds.map((id) => c.g.players[id]).filter((x) => x && x.contract && x.contract.end <= addDays(c.g.date, 200)).sort((a, b) => b.reputation - a.reputation)[0];
-    if (!p) return null;
-    return { topic: "rumour", playerId: p.id, text: `Kontrak ${p.handle} segera habis dan beberapa klub dikabarkan tertarik. Apakah dia akan bertahan?`,
-      answers: [
-        { tone: "tegas", text: `${p.handle} tidak dijual. Dia bagian dari masa depan kami.`, fx: { player: 6, fans: 1000 } },
-        { tone: "tenang", text: "Kami sedang bicara dengannya. Semua positif.", fx: { player: 2 } },
-        { tone: "santai", text: "Semua pemain punya harga, tapi harganya sangat tinggi.", fx: { player: -5, headline: `${c.me.short} buka pintu untuk ${p.handle}?` } },
-        { tone: "tertutup", text: "Saya tidak membahas kontrak di depan media.", fx: {} },
-      ] };
-  },
-];
+function toQ(g: GameState, s: PressState, rng: Rng, raw: RawQ, j: Journalist, lead: string): PressQ {
+  (s.asked ??= {})[raw.topic] = g.date;
+  if (raw.playerId) s.asked[`${raw.topic}:${raw.playerId}`] = g.date;
+  return {
+    journalist: j.name, outlet: j.outlet, jid: j.id, topic: raw.topic, cat: raw.cat, about: raw.about, playerId: raw.playerId, oppId: raw.oppId, compId: raw.compId,
+    text: `${lead ? `${lead} ` : ""}${wording(s, rng, raw)}`,
+    answers: raw.answers.map((a) => ({ tone: a.tone, fx: a.fx, text: typeof a.text === "string" ? a.text : rng.pick(a.text) })),
+  };
+}
 
-const POST: Gen[] = [
-  (c) => (c.won ? { topic: "win", text: c.upset ? `Kemenangan mengejutkan atas ${c.opp.name}! Apa kuncinya?` : `Menang atas ${c.opp.name}. Apa kunci kemenangan hari ini?`,
-    answers: [
-      { tone: "tenang", text: "Kami menjalankan rencana dengan disiplin. Kredit untuk pemain.", fx: { team: 3 } },
-      { tone: "emosional", text: "Saya bangga sekali dengan anak-anak ini!", fx: { team: 4, fans: 2000, pro: -1 } },
-      { tone: "agresif", text: "Sekarang semua orang tahu siapa kami.", fx: { team: 2, fans: 2500, rep: 1, headline: `${c.me.short}: "Sekarang semua orang tahu siapa kami"` } },
-      { tone: "santai", text: "Belum sempurna, tapi kami ambil kemenangannya.", fx: { team: 1, pro: 1 } },
-    ] } : { topic: "loss", text: c.upset ? `Kalah dari ${c.opp.name} di atas kertas mengejutkan. Apa yang terjadi?` : `Kalah dari ${c.opp.name}. Apa yang salah?`,
-    answers: [
-      { tone: "tenang", text: "Tanggung jawab ada di saya. Kami akan perbaiki.", fx: { team: 4, trust: -1 } },
-      { tone: "tegas", text: "Standar kami lebih tinggi dari ini. Pemain tahu itu.", fx: { team: -1, pro: 3, trust: 1 } },
-      { tone: "agresif", text: "Penampilan memalukan. Tidak bisa diterima.", fx: { team: -5, pro: 2, trust: 1, fans: 500, headline: `Manajer ${c.me.short} murka setelah kalah dari ${c.opp.short}` } },
-      { tone: "santai", text: `${c.opp.short} main bagus. Kadang memang begitu.`, fx: { team: 1, fans: -1000, trust: -1 } },
-    ] }),
-  (c) => {
-    const res = c.g.reports[c.f.id];
-    if (!res) return null;
-    const us = res.lineups[0].some((id) => c.me.playerIds.includes(id)) ? 0 : 1;
-    const line = (id: string) => res.maps.reduce((s, m) => s + (m.box[id]?.acs ?? 0), 0) / Math.max(1, res.maps.reduce((s, m) => s + m.rounds.length, 0));
-    const sorted = [...res.lineups[us]].sort((a, b) => line(b) - line(a));
-    const best = c.g.players[sorted[0]], worst = c.g.players[sorted[sorted.length - 1]];
-    if (c.won && best) return { topic: "star", playerId: best.id, text: `${best.handle} tampil dominan hari ini. Komentarmu?`,
-      answers: [
-        { tone: "emosional", text: `Itu penampilan kelas dunia dari ${best.handle}.`, fx: { player: 7, team: -1, headline: `${best.handle} disebut kelas dunia oleh manajernya` } },
-        { tone: "tenang", text: "Dia bagus, tapi ini kemenangan tim.", fx: { team: 2, player: 2 } },
-        { tone: "tegas", text: "Itu standar yang saya harapkan darinya setiap laga.", fx: { player: 1, pro: 1 } },
-      ] };
-    if (!c.won && worst) return { topic: "blame", playerId: worst.id, text: `${worst.handle} terlihat kesulitan hari ini. Apakah dia mengecewakan?`,
-      answers: [
-        { tone: "tenang", text: "Kami menang dan kalah sebagai tim. Saya tidak akan menunjuk satu orang.", fx: { player: 6, team: 1 } },
-        { tone: "tegas", text: `${worst.handle} tahu dia bisa lebih baik.`, fx: { player: -3, pro: 1 } },
-        { tone: "agresif", text: "Ya. Itu bukan level yang bisa diterima.", fx: { player: -10, team: -2, trust: 1, headline: `Manajer ${c.me.short} salahkan ${worst.handle}` } },
-        { tone: "tertutup", text: "Itu akan dibahas di ruang tim, bukan di sini.", fx: { player: 1 } },
-      ] };
-    return null;
-  },
-  (c) => {
-    const nx = c.g.fixtures.filter((x) => !x.result && x.id !== c.f.id && (x.home === c.me.id || x.away === c.me.id)).sort((a, b) => a.date.localeCompare(b.date))[0];
-    if (!nx) return null;
-    const o = c.g.teams[nx.home === c.me.id ? nx.away : nx.home];
-    return { topic: "next", oppId: o.id, text: `Berikutnya ${o.name}. Bagaimana persiapannya?`,
-      answers: [
-        { tone: "tenang", text: "Satu laga dalam satu waktu. Kami mulai analisis besok.", fx: { team: 1 } },
-        { tone: "tegas", text: `Kami akan siap. ${o.short} harus khawatir soal kami.`, fx: { team: 2, fans: 1000 } },
-        { tone: "santai", text: "Pertama, istirahat dulu. Setelah itu baru mikir.", fx: { team: 2, pro: -1 } },
-      ] };
-  },
-  (c) => {
-    const st = ps(c.g).broken;
-    if (!st || st.oppId !== c.opp.id) return null;
-    return { topic: "claim", oppId: c.opp.id, text: `Sebelum laga kamu bilang "${st.text}". Masih berdiri dengan kata-kata itu?`,
-      answers: [
-        { tone: "tenang", text: "Saya terlalu jauh. Kredit untuk lawan.", fx: { rep: 1, trust: 1 } },
-        { tone: "tegas", text: "Saya percaya pada tim ini. Itu tidak berubah.", fx: { team: 2, rep: -1 } },
-        { tone: "agresif", text: "Kalian hanya menunggu saya salah.", fx: { rep: -2, fans: -1500, headline: `Manajer ${c.me.short} serang balik media` } },
-      ] };
-  },
-];
+function leadOf(g: GameState, s: PressState, rng: Rng, j: Journalist, raw: RawQ, first: boolean) {
+  const dodge = s.dodged?.[raw.topic];
+  if (dodge?.jid === j.id) { delete s.dodged![raw.topic]; return rng.pick(["Terakhir kali kamu tidak menjawab ini, jadi saya coba lagi.", "Saya masih menunggu jawaban soal ini sejak pertemuan lalu."]); }
+  const rel = relOf(g, j.id);
+  if (first && rel < 28) return rng.pick(["Semoga kali ini ada jawaban yang jelas.", "Kita coba lagi."]);
+  if (first && rel >= 78 && rng.chance(0.25)) return "Terima kasih waktunya, seperti biasa.";
+  return first && J_STYLES[j.style].cats.includes(raw.cat) && (j.style !== "taktis" || raw.cat === "taktik") && rng.chance(0.55) ? rng.pick(J_STYLES[j.style].leads) : "";
+}
 
-// ---------------------------------------------------------------- conference life cycle
+const COUNT: Record<PressKind, number> = { pre: 5, post: 5, season: 6, signing: 4, departure: 4, crisis: 5, interview: 5, review: 6 };
 
-function build(g: GameState, rng: Rng, kind: "pre" | "post", f: Fixture): PressConf | null {
-  const c = ctxOf(g, f);
-  const gens = rng.shuffle(kind === "pre" ? PRE.slice(1) : POST.slice(1));
-  const first = (kind === "pre" ? PRE[0] : POST[0])(c);
-  const qs = [first, ...gens.map((x) => x(c))].filter((q): q is NonNullable<typeof q> => !!q);
-  // a broken claim is always asked
-  const claimQ = kind === "post" ? POST[3](c) : null;
-  const picked = (claimQ ? [qs[0], claimQ, ...qs.slice(1).filter((q) => q.topic !== "claim")] : qs).slice(0, 3);
+/** Pick the questions and who asks them. */
+function build(g: GameState, rng: Rng, kind: PressKind, o: { f?: Fixture; subject?: Player; jid?: string } = {}): PressConf | null {
+  const s = ps(g), c = pressCtx(g, s, kind, o.f, o.subject);
+  if (o.f && !c.opp) return null;
+  const n = COUNT[kind] + (o.f && c.big ? (/Final$/.test(o.f.round) || c.intl ? 2 : 1) : 0) - (o.f && /^(t2|ch)-/.test(o.f.compId) ? 1 : 0);
+  const m = c as PressCtx & { f: Fixture; opp: NonNullable<PressCtx["opp"]> };
+  const facts = (s.facts ?? []).map((x) => factQ(c, x));
+  const all = [openerQ(c), ...facts, ...(kind === "pre" ? PRE : kind === "post" ? POST : []).map((x) => x(m)), ...CLUB.map((x) => x(c))]
+    .filter((q): q is RawQ => !!q && q.w > 0);
+  const picked: RawQ[] = [];
+  const take = (q: RawQ) => { picked.push(q); if (q.fact) s.facts = (s.facts ?? []).filter((x) => x !== q.fact); };
+  const opener = all.find((q) => q.must && !q.fact);
+  if (opener) take(opener);
+  for (const q of all.filter((x) => x.fact).slice(0, 1)) take(q);
+  for (const q of all.filter((x) => x.must && !x.fact && x !== opener)) take(q);
+  let pool = all.filter((q) => !q.must);
+  while (picked.length < n && pool.length) {
+    // one question per topic, at most two about the same player, and not all from one corner
+    pool = pool.filter((q) => !picked.some((x) => x.topic === q.topic) && (!q.playerId || picked.filter((x) => x.playerId === q.playerId).length < 2)
+      && picked.filter((x) => x.cat === q.cat).length < 3);
+    // rather a shorter conference than the same questions again
+    if (picked.length >= 4) pool = pool.filter((q) => freshness(s, g, q) >= 0.1);
+    if (!pool.length) break;
+    const q = rng.weighted(pool.map((x) => [x, x.w * freshness(s, g, x) * (s.dodged?.[x.topic] ? 2.5 : 1)] as [RawQ, number]));
+    take(q);
+  }
   if (!picked.length) return null;
-  const when = kind === "pre" ? `jelang ${stage(c)} vs ${c.opp.name}` : `setelah ${c.won ? "menang" : "kalah"} dari ${c.opp.name}`;
-  return { id: newId(g, "pc"), kind, fixtureId: f.id, date: g.date, deadline: kind === "pre" ? f.date : addDays(g.date, 2),
-    title: `Konferensi pers ${when}`, questions: picked.map((q) => ({ ...journalist(rng), ...q })), status: "open" };
+  // the room: enough journalists that nobody asks twice in a row
+  const only = journalistById(o.jid);
+  const room = rng.shuffle([...pressRoom(g)]);
+  const used = new Map<string, number>();
+  let prev = "";
+  const questions = picked.map((raw, i) => {
+    let j = only;
+    if (!j) {
+      const again = s.dodged?.[raw.topic];
+      const heard = raw.fact?.jid;
+      j = room.find((x) => x.id === (again?.jid ?? heard) && x.id !== prev);
+      j ??= [...room].filter((x) => x.id !== prev).sort((a, b) => score(b, raw) - score(a, raw))[0];
+    }
+    const first = !used.has(j.id);
+    used.set(j.id, (used.get(j.id) ?? 0) + 1); prev = j.id;
+    return toQ(g, s, rng, raw, j, only && i > 0 ? "" : leadOf(g, s, rng, j, raw, first));
+  });
+  function score(j: Journalist, raw: RawQ) { return (J_STYLES[j.style].cats.includes(raw.cat) ? 2 : 0) - (used.get(j.id) ?? 0) * 1.5 + room.indexOf(j) * 0.01; }
+  return { id: newId(g, "pc"), kind, fixtureId: o.f?.id, date: g.date, deadline: kind === "pre" ? o.f!.date : addDays(g.date, kind === "interview" ? 4 : kind === "post" ? 1 : 2),
+    title: title(c, only), questions, status: "open", jid: o.jid, sum: { team: 0, trust: 0, rep: 0, fans: 0 } };
 }
 
-function open(g: GameState, conf: PressConf) {
+function title(c: PressCtx, j?: Journalist) {
+  switch (c.kind) {
+    case "pre": return `Jelang ${c.stage}: ${c.me.short} vs ${c.opp!.short}`;
+    case "post": return `Setelah ${c.won ? "menang atas" : "kalah dari"} ${c.opp!.name}`;
+    case "season": return `Media day musim ${c.g.season}`;
+    case "signing": return `Perkenalan ${c.subject!.handle}`;
+    case "departure": return `Penjelasan soal kepergian ${c.subject!.handle}`;
+    case "crisis": return "Konferensi pers luar biasa";
+    case "review": return `Evaluasi musim ${c.g.season}`;
+    case "interview": return `Wawancara eksklusif dengan ${j?.name ?? "media"}`;
+  }
+}
+
+function open(g: GameState, conf: PressConf | null) {
+  if (!conf) return;
   const s = ps(g);
   if (s.open) skip(g, "replaced");
   s.open = conf;
-  addMsg(g, { from: "Media", kind: "news", important: true, subject: conf.title, body: `${conf.questions.length} wartawan menunggu. Jawab sendiri atau kirim asisten (media dan owner akan memperhatikannya).`, link: "/press" });
+  const j = journalistById(conf.jid);
+  addMsg(g, { from: j ? `${j.name} (${j.outlet})` : "Humas klub", kind: "news", important: true, subject: conf.title,
+    body: j ? `${j.name} meminta waktumu untuk wawancara empat mata, ${conf.questions.length} pertanyaan. ${J_STYLES[j.style].help} Tawaran ini berlaku beberapa hari.`
+      : `${new Set(conf.questions.map((q) => q.jid)).size} wartawan sudah duduk dengan ${conf.questions.length} pertanyaan. Kamu bisa menjawab sendiri atau mengirim ${pressDeputy(g).name}.`, link: "/press" });
+  conf.msg = g.inbox[0]?.id;
 }
 
+/** The invitation becomes the report, so a conference takes one place in the inbox, not two. */
+function report(g: GameState, conf: PressConf, subject: string, body: string) {
+  const m = g.inbox.find((x) => x.id === conf.msg);
+  if (m) Object.assign(m, { from: "Humas klub", subject, body, date: g.date, important: false });
+  else addMsg(g, { from: "Humas klub", kind: "news", subject, body, link: "/press" });
+}
+
+/** File a conference. Only the chosen answers are kept: the rest is dead weight in the save. */
 function close(g: GameState, conf: PressConf) {
   const s = ps(g);
+  for (const q of conf.questions) { const a = q.picked !== undefined ? q.answers[q.picked] : undefined; q.answers = a ? [{ text: a.text, tone: a.tone, fx: a.fx.headline ? { headline: a.fx.headline } : {} }] : []; if (a) q.picked = 0; }
   s.log = [conf, ...s.log].slice(0, 20);
   if (s.open?.id === conf.id) s.open = undefined;
 }
 
-/** The assistant goes instead. */
-export function skip(g: GameState, why: "deadline" | "replaced" | "user" = "deadline") {
-  const s = ps(g);
-  const conf = s.open;
-  if (!conf) return;
-  const answered = conf.questions.filter((q) => q.picked !== undefined).length;
-  conf.status = answered ? "done" : "skipped";
-  const left = conf.questions.length - answered;
-  if (left) {
-    g.manager.reputation = clamp(g.manager.reputation - (answered ? 0 : 1), 0, 100);
-    { const u = g.teams[g.userTeamId]; u.fans = Math.max(1000, u.fans - 600 * left); }
-    if (!answered) conf.headline = `Manajer ${g.teams[g.userTeamId].short} absen dari konferensi pers`;
-  }
-  if (why !== "replaced" && !answered) addMsg(g, { from: "Media", kind: "news", subject: conf.headline!, body: "Asisten menggantikanmu menjawab pertanyaan wartawan. Beberapa media menilai kamu menghindar." });
-  close(g, conf);
+// ---------------------------------------------------------------- answering
+
+const LIMIT: Record<keyof PressSum, [number, number]> = { team: [-9, 7], trust: [-6, 4], rep: [-4, 3], fans: [-6000, 7000] };
+/** One conference can only move things so far, however many questions it has. */
+function spend(conf: PressConf, k: keyof PressSum, d: number) {
+  const sum = (conf.sum ??= { team: 0, trust: 0, rep: 0, fans: 0 });
+  const next = clamp(sum[k] + d, LIMIT[k][0], LIMIT[k][1]), real = next - sum[k];
+  sum[k] = next;
+  return real;
 }
 
-function applyFx(g: GameState, q: PressQ, a: PressAnswer): string {
-  const fx = a.fx, me = g.teams[g.userTeamId];
-  const out: string[] = [];
-  const team = squad(g);
+/** The same tone again and again wears off: from the third time, its good effects are halved. */
+export const toneWorn = (conf: PressConf, tone: PressTone) => conf.questions.filter((q) => q.picked !== undefined && !q.by && q.answers[q.picked]?.tone === tone).length >= 2;
+
+/** How one player takes an answer meant for the whole room. */
+function mood(p: Player, a: PressAnswer, team: number) {
+  const h = p.hidden, fx = a.fx;
+  let d = team;
+  if (fx.pro) d += h.profesionalisme >= 14 ? Math.abs(fx.pro) * (fx.pro > 0 ? 1 : 0.5) : h.temperamen < 9 ? -Math.abs(fx.pro) * 2 : 0;
+  if ((fx.claim || fx.stance === "title") && h.ambisi >= 15) d += 1;
+  if (a.tone === "agresif" && team < 0 && h.temperamen < 8) d -= 2;
+  if (a.tone === "emosional" && team > 0 && h.loyalitas >= 14) d += 1;
+  if (a.tone === "santai" && h.profesionalisme >= 17) d -= 1;
+  return Math.round(d);
+}
+
+function applyFx(g: GameState, conf: PressConf, q: PressQ, a: PressAnswer) {
+  const fx = a.fx, me = g.teams[g.userTeamId], s = ps(g);
+  const out: string[] = [], moves: PressMove[] = [];
+  const worn = toneWorn(conf, a.tone);
+  const v = (x?: number) => (x && x > 0 && worn ? x / 2 : x ?? 0);
+  const bump = (p: Player, d: number) => {
+    const before = p.morale;
+    p.morale = clamp(p.morale + d, 0, 100);
+    const real = Math.round(p.morale - before), m = moves.find((x) => x.id === p.id);
+    if (m) m.d += real; else if (real) moves.push({ id: p.id, d: real });
+  };
   if (fx.team || fx.pro) {
-    for (const p of team) {
-      let d = fx.team ?? 0;
-      if (fx.pro) d += p.hidden.profesionalisme >= 14 ? Math.abs(fx.pro) * (fx.pro > 0 ? 1 : 0.5) : p.hidden.temperamen < 9 ? -Math.abs(fx.pro) * 2 : 0;
-      p.morale = clamp(p.morale + d, 0, 100);
-    }
-    const avg = (fx.team ?? 0);
-    out.push(avg > 1 ? "Ruang ganti menyukai jawabanmu." : avg < 0 ? "Beberapa pemain tidak senang dengan nadamu." : fx.pro && fx.pro > 0 ? "Pemain profesional terpacu, yang mudah goyah merasa tertekan." : "Pemain mencatat jawabanmu.");
+    const t = spend(conf, "team", v(fx.team));
+    for (const p of squad(g)) bump(p, mood(p, a, t));
   }
   const p = q.playerId ? g.players[q.playerId] : undefined;
-  if (p && fx.player && p.teamId === me.id) {
-    p.morale = clamp(p.morale + fx.player, 0, 100);
-    out.push(fx.player > 0 ? `${p.handle} senang dengan dukunganmu.` : `${p.handle} tersinggung.`);
-  }
-  if (fx.mind && q.oppId) {
+  if (p && fx.player && p.teamId === me.id) bump(p, Math.round(v(fx.player)));
+  if (fx.mind && q.oppId && g.teams[q.oppId]) {
     const opp = g.teams[q.oppId];
     const target = p && p.teamId === q.oppId ? [p] : opp.starters.map((id) => g.players[id]).filter(Boolean);
-    const avgTemp = target.reduce((s, x) => s + x.hidden.temperamen, 0) / Math.max(1, target.length);
-    const rattled = avgTemp < 11;
+    const avgTemp = target.reduce((x, y) => x + y.hidden.temperamen, 0) / Math.max(1, target.length);
+    const rattled = avgTemp < 11, who = target.length === 1 ? target[0].handle : `Kubu ${opp.short}`;
     for (const x of target) x.morale = clamp(x.morale + (rattled ? -3 : 3) * fx.mind, 0, 100);
-    out.push(rattled ? `Kubu ${opp.short} terlihat terganggu.` : `Kubu ${opp.short} justru makin termotivasi.`);
+    out.push(rattled ? `${who} terlihat terganggu.` : `${who} justru makin termotivasi.`);
   }
-  if (fx.fans) { me.fans = Math.max(0, me.fans + fx.fans); out.push(fx.fans > 0 ? "Fans antusias." : "Sebagian fans kecewa."); }
-  if (fx.trust) { trust(g, fx.trust, "Jawaban konferensi pers"); out.push(fx.trust > 0 ? "Owner suka ketegasanmu." : "Owner ingin melihat hasil, bukan pembelaan."); }
-  if (fx.rep) { g.manager.reputation = clamp(g.manager.reputation + fx.rep, 0, 100); out.push(fx.rep > 0 ? "Reputasimu di media naik." : "Media mulai menyorot sikapmu."); }
-  if (fx.claim && q.oppId) {
-    const conf = ps(g).open;
-    if (conf?.fixtureId) ps(g).claim = { fixtureId: conf.fixtureId, oppId: q.oppId, text: a.text };
-    out.push("Media akan mengingat klaim ini.");
+  if (fx.fans) { const d = spend(conf, "fans", v(fx.fans) * (conf.kind === "interview" ? 1.5 : 1)); me.fans = Math.max(1000, Math.round(me.fans + d)); if (Math.abs(fx.fans) >= 1000) out.push(fx.fans > 0 ? "Fans antusias." : "Sebagian fans kecewa."); }
+  if (fx.trust) { trust(g, spend(conf, "trust", v(fx.trust)), "Jawaban konferensi pers"); if (Math.abs(fx.trust) >= 2) out.push(fx.trust > 0 ? "Owner suka jawaban itu." : "Owner tidak senang membacanya."); }
+  if (fx.rep) spend(conf, "rep", v(fx.rep));          // settled at the end (finish)
+  const oppId = q.oppId ?? (conf.kind === "pre" ? opponentOf(g, conf.fixtureId) : undefined);
+  if (fx.claim && oppId && conf.kind === "pre" && conf.fixtureId) { s.claim = { date: g.date, fixtureId: conf.fixtureId, oppId, text: a.text, jid: q.jid }; out.push("Media akan mengingat klaim ini."); }
+  if (fx.stance) { record(g, conf, q, a); out.push("Ucapan ini dicatat media."); }
+  if (fx.promise && p && promiseOptions(g, p).length) {
+    const k = promiseOptions(g, p).find((x) => x === fx.promise || (fx.promise === "minutes" && x === "starter"));
+    if (k) { makePromise(g, p.id, k); out.push(`${p.handle} menganggap ini janji (tercatat di Dynamics).`); }
   }
-  return out.join(" ") || "Jawaban aman, tidak banyak reaksi.";
+  if (worn) out.push("Nada yang sama terus mulai terdengar hafalan.");
+  const j = journalistById(q.jid);
+  if (j) {
+    const t = toneTaste(j, a.tone);
+    q.taste = t;
+    (s.rel ??= {})[j.id] = clamp(relOf(g, j.id) + t * (conf.kind === "interview" ? 1.5 : 1), 0, 100);
+    if (a.tone === "tertutup") (s.dodged ??= {})[q.topic] = { jid: j.id, date: g.date };
+  }
+  q.moves = moves.filter((x) => Math.abs(x.d) >= 2).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 5);
+  if (!out.length && !q.moves.length) out.push("Jawaban aman, tidak banyak reaksi.");
+  q.reaction = out.join(" ");
+}
+
+function opponentOf(g: GameState, fixtureId?: string) {
+  const f = g.fixtures.find((x) => x.id === fixtureId);
+  return f ? (f.home === g.userTeamId ? f.away : f.home) : undefined;
+}
+
+const LASTS = { keep: 120, starter: 21, title: 200, nosign: 45, signing: 45 };
+function record(g: GameState, conf: PressConf, q: PressQ, a: PressAnswer) {
+  const s = ps(g), kind = a.fx.stance!;
+  const compId = kind === "title" ? g.fixtures.find((x) => x.id === conf.fixtureId)?.compId : undefined;
+  if (kind === "title" && !compId) return;
+  if ((kind === "keep" || kind === "starter") && !q.playerId) return;
+  const st: Stance = { kind, text: a.text, date: g.date, due: addDays(g.date, LASTS[kind]), jid: q.jid, playerId: kind === "keep" || kind === "starter" ? q.playerId : undefined, compId };
+  s.stances = [st, ...(s.stances ?? []).filter((x) => !(x.kind === kind && x.playerId === st.playerId))].slice(0, 8);
 }
 
 /** The user answers the current question of the open conference. */
@@ -305,17 +261,139 @@ export function answerPress(g: GameState, qi: number, ai: number) {
   const q = conf?.questions[qi];
   if (!conf || !q || q.picked !== undefined || !q.answers[ai]) return;
   const a = q.answers[ai];
+  applyFx(g, conf, q, a);
   q.picked = ai;
-  q.reaction = applyFx(g, q, a);
   s.tones[a.tone] = (s.tones[a.tone] ?? 0) + 1;
-  if (conf.questions.every((x) => x.picked !== undefined)) {
-    conf.status = "done";
-    const hl = conf.questions.map((x) => x.answers[x.picked!].fx.headline).find(Boolean);
-    conf.headline = hl ?? `${g.teams[g.userTeamId].short}: ${q.answers[ai].text}`;
-    if (hl) socialQuote(g, hl);
-    if (hl) addMsg(g, { from: "Media", kind: "news", subject: hl, body: conf.questions.filter((x) => x.answers[x.picked!].fx.headline === hl).map((x) => `${x.outlet} bertanya: "${x.text}"\nJawabanmu: "${x.answers[x.picked!].text}"`).join("\n"), link: "/press" });
-    close(g, conf);
+  followUp(g, conf, qi, a);
+  if (conf.questions.every((x) => x.picked !== undefined)) finish(g, conf);
+}
+
+/** A bold or evasive answer may draw a second question from the same journalist. */
+function followUp(g: GameState, conf: PressConf, qi: number, a: PressAnswer) {
+  const s = ps(g), q = conf.questions[qi], j = journalistById(q.jid);
+  if (!j || q.follow || conf.questions.filter((x) => x.follow).length >= 2) return;
+  const rng = new Rng(saltOf(conf.id + q.topic + a.text));
+  const dodge = a.tone === "tertutup" && (j.style === "tajam" || relOf(g, j.id) < 35);
+  const key = dodge ? "dodge" : a.fx.follow;
+  if (!key || !rng.chance(dodge ? 0.6 : 0.65)) return;
+  const f = g.fixtures.find((x) => x.id === conf.fixtureId);
+  const raw = FOLLOW[key]?.(pressCtx(g, s, conf.kind, f), q);
+  if (!raw) return;
+  const nq = toQ(g, s, rng, { ...raw, cat: q.cat ?? "manajer", w: 1 }, j, "");
+  conf.questions.splice(qi + 1, 0, { ...nq, follow: true });
+}
+
+function finish(g: GameState, conf: PressConf) {
+  const s = ps(g);
+  conf.status = "done";
+  s.absent = 0;
+  // one conference rarely changes how the scene sees a manager
+  const rep = clamp(Math.round((conf.sum?.rep ?? 0) / 3), -1, 1);
+  if (rep) g.manager.reputation = clamp(g.manager.reputation + rep, 0, 100);
+  conf.articles = articles(g, conf);
+  const hl = conf.questions.map((x) => (x.by ? undefined : x.answers[x.picked!]?.fx.headline)).find(Boolean);
+  conf.headline = hl ?? conf.articles[0]?.title ?? conf.title;
+  if (hl) socialQuote(g, hl);
+  report(g, conf, `Kliping: ${conf.headline}`, conf.articles.map((x) => `${x.outlet}: ${x.title}\n${x.lead}`).join("\n\n") || "Tidak ada media yang mengangkat jawabanmu.");
+  close(g, conf);
+}
+
+/** Answer whatever is left of the open conference with one rule (tests, scripts). */
+export function finishPress(g: GameState, pick: (q: PressQ, i: number) => number) {
+  for (let guard = 0; guard < 30; guard++) {
+    const c = g.press?.open;
+    if (!c) return;
+    const i = c.questions.findIndex((q) => q.picked === undefined);
+    if (i < 0) return;
+    answerPress(g, i, clamp(pick(c.questions[i], i), 0, c.questions[i].answers.length - 1));
   }
+}
+
+// ---------------------------------------------------------------- the articles
+
+/** Two or three pieces, written by those in the room: tone, topic and relation decide the slant. */
+function articles(g: GameState, conf: PressConf): PressArticle[] {
+  const me = g.teams[g.userTeamId];
+  const done = conf.questions.filter((q) => q.picked !== undefined && !q.by && q.jid);
+  const news = (q: PressQ) => { const a = q.answers[q.picked!]; return (a.fx.headline ? 6 : 0) + (a.fx.stance || a.fx.claim ? 3 : 0) + (a.tone === "tertutup" ? 1.5 : a.tone === "agresif" ? 2.5 : 1) + (q.topic.startsWith("fakta") ? 3 : 0) + Math.abs(q.taste ?? 0); };
+  const out: PressArticle[] = [];
+  const seen = new Set<string>();
+  for (const q of [...done].sort((a, b) => news(b) - news(a))) {
+    if (out.length >= (conf.kind === "interview" ? 1 : 3)) break;
+    const j = journalistById(q.jid)!;
+    if (seen.has(j.id) && !conf.jid) continue;
+    seen.add(j.id);
+    const a = q.answers[q.picked!], rel = relOf(g, j.id);
+    const slant: PressArticle["slant"] = rel >= 62 && (q.taste ?? 0) >= 0 ? 1 : rel < 35 || (q.taste ?? 0) <= -2 ? -1 : 0;
+    const quote = a.text.replace(/\.$/, "");
+    const about = q.about ?? "timnya";
+    const pick = (xs: string[]) => xs[saltOf(conf.id + q.topic) % xs.length];
+    const ttl = a.fx.headline ?? (a.tone === "tertutup" ? `Manajer ${me.short} menghindar soal ${about}`
+      : slant < 0 ? `Jawaban manajer ${me.short} soal ${about} menyisakan tanda tanya` : quote.length <= 62 ? `Soal ${about}, manajer ${me.short}: "${quote}"` : `Manajer ${me.short} buka suara soal ${about}`);
+    const body = `Ditanya soal ${about}, ${g.manager.name} menjawab: "${a.text}"`;
+    const tail = slant > 0 ? ` ${pick(["Jawaban yang menunjukkan ia memahami timnya.", "Terus terang, dan ruangan itu menghargainya.", "Tidak banyak manajer yang bicara sejelas itu."])}` : slant < 0 ? (a.tone === "tertutup" ? ` ${pick(["Fans pantas mendapat penjelasan lebih dari itu.", "Pertanyaannya masih menggantung."])}` : ` ${pick(["Tidak semua orang di ruangan itu yakin.", "Kata-kata itu akan diuji di laga berikutnya.", "Beberapa wartawan saling pandang."])}`) : "";
+    out.push({ outlet: j.outlet, author: j.name, title: ttl, lead: body + tail, slant });
+  }
+  const net = out.reduce((x, y) => x + y.slant, 0);
+  if (net) { me.fans = Math.max(1000, me.fans + net * 500); if (net <= -2) g.manager.reputation = clamp(g.manager.reputation - 1, 0, 100); }
+  return out;
+}
+
+// ---------------------------------------------------------------- the assistant, walking out
+
+/** The head coach takes the rest: careful answers, about half the effect, nothing goes on record. */
+export function delegatePress(g: GameState) {
+  const s = ps(g), conf = s.open;
+  if (!conf) return;
+  const dep = pressDeputy(g), k = clamp(0.35 + dep.skill / 40, 0.4, 0.85);
+  const mine = conf.questions.some((q) => q.picked !== undefined);
+  const moves: [Player, number][] = [];
+  for (const q of conf.questions) {
+    if (q.picked !== undefined || !q.answers.length) continue;
+    const order: PressTone[] = dep.skill >= 9 ? ["tenang", "emosional", "tegas", "santai", "tertutup", "agresif"] : ["tenang", "tertutup", "santai", "tegas", "emosional", "agresif"];
+    const i = order.map((t) => q.answers.findIndex((a) => a.tone === t && !a.fx.claim && !a.fx.stance && !a.fx.promise)).find((x) => x >= 0) ?? 0;
+    const a = q.answers[i];
+    q.picked = i; q.by = dep.name;
+    const t = (conf.sum?.team ?? 0) < 2 || (a.fx.team ?? 0) < 0 ? spend(conf, "team", (a.fx.team ?? 0) * k * 0.5) : 0;
+    if (t) for (const p of squad(g)) moves.push([p, t]);
+    const p = q.playerId ? g.players[q.playerId] : undefined;
+    if (p?.teamId === g.userTeamId && a.fx.player) moves.push([p, a.fx.player * k]);
+    if (q.jid) (s.rel ??= {})[q.jid] = clamp(relOf(g, q.jid) - (conf.jid ? 4 : 1), 0, 100);
+  }
+  const sum = new Map<Player, number>();
+  for (const [p, d] of moves) sum.set(p, (sum.get(p) ?? 0) + d);
+  for (const [p, d] of sum) p.morale = clamp(p.morale + Math.round(d), 0, 100);
+  if (mine) { finish(g, conf); return; }
+  conf.status = "skipped"; conf.by = dep.name;
+  s.absent = (s.absent ?? 0) + 1;
+  const me = g.teams[g.userTeamId];
+  conf.headline = `${dep.name} menggantikan manajer ${me.short} di depan media`;
+  if (s.absent % 3 === 0) {
+    g.manager.reputation = clamp(g.manager.reputation - 1, 0, 100);
+    conf.headline = `Ke mana manajer ${me.short}? Sudah ${s.absent} konferensi tanpa dia`;
+    report(g, conf, conf.headline, `Kamu sudah ${s.absent} kali berturut-turut mengirim ${dep.name}. Media mulai menulis soal itu dan reputasimu turun sedikit. Datang sekali saja sudah cukup untuk meredakannya.`);
+  } else report(g, conf, conf.headline, `${dep.name} menjawab semua pertanyaan dengan hati-hati. Tidak ada yang jadi berita besar.`);
+  close(g, conf);
+}
+
+/** Not answering: the deadline passed, another conference took its place, or the manager walked out. */
+export function skip(g: GameState, why: "deadline" | "replaced" | "user" = "deadline") {
+  const s = ps(g), conf = s.open;
+  if (!conf) return;
+  if (conf.jid && why !== "user") {                      // an interview that was never taken up lapses
+    (s.rel ??= {})[conf.jid] = clamp(relOf(g, conf.jid) - 3, 0, 100);
+    conf.status = "skipped"; conf.headline = `${journalistById(conf.jid)?.name ?? "Wartawan"} batal mewawancarai manajer ${g.teams[g.userTeamId].short}`;
+    report(g, conf, conf.headline, "Kamu tidak sempat menjawab undangan wawancaranya. Hubungan kalian sedikit mendingin.");
+    close(g, conf);
+    return;
+  }
+  if (why !== "user") { delegatePress(g); return; }
+  const left = conf.questions.filter((q) => q.picked === undefined);
+  for (const q of left) if (q.jid) (s.rel ??= {})[q.jid] = clamp(relOf(g, q.jid) - 4, 0, 100);
+  const me = g.teams[g.userTeamId];
+  if (left.length) me.fans = Math.max(1000, me.fans - 400 * left.length);
+  if (left.length === conf.questions.length) { conf.status = "skipped"; conf.headline = `Manajer ${me.short} menolak bicara`; report(g, conf, conf.headline, "Kamu tidak muncul dan tidak mengirim siapa pun. Wartawan yang datang tidak senang."); close(g, conf); return; }
+  finish(g, conf);
 }
 
 /** The manager's media style from the tones used most. */
@@ -327,34 +405,157 @@ export function mediaStyle(g: GameState) {
   return { label: n / total >= 0.35 ? PRESS_TONES[top].style : "Fleksibel", total };
 }
 
-/** After a user match: judge a claim, queue the post-match conference. */
-export function pressAfterMatch(g: GameState, f: Fixture, won: boolean) {
+// ---------------------------------------------------------------- what was said against what happened
+
+const settle = (s: PressState, x: PressFact) => { s.facts = [x, ...(s.facts ?? [])].slice(0, 4); };
+
+function settleStance(g: GameState, st: Stance, ok: boolean, playerId = st.playerId) {
+  const s = ps(g), me = g.teams[g.userTeamId];
+  s.stances = (s.stances ?? []).filter((x) => x !== st);
+  // a starter who starts is no story
+  if (!ok || st.kind !== "starter") settle(s, { kind: st.kind, ok, text: st.text, date: st.date, jid: st.jid, playerId, compId: st.compId });
+  const p = playerId ? g.players[playerId] : undefined;
+  if (ok) { if (st.kind !== "starter") g.manager.reputation = clamp(g.manager.reputation + 1, 0, 100); else if (p) p.morale = clamp(p.morale + 3, 0, 100); return; }
+  me.fans = Math.max(1000, me.fans - 1500);
+  if (st.kind === "starter" && p?.teamId === me.id) p.morale = clamp(p.morale - 6, 0, 100);
+  if (st.kind === "keep") for (const x of squad(g)) x.morale = clamp(x.morale - 2, 0, 100);
+  addMsg(g, { from: "Media", kind: "news", subject: "Ucapanmu diungkit media", body: `"${st.text}" Kata-kata itu tidak bertahan lama. ${st.kind === "keep" ? "Pemain lain ikut memperhatikan. " : ""}Siap-siap ditanya di konferensi berikutnya.`, link: "/press" });
+}
+
+function judge(g: GameState) {
   const s = ps(g);
-  if (s.claim?.fixtureId === f.id) {
-    if (won) { g.teams[g.userTeamId].fans += 4000; g.manager.reputation = clamp(g.manager.reputation + 1, 0, 100); s.broken = undefined; }
-    else {
-      for (const p of squad(g)) p.morale = clamp(p.morale - 3, 0, 100);
-      trust(g, -2, "Klaim pra-match gagal");
-      s.broken = { oppId: s.claim.oppId, text: s.claim.text };
-      addMsg(g, { from: "Media", kind: "news", subject: "Media mengungkit klaim pra-match", body: `"${s.claim.text}" Kekalahan ini terasa lebih berat setelah kata-kata itu.` });
-    }
-    s.claim = undefined;
+  for (const st of [...(s.stances ?? [])]) {
+    const p = st.playerId ? g.players[st.playerId] : undefined;
+    const came = Object.entries(s.joined ?? {}).find(([id, d]) => d >= st.date && g.players[id]?.teamId === g.userTeamId)?.[0];
+    const over = g.date >= st.due;
+    if (st.kind === "keep") {
+      if (!p) s.stances = s.stances!.filter((x) => x !== st);
+      else if (p.teamId !== g.userTeamId || p.transferListed) settleStance(g, st, false);
+      else if (over) settleStance(g, st, true);
+    } else if (st.kind === "nosign") { if (came) settleStance(g, st, false, came); else if (over) s.stances = s.stances!.filter((x) => x !== st); }
+    else if (st.kind === "signing") { if (came) settleStance(g, st, true, came); else if (over) settleStance(g, st, false); }
+    else if (st.kind === "title") {
+      const c = g.comps.find((x) => x.id === st.compId);
+      const pl = c?.placings?.[g.userTeamId];
+      if (pl || c?.status === "done") settleStance(g, st, pl === "Juara"); else if (!c || over) s.stances = s.stances!.filter((x) => x !== st);
+    } else if (over) s.stances = s.stances!.filter((x) => x !== st);
   }
 }
 
-/** Daily: deadlines, and new conferences before and after the user's matches. */
-export function pressDaily(g: GameState, rng: Rng, justPlayed?: string) {
+/** After a user match: judge claims and open the post-match conference on the spot. */
+export function pressAfterMatch(g: GameState, f: Fixture, won: boolean) {
   const s = ps(g);
-  if (s.open && g.date >= s.open.deadline) skip(g);
-  const u = g.userTeamId;
-  if (justPlayed) {
-    const f = g.fixtures.find((x) => x.id === justPlayed);
-    if (f?.result && (!f.group || rng.chance(0.7))) { const c = build(g, rng, "post", f); if (c) open(g, c); }
-    s.broken = undefined;
+  const cl = s.claim;
+  if (cl?.fixtureId === f.id) {
+    if (won) { g.teams[g.userTeamId].fans += 4000; g.manager.reputation = clamp(g.manager.reputation + 1, 0, 100); }
+    else {
+      for (const p of squad(g)) p.morale = clamp(p.morale - 3, 0, 100);
+      trust(g, -2, "Klaim pra-match gagal");
+      addMsg(g, { from: "Media", kind: "news", subject: "Media mengungkit klaim pra-match", body: `"${cl.text}" Kekalahan ini terasa lebih berat setelah kata-kata itu.` });
+    }
+    settle(s, { kind: "match", ok: won, text: cl.text, date: cl.date ?? g.date, jid: cl.jid, oppId: cl.oppId });
+    s.claim = undefined;
   }
-  const tomorrow = g.fixtures.find((f) => !f.result && f.date === addDays(g.date, 1) && (f.home === u || f.away === u));
-  if (tomorrow && (!tomorrow.group || rng.chance(0.5)) && !(s.open?.fixtureId === tomorrow.id && s.open.kind === "pre")) {
-    const c = build(g, rng, "pre", tomorrow);
-    if (c) open(g, c);
+  const res = g.reports[f.id];
+  if (res) {
+    const five = res.lineups[f.home === g.userTeamId ? 0 : 1];
+    for (const st of [...(s.stances ?? [])]) if (st.kind === "starter" && st.playerId) {
+      const p = g.players[st.playerId];
+      if (five.includes(st.playerId)) settleStance(g, st, true);
+      else if (p && p.teamId === g.userTeamId && !(p.injuryUntil && p.injuryUntil > g.date)) settleStance(g, st, false);
+    }
+  }
+  // straight into the press room, unless the bracket still has to settle what a defeat means
+  if (g.pendingMatch === f.id && (f.group || won || /^(Grand )?Final$/.test(f.round))) postMatch(g, new Rng(saltOf(f.id + g.saveId)), f);
+}
+
+const WANT_POST = (f: Fixture) => (/^t2-/.test(f.compId) ? 0.4 : f.group ? 0.7 : 1);
+function postMatch(g: GameState, rng: Rng, f: Fixture) {
+  const s = ps(g);
+  if (s.open?.fixtureId === f.id && s.open.kind === "pre") skip(g, "replaced");
+  // a claim that went wrong is always asked about
+  if (rng.chance(WANT_POST(f)) || s.facts?.some((x) => x.kind === "match" && !x.ok)) open(g, build(g, rng, "post", { f }));
+}
+
+// ---------------------------------------------------------------- the calendar of the press
+
+/** Notice arrivals and departures by comparing the roster with yesterday's. */
+function watchSquad(g: GameState) {
+  const s = ps(g), me = g.teams[g.userTeamId];
+  if (s.teamId !== me.id || !s.roster) {
+    // a new job (or an older save): the slate is clean
+    s.lastInterview ??= g.date;      // settle in first
+    if (s.teamId && s.teamId !== me.id) Object.assign(s, { open: undefined, stances: [], facts: [], claim: undefined, joined: {}, left: [], due: undefined, dodged: {} });
+  } else {
+    for (const id of me.playerIds) if (!s.roster.includes(id) && g.players[id]) {
+      (s.joined ??= {})[id] = g.date;
+      const p = g.players[id], rank = squad(g).filter((x) => computeCA(x) > computeCA(p)).length;
+      if (!p.loan && (rank < 5 || p.reputation >= 55)) s.due = { kind: "signing", playerId: id, date: g.date };
+    }
+    for (const id of s.roster) if (!me.playerIds.includes(id) && g.players[id]) {
+      const starter = !!s.five?.includes(id);
+      s.left = [{ id, date: g.date, starter }, ...(s.left ?? []).filter((x) => x.id !== id)].slice(0, 12);
+      if (s.joined) delete s.joined[id];
+      if (starter) s.due = { kind: "departure", playerId: id, date: g.date };
+    }
+  }
+  s.teamId = me.id; s.roster = [...me.playerIds]; s.five = [...me.starters];
+}
+
+function tidy(g: GameState) {
+  const s = ps(g), old = addDays(g.date, -120);
+  for (const k of Object.keys(s.asked ?? {})) if (s.asked![k] < old) delete s.asked![k];
+  for (const k of Object.keys(s.dodged ?? {})) if (s.dodged![k].date < addDays(g.date, -45)) delete s.dodged![k];
+  for (const k of Object.keys(s.joined ?? {})) if (s.joined![k] < old) delete s.joined![k];
+  s.left = s.left?.filter((x) => x.date >= addDays(g.date, -400));
+  s.facts = s.facts?.filter((x) => x.date >= old);
+}
+
+/** Daily: deadlines, statements, and whatever the press wants today. */
+export function pressDaily(g: GameState, rng: Rng, justPlayed?: string) {
+  const s = ps(g), u = g.userTeamId;
+  watchSquad(g);
+  if (s.open && g.date >= s.open.deadline) skip(g);
+  judge(g);
+  if (g.date.endsWith("-01")) tidy(g);
+  if (justPlayed && s.log[0]?.fixtureId !== justPlayed && s.open?.fixtureId !== justPlayed) {
+    const f = g.fixtures.find((x) => x.id === justPlayed);
+    // group matches and wins already had their chance on the day (pressAfterMatch)
+    if (f?.result && (/^t2-/.test(f.compId) || (!f.group && f.result.winner !== u))) postMatch(g, rng, f);
+  }
+  const mine = g.fixtures.filter((f) => !f.result && f.date > g.date && (f.home === u || f.away === u)).sort((a, b) => a.date.localeCompare(b.date));
+  const nf = mine[0], away = nf ? daysBetween(g.date, nf.date) : 999;
+  if (nf && away === 1) {
+    const rest = s.log[0] ? daysBetween(s.log[0].date, g.date) : 9;
+    const final = /Final$/.test(nf.round) || (/^(masters|champions)/.test(nf.compId) && !nf.group);
+    // brackets play every other day: only the big ones get a conference on both sides of every match
+    if ((final || rng.chance(rest < 2 ? 0.25 : nf.group ? 0.55 : 0.9)) && s.open?.fixtureId !== nf.id) open(g, build(g, rng, "pre", { f: nf }));
+    return;
+  }
+  if (s.open) {
+    if (!s.open.reminded && s.open.jid && addDays(g.date, 1) >= s.open.deadline) {
+      s.open.reminded = true;
+      addMsg(g, { from: "Humas klub", kind: "news", important: true, subject: `Besok batas akhir: ${s.open.title}`, body: "Setelah besok tawaran wawancara ini hangus.", link: "/press" });
+    }
+    return;
+  }
+  const quiet = s.log[0] ? daysBetween(s.log[0].date, g.date) : 99;
+  const season = g.season, m = g.date.slice(5);
+  if (s.due) {
+    const d = s.due, p = g.players[d.playerId];
+    s.due = undefined;
+    if (p && daysBetween(d.date, g.date) <= 7 && (d.kind === "signing") === (p.teamId === u)) { open(g, build(g, rng, d.kind, { subject: p })); return; }
+  }
+  if (s.opened !== season && ((away <= 9 && m < "11-01") || (m >= "01-08" && m < "11-01"))) {
+    s.opened = season;
+    if (m < "04-01") { open(g, build(g, rng, "season")); return; }
+  }
+  if (s.reviewed !== season && m >= "10-25" && m < "12-01" && away > 20) { s.reviewed = season; open(g, build(g, rng, "review")); return; }
+  if (g.owner.trust < 25 && !isFounder(g) && quiet >= 4 && (!s.lastCrisis || daysBetween(s.lastCrisis, g.date) >= 60)) { s.lastCrisis = g.date; open(g, build(g, rng, "crisis")); return; }
+  // quiet stretch: somebody asks for an interview, sooner if they like the manager
+  if (away >= 4 && quiet >= 6 && (!s.lastInterview || daysBetween(s.lastInterview, g.date) >= 16) && rng.chance(0.12)) {
+    const keen = pressRoom(g).filter((x) => relOf(g, x.id) >= 30).map((x) => [x, relOf(g, x.id)] as [Journalist, number]);
+    if (keen.length) { s.lastInterview = g.date; open(g, build(g, rng, "interview", { jid: rng.weighted(keen).id })); }
   }
 }
+

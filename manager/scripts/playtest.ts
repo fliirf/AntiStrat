@@ -4,7 +4,7 @@
 import { realTier2Teams } from "../src/game/realworld";
 import { circuitEarnings } from "../src/game/circuit";
 import { advanceDay, answerMsg, applySeries, welcome } from "../src/game/advance";
-import { answerPress } from "../src/game/press";
+import { finishPress } from "../src/game/press";
 import { isRosterLocked } from "../src/game/calendar";
 import { ageOn } from "../src/game/dates";
 import { computeCA } from "../src/game/player";
@@ -90,7 +90,7 @@ function run(world: "asli" | "fiksi", region: RegionId, seasons: number, seed: n
     try { r = advanceDay(g, rng); }
     catch (e) { issues.push({ kind: "CRASH", date: g.date, msg: String((e as Error).stack ?? e).split("\n").slice(0, 6).join(" | ") }); break; }
     for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
-    if (g.press?.open) g.press.open.questions.forEach((_q, i) => answerPress(g, i, 0));
+    finishPress(g, () => 0);
     if (r.stop === "match") {
       const f = g.fixtures.find((x) => x.id === g.pendingMatch)!;
       const h = g.teams[f.home], a = g.teams[f.away];

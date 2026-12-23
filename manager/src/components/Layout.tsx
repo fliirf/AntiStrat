@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { isRosterLocked } from "../game/calendar";
 import { nextUserEvent } from "../game/competition";
-import { fmtLong, fmtShort } from "../game/dates";
+import { addDays, fmtLong, fmtShort } from "../game/dates";
 import { money } from "../game/format";
 import { downloadSave, useGame } from "../game/store";
 import { clubVars } from "./clubColor";
@@ -55,6 +55,11 @@ export function Layout() {
   const onContinue = () => {
     if (g.gameOver || busy) return;
     if (g.pendingMatch) { nav(`/match/${g.pendingMatch}`); return; }
+    // the press will not wait another day: answer, or send the assistant, before moving on
+    if (g.press?.open && !g.press.open.jid && g.press.open.deadline <= addDays(g.date, 1)) {
+      if (pathname === "/press") setToast("Jawab dulu, atau serahkan ke asisten.");
+      nav("/press"); return;
+    }
     setBusy(true);
     // let the button repaint first: simulating several weeks blocks the page for a moment
     setTimeout(() => {

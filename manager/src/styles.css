@@ -210,6 +210,54 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 14px; colo
 .msg-body { padding: 22px 28px; overflow-y: auto; white-space: pre-wrap; font-size: 16px; }
 .msg-body > .col { max-width: 72ch; }
 
+/* press room */
+.press-stage { display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; padding: 14px 20px; background: var(--club); color: var(--club-ink); border-radius: var(--radius) var(--radius) 0 0; }
+.press-stage h2 { font: 800 27px/1.05 var(--poster); }
+.press-dots { display: flex; gap: 4px; }
+.press-dots i { width: 18px; height: 5px; border-radius: 1px; background: currentColor; opacity: 0.3; }
+.press-dots i.done { opacity: 0.7; }
+.press-dots i.now { opacity: 1; height: 9px; margin-top: -2px; }
+.press-q { padding: 18px 20px; }
+.press-asker { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
+.press-asker .avatar { width: 42px; height: 42px; font-size: 15px; }
+.press-asker .badge { margin-left: 8px; }
+.press-about { display: flex; align-items: center; gap: 10px; line-height: 1.25; }
+.press-q blockquote { margin: 16px 0 18px; font-size: 21px; line-height: 1.35; font-weight: 600; max-width: 60ch; text-wrap: pretty; }
+.press-answers { display: flex; flex-direction: column; gap: 6px; }
+.press-answers button { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel-2); text-align: left; cursor: pointer; }
+.press-answers button:hover { background: var(--line); border-color: var(--muted); }
+.press-answers .tone { font-weight: 700; }
+.press-answers .tone em { font-style: normal; font-weight: 600; font-size: 13px; color: var(--warn); }
+.press-answers .say { font-size: 16px; }
+.press-answers .fx { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; font-size: 13.5px; font-weight: 600; max-width: 230px; }
+.press-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--line); }
+.press-foot .grow { flex: 1 1 260px; font-size: 14px; }
+.press-log { border-top: 1px solid var(--line); }
+.press-said { padding: 12px 20px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.press-said:last-child { border-bottom: 0; }
+.press-said p { margin: 5px 0 0; }
+.press-react { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-top: 7px; font-size: 14px; }
+.press-papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); }
+.press-papers article { background: var(--panel); padding: 14px 20px 16px; font-size: 14px; }
+.press-papers h3 { font: 800 23px/1.08 var(--poster); color: var(--text); margin: 7px 0 8px; text-wrap: balance; }
+.press-papers p { margin: 0; color: var(--muted); }
+.press-sum { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 13px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.press-sum span b { display: block; font-size: 16px; }
+.press-old summary { display: flex; gap: 14px; align-items: center; padding: 11px 16px; cursor: pointer; list-style: none; line-height: 1.35; }
+.press-old summary::-webkit-details-marker { display: none; }
+.press-old summary:hover { background: rgba(255, 255, 255, 0.035); }
+.press-old[open] summary { border-bottom: 1px solid var(--line); }
+.press-j { line-height: 1.3; font-size: 14px; }
+.press-j .bar { margin-top: 5px; }
+.press-style { font: 800 27px/1.1 var(--poster); }
+.press-tone { display: grid; grid-template-columns: 78px 1fr 28px; gap: 10px; align-items: center; margin-top: 5px; font-size: 14px; }
+@media (max-width: 760px) {
+  .press-answers button { grid-template-columns: minmax(0, 1fr); }
+  .press-answers .fx { justify-content: flex-start; max-width: none; margin-top: 3px; }
+  .press-q blockquote { font-size: 19px; }
+  .press-q, .press-stage, .press-foot, .press-said { padding-left: 16px; padding-right: 16px; }
+}
+
 /* calendar */
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; align-content: start; align-self: start; }
 .cal .dh { font-size: 13.5px; color: var(--faint); padding: 4px; }
