@@ -7,6 +7,7 @@ import { LEVEL, recordMap } from "./growth";
 import { MAP_NAMES, MAP_POOL } from "./data/agents";
 import { delegated, dutySkill, dutyStaff } from "./delegate";
 import { addDays, daysBetween, weekday } from "./dates";
+import { scrimCalls, scrimCards } from "./drills";
 import { clubFx } from "./infra";
 import { computeCA } from "./player";
 import { clamp, Rng } from "./rng";
@@ -28,17 +29,17 @@ export interface ScrimBooking { week: string; partner?: string; goal: ScrimGoal;
 export const scrimLog = (g: GameState): ScrimLog[] => (g.scrimLog ??= []);
 const monday = (date: string) => addDays(date, -((weekday(date) + 6) % 7));
 
-/** This week's booking; goal and map carry over from the week before. */
+/** This week's booking. Goal and map start fresh each week, so one week's choice never turns into a season-long habit. */
 export function booking(g: GameState): ScrimBooking {
   const d = g.daily!;
   const wk = monday(g.date);
-  if (d.scrim?.week !== wk) d.scrim = { week: wk, goal: d.scrim?.goal ?? "strategi", map: d.scrim?.map ?? g.scrimSettings?.map ?? "auto", refused: [] };
+  if (d.scrim?.week !== wk) d.scrim = { week: wk, goal: "strategi", map: "auto", refused: [] };
   return d.scrim;
 }
 /** Read-only view of the booking, for screens. */
 export const bookingView = (g: GameState): ScrimBooking => {
   const s = g.daily?.scrim, wk = monday(g.date);
-  return s?.week === wk ? s : { week: wk, goal: s?.goal ?? "strategi", map: s?.map ?? "auto", refused: [] };
+  return s?.week === wk ? s : { week: wk, goal: "strategi", map: "auto", refused: [] };
 };
 
 const plays = (g: GameState, date: string) => g.fixtures.some((f) => f.date === date && (f.home === g.userTeamId || f.away === g.userTeamId));
@@ -139,7 +140,9 @@ export function playScrim(g: GameState, rng: Rng, where: "week" | "camp"): { won
     return { won: false, text: `Scrim lawan ${partner.short} batal karena internet kita putus. Perbaiki di Fasilitas supaya tidak terulang.` };
   }
   const sim = new MapSim(rng, simTeam(g, us, lu[0], map), simTeam(g, partner, lu[1], map), map, 0, styleBias(g, us, partner, map));
-  while (sim.step(rng)) { /* play */ }
+  // practising: the drilled cards are called in about half the rounds; a closed scrim hides them
+  const drill = goal === "strategi" || goal === "serius";
+  do { if (drill) sim.calls[0] = scrimCalls(g, map, () => rng.next()); } while (sim.step(rng));
   const mp = sim.result();
   const gain = [0.85, 1, 1.2][g.daily?.budget.scrim ?? 1];
   const class_ = clamp(1 + (strength(g, partner) - strength(g, us)) / 60, 0.75, 1.4) * (goal === "serius" ? 1.25 : 1) * (goal === "tertutup" ? 0.8 : 1);
@@ -156,10 +159,11 @@ export function playScrim(g: GameState, rng: Rng, where: "week" | "camp"): { won
     p.morale = clamp(p.morale + (won ? 0.8 : heavy ? -1.2 : -0.4) + (goal === "cadangan" && !us.starters.includes(id) ? 2.5 : 0), 0, 100);
     if (goal === "serius") p.fatigue = clamp(p.fatigue + 1.5, 0, 100);
   }
+  const cards = drill ? scrimCards(g, mp.rounds, gain * (goal === "strategi" ? 1.3 : 1)) : "";
   const box = lu[0].map((id) => ({ id, d: (mp.box[id]?.k ?? 0) - (mp.box[id]?.d ?? 0) })).sort((a, c) => c.d - a.d);
   const lead = `${MAP_NAMES[map]} ${sim.score[0]}-${sim.score[1]} lawan ${partner.short}`;
   scrimLog(g).unshift({ date: g.date, partner: partner.id, map, score: sim.score, goal, top: box[0].id, low: box[4].id,
-    note: `${g.players[box[0].id]?.handle} paling tajam (K-D ${box[0].d >= 0 ? "+" : ""}${box[0].d}), ${g.players[box[4].id]?.handle} ${box[4].d < -2 ? "kesulitan" : "paling pelan"} (${box[4].d >= 0 ? "+" : ""}${box[4].d}).` });
+    note: `${g.players[box[0].id]?.handle} paling tajam (K-D ${box[0].d >= 0 ? "+" : ""}${box[0].d}), ${g.players[box[4].id]?.handle} ${box[4].d < -2 ? "kesulitan" : "paling pelan"} (${box[4].d >= 0 ? "+" : ""}${box[4].d}).${cards}` });
   if (scrimLog(g).length > 30) scrimLog(g).length = 30;
   return { won, text: `Scrim ${won ? "menang" : "kalah"}: ${lead}.` };
 }

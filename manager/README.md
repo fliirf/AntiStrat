@@ -62,7 +62,8 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
 | Roster | Starter (maks. 5), atribut, kontrak & planner, kepatuhan aturan (4 lokal, umur 18, ukuran roster) |
 | Profil pemain | 20 atribut (rentang untuk pemain yang belum dikenal), peran, agent pool, map, kepribadian, kontrak, statistik, tren CA, fokus latihan, asal-usul regen |
 | Strategi | Kartu taktik andalan per map (attack dan defense), komposisi agent, peran pemain, pick-ban, gaya tim |
-| Training | Jadwal mingguan 7×2 sesi, intensitas, unit perhatian coach, fatigue, cedera |
+| Agenda | Pekerjaan manajer hari ini: evaluasi match, rapat program latihan, booking scrim, rencana rest day, laporan scout, anggaran, obrolan pemain. Tiap kartu punya saran staf dan bisa diserahkan |
+| Latihan | Program mingguan, scrim, bootcamp, kondisi dan istirahat per pemain, pembagian tugas ke staf |
 | Dynamics | Heatmap chemistry per pasangan, hierarki & lingkaran inti, bahasa, konflik peran |
 | Staf | Staf per peran dengan atribut, pasar staf, batas aturan liga, tugas scout |
 | Scouting | Database pemain dengan pengetahuan scout, rentang kemampuan & potensi, shortlist |
@@ -149,8 +150,11 @@ statistik karier. Pilihan "Dunia fiktif" masih tersedia.
   agen bisa walk out 30 hari; fee agen dibayar saat tanda tangan.
 - Media: konferensi pers lewat Inbox (jelang playoff/event, kalah beruntun, bintang match, rumor
   pemain cadangan) dengan pilihan jawaban yang memengaruhi morale, kepercayaan owner, dan fans.
-- Scrim: tiap sesi scrim di jadwal dimainkan sebagai satu map latihan melawan partner (otomatis atau
-  pilihan), menaikkan familiaritas map dan info scouting, dengan log di layar Training.
+- Alur harian: `agenda.ts` mengisi pekerjaan per hari, "Lanjut" berhenti di situ sesuai tempo (setiap hari,
+  saat ada kerjaan, atau hal penting saja). Yang lewat tenggat diputuskan staf, hasilnya tergantung
+  kemampuan staf itu. Tugas bisa diserahkan permanen per bidang di Latihan > Staf (`delegate.ts`).
+- Scrim: tiap sesi scrim dimainkan sebagai satu map latihan melawan partner yang dipilih manajer atau staf;
+  tujuan dan map dipilih per minggu. Menaikkan familiaritas map, kartu ronde yang dilatih, dan info scouting.
 - Akademi: remaja ≤20 tanpa tim bisa direkrut, berlatih dengan staf tim utama, main blok Challengers
   bulanan, dipromosikan mulai 18 tahun; intake regen tiap musim, level 1–3 menentukan kapasitas & mutu.
 

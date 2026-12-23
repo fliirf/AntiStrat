@@ -14,6 +14,7 @@ import { SESSION_LABEL } from "../game/tactics";
 import { campNow } from "../game/travel";
 import { canBreak, canPsych, canTeamOff, giveBreak, PSYCH_COST, psychSession, stressLabel, stressOf, teamDayOff } from "../game/wellbeing";
 import type { Player, SessionKind, TrainingFocus } from "../game/types";
+import { DrillPicker } from "../components/DrillPicker";
 import { CampPanel, TripPanel } from "../components/Camp";
 import { Seg } from "../components/Choice";
 import { fatigueTone, ForecastView, ProgramCards } from "../components/Programs";
@@ -62,7 +63,7 @@ function ProgramTab() {
           <div><div className="muted" style={{ marginBottom: 8 }}>Pilih jenis sesi, lalu klik kotak di jadwal.</div>
             <div className="chips" role="group" aria-label="Jenis sesi">{SESSIONS.map((s) => <button key={s} type="button" title={HELP[s]} aria-pressed={brush === s} className={brush === s ? "on" : ""} onClick={() => setBrush(s)}><b>{SESSION_LABEL[s]}</b></button>)}</div>
             <div className="faint" style={{ marginTop: 6 }}>{HELP[brush]}</div></div>
-          <div className="plan-wrap"><div className="plan">
+          <div className="plan-wrap"><div className="wplan">
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <div key={d}><b>{dayName(d)}</b>{[0, 1].map((slot) => { const s = plan.week[d][slot]; return <button key={slot} type="button" className={`s-${s}`} disabled={held} aria-label={`${dayName(d)} ${slot ? "malam" : "siang"}: ${SESSION_LABEL[s]}`} onClick={() => set(d, slot)}><span>{slot ? "Malam" : "Siang"}</span>{SESSION_LABEL[s]}</button>; })}</div>
             ))}
@@ -74,9 +75,10 @@ function ProgramTab() {
           {units > cap && <div className="note warn">Pelatih kewalahan: {units} dari {cap} unit perhatian terpakai, jadi latihan individu kurang efektif. Kurangi fokus individu atau <Link to="/staff" style={{ textDecoration: "underline" }}>tambah pelatih</Link>.</div>}
         </div>
       </Panel>
+      <Panel title="Kartu strategi yang dilatih" right={<Link className="btn sm ghost" to="/tactics">Buka strategi</Link>}><DrillPicker /></Panel>
       <Panel title="Map yang digarap di sesi playbook">
         <MapChips value={g.daily?.mapFocus ?? "auto"} auto="Semua map" onChange={(m) => act((d) => { const x = daily(d); x.mapFocus = m === "auto" ? undefined : m; x.mapFocusUntil = undefined; }, { save: true })} />
-        <div className="faint" style={{ marginTop: 8 }}>Angkanya familiaritas, 0 sampai 100. Fokus satu map naik hampir empat kali lebih cepat, tapi map lain pelan-pelan dilupakan.</div>
+        <div className="faint" style={{ marginTop: 8 }}>Angkanya familiaritas, 0 sampai 100. Fokus satu map naik hampir tiga kali lebih cepat, tapi map lain pelan-pelan dilupakan.</div>
       </Panel>
     </div>
   );
@@ -111,7 +113,7 @@ function PlayersTab() {
       <Held duty="beban">mengatur beban dan libur pemain.</Held>
       <div className="row wrap between"><span className="muted">Kelelahan di atas 55 menurunkan kualitas latihan dan performa. Beban mental di atas 85 bisa berujung burnout.</span>
         <button className="btn" disabled={!canTeamOff(g)} title="Semua pemain: beban mental -10, kelelahan -10, familiaritas map -1,5. Sekali tiap dua minggu." onClick={() => act((d) => { teamDayOff(d); log(d, "Seluruh tim diliburkan."); }, { save: true })}>Liburkan seluruh tim</button></div>
-      <div className="pcards">{ps.map((p) => <PlayerCard key={p.id} p={p} starter={t.starters.includes(p.id)} />)}</div>
+      <div className="tcards">{ps.map((p) => <PlayerCard key={p.id} p={p} starter={t.starters.includes(p.id)} />)}</div>
     </div>
   );
 }
@@ -124,7 +126,7 @@ function PlayerCard({ p, starter }: { p: Player; starter: boolean }) {
   const psych = g.teams[g.userTeamId].staffIds.some((id) => g.staff[id]?.role === "psychologist");
   const state = isOut(g, p) ? <span className="badge bad">{p.injuryNote ?? "Cedera"} sampai {fmtShort(p.injuryUntil!)}</span> : onLeave(g, p) ? <span className="badge info">Libur sampai {fmtShort(g.daily!.rest[p.id])}</span> : starter ? <span className="badge">Starter</span> : <span className="badge">Cadangan</span>;
   return (
-    <article className="pcard">
+    <article className="tcard">
       <header><Portrait p={p} size={42} /><span className="grow"><Link to={`/player/${p.id}`}><b>{p.handle}</b></Link><span className="faint">CA {computeCA(p)}{d3 ? <span className={d3 > 0 ? "good" : "bad"}> ({d3 > 0 ? "+" : ""}{d3} dalam 3 bulan)</span> : ""}</span></span>{state}</header>
       <div className="pc-stats">
         <span>Kelelahan</span><span style={{ width: 80 }}><Bar v={f} color={`var(--${fatigueTone(f)})`} /></span><span className={`mono ${fatigueTone(f)}`}>{f}</span>

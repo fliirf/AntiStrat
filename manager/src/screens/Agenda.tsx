@@ -6,6 +6,7 @@ import { MAP_NAMES } from "../game/data/agents";
 import { daily, playsOn, sessionsOn, type DayLog } from "../game/daily";
 import { dayName, daysBetween, fmtLong, fmtShort, weekday } from "../game/dates";
 import { delegated, dutyOf, dutyStaff } from "../game/delegate";
+import { cardLabel } from "../game/gameplan";
 import { money } from "../game/format";
 import { computeCA, knowledgeOf, marketValue, paEstimate, stars } from "../game/player";
 import { useG, useGame } from "../game/store";
@@ -110,9 +111,10 @@ function TodayPanel({ g }: { g: GameState }) {
   const rest = slots.every((s) => s === "istirahat");
   return (
     <Panel title="Tim hari ini" right={<Link className="btn sm ghost" to="/training">Ubah</Link>}>
-      {match ? <b>Hari match</b> : rest ? <b>Istirahat penuh</b> : <div className="today">{slots.map((s, i) => <div key={i}><span className="faint">{i ? "Malam" : "Siang"}</span><b>{SESSION_LABEL[s]}</b></div>)}</div>}
+      {match ? <b>Hari match</b> : rest ? <b>Istirahat penuh</b> : <div className="nowday">{slots.map((s, i) => <div key={i}><span className="faint">{i ? "Malam" : "Siang"}</span><b>{SESSION_LABEL[s]}</b></div>)}</div>}
       {camp && <div className="faint" style={{ marginTop: 6 }}>Jadwal bootcamp.</div>}
       {d?.mapFocus && <div className="muted" style={{ marginTop: 8 }}>Playbook fokus ke {MAP_NAMES[d.mapFocus]}{d.mapFocusUntil ? ` sampai ${fmtShort(d.mapFocusUntil)}` : ""}.</div>}
+      {!!d?.drill?.length && <div className="muted" style={{ marginTop: 4 }}>Kartu yang dilatih: {d.drill.map((k) => cardLabel(k)).join(", ")}.</div>}
       {d?.fix && d.fix.until >= g.date && <div className="muted" style={{ marginTop: 4 }}>Dibenahi minggu ini: {d.fix.label.toLowerCase()}.</div>}
     </Panel>
   );

@@ -11,7 +11,7 @@ import { addMsg, ledger, newId } from "./inbox";
 import { clubDividends, clubFinanceReview } from "./clubfinance";
 import { FIN, milestonePay, monthlyFlows, projectedYear } from "./finance";
 import { agendaDaily, openAgenda, settleDue } from "./agenda";
-import { closeWeek, daily, trainFactor, trainingDay } from "./daily";
+import { closeWeek, daily, fade, trainFactor, trainingDay } from "./daily";
 import { recordCards } from "./gameplan";
 import { planOf, type WeekPlan } from "./programs";
 import { patchMonthly } from "./meta";
@@ -256,16 +256,16 @@ function weeklyTraining(g: GameState, rng: Rng, t: Team) {
   for (const p of players) developPlayer(g, rng, p, t, plan, attention);
   for (const p of players) skillWeekly(g, rng, p, coachFactor(g, t, p, "tact", attention), t.id === g.userTeamId);
   playbookMaps(t, g, plan.playbook);
-  // AI clubs settle around 20-30 fatigue, like a user team on a balanced programme (daily.ts fatigueDay)
+  // AI clubs settle around 30 fatigue, like a user team on a balanced programme (daily.ts fatigueDay)
   const perf = staffOf(g, t, "performanceCoach")[0];
   if (!mine) for (const p of players) {
     const injured = p.injuryUntil && p.injuryUntil > g.date;
-    p.fatigue = clamp(p.fatigue + (injured ? -15 : (30 - p.fatigue) * 0.6), 0, 100);
+    p.fatigue = clamp(p.fatigue + (injured ? -15 : (36 - p.fatigue) * 0.6), 0, 100);
   }
   // playbook familiarity and chemistry
   if (!mine) for (const m of MAP_POOL) {
     const f = t.tactics.familiarity[m] ?? 50;
-    t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 * fx.playbook + plan.scrims * 0.4 * fx.scrim) * (t.tactics.training.intensity / 60) - 1 - f / 100, 0, 100);
+    t.tactics.familiarity[m] = clamp(f + (plan.playbook * 0.8 * fx.playbook + plan.scrims * 0.4 * fx.scrim) * (t.tactics.training.intensity / 60) - fade(f) * 7, 0, 100);
   }
   if (!mine) for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
     const a = players[i], b = players[j];

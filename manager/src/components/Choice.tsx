@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 /** One option as a card. The staff's pick carries a tag; `on` marks the current choice. */
 export function ChoiceCard({ title, tag, rec, on, disabled, onClick, children }: { title: ReactNode; tag?: ReactNode; rec?: boolean; on?: boolean; disabled?: boolean; onClick?: () => void; children?: ReactNode }) {
   return (
-    <button type="button" className={`choice ${on ? "on" : ""} ${rec ? "rec" : ""}`} aria-pressed={on} disabled={disabled} onClick={onClick}>
+    <button type="button" className={`opt ${on ? "on" : ""} ${rec ? "rec" : ""}`} aria-pressed={on} disabled={disabled} onClick={onClick}>
       <span className="choice-h"><b>{title}</b>{on ? <span className="badge accent">Dipilih</span> : rec ? <span className="badge accent">Saran staf</span> : tag}</span>
       {children}
     </button>

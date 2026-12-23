@@ -6,9 +6,11 @@ import { MAP_NAMES } from "./data/agents";
 import { budgetCost, chargeBudget, daily, focusMap, isOut, log, me, mondayOf, onLeave, snapshot, squad, type BudgetLevel, type BudgetLine } from "./daily";
 import { delegated, dutySkill, dutyStaff, staffPick, type Duty } from "./delegate";
 import { addDays, daysBetween, fmtShort, monthName, weekday } from "./dates";
+import { suggestDrill } from "./drills";
 import { findings, standout, type Finding } from "./debrief";
 import { nextUserEvent } from "./competition";
 import { money } from "./format";
+import { cardLabel, masteryOf } from "./gameplan";
 import { newId } from "./inbox";
 import { computeCA } from "./player";
 import { phase } from "./phase";
@@ -210,6 +212,7 @@ function weeklyMeeting(g: GameState, rng: Rng) {
   if (delegated(g, "latihan")) {
     const order = PROGRAMS.map((p) => p.key), i = staffPick(s, "latihan", rng, order.indexOf(rec.key), order.length);
     applyProgram(g, order[i]);
+    d.drill = suggestDrill(g);
     log(g, `${s!.name} memilih program ${programOf(order[i])!.label}.`);
     return;
   }
@@ -227,6 +230,7 @@ function weeklyMeeting(g: GameState, rng: Rng) {
   }
   const rated = Object.entries(d.lastRate).filter(([id]) => g.players[id]).sort((x, y) => y[1] - x[1]);
   if (rated.length > 1) facts.push(["Latihan terbaik", `${g.players[rated[0][0]].handle} ${rated[0][1].toFixed(1)}`, "good"], ["Latihan terburuk", `${g.players[rated[rated.length - 1][0]].handle} ${rated[rated.length - 1][1].toFixed(1)}`, rated[rated.length - 1][1] < 6 ? "bad" : undefined]);
+  for (const k of d.drill ?? []) facts.push([`Kartu ${cardLabel(k)}`, `${Math.round(masteryOf(t, k))} terlatih`]);
   const ph = phase(g);
   push(g, { kind: "rapat", title: "Program latihan minggu ini", body: `${ph.label}${ph.target ? `, ${ph.days} hari menuju ${ph.target.name}` : ""}. ${ph.goal}`, facts, options: opts, rec: 0, why: rec.why, by: s?.id, d: { keys } });
 }

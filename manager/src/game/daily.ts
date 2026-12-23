@@ -5,6 +5,7 @@
 import { MAP_NAMES, MAP_POOL } from "./data/agents";
 import type { Duty } from "./delegate";
 import { addDays, ageOn, weekday } from "./dates";
+import { drillDay, fadeCards } from "./drills";
 import { ledger } from "./inbox";
 import { planOf, type WeekPlan } from "./programs";
 import { clamp, type Rng } from "./rng";
@@ -49,7 +50,7 @@ export interface DailyState {
   rest: Record<string, string>;                   // player -> last day of individual leave
   mapFocusUntil?: string;                         // set by a decision: the focus ends by itself
   mapFocus?: string;                              // map the playbook sessions work on; absent = all maps
-  drill?: string[];                               // round cards the playbook sessions drill
+  drill?: import("./gameplan").CardKey[];                               // round cards the playbook sessions drill
   fix?: { attrs: AttrKey[]; label: string; until: string };  // what the match review set out to improve
   scrim?: import("./scrims").ScrimBooking;
   budget: Record<BudgetLine, BudgetLevel>;
@@ -137,7 +138,7 @@ export function sessionsOn(g: GameState, date: string): SessionKind[] {
 export const playsOn = (g: GameState, date: string) => g.fixtures.some((f) => f.date === date && (f.home === g.userTeamId || f.away === g.userTeamId));
 
 /** Familiarity lost per day: little on a half-known map, a lot at the top, so 90+ needs upkeep. */
-const fade = (f: number) => (0.6 + 5.5 * Math.pow(f / 100, 2.5)) / 7;
+export const fade = (f: number) => (0.6 + 5.5 * Math.pow(f / 100, 2.5)) / 7;
 
 /** Hold today's sessions. Called when the manager moves on from the day. */
 export function trainingDay(g: GameState, rng: Rng) {
@@ -164,9 +165,10 @@ export function trainingDay(g: GameState, rng: Rng) {
   const focus = d.mapFocus && pool.includes(d.mapFocus) ? d.mapFocus : undefined;
   for (const m of pool) {
     const f = t.tactics.familiarity[m] ?? 50;
-    t.tactics.familiarity[m] = clamp(f + books * k * fx.playbook * (focus ? (m === focus ? 3 : 0.35) : 0.8) - fade(f), 0, 100);
+    t.tactics.familiarity[m] = clamp(f + books * k * fx.playbook * (focus ? (m === focus ? 3 : 0.35) : 1.1) - fade(f), 0, 100);
   }
   if (match) return;
+  drillDay(g, slots, k * fx.playbook);
   d.done.push(...slots);
   const work = slots.filter((s) => s !== "istirahat");
   if (!work.length || !active.length) { log(g, camp ? "Hari istirahat di bootcamp." : "Hari istirahat. Pemain memulihkan diri."); return; }
@@ -195,6 +197,7 @@ export function closeWeek(g: GameState): WeekPlan & { vol: number } {
   d.last = { load: plan.load, hours: Math.round(plan.load * 1.4), rest: plan.rest };
   d.lastRate = Object.fromEntries(Object.entries(d.rate).filter(([id, [, n]]) => n > 0 && t.playerIds.includes(id)).map(([id, [s, n]]) => [id, Math.round((s / n) * 10) / 10]));
   d.done = []; d.days = 0; d.rate = {};
+  fadeCards(g);
   if (d.mapFocusUntil && d.mapFocusUntil <= g.date) { d.mapFocus = undefined; d.mapFocusUntil = undefined; }
   for (const [id, until] of Object.entries(d.rest)) if (until < g.date) delete d.rest[id];
   // too little work and the squad stands still; more helps only up to a point
