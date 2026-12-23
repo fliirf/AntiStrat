@@ -18,12 +18,14 @@ describe("a full season", () => {
     const rng = new Rng(g.rngSeed);
     const startCA = Object.fromEntries(Object.values(g.players).map((p) => [p.id, computeCA(p)]));
     let userMatches = 0;
+    const announced = new Set<string>(); // the inbox keeps the latest 250 messages, so champions are noted as they come in
     academy(g).open = true;
     for (const p of academyCandidates(g).slice(0, 3)) joinAcademy(g, p);
     const joined = academyPlayers(g).length;
     let lastComps: typeof g.comps = [];
     for (let day = 0; day < 400; day++) {
       const r = advanceDay(g, rng);
+      for (const m of g.inbox) if (m.subject.includes("juara ")) announced.add(m.subject);
       if (g.date === "2027-10-30") lastComps = structuredClone(g.comps);
       // a manager who signs every sponsor and answers every press question with the first option
       for (const m of g.inbox) if (m.action && !m.resolved && (m.action.type === "sponsorOffer" || m.action.type === "press")) answerMsg(g, rng, m.id, 0);
@@ -40,7 +42,7 @@ describe("a full season", () => {
     }
     expect(g.season === 2028 || !!g.gameOver).toBe(true);
     // all three internationals were played as brackets with guests from other regions
-    for (const ev of ["Masters Seoul 2027", "Masters Valencia 2027", "VCT Champions Austin 2027"]) expect(g.inbox.some((m) => m.subject.includes(`juara ${ev}`))).toBe(true);
+    for (const ev of ["Masters Seoul 2027", "Masters Valencia 2027", "VCT Champions Austin 2027"]) expect([...announced].some((x) => x.includes(`juara ${ev}`))).toBe(true);
     // every finished competition was archived, the next season has its own hosts, honours were written
     const arc = g.archive ?? [];
     for (const id of ["masters1-2027", "masters2-2027", "champions-2027", "kickoff-2027", "stage2-2027"]) expect(arc.some((e) => e.compId === id && e.season === 2027)).toBe(true);
